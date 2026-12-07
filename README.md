@@ -4,9 +4,10 @@ Guía de campo Android sin conexión. La versión interna 0.1.0 contiene 16 fich
 
 ## Compilar e instalar
 
-Usa JDK 21 con `javac`, Python 3, SDK Android 35, Build Tools 35.0.0 y Platform Tools. Configura `ANDROID_HOME` y añade Platform Tools al PATH. En Android Studio utiliza JDK 21 para Gradle.
+Usa JDK 21 con `javac`, Python 3, SDK Android 35, Build Tools 35.0.0 y Platform Tools. Configura `ANDROID_HOME` y añade `$ANDROID_HOME/cmdline-tools/latest/bin` y `$ANDROID_HOME/platform-tools` al PATH. En Android Studio utiliza JDK 21 para Gradle.
 
 ```sh
+sdkmanager --licenses
 sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 python3 tools/validate_content.py
 ./gradlew lintDebug testDebugUnitTest assembleDebug

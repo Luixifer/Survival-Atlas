@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -184,7 +185,7 @@ private fun LocationPanel() {
             val location = value.location
             Text(String.format(Locale.ROOT, "%.5f, %.5f", location.latitude, location.longitude))
             if (location.hasAccuracy()) Text("Precisión estimada ±${location.accuracy.roundToInt()} m")
-            var age by remember(location) { mutableStateOf(0L) }
+            var age by remember(location) { mutableLongStateOf(0L) }
             LaunchedEffect(location) {
                 while (true) {
                     age = ((SystemClock.elapsedRealtimeNanos() - location.elapsedRealtimeNanos) / 1_000_000_000).coerceAtLeast(0)

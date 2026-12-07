@@ -4,7 +4,9 @@
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
-    <application android:allowBackup="false" android:label="Survival Atlas"
+    <application android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="Survival Atlas"
         android:icon="@drawable/app_icon" android:theme="@style/Theme.Atlas">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
