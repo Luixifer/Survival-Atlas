@@ -65,6 +65,9 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun theme(value: String) = change { library.theme(value) }
     fun textSize(value: String) = change { library.textSize(value) }
     fun history(value: Boolean) = change { library.history(value) }
-    fun check(item: String, checked: Boolean) = change { library.check(item, checked) }
+    fun checkGear(id: String, packed: Boolean) = change { library.checkGear(id, packed) }
+    fun saveGear(id: String?, name: String) = change { library.saveGear(id, name) }
+    fun removeGear(id: String) = change { library.removeGear(id) }
+    fun resetGearProgress() = change { library.resetGearProgress() }
     fun reset() = change { library.reset() }
 }

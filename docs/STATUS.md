@@ -27,3 +27,9 @@ Rama `feature/premium-ui`, base evaluada `ceb4493`. La revisión visual final co
 | Instrumentos | Cuatro destinos dedicados, dial vinculado a sensor, panel de coordenadas con copia, switch de flash, lista persistente y emergencia. Los sensores físicos requieren un teléfono. |
 | Datos | Se conservan IDs de fichas, base Room y preferencias. Sin nuevos permisos. |
 | Evaluación | Dos pruebas JVM y diez instrumentadas superadas. Se conservan 64 capturas de Android 15 y cinco de referencia. Los checks fallaron al subir artefactos por cuota. Pendientes sensores en teléfono, TalkBack y aprobación visual. |
+
+## 0.1.2 · lista de equipo personal
+
+Desde Inicio y Herramientas se puede consultar el progreso, añadir, renombrar, marcar y quitar material, filtrar pendientes y desmarcar todo para reutilizar la lista. Los cambios se guardan en el dispositivo. Explorar e Inicio usan tarjetas de categoría de ancho completo con fuentes grandes.
+
+En Android 15 pasaron once pruebas instrumentadas, incluida la lista en modo avión. Área pendiente de evaluación en hardware: sensores y TalkBack. El catálogo conserva las 16 fichas demo y su ámbito editorial.

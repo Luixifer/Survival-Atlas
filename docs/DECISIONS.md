@@ -11,3 +11,9 @@
 - La identidad combina Serif del sistema, cifras monoespaciadas, iconos propios, diagramas vectoriales y 17 WebP locales. El tema define explícitamente los contenedores Material 3. No se añadieron fuentes ni SDK externos al runtime.
 - Continúan los IDs de catálogo, el mismo esquema Room y las mismas claves DataStore. El checklist se agrupa en la vista sin modificar sus claves ni su orden canónico. La ubicación se copia solo mediante acción explícita y se marca sensible en el portapapeles.
 - El dial conserva la orientación magnética de SensorManager. La indicación de precisión procede de `SensorEvent.accuracy` y la aguja aparece solo con una lectura válida.
+
+## 0.1.2 · preparación de salidas
+
+- Se prioriza la preparación repetida de salidas. Inicio muestra el progreso de una lista personal reutilizable, accesible también desde Herramientas.
+- Un documento local `gear_v1` en DataStore conserva el nombre, ID y estado de cada elemento. Hasta la primera edición se leen las marcas `check_0` a `check_3` de 0.1.0 y 0.1.1 en su orden original. El esquema Room sigue siendo el mismo.
+- La biblioteca adopta una lista de ancho completo con fuentes grandes para evitar cortes de palabra en tarjetas estrechas. El selector lista/cuadrícula sigue disponible con la fuente normal.

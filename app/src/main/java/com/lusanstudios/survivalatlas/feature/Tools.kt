@@ -6,7 +6,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -32,9 +31,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -51,7 +48,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -62,8 +58,6 @@ import com.lusanstudios.survivalatlas.core.Compass
 import com.lusanstudios.survivalatlas.core.Coordinates
 import com.lusanstudios.survivalatlas.core.Position
 import com.lusanstudios.survivalatlas.core.Torch
-import com.lusanstudios.survivalatlas.data.Library
-import com.lusanstudios.survivalatlas.data.Settings
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
@@ -147,40 +141,13 @@ internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit) {
 }
 
 @Composable
-internal fun InstrumentPage(id: String?, settings: Settings, check: (String, Boolean) -> Unit) {
+internal fun InstrumentPage(id: String?) {
     Page {
         when (id) {
             "compass" -> CompassPanel()
             "location" -> LocationPanel()
             "torch" -> TorchPanel()
-            "checklist" -> Checklist(settings, check)
             else -> Text("Instrumento no disponible.")
-        }
-    }
-}
-
-@Composable
-private fun Checklist(settings: Settings, check: (String, Boolean) -> Unit) {
-    val items = Library.checklistItems
-    val completed = items.count { it in settings.checklist }
-    Heading("Lista de equipo")
-    Plate {
-        Text("Salida de día", style = MaterialTheme.typography.titleLarge)
-        LinearProgressIndicator(progress = { completed.toFloat() / items.size }, modifier = Modifier.fillMaxWidth())
-        Text("$completed de ${items.size} preparados", style = MaterialTheme.typography.labelLarge)
-    }
-    listOf("Ruta y condiciones" to listOf(items[1], items[2]), "Agua y cuidado personal" to listOf(items[0], items[3])).forEach { (label, group) ->
-        Plate {
-            Text(label, style = MaterialTheme.typography.titleMedium)
-            group.forEach { item ->
-                val checked = item in settings.checklist
-                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    .toggleable(checked, role = Role.Checkbox, onValueChange = { check(item, it) }),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Checkbox(checked, onCheckedChange = null)
-                    Text(item)
-                }
-            }
         }
     }
 }

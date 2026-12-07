@@ -153,6 +153,7 @@ fun Atlas(model: AtlasViewModel) {
                             ExpeditionCover(Panorama)
                             SearchShortcut { nav.navigate("search") }
                             EmergencyLink(emergency)
+                            GearShortcut(settings.gear) { instrument("checklist") }
                             if (settings.history) visits.firstNotNullOfOrNull { id -> entries.find { it.id == id } }?.let {
                                 FieldSection("Continuar leyendo")
                                 EntryCard(it, openEntry)
@@ -160,10 +161,7 @@ fun Atlas(model: AtlasViewModel) {
                             FieldSection("Categorías", "Ver las 16") { openTab("browse") }
                             CategoryGrid(categories.take(4), entries, false) { nav.navigate("category/$it") }
                             FieldSection("En ruta")
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ActionTile("tools", "Instrumentos", "Brújula, posición y luz", Modifier.weight(1f)) { openTab("tools") }
-                                ActionTile("equipment", "Lista de equipo", "Material para el día", Modifier.weight(1f)) { instrument("checklist") }
-                            }
+                            ActionTile("tools", "Instrumentos", "Brújula, posición y luz", Modifier.fillMaxWidth()) { openTab("tools") }
                         }
                     }
                     composable("browse") {
@@ -173,6 +171,7 @@ fun Atlas(model: AtlasViewModel) {
                         var environment by rememberSaveable { mutableStateOf("") }
                         var type by rememberSaveable { mutableStateOf("") }
                         val shown = entries.filter { it.matches(query) && it.passes(difficulty, environment, type) }
+                        val largeText = LocalDensity.current.fontScale > 1.35f
                         val visible = if (query.isBlank()) categories else categories.filter { section ->
                             shown.any { it.category == section.id }
                         }
@@ -183,8 +182,10 @@ fun Atlas(model: AtlasViewModel) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("${visible.size} categorías · ${shown.size} fichas", Modifier.weight(1f),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                IconAction(if (listMode) "browse" else "list", if (listMode) "Mostrar cuadrícula" else "Mostrar lista") {
-                                    listMode = !listMode
+                                if (!largeText) {
+                                    IconAction(if (listMode) "browse" else "list", if (listMode) "Mostrar cuadrícula" else "Mostrar lista") {
+                                        listMode = !listMode
+                                    }
                                 }
                             }
                             if (query.isNotBlank()) {
@@ -239,7 +240,9 @@ fun Atlas(model: AtlasViewModel) {
                     }
                     composable("tools") { ToolsPage(instrument, emergency) }
                     composable("instrument/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                        InstrumentPage(it.arguments?.getString("id"), settings, model::check)
+                        val id = it.arguments?.getString("id")
+                        if (id == "checklist") GearPage(settings.gear, model)
+                        else InstrumentPage(id)
                     }
                     composable("emergency") { EmergencyPage() }
                     composable("settings") { SettingsPage(settings, model) }
@@ -269,7 +272,9 @@ internal fun Heading(text: String) {
 
 @Composable
 private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listMode: Boolean, open: (String) -> Unit) {
-    categories.chunked(if (listMode) 1 else 2).forEach { row ->
+    val largeText = LocalDensity.current.fontScale > 1.35f
+    val showList = listMode || largeText
+    categories.chunked(if (showList) 1 else 2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             row.forEach { category ->
                 val section = entries.filter { it.category == category.id }
@@ -277,12 +282,12 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
                 val demos = section.count { it.demo }
                 Card(onClick = { open(category.id) }, modifier = Modifier.weight(1f), shape = FieldShape,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                    if (listMode) {
+                    if (showList) {
                         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically) {
-                            Cover(categoryArt(category.id), Modifier.size(72.dp))
+                            Cover(categoryArt(category.id), Modifier.size(if (largeText) 48.dp else 72.dp))
                             CategoryLabel(category, count, demos, Modifier.weight(1f))
-                            FieldIcon("next")
+                            if (!largeText) FieldIcon("next")
                         }
                     } else {
                         Cover(categoryArt(category.id), Modifier.fillMaxWidth().height(104.dp))
@@ -290,7 +295,7 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
                     }
                 }
             }
-            if (!listMode && row.size == 1) Spacer(Modifier.weight(1f))
+            if (!showList && row.size == 1) Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -515,7 +520,7 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("¿Borrar tus datos locales?") },
-        text = { Text("Se borrarán los guardados, el historial y los ajustes.") },
+        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tu lista de equipo.") },
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )
