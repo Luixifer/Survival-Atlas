@@ -21,7 +21,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install Android SDK 35
+        run: |
+          sdk_root="$RUNNER_TEMP/survival-atlas-sdk"
+          bash scripts/setup_android_sdk.sh "$sdk_root"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
       - run: python3 scripts/validate_content.py
       - run: python3 -m unittest discover -s scripts
       - run: ./gradlew --no-daemon lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest mergeReleaseAssets

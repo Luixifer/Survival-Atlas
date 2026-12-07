@@ -27,3 +27,7 @@ El cliente `sdkmanager` devolvió `Failed to download any source lists!` y `Fail
 El entorno carece de `/dev/kvm`. Además, el servidor `adb` de Platform Tools 37.0.3 se detuvo con `Cannot mkdir '/home/agent/.android': Read-only file system`. La instrumentación está compilada para un dispositivo o runner con emulador. Quedan pendientes la instalación, las pruebas Compose y Room en ejecución, las capturas, el recorrido en modo avión, la persistencia tras reinicio, permisos denegados, hardware y TalkBack. El workflow manual de instrumentación queda disponible al incorporar su archivo a la rama por defecto.
 
 La API de GitHub devolvió HTTP 403 al consultar la cuota de Actions con esta integración. El workflow de emulador se mantiene manual.
+
+## GitHub Actions
+
+La primera ejecución (47808462413) terminó con código 127 en la instalación del SDK porque el runner carecía de `sdkmanager`. Los workflows preparan ahora un SDK aislado mediante `scripts/setup_android_sdk.sh`. Ejecuté el script contra un directorio nuevo en Cloud y los cuatro archivos del SDK pasaron la comprobación SHA-256. `actionlint` volvió a finalizar con código 0.
