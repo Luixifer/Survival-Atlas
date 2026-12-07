@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.withTimeoutOrNull
 
 class Compass(context: Context) {
+    data class Reading(val degrees: Double, val accuracy: String)
     private val manager = context.getSystemService(SensorManager::class.java)
     private val sensor = manager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
     val available get() = sensor != null
@@ -32,7 +33,14 @@ class Compass(context: Context) {
                 SensorManager.getRotationMatrixFromVector(rotation, event.values)
                 SensorManager.getOrientation(rotation, orientation)
                 val azimuth = Math.toDegrees(orientation[0].toDouble())
-                trySend((azimuth + 360.0) % 360.0)
+                val accuracy = when (event.accuracy) {
+                    SensorManager.SENSOR_STATUS_ACCURACY_HIGH -> "Precisión alta según el sensor"
+                    SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM -> "Precisión media según el sensor"
+                    SensorManager.SENSOR_STATUS_ACCURACY_LOW -> "Precisión baja según el sensor"
+                    SensorManager.SENSOR_STATUS_UNRELIABLE -> "Lectura poco fiable"
+                    else -> "Precisión no informada"
+                }
+                if (azimuth.isFinite()) trySend(Reading((azimuth + 360.0) % 360.0, accuracy))
             }
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
         }

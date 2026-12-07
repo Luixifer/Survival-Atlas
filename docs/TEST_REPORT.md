@@ -30,3 +30,30 @@ BUILD SUCCESSFUL in 19s
 - APK debug de Cloud: `app/build/outputs/apk/debug/app-debug.apk`, 10 694 722 bytes, SHA-256 `d15e2778249653c0cb4bd5ad5fb9bcfb3bdca0d2c5a597ed66984d3bd58732a6`. `apksigner verify` confirmó la firma debug. El ZIP contiene `assets/demos_es.json`.
 - El APK release sin firmar se generó para comprobar el empaquetado. Su ZIP excluye `assets/demos_es.json` y su manifiesto no solicita `INTERNET`.
 - El primer [run de CI](https://github.com/Luixifer/Survival-Atlas/actions/runs/47807993011) falló con `sdkmanager: command not found`. Se añadió el aprovisionamiento explícito del SDK. El artefacto de GitHub usa una clave debug del runner y tiene su propio SHA-256. Consulta los [checks del PR](https://github.com/Luixifer/Survival-Atlas/pull/1/checks) para ver la ejecución asociada al commit de la rama.
+
+## 0.1.1 · comparación con 0.1.0
+
+| Pantalla | 0.1.0 evaluada | 0.1.1 |
+|---|---|---|
+| Inicio | Ilustración geométrica y botones apilados | Paisaje editorial, titular integrado, buscador y accesos compactos |
+| Explorar | Tarjetas de iconos y controles separados | 16 ilustraciones, consulta en línea, filtros con estado y selector junto al recuento |
+| Ficha | Icono y secciones textuales | Portada temática, metadatos, precauciones y tarjetas de pasos. Tres diagramas demo |
+| Herramientas y emergencias | Herramientas en una columna y acceso al marcador | Cuadrícula, cuatro instrumentos dedicados y panel 112 con ubicación bajo demanda |
+| Guardados y ajustes | Lista básica y opciones seguidas | Estado vacío con CTA, búsqueda en favoritos y preferencias agrupadas |
+
+La foto editorial y los diagramas demo requieren aprobación antes de publicación. La precisión física de sensores y la prueba en Samsung S25 Ultra quedan para evaluación en hardware.
+
+### Compilación y controles locales
+
+- La APK evaluada corresponde al commit `2cbe190`. `python3 tools/validate_content.py` validó 16 fichas y 16 demos ES.
+- `./gradlew lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest assembleRelease -Pkotlin.incremental=false --offline --console=plain` terminó con `BUILD SUCCESSFUL in 2m 28s`. Pasaron dos pruebas JVM. Lint registró cero errores y tres avisos `UnusedResources` por diagramas que se resuelven desde los IDs de los pasos JSON.
+- APK debug de Cloud: 11 255 518 bytes. SHA-256 `15c54c923ae98025308586f53b1a4066b8f6abaa2efe27a4cb0aa6ff26062eb1`. Firma verificada con `apksigner verify`. La revisión release sin firma excluye los JSON y diagramas demo.
+- Doce pares de texto y fondo de la paleta se midieron entre 7,22:1 y 14,79:1. Pendiente revisión con TalkBack y comprobación física de sensores.
+- Se intentó reproducir el Inicio de 0.1.0 en un emulador Android 11 por software. Tras cerrar un aviso de System UI se capturaron las vistas de referencia de 0.1.0 a 360 dp y tamaño de texto normal. La captura de referencia usa Android 11; las de 0.1.1 usan Android 15.
+
+### Instrumentación y capturas
+
+- En Android 15 (API 35), con KVM, pasaron diez pruebas instrumentadas. Cuatro recorridos capturaron 16 vistas cada uno. Tres pruebas verificaron búsqueda, navegación, guardados e importación Room en modo avión. Pasaron también la denegación del permiso desde el diálogo del sistema y las dos fases de escritura y lectura de un favorito con `am force-stop` entre ambas. [Instrumentación de 2cbe190](https://github.com/Luixifer/Survival-Atlas/actions/runs/47862011233)
+- Se revisaron las capturas de cuatro perfiles combinados. Hay tema claro a 360 dp y 100 %, tema oscuro a 430 dp y 100 %, tema oscuro a 360 dp y 200 % y tema claro a 430 dp y 200 %. La captura de Explorar al final del desplazamiento incluye la última categoría. A 360 dp y 200 %, algunos nombres largos todavía se dividen en la cuadrícula. La vista de lista ofrece más espacio.
+- El [ZIP de evidencia](evidence/capturas-0.1.1.zip) contiene 64 capturas JPEG compactas recuperadas del paso de respaldo del job, ocho archivos de resultados y cinco vistas PNG de referencia de la 0.1.0.
+- En CI, lint, pruebas JVM y compilación terminaron con `BUILD SUCCESSFUL in 6m 3s`. El runner produjo un APK de 11 087 625 bytes con SHA-256 `449f086882fe0c201d14ef919df9a57f274643195a0c3ec471629692efb39d78`. Los dos checks quedaron en rojo al alcanzar la cuota de artefactos de GitHub. [Build de 2cbe190](https://github.com/Luixifer/Survival-Atlas/actions/runs/47862011549)

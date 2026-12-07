@@ -32,13 +32,13 @@ jobs:
       - name: APK metadata
         run: |
           cd app/build/outputs/apk/debug
-          apk="survival-atlas-0.1.0-${GITHUB_SHA:0:12}-debug.apk"
+          apk="survival-atlas-0.1.1-${GITHUB_SHA:0:12}-debug.apk"
           cp app-debug.apk "$apk"
           sha256sum "$apk" | tee SHA256SUMS
           wc -c "$apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: survival-atlas-0.1.0-${{ github.sha }}-debug
+          name: survival-atlas-0.1.1-${{ github.sha }}-debug
           path: |
             app/build/outputs/apk/debug/survival-atlas-*-debug.apk
             app/build/outputs/apk/debug/SHA256SUMS

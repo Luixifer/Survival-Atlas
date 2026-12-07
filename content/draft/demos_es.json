@@ -68,8 +68,8 @@
     "steps": [
       {
         "text": "Marca los recipientes limpios y comprueba que las tapas encajan.",
-        "assetId": null,
-        "alt": null
+        "assetId": "diagram_containers",
+        "alt": "Dos recipientes cerrados. Una etiqueta señala el que contiene la reserva."
       }
     ],
     "mistakes": [],
@@ -194,8 +194,8 @@
     "steps": [
       {
         "text": "Anota el nombre del acceso y márcalo en tu mapa antes de salir.",
-        "assetId": null,
-        "alt": null
+        "assetId": "diagram_map_origin",
+        "alt": "Un punto de inicio señalado en un mapa esquemático. La ruta aparece como una línea discontinua."
       }
     ],
     "mistakes": [],
@@ -488,8 +488,8 @@
     "steps": [
       {
         "text": "Comprueba el lugar, la fecha y las horas a las que se refiere el aviso.",
-        "assetId": null,
-        "alt": null
+        "assetId": "diagram_bulletin",
+        "alt": "Esquema de dos campos distintos en un pronóstico, la fecha de publicación y las horas a las que se aplica."
       }
     ],
     "mistakes": [],

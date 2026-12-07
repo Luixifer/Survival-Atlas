@@ -1,6 +1,17 @@
 package com.lusanstudios.survivalatlas.core
 
+import android.app.Activity
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.Canvas
+import androidx.compose.material3.Typography
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -19,22 +30,60 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.lusanstudios.survivalatlas.data.Settings
 
+private val ink = Color(0xFF182820)
+private val sand = Color(0xFFE9DFC7)
+private val paper = Color(0xFFF5F0E4)
+private val warmWhite = Color(0xFFF5F2E9)
+private val oliveLight = Color(0xFFC9D9AB)
 private val Night = darkColorScheme(
-    primary = Color(0xFFC6D9A5), onPrimary = Color(0xFF223019),
-    secondaryContainer = Color(0xFF405438), onSecondaryContainer = Color(0xFFE6F0D8),
-    background = Color(0xFF15231D), onBackground = Color(0xFFF5F2E9),
-    surface = Color(0xFF24362B), onSurface = Color(0xFFF5F2E9),
+    primary = oliveLight, onPrimary = Color(0xFF223019),
+    primaryContainer = Color(0xFF3B5032), onPrimaryContainer = Color(0xFFE1EDCB),
+    secondary = sand, onSecondary = ink,
+    secondaryContainer = Color(0xFF3A4B3F), onSecondaryContainer = warmWhite,
+    tertiary = Color(0xFFEAC79B), onTertiary = Color(0xFF392A1D),
+    tertiaryContainer = Color(0xFF4E3D2D), onTertiaryContainer = Color(0xFFF7E4C8),
+    background = Color(0xFF15231D), onBackground = warmWhite,
+    surface = Color(0xFF24362B), onSurface = warmWhite,
     surfaceVariant = Color(0xFF34483C), onSurfaceVariant = Color(0xFFDEE8D9),
+    surfaceBright = Color(0xFF3D5144), surfaceDim = Color(0xFF15231D),
+    surfaceContainerLowest = Color(0xFF111E18), surfaceContainerLow = Color(0xFF1E2E25),
+    surfaceContainer = Color(0xFF24362B), surfaceContainerHigh = Color(0xFF2C4034),
+    surfaceContainerHighest = Color(0xFF35493D), surfaceTint = oliveLight,
+    outline = Color(0xFFA8B5A2), outlineVariant = Color(0xFF526657),
+    inverseSurface = paper, inverseOnSurface = ink, inversePrimary = Color(0xFF3B532B),
     error = Color(0xFFFFB4AA), onError = Color(0xFF55120D),
+    errorContainer = Color(0xFF56251F), onErrorContainer = Color(0xFFFFDAD4),
 )
 private val Day = lightColorScheme(
     primary = Color(0xFF3B532B), onPrimary = Color.White,
-    secondaryContainer = Color(0xFFD8E5CC), onSecondaryContainer = Color(0xFF223019),
-    background = Color(0xFFF5F0E4), onBackground = Color(0xFF182820),
-    surface = Color(0xFFFFFAEE), onSurface = Color(0xFF182820),
+    primaryContainer = Color(0xFFDCE8CB), onPrimaryContainer = Color(0xFF243A1B),
+    secondary = Color(0xFF4F5847), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFDFE7D5), onSecondaryContainer = ink,
+    tertiary = Color(0xFF69503A), onTertiary = Color.White,
+    tertiaryContainer = sand, onTertiaryContainer = Color(0xFF3B2C1A),
+    background = paper, onBackground = ink,
+    surface = Color(0xFFFFFAEE), onSurface = ink,
     surfaceVariant = Color(0xFFE2E9D9), onSurfaceVariant = Color(0xFF354439),
-    error = Color(0xFFB53B32), onError = Color.White,
+    surfaceBright = Color(0xFFFFFBF2), surfaceDim = Color(0xFFD9D6C9),
+    surfaceContainerLowest = Color(0xFFFFFDF7), surfaceContainerLow = Color(0xFFF9F5EB),
+    surfaceContainer = Color(0xFFF0ECDD), surfaceContainerHigh = Color(0xFFEAE6D6),
+    surfaceContainerHighest = Color(0xFFE2E0D0), surfaceTint = Color(0xFF3B532B),
+    outline = Color(0xFF64705F), outlineVariant = Color(0xFFBCC7B6),
+    inverseSurface = Color(0xFF24362B), inverseOnSurface = warmWhite, inversePrimary = oliveLight,
+    error = Color(0xFF9B2E27), onError = Color.White,
+    errorContainer = Color(0xFFFFDAD4), onErrorContainer = Color(0xFF671A16),
 )
+private val editorial = FontFamily.Serif
+private val typography = Typography(
+    displaySmall = TextStyle(fontFamily = editorial, fontSize = 34.sp, lineHeight = 38.sp),
+    headlineMedium = TextStyle(fontFamily = editorial, fontSize = 30.sp, lineHeight = 35.sp),
+    headlineSmall = TextStyle(fontFamily = editorial, fontSize = 24.sp, lineHeight = 29.sp),
+    titleLarge = TextStyle(fontFamily = editorial, fontSize = 21.sp, lineHeight = 26.sp),
+    titleMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 21.sp),
+    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
+    bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 21.sp),
+)
+val InstrumentText = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 27.sp, lineHeight = 34.sp)
 
 @Composable
 fun AtlasTheme(settings: Settings, content: @Composable () -> Unit) {
@@ -43,10 +92,19 @@ fun AtlasTheme(settings: Settings, content: @Composable () -> Unit) {
         "Claro" -> false
         else -> isSystemInDarkTheme()
     }
+    val view = LocalView.current
+    SideEffect {
+        (view.context as? Activity)?.window?.let { window ->
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !dark
+                isAppearanceLightNavigationBars = !dark
+            }
+        }
+    }
     val density = LocalDensity.current
     val scale = if (settings.textSize == "Grande") 1.2f else 1f
-    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * scale)) {
-        MaterialTheme(colorScheme = if (dark) Night else Day, content = content)
+    CompositionLocalProvider(LocalDensity provides Density(density.density, (density.fontScale * scale).coerceAtMost(2f))) {
+        MaterialTheme(colorScheme = if (dark) Night else Day, typography = typography, content = content)
     }
 }
 
@@ -79,10 +137,31 @@ private val outlines = mapOf(
     }
 }
 
+private val controls = mapOf(
+    "search" to "M15.5 15.5L21 21M17 10.5A6.5 6.5 0 1 1 4 10.5A6.5 6.5 0 1 1 17 10.5",
+    "settings" to "M4 6H20M4 12H20M4 18H20M8 3V9M16 9V15M10 15V21",
+    "back" to "M20 12H4M10 6L4 12L10 18",
+    "next" to "M4 12H20M14 6L20 12L14 18",
+    "list" to "M9 5H21M9 12H21M9 19H21M3 5H4M3 12H4M3 19H4",
+    "pin" to "M12 22S5 14 5 9A7 7 0 1 1 19 9C19 14 12 22 12 22M14.4 9A2.4 2.4 0 1 1 9.6 9A2.4 2.4 0 1 1 14.4 9",
+    "torch" to "M9 22V12L6 8V5H18V8L15 12V22ZM6 8H18M9 2L8 1M15 2L16 1",
+    "phone" to "M7 3L4 5C2 8 7 17 14 20C17 22 20 21 21 17L16 14L13 16C10 15 9 13 8 11L10 8Z",
+    "close" to "M6 6L18 18M6 18L18 6",
+    "clock" to "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 15",
+    "book" to "M12 6C9 3 5 3 2 4V19C6 18 9 18 12 21C15 18 18 18 22 19V4C18 3 15 3 12 6V21",
+    "shield" to "M12 2L21 5V11C21 16 17 20 12 22C7 20 3 16 3 11V5ZM8 12L11 15L16 9",
+    "brand" to "M12 1L14 4M23 12L20 14M12 23L10 20M1 12L4 10M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M6 15L11 8L14 13L16 10L19 15",
+).mapValues { PathParser().parsePathString(it.value).toPath() }
+
 @Composable
-fun FieldIcon(id: String) {
-    val color = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.size(24.dp)) {
+fun FieldIcon(id: String, color: Color = MaterialTheme.colorScheme.primary, dimension: Int = 24) {
+    Canvas(Modifier.size(dimension.dp)) {
+        controls[id]?.let { path ->
+            scale(size.width / 24, size.height / 24, pivot = Offset.Zero) {
+                drawPath(path, color, style = Stroke(width = 1.55f, cap = StrokeCap.Round))
+            }
+            return@Canvas
+        }
         val scale = size.width / 24
         val path = Path()
         outlines.getValue(id).forEach { points ->

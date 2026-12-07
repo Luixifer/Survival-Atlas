@@ -1,0 +1,61 @@
+package com.lusanstudios.survivalatlas
+
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assume.assumeTrue
+import org.junit.Rule
+import org.junit.Test
+
+class FieldRuntimeTest {
+    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+
+    private fun await(text: String, substring: Boolean = false) {
+        app.waitUntil(25_000) { app.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test fun denyLocationInSystemDialog() {
+        app.onNodeWithContentDescription("Herramientas").performClick()
+        app.onNodeWithText("Coordenadas").performScrollTo().performClick()
+        app.onNodeWithText("Consultar posición").performScrollTo().performClick()
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        app.waitUntil(20_000) {
+            val root = automation.rootInActiveWindow
+            val packages = listOf("com.android.permissioncontroller", "com.google.android.permissioncontroller")
+            packages.any { packageName ->
+                root?.findAccessibilityNodeInfosByViewId("$packageName:id/permission_deny_button")
+                    .orEmpty().any { it.performAction(AccessibilityNodeInfo.ACTION_CLICK) }
+            }
+        }
+        await("Permiso denegado", substring = true)
+        app.onNodeWithText("Permiso denegado", substring = true).assertIsDisplayed()
+    }
+
+    @Test fun storeFavoriteBeforeRestart() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("restartProbe") == "true")
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Fuego").performScrollTo().performClick()
+        val title = "Revisa las restricciones antes de salir"
+        await(title)
+        app.onNodeWithText(title).performScrollTo().performClick()
+        await("Guardar ficha")
+        app.onNodeWithText("Guardar ficha").performScrollTo().performClick()
+        await("Quitar de guardados")
+    }
+
+    @Test fun verifyFavoriteAfterRestart() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("restartProbe") == "true")
+        app.onNodeWithContentDescription("Guardados").performClick()
+        val title = "Revisa las restricciones antes de salir"
+        await(title)
+        app.onNodeWithText(title).performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Quitar «$title»").performScrollTo().performClick()
+        app.waitUntil(15_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isEmpty() }
+    }
+}
