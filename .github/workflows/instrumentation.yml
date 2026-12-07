@@ -39,9 +39,42 @@ jobs:
           disable-animations: true
           script: ./gradlew assembleDebug assembleDebugAndroidTest && tools/evaluate_emulator.sh
       - name: Save emulator evidence
+        id: evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: survival-atlas-m11-evidence
           path: app/build/outputs/premium-evidence/
           if-no-files-found: warn
+      - name: Keep a compact copy if artifact storage is unavailable
+        if: always() && steps.evidence.outcome == 'failure'
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 - <<'PY_EVIDENCE'
+          import base64
+          from io import BytesIO
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from PIL import Image
+
+          root = Path("app/build/outputs/premium-evidence")
+          captures = sorted(root.rglob("*.png"))
+          if not captures:
+              print("There were no screenshots to recover.")
+              raise SystemExit(0)
+
+          bundle = BytesIO()
+          with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
+              for path in captures:
+                  with Image.open(path) as image:
+                      image = image.convert("RGB")
+                      image.thumbnail((600, 1500))
+                      jpg = BytesIO()
+                      image.save(jpg, "JPEG", quality=78, optimize=True)
+                  archive.writestr(str(path.relative_to(root).with_suffix(".jpg")), jpg.getvalue())
+              for path in sorted(root.glob("*.txt")):
+                  archive.write(path, path.name)
+          payload = base64.b64encode(bundle.getvalue()).decode("ascii")
+          for start in range(0, len(payload), 4096):
+              print("ATLAS_EVIDENCE " + payload[start:start + 4096])
+          PY_EVIDENCE

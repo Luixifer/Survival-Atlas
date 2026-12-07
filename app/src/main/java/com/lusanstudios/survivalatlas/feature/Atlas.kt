@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -399,7 +400,7 @@ private fun EntryPage(entry: Entry, entries: List<Entry>, saved: Boolean, toggle
             style = MaterialTheme.typography.labelLarge)
         Heading(entry.title)
         if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
-            Text("Demo / no revisada", Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            Text("Demo / no revisada", Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
                 color = MaterialTheme.colorScheme.onTertiaryContainer)
         }
         Text(listOf(entry.difficulty, "${entry.minutes} min", entry.type).plus(entry.environments).joinToString(" · "))

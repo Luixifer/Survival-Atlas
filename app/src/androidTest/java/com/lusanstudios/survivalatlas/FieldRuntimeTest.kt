@@ -25,9 +25,12 @@ class FieldRuntimeTest {
         app.onNodeWithText("Consultar posición").performScrollTo().performClick()
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         app.waitUntil(20_000) {
-            automation.rootInActiveWindow
-                ?.findAccessibilityNodeInfosByViewId("com.android.permissioncontroller:id/permission_deny_button")
-                .orEmpty().any { it.performAction(AccessibilityNodeInfo.ACTION_CLICK) }
+            val root = automation.rootInActiveWindow
+            val packages = listOf("com.android.permissioncontroller", "com.google.android.permissioncontroller")
+            packages.any { packageName ->
+                root?.findAccessibilityNodeInfosByViewId("$packageName:id/permission_deny_button")
+                    .orEmpty().any { it.performAction(AccessibilityNodeInfo.ACTION_CLICK) }
+            }
         }
         await("Permiso denegado", substring = true)
         app.onNodeWithText("Permiso denegado", substring = true).assertIsDisplayed()

@@ -36,11 +36,7 @@ device shell wm density 320
 device shell settings put system font_scale 1.0
 device shell cmd connectivity airplane-mode enable
 device shell settings get global airplane_mode_on | grep -q '^1'
-run_test offline-navigation -e class "$app.AtlasTest,$app.LibraryTest"
-run_test permission-denied -e class "$app.FieldRuntimeTest#denyLocationInSystemDialog"
-run_test favorites-write -e class "$app.FieldRuntimeTest#storeFavoriteBeforeRestart" -e restartProbe true
-device shell am force-stop "$app"
-run_test favorites-restart -e class "$app.FieldRuntimeTest#verifyFavoriteAfterRestart" -e restartProbe true
+failed=0
 
 for profile in claro-360-normal oscuro-430-normal oscuro-360-grande claro-430-grande; do
     case "$profile" in
@@ -55,6 +51,15 @@ for profile in claro-360-normal oscuro-430-normal oscuro-360-grande claro-430-gr
         *-normal) device shell settings put system font_scale 1.0 ;;
         *-grande) device shell settings put system font_scale 2.0 ;;
     esac
-    run_test "$profile" -e class "$app.PremiumCaptureTest" -e captureProfile "$profile"
-    device pull "/sdcard/Android/data/$app/files/m11/$profile" "$results/"
+    run_test "$profile" -e class "$app.PremiumCaptureTest" -e captureProfile "$profile" || failed=1
+    device pull "/sdcard/Android/data/$app/files/m11/$profile" "$results/" || failed=1
 done
+
+device shell wm size 720x1600
+device shell settings put system font_scale 1.0
+run_test offline-navigation -e class "$app.AtlasTest,$app.LibraryTest" || failed=1
+run_test permission-denied -e class "$app.FieldRuntimeTest#denyLocationInSystemDialog" || failed=1
+run_test favorites-write -e class "$app.FieldRuntimeTest#storeFavoriteBeforeRestart" -e restartProbe true || failed=1
+device shell am force-stop "$app"
+run_test favorites-restart -e class "$app.FieldRuntimeTest#verifyFavoriteAfterRestart" -e restartProbe true || failed=1
+exit "$failed"
