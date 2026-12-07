@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   emulator:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui'
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui' || github.head_ref == 'feature/field-kit'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

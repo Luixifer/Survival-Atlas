@@ -57,3 +57,7 @@ La foto editorial y los diagramas demo requieren aprobación antes de publicaci�
 - Se revisaron las capturas de cuatro perfiles combinados. Hay tema claro a 360 dp y 100 %, tema oscuro a 430 dp y 100 %, tema oscuro a 360 dp y 200 % y tema claro a 430 dp y 200 %. La captura de Explorar al final del desplazamiento incluye la última categoría. A 360 dp y 200 %, algunos nombres largos todavía se dividen en la cuadrícula. La vista de lista ofrece más espacio.
 - El [ZIP de evidencia](evidence/capturas-0.1.1.zip) contiene 64 capturas JPEG compactas recuperadas del paso de respaldo del job, ocho archivos de resultados y cinco vistas PNG de referencia de la 0.1.0.
 - En CI, lint, pruebas JVM y compilación terminaron con `BUILD SUCCESSFUL in 6m 3s`. El runner produjo un APK de 11 087 625 bytes con SHA-256 `449f086882fe0c201d14ef919df9a57f274643195a0c3ec471629692efb39d78`. Los dos checks quedaron en rojo al alcanzar la cuota de artefactos de GitHub. [Build de 2cbe190](https://github.com/Luixifer/Survival-Atlas/actions/runs/47862011549)
+
+## 0.1.2 · preparación de salidas
+
+La nueva prueba instrumentada recorre alta, edición, selección, reapertura de la actividad, filtro de pendientes, reinicio de marcas y eliminación. El workflow la ejecuta en modo avión, junto con las pruebas instrumentadas de la biblioteca y los cuatro perfiles de captura.

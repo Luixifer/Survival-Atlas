@@ -3,6 +3,7 @@ package com.lusanstudios.survivalatlas.data
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Dao
@@ -16,6 +17,7 @@ import androidx.room.Upsert
 import androidx.room.withTransaction
 import java.text.Normalizer
 import java.util.Locale
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -124,8 +126,20 @@ abstract class AtlasDatabase : RoomDatabase() {
 }
 
 private val Context.settingsStore by preferencesDataStore("atlas")
+data class GearItem(val id: String, val name: String, val packed: Boolean = false)
+
+private val starterGear = listOf(
+    GearItem("water", "Agua"),
+    GearItem("map", "Mapa de la ruta"),
+    GearItem("layers", "Ropa según el pronóstico"),
+    GearItem("first_aid", "Botiquín personal"),
+)
+
+internal const val maxGearNameLength = 80
+internal fun gearName(text: String): String = text.trim()
+
 data class Settings(val theme: String = "Sistema", val textSize: String = "Sistema",
-                    val history: Boolean = false, val checklist: Set<String> = emptySet(),
+                    val history: Boolean = false, val gear: List<GearItem> = starterGear,
                     val searches: List<String> = emptyList())
 
 class Library(private val context: Context, private val db: AtlasDatabase) {
@@ -134,6 +148,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val themeKey = stringPreferencesKey("theme")
     private val sizeKey = stringPreferencesKey("text_size")
     private val historyKey = booleanPreferencesKey("history")
+    private val gearKey = stringPreferencesKey("gear_v1")
     private val searchesKey = stringPreferencesKey("recent_searches")
 
     val entries = dao.catalog().map { rows ->
@@ -144,7 +159,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
             preferences[historyKey] ?: false,
-            checklistItems.filter { preferences[itemKey(it)] == true }.toSet(),
+            readGear(preferences),
             recentSearches(preferences[searchesKey]))
     }
 
@@ -206,8 +221,47 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         }
         if (!value) dao.clearVisits()
     }
-    private fun itemKey(item: String) = booleanPreferencesKey("check_${checklistItems.indexOf(item)}")
-    suspend fun check(item: String, checked: Boolean) { store.edit { it[itemKey(item)] = checked } }
+    private fun readGear(preferences: Preferences): List<GearItem> {
+        val saved = preferences[gearKey]
+        if (saved == null) {
+            return starterGear.mapIndexed { index, item ->
+                item.copy(packed = preferences[booleanPreferencesKey("check_$index")] == true)
+            }
+        }
+        val array = JSONArray(saved)
+        return List(array.length()) { index ->
+            val item = array.getJSONObject(index)
+            GearItem(item.getString("id"), item.getString("name"), item.getBoolean("packed"))
+        }
+    }
+
+    private suspend fun updateGear(transform: (List<GearItem>) -> List<GearItem>) {
+        store.edit { preferences ->
+            val current = readGear(preferences)
+            val updated = transform(current)
+            if (updated != current) {
+                val array = JSONArray()
+                updated.forEach { item ->
+                    array.put(JSONObject().put("id", item.id).put("name", item.name).put("packed", item.packed))
+                }
+                preferences[gearKey] = array.toString()
+            }
+        }
+    }
+
+    suspend fun saveGear(id: String?, text: String) {
+        val name = gearName(text)
+        if (name.length !in 1..maxGearNameLength) return
+        updateGear { current ->
+            if (id == null) current + GearItem(UUID.randomUUID().toString(), name)
+            else current.map { if (it.id == id) it.copy(name = name) else it }
+        }
+    }
+    suspend fun checkGear(id: String, packed: Boolean) =
+        updateGear { list -> list.map { if (it.id == id) it.copy(packed = packed) else it } }
+    suspend fun removeGear(id: String) = updateGear { it.filterNot { item -> item.id == id } }
+    suspend fun resetGearProgress() = updateGear { it.map { item -> item.copy(packed = false) } }
+
     suspend fun reset() {
         db.withTransaction {
             dao.clearFavorites()
@@ -217,7 +271,6 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     }
 
     companion object {
-        val checklistItems = listOf("Agua", "Mapa de la ruta", "Ropa según el pronóstico", "Botiquín personal")
         fun open(context: Context) = Library(context, Room.databaseBuilder(context, AtlasDatabase::class.java, "atlas.db").build())
     }
 }
