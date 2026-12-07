@@ -1,0 +1,27 @@
+[versions]
+agp = "8.7.3"
+kotlin = "2.0.21"
+compose = "2024.12.01"
+room = "2.6.1"
+ksp = "2.0.21-1.0.28"
+[libraries]
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
+material = { module = "androidx.compose.material3:material3" }
+icons = { module = "androidx.compose.material:material-icons-core" }
+activity = { module = "androidx.activity:activity-compose", version = "1.10.0" }
+lifecycle = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version = "2.8.7" }
+lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime-compose", version = "2.8.7" }
+navigation = { module = "androidx.navigation:navigation-compose", version = "2.8.5" }
+room-runtime = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+datastore = { module = "androidx.datastore:datastore-preferences", version = "1.1.1" }
+junit = { module = "junit:junit", version = "4.13.2" }
+json = { module = "org.json:json", version = "20240303" }
+ui-test = { module = "androidx.compose.ui:ui-test-junit4" }
+ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+test-runner = { module = "androidx.test:runner", version = "1.6.2" }
+[plugins]
+android = { id = "com.android.application", version.ref = "agp" }
+kotlin = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

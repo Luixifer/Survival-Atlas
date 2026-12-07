@@ -1,0 +1,588 @@
+[
+  {
+    "id": "fire-demo-01",
+    "categoryId": "fire",
+    "locale": "es",
+    "title": "Consultar restricciones de incendio",
+    "summary": "Busca los avisos vigentes para el municipio y la fecha de tu salida.",
+    "objective": "Consultar restricciones de incendio",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "aviso"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [
+      "Respeta las restricciones vigentes. Esta ficha no contiene instrucciones para encender fuego."
+    ],
+    "steps": [
+      {
+        "text": "Busca los avisos vigentes para el municipio y la fecha de tu salida.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "water-demo-01",
+    "categoryId": "water",
+    "locale": "es",
+    "title": "Inventario de agua antes de salir",
+    "summary": "Cuenta los recipientes llenos de agua potable y revisa sus cierres.",
+    "objective": "Inventario de agua antes de salir",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "botella"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Cuenta los recipientes llenos de agua potable y revisa sus cierres.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "knots-demo-01",
+    "categoryId": "knots",
+    "locale": "es",
+    "title": "Organizar cordeles de equipo",
+    "summary": "Identifica los cordeles de uso ligero y guárdalos junto al equipo correspondiente.",
+    "objective": "Organizar cordeles de equipo",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "cuerda"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [
+      "Uso ligero exclusivamente. No usar para asegurar personas ni cargas suspendidas."
+    ],
+    "steps": [
+      {
+        "text": "Identifica los cordeles de uso ligero y guárdalos junto al equipo correspondiente.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "shelter-demo-01",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Preparar una capa seca",
+    "summary": "Guarda una capa seca en una bolsa separada dentro de la mochila.",
+    "objective": "Preparar una capa seca",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "abrigo"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Guarda una capa seca en una bolsa separada dentro de la mochila.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "navigation-demo-01",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Revisar el itinerario en casa",
+    "summary": "Localiza la salida y el final en tu mapa y comprueba que puedes abrirlo sin conexión.",
+    "objective": "Revisar el itinerario en casa",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "mapa"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Localiza la salida y el final en tu mapa y comprueba que puedes abrirlo sin conexión.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "plants-demo-01",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Registrar una planta sin tocarla",
+    "summary": "Fotografía la planta desde el sendero y anota dónde la viste.",
+    "objective": "Registrar una planta sin tocarla",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "botánica"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [
+      "No pruebes ni recolectes la planta. Una foto no confirma su identificación."
+    ],
+    "steps": [
+      {
+        "text": "Fotografía la planta desde el sendero y anota dónde la viste.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "tracking-demo-01",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Documentar una huella desde el sendero",
+    "summary": "Fotografía la huella desde el camino y describe su forma sin seguirla.",
+    "objective": "Documentar una huella desde el sendero",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "rastro"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Fotografía la huella desde el camino y describe su forma sin seguirla.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "fishing-demo-01",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Consultar la normativa de pesca",
+    "summary": "Busca la normativa de la autoridad local para el tramo y la fecha previstos.",
+    "objective": "Consultar la normativa de pesca",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "licencia"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Busca la normativa de la autoridad local para el tramo y la fecha previstos.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "bushcraft-demo-01",
+    "categoryId": "bushcraft",
+    "locale": "es",
+    "title": "Ordenar la mochila por uso",
+    "summary": "Agrupa los objetos de uso frecuente en bolsillos que puedas identificar al tacto.",
+    "objective": "Ordenar la mochila por uso",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "mochila"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Agrupa los objetos de uso frecuente en bolsillos que puedas identificar al tacto.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "rescue-demo-01",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Preparar los datos del itinerario",
+    "summary": "Anota el destino y la hora prevista de regreso y compártelos con una persona de confianza.",
+    "objective": "Preparar los datos del itinerario",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "contacto"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Anota el destino y la hora prevista de regreso y compártelos con una persona de confianza.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "first_aid-demo-01",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Inventario del botiquín personal",
+    "summary": "Revisa el inventario, el estado de los envases y las fechas impresas.",
+    "objective": "Inventario del botiquín personal",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "botiquín"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [
+      "El inventario no aporta indicaciones clínicas ni de medicación."
+    ],
+    "steps": [
+      {
+        "text": "Revisa el inventario, el estado de los envases y las fechas impresas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "weather-demo-01",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Consultar el parte antes de salir",
+    "summary": "Comprueba la fecha, la zona y la hora de actualización del parte oficial.",
+    "objective": "Consultar el parte antes de salir",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "pronóstico"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Comprueba la fecha, la zona y la hora de actualización del parte oficial.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "equipment-demo-01",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Probar la luz de repuesto",
+    "summary": "Comprueba en casa que la luz enciende y que puedes localizarla dentro de la mochila.",
+    "objective": "Probar la luz de repuesto",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "lámpara"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Comprueba en casa que la luz enciende y que puedes localizarla dentro de la mochila.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "mobility-demo-01",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Planificar una alternativa al cruce",
+    "summary": "Busca en el mapa un itinerario alternativo por un puente habilitado.",
+    "objective": "Planificar una alternativa al cruce",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "vado"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [
+      "Esta ficha no evalúa caudales ni indica cómo cruzar un cauce."
+    ],
+    "steps": [
+      {
+        "text": "Busca en el mapa un itinerario alternativo por un puente habilitado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "environments-demo-01",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Preparar un itinerario alternativo",
+    "summary": "Anota una salida más corta y comprueba sus puntos de regreso.",
+    "objective": "Preparar un itinerario alternativo",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "entorno"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "exterior"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Anota una salida más corta y comprueba sus puntos de regreso.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "home-demo-01",
+    "categoryId": "home",
+    "locale": "es",
+    "title": "Localizar la documentación del hogar",
+    "summary": "Guarda una lista de contactos y localiza las instrucciones oficiales de tu municipio.",
+    "objective": "Localizar la documentación del hogar",
+    "tags": [
+      "preparación"
+    ],
+    "aliases": [
+      "casa"
+    ],
+    "difficulty": "básica",
+    "environments": [
+      "hogar"
+    ],
+    "type": "preparación",
+    "minutes": null,
+    "materials": [],
+    "warnings": [],
+    "steps": [
+      {
+        "text": "Guarda una lista de contactos y localiza las instrucciones oficiales de tu municipio.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejercicio de preparación. Consulta las condiciones y avisos locales antes de salir.",
+    "relatedIds": [],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "draft",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  }
+]
