@@ -32,4 +32,4 @@ Rama `feature/premium-ui`, base evaluada `ceb4493`. La revisión visual final co
 
 Desde Inicio y Herramientas se puede consultar el progreso, añadir, renombrar, marcar y quitar material, filtrar pendientes y desmarcar todo para reutilizar la lista. Los cambios se guardan en el dispositivo. Explorar e Inicio usan tarjetas de categoría de ancho completo con fuentes grandes.
 
-Área pendiente de evaluación en hardware: sensores y TalkBack. El catálogo conserva las 16 fichas demo y su ámbito editorial.
+En Android 15 pasaron once pruebas instrumentadas, incluida la lista en modo avión. Área pendiente de evaluación en hardware: sensores y TalkBack. El catálogo conserva las 16 fichas demo y su ámbito editorial.

@@ -272,7 +272,8 @@ internal fun Heading(text: String) {
 
 @Composable
 private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listMode: Boolean, open: (String) -> Unit) {
-    val showList = listMode || LocalDensity.current.fontScale > 1.35f
+    val largeText = LocalDensity.current.fontScale > 1.35f
+    val showList = listMode || largeText
     categories.chunked(if (showList) 1 else 2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             row.forEach { category ->
@@ -284,9 +285,9 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
                     if (showList) {
                         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically) {
-                            Cover(categoryArt(category.id), Modifier.size(72.dp))
+                            Cover(categoryArt(category.id), Modifier.size(if (largeText) 48.dp else 72.dp))
                             CategoryLabel(category, count, demos, Modifier.weight(1f))
-                            FieldIcon("next")
+                            if (!largeText) FieldIcon("next")
                         }
                     } else {
                         Cover(categoryArt(category.id), Modifier.fillMaxWidth().height(104.dp))

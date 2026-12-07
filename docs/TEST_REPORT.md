@@ -61,3 +61,10 @@ La foto editorial y los diagramas demo requieren aprobación antes de publicaci�
 ## 0.1.2 · preparación de salidas
 
 La nueva prueba instrumentada recorre alta, edición, selección, reapertura de la actividad, filtro de pendientes, reinicio de marcas y eliminación. El workflow la ejecuta en modo avión, junto con las pruebas instrumentadas de la biblioteca y los cuatro perfiles de captura.
+
+- Build local de `db0d562` completado con `lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest -Pkotlin.incremental=false --offline`. Dos pruebas JVM superadas. Lint registró cero errores y tres avisos de diagramas referenciados por JSON.
+- APK debug firmada de 11 293 821 bytes. SHA-256 `3ea5acb196783fbba83d451200b7d55e05c7a9cbfc46497100d5eefed9ee4449`. Firma verificada con `apksigner verify` y descarga local comparada por SHA-256.
+- `assembleRelease` terminó correctamente. Se inspeccionaron ambos APK y se confirmó que los JSON y diagramas demo solo se empaquetan en debug.
+- Android 15 completó once pruebas instrumentadas de `db0d562`. La prueba de equipo pasó en modo avión y el marcado se conservó tras recrear la actividad. CI solo falló al cargar artefactos por cuota. [Instrumentación](https://github.com/Luixifer/Survival-Atlas/actions/runs/47865140236) · [Build](https://github.com/Luixifer/Survival-Atlas/actions/runs/47865140246)
+- Las capturas confirmaron el uso de una columna a 360 dp y 200 % y revelaron un corte en «Desplazamiento». En el ajuste posterior se redujo la miniatura y se quitó la flecha decorativa en ese modo. Pasaron lint, dos pruebas JVM y el build debug tras el ajuste. Queda pendiente repetir la captura de la cuadrícula adaptada con este último cambio.
+- APK debug de entrega de 11 293 759 bytes. SHA-256 `8178e9980110bea9c685b40e9be9b14046edf8619d181c7d7becf56fd6589db9`. Firma verificada y hash confirmado en la descarga.
