@@ -44,7 +44,9 @@ def validate():
                     asset = step["assetId"]
                     if asset is not None:
                         require(ID.fullmatch(asset) and nonempty(step["alt"]), f"{label}: recurso o alt")
-                        require(any((ROOT / "app/src/main/res/drawable" / f"{asset}.{extension}").is_file()
+                        variants = ("main", "debug") if status == "demo" else ("main",)
+                        require(any((ROOT / f"app/src/{variant}/res/{directory}/{asset}.{extension}").is_file()
+                                    for variant in variants for directory in ("drawable", "drawable-nodpi")
                                     for extension in ("xml", "webp", "png")), f"{label}: recurso ausente")
                 require(isinstance(entry["sources"], list), f"{label}: fuentes")
                 for source in entry["sources"]:

@@ -2,12 +2,19 @@ name: Android instrumentation
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'content/**'
+      - 'tools/evaluate_emulator.sh'
+      - '.github/workflows/instrumentation.yml'
 
 permissions:
   contents: read
 
 jobs:
   emulator:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -30,4 +37,11 @@ jobs:
           api-level: 35
           arch: x86_64
           disable-animations: true
-          script: ./gradlew connectedDebugAndroidTest
+          script: ./gradlew assembleDebug assembleDebugAndroidTest && tools/evaluate_emulator.sh
+      - name: Save emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: survival-atlas-m11-evidence
+          path: app/build/outputs/premium-evidence/
+          if-no-files-found: warn

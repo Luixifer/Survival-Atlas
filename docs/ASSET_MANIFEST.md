@@ -2,9 +2,38 @@
 
 | ID | Origen | Derechos / licencia | Versión | Texto alternativo | Uso | Revisión |
 |---|---|---|---|---|---|---|
-| landscape | Vector original creado para Survival Atlas | Proyecto Survival Atlas, sin licencia pública añadida | 0.1.0 | Ilustración de una cordillera | Inicio | Provisional |
+| landscape (retirado en 0.1.1) | Vector original creado para Survival Atlas | Proyecto Survival Atlas, sin licencia pública añadida | 0.1.0 | Ilustración de una cordillera | Inicio | Provisional |
 | app_icon | Vector original creado para Survival Atlas | Proyecto Survival Atlas, sin licencia pública añadida | 0.1.0 | Survival Atlas | Lanzador Android | Provisional |
 | field-icons | Trazos vectoriales originales en Design.kt | Proyecto Survival Atlas, sin licencia pública añadida | 0.1.0 | Nombre visible de categoría o destino | Categorías y navegación | Provisional |
 | demos_es | Textos originales de demostración | Proyecto Survival Atlas, sin licencia pública añadida | 0.1.0 | No aplica | 16 fichas en debug | Sin revisión humana |
 
 La interfaz usa tipografía del sistema. AndroidX, Kotlin y Gradle se obtienen mediante sus distribuciones oficiales. Quedan pendientes el inventario completo de licencias de distribución, un icono de producción y arte editorial específico por ficha.
+
+## 0.1.1 · arte editorial
+
+La portada y las 16 ilustraciones se generaron para Survival Atlas con OpenAI ImageGen. Son imágenes sintéticas de uso editorial, sujetas a los términos del servicio, sin licencia pública añadida al repositorio. La portada no identifica una localización real verificable. Los WebP son locales. La portada se exportó a 1200 × 800 y las miniaturas se recortaron individualmente del original en mosaico. Su uso actual es ilustrativo. Pendientes revisión de dirección de arte, originales de producción de cada categoría a 1200 × 800 y aprobación de material instructivo.
+
+| Recurso | Uso / ficha | Descripción equivalente o texto accesible | Revisión |
+|---|---|---|---|
+| premium_panorama | Inicio | Valle boscoso y crestas de caliza en una escena al amanecer. Portada decorativa, encabezado en texto real. | Arte generado, aprobación pendiente |
+| premium_fire | Fuego / fire_intro | Sol bajo entre árboles de un bosque seco. | Ilustración editorial |
+| premium_water | Agua / water_intro | Botella de metal junto a un arroyo. | Ilustración editorial |
+| premium_knots | Nudos / knots_intro | Cordón de fibras enrollado sobre roca. | Ilustración editorial |
+| premium_shelter | Refugio / shelter_intro | Tienda de lona en un bosque. | Ilustración editorial |
+| premium_navigation | Orientación / navigation_intro | Brújula de latón sobre un mapa. | Ilustración editorial |
+| premium_plants | Flora / plants_intro | Hojas de helecho en el sotobosque. | Ilustración editorial |
+| premium_tracking | Rastros / tracking_intro | Marcas de pezuña en suelo húmedo. | Ilustración editorial |
+| premium_fishing | Pesca / fishing_intro | Peces bajo agua clara. | Ilustración editorial |
+| premium_bushcraft | Campo / bushcraft_intro | Cuaderno y piezas de equipo de campo. | Ilustración editorial |
+| premium_rescue | Rescate / rescue_intro | Bandera naranja en un claro de montaña. | Ilustración editorial |
+| premium_first_aid | Primeros auxilios / first_aid_intro | Estuche textil cerrado. | Ilustración editorial |
+| premium_weather | Meteorología / weather_intro | Nubes densas sobre varias crestas. | Ilustración editorial |
+| premium_equipment | Equipamiento / equipment_intro | Mochila apoyada junto a rocas. | Ilustración editorial |
+| premium_mobility | Desplazamiento / mobility_intro | Persona con mochila en un sendero escalonado. | Ilustración editorial |
+| premium_environments | Entornos extremos / environments_intro | Valle alpino nevado. | Ilustración editorial |
+| premium_home | Emergencias domésticas / home_intro | Estante con material doméstico de reserva. | Ilustración editorial |
+| diagram_containers | water_intro | Dos recipientes cerrados, uno con etiqueta de reserva. | Vector original de Survival Atlas, demo sin revisión |
+| diagram_map_origin | navigation_intro | Inicio de ruta marcado en un mapa esquemático. | Vector original de Survival Atlas, demo sin revisión |
+| diagram_bulletin | weather_intro | Bloques separados para publicación y horas de un pronóstico. | Vector original de Survival Atlas, demo sin revisión |
+
+El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vectores originales de Survival Atlas, sin licencia pública añadida. Las fichas usan el nombre de la categoría como etiqueta accesible junto a las fotografías decorativas. Los diagramas tienen texto alternativo en su paso JSON y se empaquetan solo en debug.

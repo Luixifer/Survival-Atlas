@@ -30,3 +30,15 @@ BUILD SUCCESSFUL in 19s
 - APK debug de Cloud: `app/build/outputs/apk/debug/app-debug.apk`, 10 694 722 bytes, SHA-256 `d15e2778249653c0cb4bd5ad5fb9bcfb3bdca0d2c5a597ed66984d3bd58732a6`. `apksigner verify` confirmó la firma debug. El ZIP contiene `assets/demos_es.json`.
 - El APK release sin firmar se generó para comprobar el empaquetado. Su ZIP excluye `assets/demos_es.json` y su manifiesto no solicita `INTERNET`.
 - El primer [run de CI](https://github.com/Luixifer/Survival-Atlas/actions/runs/47807993011) falló con `sdkmanager: command not found`. Se añadió el aprovisionamiento explícito del SDK. El artefacto de GitHub usa una clave debug del runner y tiene su propio SHA-256. Consulta los [checks del PR](https://github.com/Luixifer/Survival-Atlas/pull/1/checks) para ver la ejecución asociada al commit de la rama.
+
+## 0.1.1 · comparación con 0.1.0
+
+| Pantalla | 0.1.0 evaluada | 0.1.1 |
+|---|---|---|
+| Inicio | Ilustración geométrica y botones apilados | Paisaje editorial, titular integrado, buscador y accesos compactos |
+| Explorar | Tarjetas de iconos y controles separados | 16 ilustraciones, consulta en línea, filtros con estado y selector junto al recuento |
+| Ficha | Icono y secciones textuales | Portada temática, metadatos, precauciones y tarjetas de pasos. Tres diagramas demo |
+| Herramientas y emergencias | Herramientas en una columna y acceso al marcador | Cuadrícula, cuatro instrumentos dedicados y panel 112 con ubicación bajo demanda |
+| Guardados y ajustes | Lista básica y opciones seguidas | Estado vacío con CTA, búsqueda en favoritos y preferencias agrupadas |
+
+La foto editorial y los diagramas demo requieren aprobación antes de publicación. La precisión física de sensores y la prueba en Samsung S25 Ultra quedan para evaluación en hardware.

@@ -1,6 +1,16 @@
 package com.lusanstudios.survivalatlas.feature
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Surface
+import androidx.compose.material3.CardDefaults
+import com.lusanstudios.survivalatlas.BuildConfig
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,8 +23,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -25,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -41,8 +50,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -79,80 +86,107 @@ fun Atlas(model: AtlasViewModel) {
     val error by model.error.collectAsStateWithLifecycle()
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
-    val route = current?.destination?.route
+    val route = current?.destination?.route ?: "home"
     val openEntry: (String) -> Unit = { nav.navigate("entry/$it") { launchSingleTop = true } }
     val emergency = { nav.navigate("emergency") }
     val topLevel = tabs.any { it.route == route }
+    fun openTab(destination: String) {
+        nav.navigate(destination) {
+            popUpTo("home") { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+    val instrument: (String) -> Unit = { nav.navigate("instrument/$it") }
     AtlasTheme(settings) {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("Survival Atlas") },
+                    title = {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (topLevel) FieldIcon("brand", dimension = 26)
+                            Text("Survival Atlas", style = MaterialTheme.typography.titleLarge)
+                        }
+                    },
                     navigationIcon = {
-                        if (!topLevel) TextButton(onClick = { nav.popBackStack() }) { Text("Atrás") }
+                        if (!topLevel) IconAction("back", "Atrás") { nav.popBackStack() }
                     },
                     actions = {
-                        if (route != "settings") TextButton(onClick = { nav.navigate("settings") }) { Text("Ajustes") }
+                        if (route != "settings") IconAction("settings", "Ajustes") { nav.navigate("settings") }
                     },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                 )
             },
             bottomBar = {
-                if (topLevel) NavigationBar {
+                if (topLevel) NavigationBar(containerColor = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 0.dp) {
                     tabs.forEach { tab ->
                         NavigationBarItem(
                             selected = route == tab.route, icon = { FieldIcon(tab.icon) },
                             label = { Text(tab.label) },
-                            onClick = {
-                                nav.navigate(tab.route) {
-                                    popUpTo("home") { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { openTab(tab.route) },
                         )
                     }
                 }
             },
         ) { padding ->
-            Column(Modifier.fillMaxSize().padding(padding)) {
-                if (loading) Text("Cargando biblioteca…", Modifier.padding(16.dp))
+            Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+                if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
                 error?.let {
                     Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(it, Modifier.weight(1f), color = MaterialTheme.colorScheme.error)
                         TextButton(onClick = { model.error.value = null; model.reload() }) { Text("Reintentar") }
                     }
                 }
-                NavHost(nav, startDestination = "home", modifier = Modifier.weight(1f).imePadding()) {
+                NavHost(nav, startDestination = "home", modifier = Modifier.weight(1f).imePadding(),
+                    enterTransition = { fadeIn(tween(110)) }, exitTransition = { fadeOut(tween(90)) }) {
                     composable("home") {
                         Page {
-                            Image(painterResource(R.drawable.landscape), "Ilustración de una cordillera",
-                                Modifier.fillMaxWidth().height(150.dp), contentScale = ContentScale.Crop)
-                            Heading("Guía de campo")
-                            Button(onClick = { nav.navigate("search") }, modifier = Modifier.fillMaxWidth()) { Text("Buscar fichas") }
-                            OutlinedButton(onClick = emergency, modifier = Modifier.fillMaxWidth()) { Text("Emergencias") }
-                            (if (settings.history) visits else emptyList()).firstNotNullOfOrNull { id -> entries.find { it.id == id } }?.let {
-                                Heading("Continuar leyendo")
+                            ExpeditionCover(Panorama)
+                            SearchShortcut { nav.navigate("search") }
+                            EmergencyLink(emergency)
+                            if (settings.history) visits.firstNotNullOfOrNull { id -> entries.find { it.id == id } }?.let {
+                                FieldSection("Continuar leyendo")
                                 EntryCard(it, openEntry)
                             }
-                            Heading("Categorías")
+                            FieldSection("Categorías", "Ver las 16") { openTab("browse") }
                             CategoryGrid(categories.take(4), entries, false) { nav.navigate("category/$it") }
-                            TextButton(onClick = { nav.navigate("browse") }) { Text("Ver las 16 categorías") }
+                            FieldSection("En ruta")
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                ActionTile("tools", "Instrumentos", "Brújula, posición y luz", Modifier.weight(1f)) { openTab("tools") }
+                                ActionTile("equipment", "Lista de equipo", "Material para el día", Modifier.weight(1f)) { instrument("checklist") }
+                            }
                         }
                     }
                     composable("browse") {
                         var listMode by rememberSaveable { mutableStateOf(false) }
+                        var query by rememberSaveable { mutableStateOf("") }
                         var difficulty by rememberSaveable { mutableStateOf("") }
                         var environment by rememberSaveable { mutableStateOf("") }
                         var type by rememberSaveable { mutableStateOf("") }
-                        val shown = entries.filter { it.passes(difficulty, environment, type) }
+                        val shown = entries.filter { it.matches(query) && it.passes(difficulty, environment, type) }
+                        val visible = if (query.isBlank()) categories else categories.filter { section ->
+                            shown.any { it.category == section.id }
+                        }
                         Page {
                             Heading("Explorar")
-                            Button(onClick = { nav.navigate("search") }) { Text("Buscar fichas") }
+                            SearchField(query, { query = it }, submit = { model.rememberSearch(query) })
                             Filters(entries, difficulty, { difficulty = it }, environment, { environment = it }, type, { type = it })
-                            OutlinedButton(onClick = { listMode = !listMode }) {
-                                Text(if (listMode) "Mostrar cuadrícula" else "Mostrar lista")
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("${visible.size} categorías · ${shown.size} fichas", Modifier.weight(1f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                IconAction(if (listMode) "browse" else "list", if (listMode) "Mostrar cuadrícula" else "Mostrar lista") {
+                                    listMode = !listMode
+                                }
                             }
-                            CategoryGrid(categories, shown, listMode) { nav.navigate("category/$it") }
+                            if (query.isNotBlank()) {
+                                if (shown.isEmpty()) Plate { Text("No hay fichas que coincidan con la búsqueda y los filtros.") }
+                                shown.forEach { entry ->
+                                    EntryCard(entry) { id -> model.rememberSearch(query); openEntry(id) }
+                                }
+                            } else {
+                                CategoryGrid(visible, shown, listMode) { nav.navigate("category/$it") }
+                            }
                         }
                     }
                     composable("category/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
@@ -173,23 +207,32 @@ fun Atlas(model: AtlasViewModel) {
                         }
                     }
                     composable("saved") {
+                        var query by rememberSaveable { mutableStateOf("") }
                         Page {
                             Heading("Guardados")
                             val saved = entries.filter { it.id in favorites }
-                            if (saved.isEmpty()) Text("Guarda una ficha para encontrarla aquí.")
-                            saved.forEach { entry ->
-                                EntryCard(entry, openEntry)
-                                TextButton(onClick = { model.favorite(entry.id) }) { Text("Quitar «${entry.title}»") }
+                            if (saved.isEmpty()) EmptySaved { openTab("browse") }
+                            else {
+                                SearchField(query, { query = it }, "Buscar en guardados")
+                                val shown = saved.filter { it.matches(query) }
+                                if (shown.isEmpty()) Plate { Text("Ninguna ficha guardada coincide con la búsqueda.") }
+                                shown.forEach { entry ->
+                                    EntryCard(entry, openEntry)
+                                    TextButton(onClick = { model.favorite(entry.id) }) { Text("Quitar «${entry.title}»") }
+                                }
                             }
                             if (settings.history) {
-                                Heading("Lecturas recientes")
+                                FieldSection("Lecturas recientes")
                                 if (visits.isEmpty()) Text("Tus últimas lecturas aparecerán aquí.")
                                 visits.mapNotNull { id -> entries.find { it.id == id } }.forEach { EntryCard(it, openEntry) }
                                 if (visits.isNotEmpty()) TextButton(onClick = model::clearHistory) { Text("Borrar historial") }
                             }
                         }
                     }
-                    composable("tools") { ToolsPage(settings, model::check, emergency) }
+                    composable("tools") { ToolsPage(instrument, emergency) }
+                    composable("instrument/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+                        InstrumentPage(it.arguments?.getString("id"), settings, model::check)
+                    }
                     composable("emergency") { EmergencyPage() }
                     composable("settings") { SettingsPage(settings, model) }
                 }
@@ -201,35 +244,60 @@ fun Atlas(model: AtlasViewModel) {
 @Composable
 internal fun Page(content: @Composable () -> Unit) {
     LazyColumn(
-        Modifier.fillMaxSize().padding(horizontal = 16.dp),
+        Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(vertical = 12.dp)) { content() }
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { content() }
         }
     }
 }
 
 @Composable
 internal fun Heading(text: String) {
-    Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+    Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
 }
 
 @Composable
 private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listMode: Boolean, open: (String) -> Unit) {
     categories.chunked(if (listMode) 1 else 2).forEach { row ->
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             row.forEach { category ->
-                val count = entries.count { it.category == category.id }
-                Card(onClick = { open(category.id) }, modifier = Modifier.weight(1f).heightIn(min = 88.dp)) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        FieldIcon(category.id)
-                        Text(category.title, style = MaterialTheme.typography.titleMedium)
-                        Text(if (count == 1) "1 ficha" else "$count fichas")
+                val section = entries.filter { it.category == category.id }
+                val count = section.size
+                val demos = section.count { it.demo }
+                Card(onClick = { open(category.id) }, modifier = Modifier.weight(1f), shape = FieldShape,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    if (listMode) {
+                        Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Cover(categoryArt(category.id), Modifier.size(72.dp))
+                            CategoryLabel(category, count, demos, Modifier.weight(1f))
+                            FieldIcon("next")
+                        }
+                    } else {
+                        Cover(categoryArt(category.id), Modifier.fillMaxWidth().height(104.dp))
+                        CategoryLabel(category, count, demos, Modifier.padding(12.dp))
                     }
                 }
             }
+            if (!listMode && row.size == 1) Spacer(Modifier.weight(1f))
         }
+    }
+}
+
+@Composable
+private fun CategoryLabel(category: Category, count: Int, demos: Int, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(category.title, style = MaterialTheme.typography.titleMedium)
+        Text(when {
+            count == 1 && demos == 1 -> "1 ficha demo"
+            count == 1 -> "1 ficha"
+            demos > 0 -> "$count fichas · $demos demo"
+            else -> "$count fichas"
+        }, style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -242,7 +310,6 @@ private fun CatalogList(
     title: String, entries: List<Entry>, summary: String?, searchable: Boolean, open: (String) -> Unit,
     searches: List<String> = emptyList(), rememberSearch: (String) -> Unit = {},
 ) {
-    val focus = LocalFocusManager.current
     var query by rememberSaveable { mutableStateOf("") }
     var difficulty by rememberSaveable { mutableStateOf("") }
     var environment by rememberSaveable { mutableStateOf("") }
@@ -254,14 +321,7 @@ private fun CatalogList(
                 Heading(title)
                 summary?.let { Text(it) }
                 if (searchable) {
-                    OutlinedTextField(query, { query = it }, label = { Text("Buscar por tema") },
-                        modifier = Modifier.fillMaxWidth(), singleLine = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        keyboardActions = KeyboardActions(onSearch = {
-                            rememberSearch(query)
-                            focus.clearFocus()
-                        }),
-                    )
+                    SearchField(query, { query = it }, "Buscar por tema") { rememberSearch(query) }
                     if (query.isBlank() && searches.isNotEmpty()) {
                         Choices("Búsquedas recientes", searches, query) { query = it }
                     }
@@ -284,7 +344,18 @@ private fun CatalogList(
 private fun Filters(entries: List<Entry>, difficulty: String, setDifficulty: (String) -> Unit,
                     environment: String, setEnvironment: (String) -> Unit, type: String, setType: (String) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Ocultar filtros" else "Filtros") }
+    val selected = listOf(difficulty, environment, type).filter(String::isNotEmpty)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(onClick = { expanded = !expanded }) {
+            FieldIcon("settings")
+            Spacer(Modifier.size(8.dp))
+            Text(if (expanded) "Ocultar filtros" else "Filtros")
+        }
+        if (selected.isNotEmpty()) TextButton(onClick = {
+            setDifficulty(""); setEnvironment(""); setType("")
+        }) { Text("Limpiar") }
+    }
+    if (selected.isNotEmpty()) Text(selected.joinToString(" · "), color = MaterialTheme.colorScheme.primary)
     if (!expanded) return
     Choices("Dificultad", entries.map { it.difficulty }.distinct(), difficulty, setDifficulty)
     Choices("Entorno", entries.flatMap { it.environments }.distinct().sorted(), environment, setEnvironment)
@@ -306,9 +377,10 @@ private fun Choices(label: String, options: List<String>, current: String, selec
 @Composable
 private fun EntryCard(entry: Entry, open: (String) -> Unit) {
     Card(onClick = { open(entry.id) }, modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            FieldIcon(entry.category)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.padding(10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Cover(categoryArt(entry.category), Modifier.size(68.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(entry.title, style = MaterialTheme.typography.titleMedium)
                 Text("${entry.difficulty} · ${entry.minutes} min")
                 if (entry.demo) Text("Demo / no revisada", style = MaterialTheme.typography.labelMedium)
@@ -322,24 +394,43 @@ private fun EntryPage(entry: Entry, entries: List<Entry>, saved: Boolean, toggle
     val context = LocalContext.current
     var linkError by rememberSaveable { mutableStateOf(false) }
     Page {
-        FieldIcon(entry.category)
+        Cover(categoryArt(entry.category), Modifier.fillMaxWidth().height(188.dp))
+        Text(categories.first { it.id == entry.category }.title, color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelLarge)
         Heading(entry.title)
-        if (entry.demo) Text("Demo / no revisada", color = MaterialTheme.colorScheme.error)
-        Text("${entry.difficulty} · ${entry.minutes} min")
-        Text(entry.summary)
-        Button(onClick = toggle) { Text(if (saved) "Quitar de guardados" else "Guardar ficha") }
+        if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
+            Text("Demo / no revisada", Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                color = MaterialTheme.colorScheme.onTertiaryContainer)
+        }
+        Text(listOf(entry.difficulty, "${entry.minutes} min", entry.type).plus(entry.environments).joinToString(" · "))
+        Text(entry.summary, style = MaterialTheme.typography.bodyLarge)
+        Button(onClick = toggle) {
+            FieldIcon("saved", MaterialTheme.colorScheme.onPrimary)
+            Spacer(Modifier.size(8.dp))
+            Text(if (saved) "Quitar de guardados" else "Guardar ficha")
+        }
         if (entry.materials.isNotEmpty()) {
-            Heading("Equipo")
-            entry.materials.forEach { Text(it) }
+            Plate {
+                FieldSection("Equipo")
+                entry.materials.forEach { Text(it) }
+            }
         }
         if (entry.warnings.isNotEmpty()) {
-            Heading("Precauciones")
-            entry.warnings.forEach { Text(it) }
+            Plate {
+                FieldSection("Precauciones")
+                entry.warnings.forEach { Text(it) }
+            }
         }
         Heading("Guía")
         entry.steps.forEachIndexed { index, step ->
-            Text("${index + 1}. ${step.text}")
-            step.asset?.let { EditorialImage(it, step.alt) }
+            Plate {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text((index + 1).toString().padStart(2, '0'), color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.titleMedium)
+                    Text(step.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                }
+                step.asset?.let { EditorialImage(it, step.alt) }
+            }
         }
         if (entry.mistakes.isNotEmpty()) {
             Heading("Errores frecuentes")
@@ -379,25 +470,38 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     Page {
         Heading("Ajustes")
-        Text("Idioma · Español")
-        Choices("Tema", listOf("Sistema", "Claro", "Oscuro"), settings.theme) {
-            model.theme(it.ifEmpty { "Sistema" })
+        Plate {
+            SettingsTitle("settings", "Apariencia")
+            Choices("Tema", listOf("Sistema", "Claro", "Oscuro"), settings.theme) {
+                model.theme(it.ifEmpty { "Sistema" })
+            }
+            HorizontalDivider()
+            Choices("Tamaño del texto", listOf("Sistema", "Grande"), settings.textSize) {
+                model.textSize(it.ifEmpty { "Sistema" })
+            }
         }
-        Choices("Tamaño del texto", listOf("Sistema", "Grande"), settings.textSize) {
-            model.textSize(it.ifEmpty { "Sistema" })
+        Plate {
+            SettingsTitle("clock", "Historial")
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(settings.history, role = Role.Switch, onValueChange = model::history),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Guardar búsquedas y lecturas recientes", Modifier.weight(1f))
+                Switch(checked = settings.history, onCheckedChange = null)
+            }
+            if (settings.history) OutlinedButton(onClick = model::clearHistory) { Text("Borrar historial") }
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Guardar búsquedas y lecturas recientes", Modifier.weight(1f))
-            Switch(checked = settings.history, onCheckedChange = model::history,
-                modifier = Modifier.heightIn(min = 48.dp))
+        Plate {
+            SettingsTitle("shield", "Privacidad")
+            Text("Tus guardados y ajustes se quedan en este dispositivo. Las coordenadas solo se muestran durante la consulta, salvo que decidas copiarlas.")
+            OutlinedButton(onClick = { confirm = true }) { Text("Borrar datos locales") }
         }
-        if (settings.history) OutlinedButton(onClick = model::clearHistory) { Text("Borrar historial") }
-        Heading("Privacidad")
-        Text("Tus favoritos y ajustes se quedan en este dispositivo. Las coordenadas solo se muestran durante la consulta.")
-        Heading("Fuentes y licencias")
-        Text("Cada ficha indica su estado de revisión. Textos e ilustraciones originales de Survival Atlas.")
-        Text("Survival Atlas 0.1.0")
-        OutlinedButton(onClick = { confirm = true }) { Text("Borrar datos locales") }
+        Plate {
+            SettingsTitle("book", "Fuentes y licencias")
+            Text("Cada ficha indica sus referencias y estado de revisión. Textos e ilustraciones originales de Survival Atlas.")
+            HorizontalDivider()
+            Text("Survival Atlas ${BuildConfig.VERSION_NAME}")
+            Text("LUSAN STUDIOS", style = MaterialTheme.typography.labelMedium)
+        }
         Spacer(Modifier.height(8.dp))
     }
     if (confirm) AlertDialog(
@@ -407,4 +511,12 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )
+}
+
+@Composable
+private fun SettingsTitle(icon: String, title: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        FieldIcon(icon)
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+    }
 }

@@ -4,3 +4,10 @@
 - Room almacena un catálogo local por ID e idioma y gestiona favoritos e historial en tablas independientes. Se importan cambios transaccionalmente y se conservan los IDs personales. DataStore gestiona tema, tamaño, historial habilitado y lista básica.
 - El historial de lectura y búsqueda está desactivado inicialmente. Al activarlo se conservan hasta ocho búsquedas recientes en el dispositivo. La ubicación se mantiene en memoria. El marcador del sistema conserva el control de la llamada.
 - Se usan vectores propios de campo y una portada provisional. Se mantiene la edición en español y el precio previsto del maestro.
+
+## M1.1
+
+- La base es el código de `ceb4493` del PR #1, evaluado como 0.1.0, más el documento de dirección de `main`. El PR del rediseño se apila sobre esa base.
+- La identidad combina Serif del sistema, cifras monoespaciadas, iconos propios, diagramas vectoriales y 17 WebP locales. El tema define explícitamente los contenedores Material 3. No se añadieron fuentes ni SDK externos al runtime.
+- Continúan los IDs de catálogo, el mismo esquema Room y las mismas claves DataStore. El checklist se agrupa en la vista sin modificar sus claves ni su orden canónico. La ubicación se copia solo mediante acción explícita y se marca sensible en el portapapeles.
+- El dial conserva la orientación magnética de SensorManager. La indicación de precisión procede de `SensorEvent.accuracy` y la aguja aparece solo con una lectura válida.

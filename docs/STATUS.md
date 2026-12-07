@@ -15,3 +15,15 @@ Versión interna 0.1.0, rama `feature/m0-m1-android`. Identifica la revisión de
 | Distribución | Pendientes firma, verificación de marca e ID, requisitos Play y pruebas cerradas. |
 
 Consulta TEST_REPORT.md para las ejecuciones y artefactos de esta revisión.
+
+## M1.1 / 0.1.1
+
+Rama `feature/premium-ui`, base evaluada `ceb4493`. La revisión visual final corresponde a dirección de producto.
+
+| Área | Estado |
+|---|---|
+| Identidad | Marca vectorial, portada, 16 imágenes locales, tipografía editorial y paleta explícita en ambos temas. Aprobación de arte pendiente. |
+| Biblioteca | Inicio con portada y accesos, explorar con buscador en línea, filtros, selector, ficha editorial con tres diagramas demo y guardados con búsqueda. |
+| Instrumentos | Cuatro destinos dedicados, dial vinculado a sensor, panel de coordenadas con copia, switch de flash, lista persistente y emergencia. Los sensores físicos requieren un teléfono. |
+| Datos | Se conservan IDs de fichas, base Room y preferencias. Sin nuevos permisos. |
+| Evaluación | Consulte el informe de 0.1.1 y los checks del PR para las pruebas ejecutadas y las capturas disponibles. |
