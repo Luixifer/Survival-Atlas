@@ -26,4 +26,4 @@ Rama `feature/premium-ui`, base evaluada `ceb4493`. La revisión visual final co
 | Biblioteca | Inicio con portada y accesos, explorar con buscador en línea, filtros, selector, ficha editorial con tres diagramas demo y guardados con búsqueda. |
 | Instrumentos | Cuatro destinos dedicados, dial vinculado a sensor, panel de coordenadas con copia, switch de flash, lista persistente y emergencia. Los sensores físicos requieren un teléfono. |
 | Datos | Se conservan IDs de fichas, base Room y preferencias. Sin nuevos permisos. |
-| Evaluación | Consulte el informe de 0.1.1 y los checks del PR para las pruebas ejecutadas y las capturas disponibles. |
+| Evaluación | Dos pruebas JVM y diez instrumentadas superadas. Se conservan 64 capturas de Android 15 y cinco de referencia. Los checks fallaron al subir artefactos por cuota. Pendientes sensores en teléfono, TalkBack y aprobación visual. |
