@@ -1,0 +1,674 @@
+[
+  {
+    "id": "fire_intro",
+    "categoryId": "fire",
+    "locale": "es",
+    "title": "Revisa las restricciones antes de salir",
+    "summary": "Incorpora los avisos de incendios a la preparación de la ruta.",
+    "tags": [
+      "incendios"
+    ],
+    "aliases": [
+      "fire"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "bosque"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Los avisos pueden cambiar durante la jornada."
+    ],
+    "steps": [
+      {
+        "text": "Consulta el aviso vigente de la autoridad del lugar de destino.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Los avisos pueden cambiar durante la jornada.",
+    "relatedIds": [
+      "water_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "water_intro",
+    "categoryId": "water",
+    "locale": "es",
+    "title": "Organiza el agua que llevas",
+    "summary": "Distingue visualmente tu reserva de agua de los recipientes vacíos.",
+    "tags": [
+      "hidratación"
+    ],
+    "aliases": [
+      "water"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "sendero"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "El aspecto del agua no permite determinar su potabilidad."
+    ],
+    "steps": [
+      {
+        "text": "Marca los recipientes limpios y comprueba que las tapas encajan.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "El aspecto del agua no permite determinar su potabilidad.",
+    "relatedIds": [
+      "knots_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "knots_intro",
+    "categoryId": "knots",
+    "locale": "es",
+    "title": "Practica con un cordón suelto",
+    "summary": "Prepara una práctica de identificación de partes de una cuerda.",
+    "tags": [
+      "cuerda"
+    ],
+    "aliases": [
+      "knots"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "casa"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Este ejercicio no sirve para asegurar cargas ni personas."
+    ],
+    "steps": [
+      {
+        "text": "Identifica los dos extremos y la parte central de un cordón sobre una mesa.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Este ejercicio no sirve para asegurar cargas ni personas.",
+    "relatedIds": [
+      "shelter_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "shelter_intro",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Revisa el refugio antes de viajar",
+    "summary": "Familiarízate con el contenido de la bolsa de tu tienda.",
+    "tags": [
+      "tienda"
+    ],
+    "aliases": [
+      "shelter"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "campamento"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "La revisión del material no evalúa la seguridad de un emplazamiento."
+    ],
+    "steps": [
+      {
+        "text": "Compara las piezas con la lista del fabricante en casa.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "La revisión del material no evalúa la seguridad de un emplazamiento.",
+    "relatedIds": [
+      "navigation_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "navigation_intro",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Guarda el punto de inicio",
+    "summary": "Prepara una referencia de partida accesible sin conexión.",
+    "tags": [
+      "mapa"
+    ],
+    "aliases": [
+      "navigation"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "sendero"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "El punto marcado no permite determinar si un camino es transitable."
+    ],
+    "steps": [
+      {
+        "text": "Anota el nombre del acceso y márcalo en tu mapa antes de salir.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "El punto marcado no permite determinar si un camino es transitable.",
+    "relatedIds": [
+      "plants_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "plants_intro",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Registra una planta a distancia",
+    "summary": "Documenta lo que puedes observar desde un camino permitido.",
+    "tags": [
+      "botánica"
+    ],
+    "aliases": [
+      "plants"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "bosque"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Una foto o aplicación no determina si una planta es comestible."
+    ],
+    "steps": [
+      {
+        "text": "Anota el lugar y fotografíala desde el sendero sin tocarla.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Una foto o aplicación no determina si una planta es comestible.",
+    "relatedIds": [
+      "tracking_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "tracking_intro",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Lleva un diario de observación",
+    "summary": "Anota señales visibles sin seguir ni molestar a la fauna.",
+    "tags": [
+      "huellas"
+    ],
+    "aliases": [
+      "tracking"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "bosque"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Una huella aislada no confirma la especie."
+    ],
+    "steps": [
+      {
+        "text": "Dibuja la forma que ves desde el sendero y anota dónde la observaste.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Una huella aislada no confirma la especie.",
+    "relatedIds": [
+      "fishing_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "fishing_intro",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Localiza la normativa del tramo",
+    "summary": "Reúne los datos del lugar antes de planificar una salida de pesca.",
+    "tags": [
+      "licencia"
+    ],
+    "aliases": [
+      "fishing"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "río"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Las condiciones y permisos varían por tramo y fecha."
+    ],
+    "steps": [
+      {
+        "text": "Anota el nombre del tramo y busca el organismo responsable de regularlo.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Las condiciones y permisos varían por tramo y fecha.",
+    "relatedIds": [
+      "bushcraft_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "bushcraft_intro",
+    "categoryId": "bushcraft",
+    "locale": "es",
+    "title": "Ordena el material de campo",
+    "summary": "Practica una revisión sencilla tras volver de una salida.",
+    "tags": [
+      "inventario"
+    ],
+    "aliases": [
+      "bushcraft"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "casa"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "No incluye técnicas de corte ni uso de herramientas."
+    ],
+    "steps": [
+      {
+        "text": "Separa el material que necesita secarse siguiendo las indicaciones del fabricante.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "No incluye técnicas de corte ni uso de herramientas.",
+    "relatedIds": [
+      "rescue_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "rescue_intro",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Identifica referencias del terreno",
+    "summary": "Practica la descripción de un lugar en un mapa.",
+    "tags": [
+      "señalización"
+    ],
+    "aliases": [
+      "rescue"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "sendero"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "El ejercicio no sustituye las indicaciones de los servicios de emergencia."
+    ],
+    "steps": [
+      {
+        "text": "Localiza un nombre de lugar y un cruce próximo en el mapa de tu ruta.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "El ejercicio no sustituye las indicaciones de los servicios de emergencia.",
+    "relatedIds": [
+      "first_aid_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "first_aid_intro",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Inventaría el botiquín",
+    "summary": "Revisa qué artículos contiene tu botiquín personal.",
+    "tags": [
+      "botiquín"
+    ],
+    "aliases": [
+      "first aid"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "casa"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "No incluye indicaciones clínicas ni de uso."
+    ],
+    "steps": [
+      {
+        "text": "Compara el contenido con su inventario y comprueba las fechas visibles.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "No incluye indicaciones clínicas ni de uso.",
+    "relatedIds": [
+      "weather_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "weather_intro",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Lee la hora de un pronóstico",
+    "summary": "Distingue la fecha del pronóstico de la hora de publicación.",
+    "tags": [
+      "pronóstico"
+    ],
+    "aliases": [
+      "weather"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "montaña"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Un pronóstico guardado puede quedar desactualizado."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba el lugar, la fecha y las horas a las que se refiere el aviso.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Un pronóstico guardado puede quedar desactualizado.",
+    "relatedIds": [
+      "equipment_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "equipment_intro",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Ajusta tu lista de equipo",
+    "summary": "Organiza un inventario para una salida de día.",
+    "tags": [
+      "mochila"
+    ],
+    "aliases": [
+      "equipment"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "sendero"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Una plantilla no sustituye la planificación de tu ruta."
+    ],
+    "steps": [
+      {
+        "text": "Agrupa lo que vas a llevar y marca lo que ya está en la mochila.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Una plantilla no sustituye la planificación de tu ruta.",
+    "relatedIds": [
+      "mobility_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "mobility_intro",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Marca una alternativa de ruta",
+    "summary": "Compara itinerarios señalizados antes de salir.",
+    "tags": [
+      "desplazamiento"
+    ],
+    "aliases": [
+      "mobility"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "río"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "No uses esta ficha para decidir si puedes cruzar agua."
+    ],
+    "steps": [
+      {
+        "text": "Localiza una alternativa publicada si el itinerario principal tiene un cierre.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "No uses esta ficha para decidir si puedes cruzar agua.",
+    "relatedIds": [
+      "environments_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "environments_intro",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Anota dónde se aplica un aviso",
+    "summary": "Prepara una comprobación de las condiciones del destino.",
+    "tags": [
+      "entorno"
+    ],
+    "aliases": [
+      "environments"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "montaña"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Un aviso regional no describe cada tramo."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba que el nombre y la altitud descritos en el aviso corresponden a tu itinerario.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Un aviso regional no describe cada tramo.",
+    "relatedIds": [
+      "home_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  },
+  {
+    "id": "home_intro",
+    "categoryId": "home",
+    "locale": "es",
+    "title": "Reúne contactos en papel",
+    "summary": "Deja a mano los contactos útiles de tu hogar.",
+    "tags": [
+      "contactos"
+    ],
+    "aliases": [
+      "home"
+    ],
+    "difficulty": "Inicial",
+    "environments": [
+      "casa"
+    ],
+    "type": "Preparación",
+    "minutes": 3,
+    "materials": [
+      "Notas"
+    ],
+    "warnings": [
+      "Actualiza la lista cuando cambien los datos."
+    ],
+    "steps": [
+      {
+        "text": "Escribe los contactos acordados con las personas de tu hogar y guarda la hoja en un lugar conocido.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [],
+    "limitations": "Actualiza la lista cuando cambien los datos.",
+    "relatedIds": [
+      "fire_intro"
+    ],
+    "sources": [],
+    "revisionDate": null,
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "schemaVersion": 1
+  }
+]
