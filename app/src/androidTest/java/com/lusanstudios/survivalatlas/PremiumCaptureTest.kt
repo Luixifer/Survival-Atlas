@@ -1,6 +1,8 @@
 package com.lusanstudios.survivalatlas
 
 import android.graphics.Bitmap
+import android.os.SystemClock
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -22,56 +24,60 @@ class PremiumCaptureTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val path = File(checkNotNull(instrumentation.targetContext.getExternalFilesDir(null)), "m11/$profile")
         check(path.mkdirs() || path.isDirectory)
-        fun capture(name: String) {
+        fun capture(name: String, visible: String) {
+            app.onNodeWithText(visible).assertIsDisplayed()
             app.waitForIdle()
+            instrumentation.waitForIdleSync()
+            // UiAutomation reads SurfaceFlinger after Compose semantics have settled.
+            SystemClock.sleep(650)
             val image = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
             File(path, "$name.png").outputStream().use { check(image.compress(Bitmap.CompressFormat.PNG, 100, it)) }
             image.recycle()
         }
-        fun tap(label: String) { app.onNodeWithText(label).performClick() }
+        fun tap(label: String) { app.onNodeWithContentDescription(label).performClick() }
         fun scrollTap(label: String) { app.onNodeWithText(label).performScrollTo().performClick() }
         fun back() { app.onNodeWithContentDescription("Atrás").performClick() }
 
         app.waitUntil(30_000) { app.onAllNodesWithText("1 ficha demo").fetchSemanticsNodes().isNotEmpty() }
-        capture("01-inicio")
+        capture("01-inicio", "Tu guía de campo, siempre contigo")
         scrollTap("Buscar fichas")
-        capture("02-busqueda")
+        capture("02-busqueda", "Buscar por tema")
         back()
         tap("Explorar")
-        capture("03-explorar")
+        capture("03-explorar", "16 categorías · 16 fichas")
         app.onNodeWithText("Emergencias domésticas").performScrollTo()
-        capture("04-explorar-final")
+        capture("04-explorar-final", "Emergencias domésticas")
         scrollTap("Orientación")
-        capture("05-categoria")
+        capture("05-categoria", "Guarda el punto de inicio")
         val entry = "Guarda el punto de inicio"
         scrollTap(entry)
-        capture("06-ficha")
+        capture("06-ficha", "Orientación")
         app.onNodeWithText("Guía").performScrollTo()
-        capture("07-ficha-guia")
+        capture("07-ficha-guia", "Guía")
         back()
         back()
         tap("Herramientas")
-        capture("08-herramientas")
+        capture("08-herramientas", "Herramientas")
         scrollTap("Brújula")
-        capture("09-brujula")
+        capture("09-brujula", "Brújula")
         back()
         scrollTap("Coordenadas")
-        capture("10-coordenadas")
+        capture("10-coordenadas", "Consultar posición")
         back()
         scrollTap("Linterna")
-        capture("11-linterna")
+        capture("11-linterna", "Linterna")
         back()
         scrollTap("Lista de equipo")
-        capture("12-equipo")
+        capture("12-equipo", "Lista de equipo")
         back()
         scrollTap("Emergencias")
-        capture("13-emergencias")
+        capture("13-emergencias", "Emergencias")
         back()
         tap("Guardados")
-        capture("14-guardados")
+        capture("14-guardados", "Tu biblioteca de campo")
         app.onNodeWithContentDescription("Ajustes").performClick()
-        capture("15-ajustes")
+        capture("15-ajustes", "Ajustes")
         app.onNodeWithText("LUSAN STUDIOS").performScrollTo()
-        capture("16-ajustes-acerca-de")
+        capture("16-ajustes-acerca-de", "LUSAN STUDIOS")
     }
 }

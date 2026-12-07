@@ -4,6 +4,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -20,7 +21,7 @@ class FieldRuntimeTest {
     }
 
     @Test fun denyLocationInSystemDialog() {
-        app.onNodeWithText("Herramientas").performClick()
+        app.onNodeWithContentDescription("Herramientas").performClick()
         app.onNodeWithText("Coordenadas").performScrollTo().performClick()
         app.onNodeWithText("Consultar posición").performScrollTo().performClick()
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
@@ -38,7 +39,7 @@ class FieldRuntimeTest {
 
     @Test fun storeFavoriteBeforeRestart() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("restartProbe") == "true")
-        app.onNodeWithText("Explorar").performClick()
+        app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Fuego").performScrollTo().performClick()
         val title = "Revisa las restricciones antes de salir"
         await(title)
@@ -50,7 +51,7 @@ class FieldRuntimeTest {
 
     @Test fun verifyFavoriteAfterRestart() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("restartProbe") == "true")
-        app.onNodeWithText("Guardados").performClick()
+        app.onNodeWithContentDescription("Guardados").performClick()
         val title = "Revisa las restricciones antes de salir"
         await(title)
         app.onNodeWithText(title).performScrollTo().assertIsDisplayed()

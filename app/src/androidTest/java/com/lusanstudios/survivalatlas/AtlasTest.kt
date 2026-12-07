@@ -32,21 +32,21 @@ class AtlasTest {
         app.waitUntil(5_000) { app.onAllNodesWithText("Quitar de guardados").fetchSemanticsNodes().isNotEmpty() }
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithContentDescription("Atrás").performClick()
-        app.onNodeWithText("Guardados").performClick()
+        app.onNodeWithContentDescription("Guardados").performClick()
         app.onNodeWithText(title).assertIsDisplayed()
         app.onNodeWithText("Quitar «$title»").performClick()
         app.waitUntil(5_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isEmpty() }
     }
 
     @Test fun categoryAndEmergencyNavigation() {
-        app.onNodeWithText("Explorar").performClick()
+        app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Fuego").performScrollTo().performClick()
         app.waitUntil(10_000) {
             app.onAllNodesWithText("Revisa las restricciones antes de salir").fetchSemanticsNodes().isNotEmpty()
         }
         app.onNodeWithText("Revisa las restricciones antes de salir").assertIsDisplayed()
         app.onNodeWithContentDescription("Atrás").performClick()
-        app.onNodeWithText("Herramientas").performClick()
+        app.onNodeWithContentDescription("Herramientas").performClick()
         app.onNodeWithText("Emergencias").performScrollTo().performClick()
         app.onNodeWithText("Abrir marcador con 112").assertIsDisplayed()
     }

@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -121,17 +122,25 @@ internal fun EmergencyPage() {
     }
 }
 
+private data class InstrumentTile(val route: String, val icon: String, val title: String, val detail: String)
+
 @Composable
 internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit) {
     Page {
         Heading("Herramientas")
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ActionTile("tools", "Brújula", "Rumbo magnético", Modifier.weight(1f)) { open("compass") }
-            ActionTile("pin", "Coordenadas", "Ubicación y precisión", Modifier.weight(1f)) { open("location") }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ActionTile("torch", "Linterna", "Flash del dispositivo", Modifier.weight(1f)) { open("torch") }
-            ActionTile("equipment", "Lista de equipo", "Material de expedición", Modifier.weight(1f)) { open("checklist") }
+        val tiles = listOf(
+            InstrumentTile("compass", "tools", "Brújula", "Rumbo magnético"),
+            InstrumentTile("location", "pin", "Coordenadas", "Ubicación y precisión"),
+            InstrumentTile("torch", "torch", "Linterna", "Flash del dispositivo"),
+            InstrumentTile("checklist", "equipment", "Lista de equipo", "Material de expedición"),
+        )
+        val columns = if (LocalDensity.current.fontScale > 1.35f) 1 else 2
+        tiles.chunked(columns).forEach { group ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                group.forEach { tile ->
+                    ActionTile(tile.icon, tile.title, tile.detail, Modifier.weight(1f)) { open(tile.route) }
+                }
+            }
         }
         EmergencyLink(emergency)
     }

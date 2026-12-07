@@ -50,6 +50,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
@@ -70,10 +72,10 @@ import com.lusanstudios.survivalatlas.data.Entry
 import com.lusanstudios.survivalatlas.data.Settings
 import com.lusanstudios.survivalatlas.data.categories
 
-private data class Tab(val route: String, val label: String, val icon: String)
+private data class Tab(val route: String, val label: String, val icon: String, val compactLabel: String = label)
 private val tabs = listOf(
-    Tab("home", "Inicio", "home"), Tab("browse", "Explorar", "browse"),
-    Tab("tools", "Herramientas", "tools"), Tab("saved", "Guardados", "saved"),
+    Tab("home", "Inicio", "home"), Tab("browse", "Explorar", "browse", "Guía"),
+    Tab("tools", "Herramientas", "tools", "Útiles"), Tab("saved", "Guardados", "saved", "Mi lista"),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -121,10 +123,15 @@ fun Atlas(model: AtlasViewModel) {
             bottomBar = {
                 if (topLevel) NavigationBar(containerColor = MaterialTheme.colorScheme.surface,
                     tonalElevation = 0.dp) {
+                    val largeText = LocalDensity.current.fontScale > 1.35f
                     tabs.forEach { tab ->
                         NavigationBarItem(
                             selected = route == tab.route, icon = { FieldIcon(tab.icon) },
-                            label = { Text(tab.label) },
+                            modifier = Modifier.semantics { contentDescription = tab.label },
+                            label = {
+                                Text(if (largeText || tab.route == "tools") tab.compactLabel else tab.label,
+                                    softWrap = largeText && tab.route == "saved")
+                            },
                             onClick = { openTab(tab.route) },
                         )
                     }
