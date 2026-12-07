@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Survival Atlas · Catálogo editorial v1",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "schemaVersion",
+      "id",
+      "categoryId",
+      "locale",
+      "title",
+      "summary",
+      "difficulty",
+      "minutes",
+      "type",
+      "tags",
+      "aliases",
+      "environments",
+      "materials",
+      "warnings",
+      "mistakes",
+      "steps",
+      "limitations",
+      "relatedIds",
+      "sources",
+      "revisionDate",
+      "reviewerRole",
+      "reviewStatus"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": 1
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "categoryId": {
+        "enum": [
+          "fire",
+          "water",
+          "knots",
+          "shelter",
+          "navigation",
+          "plants",
+          "tracking",
+          "fishing",
+          "bushcraft",
+          "rescue",
+          "first_aid",
+          "weather",
+          "equipment",
+          "mobility",
+          "environments",
+          "home"
+        ]
+      },
+      "locale": {
+        "type": "string",
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "difficulty": {
+        "enum": [
+          "Inicial",
+          "Intermedia",
+          "Avanzada"
+        ]
+      },
+      "minutes": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "aliases": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "environments": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "materials": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "mistakes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "text",
+            "assetId",
+            "alt"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assetId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "alt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "minItems": 1
+      },
+      "limitations": {
+        "type": "string",
+        "minLength": 1
+      },
+      "relatedIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "organization",
+            "title",
+            "url",
+            "accessDate"
+          ],
+          "properties": {
+            "organization": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "accessDate": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        }
+      },
+      "revisionDate": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "reviewerRole": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "reviewStatus": {
+        "enum": [
+          "demo",
+          "approved"
+        ]
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "reviewStatus": {
+              "const": "approved"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "revisionDate": {
+              "type": "string",
+              "format": "date"
+            },
+            "reviewerRole": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sources": {
+              "minItems": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "revisionDate": {
+              "type": "null"
+            },
+            "reviewerRole": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

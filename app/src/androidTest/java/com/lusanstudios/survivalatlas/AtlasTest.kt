@@ -1,0 +1,46 @@
+package com.lusanstudios.survivalatlas
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import org.junit.Rule
+import org.junit.Test
+
+class AtlasTest {
+    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+
+    @Test fun searchAndSaveEntryThenOpenSaved() {
+        val title = "Lee la hora de un pronóstico"
+        app.onNodeWithText("Buscar fichas").performClick()
+        app.onNode(hasText("Buscar por tema")).performTextInput("PRONOSTICO")
+        app.waitUntil(10_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText(title).performClick()
+        app.onNodeWithText("Demo / no revisada").assertIsDisplayed()
+        val alreadySaved = app.onAllNodesWithText("Quitar de guardados").fetchSemanticsNodes().isNotEmpty()
+        if (!alreadySaved) app.onNodeWithText("Guardar ficha").performClick()
+        app.waitUntil(5_000) { app.onAllNodesWithText("Quitar de guardados").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Atrás").performClick()
+        app.onNodeWithText("Atrás").performClick()
+        app.onNodeWithText("Guardados").performClick()
+        app.onNodeWithText(title).assertIsDisplayed()
+        app.onNodeWithText("Quitar «$title»").performClick()
+        app.waitUntil(5_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test fun categoryAndEmergencyNavigation() {
+        app.onNodeWithText("Explorar").performClick()
+        app.onNodeWithText("Fuego").performClick()
+        app.waitUntil(10_000) {
+            app.onAllNodesWithText("Revisa las restricciones antes de salir").fetchSemanticsNodes().isNotEmpty()
+        }
+        app.onNodeWithText("Revisa las restricciones antes de salir").assertIsDisplayed()
+        app.onNodeWithText("Atrás").performClick()
+        app.onNodeWithText("Herramientas").performClick()
+        app.onNodeWithText("Emergencias").performClick()
+        app.onNodeWithText("Abrir marcador con 112").assertIsDisplayed()
+    }
+}
