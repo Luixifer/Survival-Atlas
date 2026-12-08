@@ -79,3 +79,7 @@ Once fichas originales de los temas de las páginas 27–32. Total 44 demos ES. 
 ## Lote editorial 004 · clima y frío
 
 Catorce fichas originales basadas temáticamente en páginas 33–39, total 58 demos ES. Se incorpora prevención de riesgos por viento, baja visibilidad, frío, humedad, radiación, hielo y fauna. Diagrama original de vestimenta por capas. Se excluyen pautas antiguas de supervivencia temporal, cruce de hielo, consumo de fauna y flora, caza y trampas. Se enlazan las fichas anteriores de hidratación y refugio sin duplicarlas. Fuentes consultadas, revisión cualificada y pruebas de Android pendientes. Solo debug.
+
+## Lote editorial 005 · montaña, costas y zonas áridas
+
+Diecinueve fichas originales de los temas de páginas 40–49, total 77 demos ES. Se enlaza la prevención del frío con el lote anterior; se añaden planificación de montaña y aludes, formación en cuerdas, seguridad costera, mareas y corrientes, riesgos de alimentos y fauna marina, espera en islas, calor, sombra, polvo y crecidas. Diagrama original de corriente de retorno. Fuentes consultadas, sin revisión humana declarada; solo debug. No se incluyen maniobras improvisadas de rápel o rescate glaciar, captura de fauna, ingestión de especies desconocidas ni tiempos de supervivencia fijos. CI pendiente.

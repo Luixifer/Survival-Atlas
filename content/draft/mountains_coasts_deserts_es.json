@@ -1,0 +1,1520 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "mobility_mountain_route",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Evaluar una ruta de montaña antes de continuar",
+    "summary": "Valora el terreno, la dificultad de regreso y las capacidades del grupo antes de entrar en una zona comprometida.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "montaña",
+      "pendiente",
+      "desnivel",
+      "retorno"
+    ],
+    "aliases": [
+      "ascenso",
+      "descenso",
+      "precipicio",
+      "escalada"
+    ],
+    "environments": [
+      "montaña",
+      "sendero"
+    ],
+    "materials": [
+      "Mapa de la ruta",
+      "Calzado apropiado",
+      "Linterna frontal"
+    ],
+    "warnings": [
+      "No desciendas por una ladera desconocida suponiendo que conduce a un camino.",
+      "No uses la aplicación mientras atraviesas un paso expuesto."
+    ],
+    "mistakes": [
+      "Confundir una distancia corta con una ruta fácil.",
+      "Continuar porque otros han pasado.",
+      "Bajar a ciegas hacia un valle."
+    ],
+    "steps": [
+      {
+        "text": "Antes de salir, identifica desnivel, pasos técnicos, horario y alternativas de regreso.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Durante la ruta compara el terreno real con lo previsto. Considera el cansancio del grupo y si podrás regresar por el mismo lugar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si un paso exige habilidades de escalada que no dominas, retrocede por una ruta conocida y segura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si quedas bloqueado sin una retirada segura, protege al grupo y solicita ayuda indicando tu posición.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No enseña técnicas de escalada o progresión por terreno expuesto.",
+    "relatedIds": [
+      "navigation_whiteout",
+      "rescue_report_location",
+      "weather_avalanche_planning"
+    ],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Planifica, equípate y actúa con prudencia",
+        "url": "https://montanasegura.com/planifica-equipate-y-actua-con-prudencia/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_rope_training",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Cuerdas y rápel: cuándo se necesita formación",
+    "summary": "Reconoce cuándo una actividad requiere sistemas de protección y competencias que no se adquieren leyendo una ficha.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "cuerda",
+      "rápel",
+      "escalada",
+      "anclajes"
+    ],
+    "aliases": [
+      "descenso con cuerda",
+      "ascenso con cuerdas",
+      "bolardos",
+      "rescate vertical"
+    ],
+    "environments": [
+      "montaña"
+    ],
+    "materials": [],
+    "warnings": [
+      "No rodees el cuerpo con una cuerda improvisada para descender ni uses anclajes cuya resistencia desconoces.",
+      "No practiques maniobras de rescate vertical sin supervisión y formación."
+    ],
+    "mistakes": [
+      "Confundir una cuerda doméstica con equipo de protección.",
+      "Aprender rápel por primera vez durante una emergencia."
+    ],
+    "steps": [
+      {
+        "text": "Identifica si la ruta exige escalada, descenso con cuerda o cruce de terreno glaciar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Aprende con profesionales el uso de equipo certificado, los controles de compañero y los procedimientos propios de la actividad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa material conforme a sus instrucciones y retira cualquier elemento de seguridad deteriorado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no dispones de conocimientos y equipo suficientes, elige una ruta no técnica. En una emergencia sin salida segura, solicita rescate.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No contiene instrucciones operativas de rápel, anclajes, encordamiento ni extracción de personas de grietas.",
+    "relatedIds": [
+      "mobility_mountain_route",
+      "environments_ice_hazards"
+    ],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Planifica, equípate y actúa con prudencia",
+        "url": "https://montanasegura.com/planifica-equipate-y-actua-con-prudencia/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Clasificación del terreno de aludes",
+        "url": "https://montanasegura.com/ates/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_avalanche_planning",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Planificar una actividad en terreno de aludes",
+    "summary": "Combina el boletín de peligro con la exposición de la ruta y la formación del grupo; ningún dato aislado garantiza seguridad.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "aludes",
+      "avalanchas",
+      "nieve",
+      "ATES"
+    ],
+    "aliases": [
+      "peligro de aludes",
+      "boletín nivológico",
+      "placas de viento"
+    ],
+    "environments": [
+      "montaña",
+      "frío"
+    ],
+    "materials": [
+      "Mapa de la ruta",
+      "Boletín de peligro de aludes"
+    ],
+    "warnings": [
+      "También puede haber aludes en rutas de raquetas o senderismo.",
+      "No interpretes la ausencia de aludes recientes como prueba de estabilidad."
+    ],
+    "mistakes": [
+      "Usar una pendiente fija como único criterio.",
+      "Suponer que esperar un día tras una nevada elimina el peligro.",
+      "Copiar huellas ajenas."
+    ],
+    "steps": [
+      {
+        "text": "Consulta el boletín nivológico vigente para la zona y revisa sus problemas, orientaciones y altitudes afectadas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Distingue peligro regional y exposición concreta: considera pendientes, zonas de salida, trayectoria y acumulación, incluso por encima de tu ruta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Usa la clasificación ATES cuando esté disponible y selecciona alternativas que eviten terreno expuesto.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si la actividad entra en terreno de aludes, requiere formación y equipo adecuado que todos sepan utilizar; modifica o cancela si no se cumplen las condiciones.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No calcula estabilidad de la nieve, no sustituye un boletín vigente y no enseña rescate de víctimas.",
+    "relatedIds": [
+      "mobility_snowshoes",
+      "environments_ice_hazards",
+      "mobility_mountain_route"
+    ],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Clasificación del terreno de aludes",
+        "url": "https://montanasegura.com/ates/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AEMET",
+        "title": "Predicción de montaña",
+        "url": "https://www.aemet.es/es/lineas_de_interes/por_sectores/deporte_y_turismo/montana",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rescue_mountain_rockfall",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Evitar desprendimientos y zonas de caída de rocas",
+    "summary": "Identifica la exposición a paredes, canales y laderas inestables al planificar paradas y pasos.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "desprendimientos",
+      "rocas",
+      "montaña"
+    ],
+    "aliases": [
+      "caída de piedras",
+      "pedrera",
+      "talud"
+    ],
+    "environments": [
+      "montaña",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No permanezcas bajo paredes inestables ni intentes detener piedras que caen.",
+      "Un casco no elimina el peligro de un desprendimiento importante."
+    ],
+    "mistakes": [
+      "Descansar en una canal de caída.",
+      "Concentrar al grupo bajo una pared."
+    ],
+    "steps": [
+      {
+        "text": "Consulta restricciones y avisos locales, especialmente tras lluvias o cambios meteorológicos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Elige rutas y paradas alejadas de zonas de caída evidente o con señales de inestabilidad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Evita desplazar piedras y mantén la atención sobre el terreno que hay por encima y por debajo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el paso no puede realizarse con seguridad, retrocede. Si hay heridos o personas bloqueadas, solicita ayuda.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención general, no evaluación geológica ni técnica de escalada.",
+    "relatedIds": [
+      "mobility_mountain_route",
+      "rescue_first_priorities"
+    ],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Planifica, equípate y actúa con prudencia",
+        "url": "https://montanasegura.com/planifica-equipate-y-actua-con-prudencia/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_coastal_terrain",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Reconocer los riesgos de cada tipo de costa",
+    "summary": "Playas de arena, guijarros, estuarios y costas rocosas presentan accesos, fondos y riesgos diferentes.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "costa",
+      "playa",
+      "acantilado",
+      "estuario"
+    ],
+    "aliases": [
+      "costas rocosas",
+      "playas de guijarros",
+      "fango",
+      "dunas"
+    ],
+    "environments": [
+      "costa"
+    ],
+    "materials": [
+      "Mapa de la zona",
+      "Calzado adecuado"
+    ],
+    "warnings": [
+      "No atravieses fangos desconocidos, zonas cerradas o rocas batidas por el oleaje.",
+      "No acampes al pie de acantilados ni en áreas que puedan inundarse."
+    ],
+    "mistakes": [
+      "Considerar que una playa tranquila es segura en cualquier momento.",
+      "Explorar cuevas marinas sin conocer mareas y oleaje."
+    ],
+    "steps": [
+      {
+        "text": "Antes de visitar la costa, identifica accesos autorizados, rutas de salida y zonas vigiladas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En playas abiertas considera oleaje y corrientes; en estuarios, barro y canales; en rocas, superficies resbaladizas y caídas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Escoge una zona de descanso fuera del alcance previsible del mar, respetando restricciones ambientales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si las condiciones cambian, abandona el lugar por una salida segura antes de quedar aislado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Introducción al terreno costero, no guía de acceso a acantilados o cuevas.",
+    "relatedIds": [
+      "weather_coastal_tides",
+      "mobility_rip_current",
+      "rescue_island_wait"
+    ],
+    "sources": [
+      {
+        "organization": "RNLI",
+        "title": "Know the risks in and beside the water",
+        "url": "https://rnli.org/water-safety/know-the-risks",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_coastal_tides",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Mareas y oleaje: evitar quedar aislado",
+    "summary": "La subida del nivel del mar y las olas pueden cerrar un acceso que parecía practicable al llegar.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "mareas",
+      "pleamar",
+      "bajamar",
+      "oleaje"
+    ],
+    "aliases": [
+      "marea alta",
+      "marea baja",
+      "encerrado por la marea"
+    ],
+    "environments": [
+      "costa"
+    ],
+    "materials": [
+      "Tabla local de mareas",
+      "Pronóstico marítimo",
+      "Mapa de accesos"
+    ],
+    "warnings": [
+      "Una predicción de marea no incluye por sí sola todas las variaciones del oleaje y el temporal.",
+      "No uses marcas antiguas de algas como garantía de un límite seguro."
+    ],
+    "mistakes": [
+      "Confiar en un horario de marea de otra localidad.",
+      "Dar la espalda al oleaje en un borde expuesto."
+    ],
+    "steps": [
+      {
+        "text": "Consulta horarios y alturas de marea del lugar y fecha concretos, además de previsiones de viento y oleaje.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Localiza vías de salida que no dependan de una franja intermareal y deja margen suficiente para regresar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Vigila los cambios del mar durante la visita; evita rocas y pasos donde una ola pueda arrastrarte.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si quedas aislado, busca una posición segura fuera del alcance del agua si es posible y pide ayuda al 112; no intentes cruzar una corriente peligrosa.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No ofrece mareas ni oleaje en tiempo real; requiere datos locales actualizados.",
+    "relatedIds": [
+      "environments_coastal_terrain",
+      "mobility_rip_current",
+      "rescue_report_location"
+    ],
+    "sources": [
+      {
+        "organization": "RNLI",
+        "title": "Know the risks in and beside the water",
+        "url": "https://rnli.org/water-safety/know-the-risks",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_rip_current",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Qué hacer ante una corriente de retorno",
+    "summary": "Una corriente de retorno puede alejar a una persona de la playa y agotar a quien intenta vencerla directamente.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "corriente de retorno",
+      "mar",
+      "natación"
+    ],
+    "aliases": [
+      "resaca",
+      "corriente de resaca",
+      "rip current"
+    ],
+    "environments": [
+      "costa"
+    ],
+    "materials": [],
+    "warnings": [
+      "Báñate en zonas vigiladas y respeta las banderas e indicaciones de socorrismo.",
+      "No nades directamente contra una corriente que te arrastra mar adentro."
+    ],
+    "mistakes": [
+      "Luchar frontalmente contra el flujo.",
+      "Abandonar una tabla que ayuda a flotar."
+    ],
+    "steps": [
+      {
+        "text": "Si te arrastra una corriente, conserva energía y mantén la respiración bajo control. Pide ayuda haciendo señales si puedes hacerlo sin hundirte.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si eres capaz de nadar con seguridad, intenta salir lateralmente de la corriente, aproximadamente paralela a la orilla, antes de dirigirte hacia tierra.",
+        "assetId": "diagram_rip_current",
+        "alt": "Vista esquemática de playa con una corriente hacia mar abierto y flechas laterales de salida."
+      },
+      {
+        "text": "Si no puedes nadar fuera de la corriente, prioriza flotar y pedir ayuda. Conserva cualquier elemento de flotación que tengas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Desde tierra, alerta al socorrismo o al 112 y no entres en la corriente para intentar un rescate sin preparación.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Orientación RNLI para corrientes de retorno en playas; no se aplica automáticamente a corrientes de marea, ríos o rescate técnico. Revisión acuática pendiente.",
+    "relatedIds": [
+      "mobility_float_help",
+      "weather_coastal_tides",
+      "mobility_cold_water"
+    ],
+    "sources": [
+      {
+        "organization": "RNLI",
+        "title": "Rip currents",
+        "url": "https://rnli.org/water-safety/know-the-risks/rip-currents",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "RNLI",
+        "title": "Float to Live",
+        "url": "https://rnli.org/water-safety/float",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_float_help",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Flotar y pedir ayuda en el agua",
+    "summary": "Recuperar el control de la respiración y reducir el esfuerzo puede ayudar mientras se solicita rescate.",
+    "difficulty": "Inicial",
+    "minutes": 4,
+    "type": "Preparación",
+    "tags": [
+      "flotación",
+      "ahogamiento",
+      "auxilio"
+    ],
+    "aliases": [
+      "flotar boca arriba",
+      "Float to Live"
+    ],
+    "environments": [
+      "costa",
+      "agua"
+    ],
+    "materials": [],
+    "warnings": [
+      "Las olas, corrientes, lesiones y el equipo pueden impedir mantener una posición de flotación.",
+      "No sustituyas un chaleco salvavidas por objetos de flotación no homologados."
+    ],
+    "mistakes": [
+      "Forzar una postura que impida respirar.",
+      "Agotar las fuerzas intentando nadar de inmediato."
+    ],
+    "steps": [
+      {
+        "text": "Si caes al agua y no puedes salir de inmediato, intenta mantener la boca y nariz fuera del agua.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Inclina la cabeza hacia atrás con las orejas en el agua si las condiciones lo permiten; relaja el cuerpo, respira y mueve suavemente manos o piernas si lo necesitas para flotar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Cuando controles la respiración, pide ayuda o dirígete a una salida segura si es viable.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Practica flotación en un espacio vigilado con un instructor, nunca en condiciones peligrosas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Adaptación del mensaje Float to Live de RNLI; no garantiza flotación ni sustituye formación de natación y rescate.",
+    "relatedIds": [
+      "mobility_cold_water",
+      "mobility_rip_current"
+    ],
+    "sources": [
+      {
+        "organization": "RNLI",
+        "title": "Float to Live",
+        "url": "https://rnli.org/water-safety/float",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "water_coastal_supply",
+    "categoryId": "water",
+    "locale": "es",
+    "title": "Agua potable en costas e islas",
+    "summary": "La cercanía al mar no implica disponer de agua dulce segura; prepara reservas y puntos confirmados.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "agua dulce",
+      "costa",
+      "salinidad"
+    ],
+    "aliases": [
+      "agua en dunas",
+      "manantial costero",
+      "agua salobre",
+      "isla"
+    ],
+    "environments": [
+      "costa",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Agua potable",
+      "Recipiente apto para alimentos"
+    ],
+    "warnings": [
+      "No bebas agua marina ni agua de pozas salobres.",
+      "Hervir agua salada no elimina la sal. No supongas que un pozo en arena produce agua potable."
+    ],
+    "mistakes": [
+      "Cavar junto al mar esperando obtener agua potable.",
+      "Usar agua de escorrentía sin valorar contaminación."
+    ],
+    "steps": [
+      {
+        "text": "Identifica abastecimientos autorizados y confirma su funcionamiento antes de salir.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén la reserva potable protegida y separada de agua natural o marina.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el agua de una fuente costera tiene salinidad o contaminación desconocida, busca una alternativa segura en vez de probarla.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el abastecimiento falla y no puedes regresar con seguridad, comunica tu posición y necesidad al rescate.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No enseña excavación ni desalinización improvisada; enlaza con las fichas de tratamiento y reservas.",
+    "relatedIds": [
+      "water_snow_sea",
+      "water_treatment_basics",
+      "water_source_assessment"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Tratamiento del agua al hacer senderismo, acampar o viajar",
+        "url": "https://www.cdc.gov/drinking-water/es/prevention/water-treatment-hiking-camping-traveling.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_marine_food_safety",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Pescado y marisco: riesgos que no se ven",
+    "summary": "Moluscos, peces y otros organismos marinos pueden acumular toxinas o contaminantes incluso con apariencia normal.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "marisco",
+      "biotoxinas",
+      "ciguatera",
+      "pesca"
+    ],
+    "aliases": [
+      "mejillones",
+      "almejas",
+      "pulpos",
+      "crustáceos",
+      "erizos",
+      "pepinos de mar",
+      "algas"
+    ],
+    "environments": [
+      "costa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas ejemplares de procedencia desconocida ni marisco recolectado sin autorización y control sanitario.",
+      "Cocinar o congelar no destruye de forma fiable las biotoxinas marinas."
+    ],
+    "mistakes": [
+      "Creer que una concha cerrada indica ausencia de toxinas.",
+      "Suponer que hervir cualquier organismo lo vuelve comestible."
+    ],
+    "steps": [
+      {
+        "text": "Distingue los riesgos microbiológicos de las toxinas naturales y contaminantes. El olor o la apariencia no bastan para descartarlos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta cierres sanitarios y restricciones de pesca o marisqueo, y utiliza alimentos de procedencia controlada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No emplees listas genéricas de especies para decidir si un ejemplar silvestre es comestible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante síntomas después de ingerir productos marinos, solicita valoración médica; si hay dificultad respiratoria o deterioro importante, llama al 112.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No identifica especies comestibles ni enseña captura o preparación de fauna. Revisión sanitaria pendiente.",
+    "relatedIds": [
+      "environments_marine_wildlife",
+      "rescue_resource_inventory"
+    ],
+    "sources": [
+      {
+        "organization": "AESAN",
+        "title": "Moluscos Bivalvos Vivos",
+        "url": "https://www.aesan.gob.es/seguridad-alimentaria/higiene-alimentos/moluscos",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Food Poisoning from Marine Toxins",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/food-poisoning-from-marine-toxins.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_marine_wildlife",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Prevenir lesiones por fauna y superficies marinas",
+    "summary": "Evita el contacto innecesario con animales, tentáculos, espinas y superficies cortantes.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "fauna marina",
+      "medusas",
+      "erizos",
+      "coral"
+    ],
+    "aliases": [
+      "carabela portuguesa",
+      "pez araña",
+      "rayas",
+      "morenas",
+      "tiburones"
+    ],
+    "environments": [
+      "costa"
+    ],
+    "materials": [
+      "Calzado acuático adecuado"
+    ],
+    "warnings": [
+      "No manipules fauna desconocida, aunque esté varada o parezca muerta.",
+      "No introduzcas las manos en grietas ni pises corales."
+    ],
+    "mistakes": [
+      "Tocar una medusa en la arena.",
+      "Sacar animales de sus escondites."
+    ],
+    "steps": [
+      {
+        "text": "Consulta avisos de socorrismo y evita el baño si está restringido por fauna peligrosa.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Observa el fondo desde una posición segura; evita zonas de mala visibilidad y contacto con animales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Respeta distancias y restricciones ambientales. El calzado reduce algunos riesgos, pero no protege de todos los animales o espinas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si se produce una lesión, sal del agua con seguridad y pide asistencia; no improvises tratamientos de venenos o extracción de espinas profundas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención general, no guía de identificación ni tratamiento de envenenamientos.",
+    "relatedIds": [
+      "first_aid_jellyfish",
+      "fishing_marine_food_safety",
+      "environments_coastal_terrain"
+    ],
+    "sources": [
+      {
+        "organization": "MITECO",
+        "title": "Recomendaciones a los bañistas",
+        "url": "https://www.miteco.gob.es/es/costas/campanas/campana-medusas/recomendaciones.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "RNLI",
+        "title": "Know the risks in and beside the water",
+        "url": "https://rnli.org/water-safety/know-the-risks",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_jellyfish",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Picadura de medusa: primeros pasos seguros",
+    "summary": "Interrumpe el contacto y solicita asistencia adecuada a la especie y a las circunstancias locales.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "medusa",
+      "picadura",
+      "primeros auxilios"
+    ],
+    "aliases": [
+      "tentáculos",
+      "carabela portuguesa",
+      "urticante"
+    ],
+    "environments": [
+      "costa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No frotes la zona ni uses arena, orina o remedios caseros.",
+      "Dificultad respiratoria, desmayo o reacción generalizada requieren llamada urgente al 112."
+    ],
+    "mistakes": [
+      "Rascar o frotar la lesión.",
+      "Aplicar un remedio universal a todas las medusas."
+    ],
+    "steps": [
+      {
+        "text": "Sal del agua sin exponerte a nuevas picaduras. Busca al personal de socorrismo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Evita tocar restos de tentáculos con las manos desnudas. Sigue el protocolo local para retirarlos y lavar la zona.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No apliques sustancias o tratamientos térmicos indiscriminadamente: las pautas dependen de la especie y la región.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Vigila el estado de la persona y solicita atención urgente ante signos graves.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No ofrece un protocolo específico de especie, tratamiento de anafilaxia ni extracción de cuerpos extraños. Revisión sanitaria obligatoria.",
+    "relatedIds": [
+      "environments_marine_wildlife",
+      "rescue_first_priorities"
+    ],
+    "sources": [
+      {
+        "organization": "MITECO",
+        "title": "Recomendaciones a los bañistas",
+        "url": "https://www.miteco.gob.es/es/costas/campanas/campana-medusas/recomendaciones.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rescue_island_wait",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Organizar la espera de rescate en una isla",
+    "summary": "Mantén una ubicación segura y visible, protege los suministros y evita travesías marítimas improvisadas.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "isla",
+      "rescate",
+      "aislamiento"
+    ],
+    "aliases": [
+      "náufrago",
+      "isla desierta",
+      "señales de rescate",
+      "cocos"
+    ],
+    "environments": [
+      "costa",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Agua potable",
+      "Medio de aviso",
+      "Protección solar"
+    ],
+    "warnings": [
+      "No intentes alcanzar otra isla nadando o sobre una balsa improvisada.",
+      "No trepes a palmeras ni consumas recursos silvestres desconocidos."
+    ],
+    "mistakes": [
+      "Confundir una isla cercana a la vista con una travesía segura.",
+      "Encender señales de fuego cerca de vegetación o combustible."
+    ],
+    "steps": [
+      {
+        "text": "Identifica un lugar protegido del oleaje, las mareas, el sol y la caída de objetos, sin explorar terreno peligroso.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comunica la ubicación si dispones de medios y utiliza señales visibles no peligrosas desde una zona segura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Inventaría agua, alimentos y medios de comunicación. Mantén al grupo unido y conserva recursos sin imponer privaciones arbitrarias.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Sigue las indicaciones del rescate; no abandones una posición segura por una estimación visual de la distancia a otra costa.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No enseña construcción de balsas, navegación marítima ni aprovechamiento alimentario de flora silvestre.",
+    "relatedIds": [
+      "rescue_report_location",
+      "water_coastal_supply",
+      "rescue_resource_inventory"
+    ],
+    "sources": [
+      {
+        "organization": "RNLI",
+        "title": "Know the risks in and beside the water",
+        "url": "https://rnli.org/water-safety/know-the-risks",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Salvamento Marítimo",
+        "title": "Lista de comprobación antes de zarpar",
+        "url": "https://www.salvamentomaritimo.es/mejora-tu-seguridad/navegacion-de-recreo/antes-de-zarpar/lista-de-comprobacion",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_desert_planning",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Preparar una salida en zonas áridas",
+    "summary": "Planifica frente al calor, la escasez de agua, las distancias y los cambios bruscos de condiciones.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "desierto",
+      "aridez",
+      "calor",
+      "aislamiento"
+    ],
+    "aliases": [
+      "regiones áridas",
+      "oasis",
+      "dunas",
+      "wadi"
+    ],
+    "environments": [
+      "entorno extremo",
+      "calor"
+    ],
+    "materials": [
+      "Agua potable de reserva",
+      "Mapa de la ruta",
+      "Ropa protectora",
+      "Medios de comunicación"
+    ],
+    "warnings": [
+      "No existe una distancia o tiempo de supervivencia universal sin agua.",
+      "No confíes en que encontrarás agua cavando o siguiendo vegetación."
+    ],
+    "mistakes": [
+      "Usar tablas de supervivencia como objetivo de marcha.",
+      "Depender de un punto de agua no verificado."
+    ],
+    "steps": [
+      {
+        "text": "Confirma acceso, previsión de temperatura y abastecimientos, incluyendo alternativas si alguno falla.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Evita programar esfuerzo durante las horas de mayor calor. Prevé también protección para noches frías.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Organiza un plan de contacto y retorno, con margen suficiente de agua y recursos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si faltan medios o cambian las condiciones, reduce o cancela la ruta. Si quedas aislado, solicita ayuda antes de agotar las reservas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Planificación general de zonas áridas, no guía de expedición desértica autónoma.",
+    "relatedIds": [
+      "water_hydration_plan",
+      "shelter_desert_shade",
+      "weather_desert_flood"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Mojave National Preserve: Safety",
+        "url": "https://home.nps.gov/moja/planyourvisit/safety.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Calor extremo",
+        "url": "https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/calorExtremo/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shelter_desert_shade",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Buscar sombra y protección en zonas áridas",
+    "summary": "Reduce la exposición solar sin instalarte en lugares expuestos a inundaciones, derrumbes o acumulación de calor.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "sombra",
+      "refugio",
+      "desierto"
+    ],
+    "aliases": [
+      "toldo",
+      "abrigo nocturno",
+      "protección solar"
+    ],
+    "environments": [
+      "calor",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Toldo adecuado",
+      "Ropa protectora",
+      "Agua potable"
+    ],
+    "warnings": [
+      "No excaves túneles en arena ni descanses en cauces secos.",
+      "No uses combustibles de vehículos o residuos como calefacción improvisada."
+    ],
+    "mistakes": [
+      "Elegir el fondo de un cauce por tener sombra.",
+      "Cerrar una cubierta hasta impedir la ventilación."
+    ],
+    "steps": [
+      {
+        "text": "Busca un lugar estable y seguro fuera de cauces, taludes inestables y zonas de tránsito.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Utiliza sombra existente o un toldo ventilado instalado según sus instrucciones; evita encerrar el calor.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Reduce el esfuerzo durante la exposición intensa y ajusta ropa y protección al viento, sol y temperatura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Reevalúa el lugar si cambia el tiempo y prepara protección frente al enfriamiento nocturno.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No contiene diseños estructurales de refugios ni instrucciones de fuego.",
+    "relatedIds": [
+      "equipment_hot_weather",
+      "environments_desert_planning",
+      "weather_desert_flood"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Mojave National Preserve: Safety",
+        "url": "https://home.nps.gov/moja/planyourvisit/safety.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Consejos para evitar el calor",
+        "url": "https://www.sanidad.gob.es/campannas/campanas10/calor/consejos1.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Glen Canyon: Safety",
+        "url": "https://www.nps.gov/glca/planyourvisit/safety.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_hot_weather",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Vestimenta y protección solar en calor seco",
+    "summary": "La ropa adecuada, la sombra y la reducción del esfuerzo ayudan a limitar la exposición al calor y al sol.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "ropa",
+      "calor",
+      "sol",
+      "sombrero"
+    ],
+    "aliases": [
+      "vestimenta desierto",
+      "protección cuello",
+      "ropa ligera"
+    ],
+    "environments": [
+      "calor",
+      "costa"
+    ],
+    "materials": [
+      "Ropa ligera y transpirable",
+      "Sombrero de ala ancha",
+      "Gafas con protección UV",
+      "Protección solar"
+    ],
+    "warnings": [
+      "La ropa no sustituye la hidratación ni convierte el ejercicio extremo en seguro.",
+      "No apliques aceites improvisados como sustituto de un protector solar."
+    ],
+    "mistakes": [
+      "Confundir ausencia de quemadura solar con ausencia de riesgo por calor.",
+      "Continuar pese a síntomas de agotamiento."
+    ],
+    "steps": [
+      {
+        "text": "Selecciona ropa ligera y adecuada al clima que proteja piel, cabeza y cuello.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Utiliza gafas con protección UV y protector solar conforme a sus instrucciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ajusta el esfuerzo y realiza descansos a la sombra; lleva agua potable accesible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Considera prendas adicionales si se prevén noches frías o viento.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Medidas preventivas generales; no establece límites personales de exposición.",
+    "relatedIds": [
+      "water_hydration_plan",
+      "first_aid_heat_warning",
+      "shelter_desert_shade"
+    ],
+    "sources": [
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Consejos para evitar el calor",
+        "url": "https://www.sanidad.gob.es/campannas/campanas10/calor/consejos1.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Calor extremo",
+        "url": "https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/calorExtremo/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_heat_warning",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Reconocer una urgencia por calor",
+    "summary": "La alteración del estado mental durante una exposición intensa al calor puede indicar una emergencia grave.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "golpe de calor",
+      "agotamiento",
+      "deshidratación"
+    ],
+    "aliases": [
+      "insolación",
+      "confusión",
+      "mareo por calor"
+    ],
+    "environments": [
+      "calor",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Agua potable",
+      "Medio de aviso"
+    ],
+    "warnings": [
+      "Confusión, convulsiones, desmayo o deterioro importante requieren atención urgente.",
+      "No fuerces líquidos a una persona con alteración de conciencia."
+    ],
+    "mistakes": [
+      "Esperar a medir una temperatura concreta antes de avisar.",
+      "Atribuir la confusión al cansancio normal."
+    ],
+    "steps": [
+      {
+        "text": "Interrumpe el esfuerzo ante síntomas preocupantes y traslada a la persona a un lugar fresco si es seguro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante sospecha de golpe de calor, llama al 112 inmediatamente y sigue sus indicaciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Inicia medidas de enfriamiento mientras llega ayuda, como retirar ropa innecesaria y humedecer la piel con agua fresca si está disponible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No dejes sola a la persona y vigila respiración y estado de conciencia; informa de los cambios al operador.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Reconocimiento y respuesta inicial, no diagnóstico ni protocolo clínico completo. Revisión sanitaria obligatoria.",
+    "relatedIds": [
+      "water_hydration_plan",
+      "equipment_hot_weather",
+      "rescue_first_priorities"
+    ],
+    "sources": [
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Calor extremo",
+        "url": "https://www.sanidad.gob.es/areas/sanidadAmbiental/riesgosAmbientales/calorExtremo/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Recomendaciones ante golpe de calor",
+        "url": "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=5430",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_desert_flood",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Crecidas repentinas en cauces secos",
+    "summary": "Una tormenta distante puede provocar una inundación rápida en un barranco o cauce que parecía seco.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "inundación",
+      "crecida",
+      "barranco",
+      "wadi"
+    ],
+    "aliases": [
+      "avenida súbita",
+      "flash flood",
+      "rambla"
+    ],
+    "environments": [
+      "entorno extremo",
+      "montaña",
+      "calor"
+    ],
+    "materials": [
+      "Pronóstico meteorológico",
+      "Mapa de la ruta"
+    ],
+    "warnings": [
+      "No atravieses corrientes a pie ni en vehículo.",
+      "No acampes en cauces secos ni en estrechamientos sin salida."
+    ],
+    "mistakes": [
+      "Suponer que no hay peligro porque no llueve en ese punto.",
+      "Esperar en el fondo del barranco."
+    ],
+    "steps": [
+      {
+        "text": "Consulta previsiones y avisos de toda la cuenca, no solo el cielo visible desde tu posición.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Identifica zonas elevadas y salidas seguras antes de entrar en una zona susceptible de inundarse.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si existe aviso o indicio de crecida, evita entrar. Si ya estás expuesto, abandona el cauce hacia terreno elevado seguro sin atravesar el flujo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si quedas atrapado, llama al 112 e indica tu ubicación.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No predice caudales ni enseña cruces o rescate en aguas rápidas.",
+    "relatedIds": [
+      "mobility_flood_vehicle",
+      "shelter_desert_shade",
+      "environments_desert_planning"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Glen Canyon: Safety",
+        "url": "https://www.nps.gov/glca/planyourvisit/safety.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_dust_storm",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Tormentas de arena y polvo",
+    "summary": "Una reducción brusca de visibilidad y el polvo suspendido pueden comprometer la orientación, la respiración y la conducción.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "polvo",
+      "arena",
+      "visibilidad"
+    ],
+    "aliases": [
+      "tormenta de arena",
+      "haboob",
+      "calima"
+    ],
+    "environments": [
+      "entorno extremo",
+      "calor",
+      "carretera"
+    ],
+    "materials": [
+      "Gafas de protección",
+      "Medio de aviso"
+    ],
+    "warnings": [
+      "No continúes conduciendo con visibilidad insuficiente.",
+      "Las personas con problemas respiratorios pueden ser especialmente vulnerables."
+    ],
+    "mistakes": [
+      "Seguir referencias visuales que ya no puedes confirmar.",
+      "Detenerse en un carril activo."
+    ],
+    "steps": [
+      {
+        "text": "Consulta avisos y pospón la actividad si se prevé una tormenta de polvo importante.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si estás a pie, interrumpe el desplazamiento peligroso y busca protección estable y segura, evitando cauces y bordes expuestos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si conduces, reduce la exposición al tráfico siguiendo las indicaciones de seguridad vial locales y busca un lugar seguro fuera de la calzada cuando sea posible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si tienes dificultad respiratoria importante o quedas atrapado, solicita asistencia.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención general, no protocolo de conducción específico de cada país ni tratamiento respiratorio.",
+    "relatedIds": [
+      "navigation_whiteout",
+      "environments_desert_planning",
+      "mobility_road_accident"
+    ],
+    "sources": [
+      {
+        "organization": "National Weather Service",
+        "title": "Dust Storms and Haboobs",
+        "url": "https://www.weather.gov/safety/wind-dust-storm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Mojave National Preserve: Safety",
+        "url": "https://home.nps.gov/moja/planyourvisit/safety.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
