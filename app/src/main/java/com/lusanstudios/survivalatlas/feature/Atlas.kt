@@ -310,7 +310,7 @@ fun Atlas(model: AtlasViewModel) {
                     }
                     composable("gear-lists") { GearListsPage(settings.gearLists, model) { nav.popBackStack() } }
                     composable("emergency") {
-                        EmergencyPage(entries) { id -> nav.navigate("emergency-topic/$id") }
+                        EmergencyPage(entries, openSignals = { instrument("signals") }) { id -> nav.navigate("emergency-topic/$id") }
                     }
                     composable("emergency-topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                         val topic = emergencyTopics.firstOrNull { it.id == back.arguments?.getString("id") }
