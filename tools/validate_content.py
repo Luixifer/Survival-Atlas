@@ -70,7 +70,7 @@ def validate():
             require(original and original["categoryId"] == entry["categoryId"], f"{id_}: traducción sin original equivalente")
     demos = [entry["categoryId"] for (_, locale), entry in all_entries.items()
              if locale == "es" and entry["reviewStatus"] == "demo"]
-    require(sorted(demos) == sorted(CATEGORIES), "Se necesita una demo en español por categoría")
+    require(set(demos) == set(CATEGORIES), "Se necesita al menos una demo en español por categoría")
     print(f"Catálogo válido: {len(all_entries)} fichas, {len(demos)} demos en español.")
 
 

@@ -486,7 +486,8 @@ private fun EntryPage(
         Heading("Límites")
         Text(entry.limitations)
         Heading("Fuentes y revisión")
-        if (entry.demo) Text("Pendiente de revisión humana. Esta demo no contiene referencias verificadas.")
+        if (entry.demo) Text(if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
+            else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada.")
         else Text("${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
         entry.sources.forEach { source ->
             TextButton(onClick = {

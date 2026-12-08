@@ -19,7 +19,10 @@ class LibraryTest {
             val library = Library(context, db)
             library.importCatalog(allowDemo = true)
             val entries = library.entries.first()
-            assertEquals(16, entries.size)
+            assertTrue(entries.size >= 23)
+            assertTrue(entries.any { it.id == "equipment_pocket_backup" && it.sources.isNotEmpty() })
+            assertTrue(entries.any { it.id == "first_aid_pack_review" && it.demo })
+            assertTrue(entries.any { it.id == "bushcraft_repair_kit" && it.demo })
             assertEquals(categories.map { it.id }.toSet(), entries.map { it.category }.toSet())
             assertTrue(entries.all { it.demo })
             val id = entries.first().id

@@ -63,3 +63,7 @@ espacios) y nombres fuera de los límites existentes. Se preserva el estado de c
 artículo, las demás listas y el almacenamiento local. Las demos conservan su aviso
 explícito y no se presentan como recomendaciones revisadas. Tres pruebas JVM nuevas;
 pendientes CI e instrumentación. No hay nuevos permisos ni cambios de esquema.
+
+## Lote editorial 001 · preparación de campo
+
+Siete fichas originales de preparación, inspiradas temáticamente en las páginas 16–20 aportadas por dirección de producto, con fuentes externas consultadas. Total de 23 fichas demo ES. Incluye vector original de un kit de respaldo. Se han mantenido IDs previos y actualizado las comprobaciones del catálogo y capturas. No se incluyen fotografías del libro ni pautas antiguas de medicación, trampas o procedimientos de riesgo. Sin revisión humana declarada; solo debug. CI y prueba en dispositivo pendientes.
