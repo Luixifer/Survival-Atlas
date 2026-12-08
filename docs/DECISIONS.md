@@ -27,3 +27,13 @@
 
 - Una nota personal por ID de ficha. Se conserva el título de la ficha para que el apunte siga accesible si esa ficha deja de estar en el catálogo. Las notas no modifican el contenido editorial ni el estado de guardado de una ficha.
 - Room incorpora la tabla `FieldNote` mediante una migración aditiva de la versión 1 a la 2. La búsqueda de apuntes se ejecuta en el dispositivo y no entra en el historial de búsquedas. El diálogo de borrado de datos locales incluye los apuntes.
+
+## 0.1.5 · guías de campo y lectura
+
+Se incorporan tres selecciones temáticas en Inicio sobre las categorías del
+catálogo existente. Explorar muestra fichas directamente cuando hay una
+búsqueda o un filtro aplicado. Las categorías y selecciones tienen búsqueda
+acotada. Las fichas incorporan un índice y acciones de nota y guardado visibles
+durante la lectura. Se mantiene la identificación editorial de las demos y se
+sitúan las precauciones antes del equipo y de los pasos. La actualización aumenta
+versionCode a 6 y conserva el esquema y el identificador de la aplicación.

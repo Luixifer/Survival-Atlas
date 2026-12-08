@@ -49,3 +49,9 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_leaf_arrangement | Vector botánico conceptual original (alternas, opuestas y verticiladas); no reproduce material del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Tres tallos con disposiciones de hojas esquemáticas | plants_identification_record | Pendiente de revisión botánica; debug únicamente |
 
 | diagram_track_families | Vector original de formas abstractas, no reproduce huellas del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Almohadilla con cuatro dedos, pezuña dividida y almohadilla con cinco dedos, sin escala | tracking_mammal_patterns | Pendiente de revisión naturalista; debug únicamente |
+
+### Portada 0.1.5
+
+| Recurso | Origen | Uso | Estado |
+|---|---|---|---|
+| field_valley | Imagen editorial original generada para Survival Atlas con OpenAI ImageGen y optimizada a WebP | Inicio. Paisaje de montaña inspirado en Picos de Europa. Decorativa. | Pendiente de aprobación visual |

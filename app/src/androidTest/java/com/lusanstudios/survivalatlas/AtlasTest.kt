@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -38,12 +39,23 @@ class AtlasTest {
         app.waitUntil(5_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isEmpty() }
     }
 
+    @Test fun scopedCollectionSearchAndReaderIndex() {
+        app.onNodeWithText("Antes de salir").performScrollTo().performClick()
+        app.onNodeWithText("Buscar en esta guía").performTextInput("Lee la hora de un pronostico")
+        app.onNodeWithText("Buscar en esta guía").performImeAction()
+        app.onNodeWithTag("library-list").performScrollToKey("weather_intro")
+        app.onNodeWithText("Lee la hora de un pronóstico").performClick()
+        app.onNodeWithContentDescription("Índice de la ficha").performClick()
+        app.onNodeWithText("Fuentes y revisión").performScrollTo().performClick()
+        app.onNodeWithText("Fuentes y revisión").assertIsDisplayed()
+        app.onNodeWithText("Guardar ficha").assertIsDisplayed()
+        app.onNodeWithContentDescription("Nota personal").assertIsDisplayed()
+    }
+
     @Test fun categoryAndEmergencyNavigation() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Fuego").performScrollTo().performClick()
-        app.waitUntil(10_000) {
-            app.onAllNodesWithText("Revisa las restricciones antes de salir").fetchSemanticsNodes().isNotEmpty()
-        }
+        app.onNodeWithTag("library-list").performScrollToKey("fire_intro")
         app.onNodeWithText("Revisa las restricciones antes de salir").assertIsDisplayed()
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithContentDescription("Herramientas").performClick()
