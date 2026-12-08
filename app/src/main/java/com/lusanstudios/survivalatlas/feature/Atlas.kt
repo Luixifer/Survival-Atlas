@@ -11,6 +11,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.CardDefaults
 import com.lusanstudios.survivalatlas.BuildConfig
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,12 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.AlertDialog
@@ -43,12 +50,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -64,7 +72,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.lusanstudios.survivalatlas.R
 import com.lusanstudios.survivalatlas.core.AtlasTheme
 import com.lusanstudios.survivalatlas.core.FieldIcon
 import com.lusanstudios.survivalatlas.data.Category
@@ -154,20 +161,19 @@ fun Atlas(model: AtlasViewModel) {
                 NavHost(nav, startDestination = "home", modifier = Modifier.weight(1f).imePadding(),
                     enterTransition = { fadeIn(tween(110)) }, exitTransition = { fadeOut(tween(90)) }) {
                     composable("home") {
-                        Page {
-                            ExpeditionCover(Panorama)
-                            SearchShortcut { nav.navigate("search") }
-                            EmergencyLink(emergency)
-                            GearShortcut(settings.gearLists.active) { instrument("checklist") }
-                            if (settings.history) visits.firstNotNullOfOrNull { id -> entries.find { it.id == id } }?.let {
-                                FieldSection("Continuar leyendo")
-                                EntryCard(it, openEntry)
-                            }
-                            FieldSection("Categorías", "Ver las 16") { openTab("browse") }
-                            CategoryGrid(categories.take(4), entries, false) { nav.navigate("category/$it") }
-                            FieldSection("En ruta")
-                            ActionTile("tools", "Instrumentos", "Brújula, posición y luz", Modifier.fillMaxWidth()) { openTab("tools") }
-                        }
+                        val recent = if (settings.history) visits.firstNotNullOfOrNull { id ->
+                            entries.find { it.id == id }
+                        } else null
+                        FieldHome(entries, recent, settings.gearLists.active,
+                            search = { nav.navigate("search") }, emergency = emergency,
+                            checklist = { instrument("checklist") }, browse = { openTab("browse") },
+                            tools = { openTab("tools") },
+                            openCollection = { nav.navigate("collection/$it") }, openEntry = openEntry)
+                    }
+                    composable("collection/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
+                        val collection = fieldCollections.first { it.id == back.arguments?.getString("id") }
+                        CatalogList(collection.title, collection.entriesIn(entries), collection.summary, openEntry,
+                            cover = categoryArt(collection.categories.first()))
                     }
                     composable("browse") {
                         var listMode by rememberSaveable { mutableStateOf(false) }
@@ -175,40 +181,55 @@ fun Atlas(model: AtlasViewModel) {
                         var difficulty by rememberSaveable { mutableStateOf("") }
                         var environment by rememberSaveable { mutableStateOf("") }
                         var type by rememberSaveable { mutableStateOf("") }
-                        val shown = entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
-                        val largeText = LocalDensity.current.fontScale > 1.35f
-                        val visible = if (query.isBlank()) categories else categories.filter { section ->
-                            shown.any { it.category == section.id }
+                        val shown = remember(entries, query, difficulty, environment, type) {
+                            entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
                         }
-                        Page {
-                            Heading("Explorar")
-                            SearchField(query, { query = it }, submit = { model.rememberSearch(query) })
-                            Filters(entries, difficulty, { difficulty = it }, environment, { environment = it }, type, { type = it })
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("${visible.size} categorías · ${shown.size} fichas", Modifier.weight(1f),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                if (!largeText) {
-                                    IconAction(if (listMode) "browse" else "list", if (listMode) "Mostrar cuadrícula" else "Mostrar lista") {
-                                        listMode = !listMode
+                        val largeText = LocalDensity.current.fontScale > 1.35f
+                        val filtering = listOf(difficulty, environment, type).any(String::isNotEmpty)
+                        val results = query.isNotBlank() || filtering
+                        LibraryList {
+                            item(key = "header") {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Heading("Explorar")
+                                    SearchField(query, { query = it }, submit = { model.rememberSearch(query) })
+                                    Filters(entries, difficulty, { difficulty = it }, environment, { environment = it },
+                                        type, { type = it })
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(if (results) fichaCount(shown.size)
+                                            else "${categories.size} categorías · ${fichaCount(shown.size)}",
+                                            Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        if (!largeText && !results) {
+                                            IconAction(if (listMode) "browse" else "list",
+                                                if (listMode) "Mostrar cuadrícula" else "Mostrar lista") {
+                                                listMode = !listMode
+                                            }
+                                        }
                                     }
                                 }
                             }
-                            if (query.isNotBlank()) {
-                                if (shown.isEmpty()) Plate { Text("No hay fichas que coincidan con la búsqueda y los filtros.") }
-                                shown.forEach { entry ->
+                            if (results) {
+                                if (shown.isEmpty()) item {
+                                    Plate { Text("No hay coincidencias. Cambia la búsqueda o limpia los filtros.") }
+                                }
+                                items(shown, key = { it.id }) { entry ->
                                     EntryCard(entry) { id -> model.rememberSearch(query); openEntry(id) }
                                 }
                             } else {
-                                CategoryGrid(visible, shown, listMode) { nav.navigate("category/$it") }
+                                item(key = "categories") {
+                                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                        CategoryGrid(categories, shown, listMode) { nav.navigate("category/$it") }
+                                    }
+                                }
                             }
                         }
                     }
                     composable("category/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                         val category = categories.first { it.id == back.arguments?.getString("id") }
-                        CatalogList(category.title, entries.filter { it.category == category.id }, category.description, false, openEntry)
+                        CatalogList(category.title, entries.filter { it.category == category.id }, category.description,
+                            openEntry, cover = categoryArt(category.id))
                     }
                     composable("search") {
-                        CatalogList("Buscar", entries, null, true, openEntry, settings.searches, model::rememberSearch)
+                        CatalogList("Buscar", entries, null, openEntry, settings.searches, model::rememberSearch)
                     }
                     composable("entry/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                         val id = back.arguments?.getString("id")
@@ -293,8 +314,8 @@ internal fun Page(content: @Composable () -> Unit) {
 }
 
 @Composable
-internal fun Heading(text: String) {
-    Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+internal fun Heading(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
 }
 
 @Composable
@@ -345,41 +366,58 @@ private fun Entry.passes(difficulty: String, environment: String, type: String) 
     (difficulty.isEmpty() || this.difficulty == difficulty) &&
         (environment.isEmpty() || environment in environments) && (type.isEmpty() || this.type == type)
 
+private fun fichaCount(count: Int) = if (count == 1) "1 ficha" else "$count fichas"
+
+@Composable
+private fun LibraryList(content: LazyListScope.() -> Unit) {
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        LazyColumn(
+            Modifier.widthIn(max = 720.dp).fillMaxSize().testTag("library-list"),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            content = content,
+        )
+    }
+}
+
 @Composable
 private fun CatalogList(
-    title: String, entries: List<Entry>, summary: String?, searchable: Boolean, open: (String) -> Unit,
+    title: String, entries: List<Entry>, summary: String?, open: (String) -> Unit,
     searches: List<String> = emptyList(), rememberSearch: (String) -> Unit = {},
+    cover: Int? = null,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var difficulty by rememberSaveable { mutableStateOf("") }
     var environment by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf("") }
-    val shown = entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
-    LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val shown = remember(entries, query, difficulty, environment, type) {
+        entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
+    }
+    LibraryList {
+        item(key = "header") {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                cover?.let { Cover(it, Modifier.fillMaxWidth().height(116.dp)) }
                 Heading(title)
-                summary?.let { Text(it) }
-                if (searchable) {
-                    SearchField(query, { query = it }, "Buscar por tema") { rememberSearch(query) }
-                    if (query.isBlank() && searches.isNotEmpty()) {
-                        Choices("Búsquedas recientes", searches, query) { query = it }
-                    }
+                summary?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                SearchField(query, { query = it }, if (cover == null) "Buscar por tema" else "Buscar en esta guía") {
+                    rememberSearch(query)
+                }
+                if (query.isBlank() && searches.isNotEmpty()) {
+                    Choices("Búsquedas recientes", searches, query) { query = it }
                 }
                 Filters(entries, difficulty, { difficulty = it }, environment, { environment = it }, type, { type = it })
+                Text(fichaCount(shown.size), style = MaterialTheme.typography.labelLarge)
             }
         }
-        if (shown.isEmpty()) item { Text("No hay fichas que coincidan. Prueba otro término o quita los filtros.") }
+        if (shown.isEmpty()) item {
+            Plate { Text("No hay fichas que coincidan. Prueba otro término o quita los filtros.") }
+        }
         items(shown, key = { it.id }) { entry ->
-            EntryCard(entry) { id ->
-                if (searchable) rememberSearch(query)
-                open(id)
-            }
+            EntryCard(entry) { id -> rememberSearch(query); open(id) }
         }
     }
 }
 
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun Filters(entries: List<Entry>, difficulty: String, setDifficulty: (String) -> Unit,
                     environment: String, setEnvironment: (String) -> Unit, type: String, setType: (String) -> Unit) {
@@ -415,20 +453,22 @@ private fun Choices(label: String, options: List<String>, current: String, selec
 }
 
 @Composable
-private fun EntryCard(entry: Entry, open: (String) -> Unit) {
+internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
     Card(onClick = { open(entry.id) }, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Cover(categoryArt(entry.category), Modifier.size(68.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(entry.title, style = MaterialTheme.typography.titleMedium)
-                Text("${entry.difficulty} · ${entry.minutes} min")
+                Text("${entry.difficulty} · ${entry.minutes} min", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (entry.demo) Text("Demo / no revisada", style = MaterialTheme.typography.labelMedium)
             }
         }
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun EntryPage(
     entry: Entry, entries: List<Entry>, saved: Boolean, toggle: () -> Unit, open: (String) -> Unit,
@@ -438,71 +478,118 @@ private fun EntryPage(
 ) {
     val context = LocalContext.current
     var linkError by rememberSaveable { mutableStateOf(false) }
-    Page {
-        Cover(categoryArt(entry.category), Modifier.fillMaxWidth().height(188.dp))
-        Text(categories.first { it.id == entry.category }.title, color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.labelLarge)
-        Heading(entry.title)
-        if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
-            Text("Demo / no revisada", Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
-                color = MaterialTheme.colorScheme.onTertiaryContainer)
-        }
-        Text(listOf(entry.difficulty, "${entry.minutes} min", entry.type).plus(entry.environments).joinToString(" · "))
-        Text(entry.summary, style = MaterialTheme.typography.bodyLarge)
-        Button(onClick = toggle) {
-            FieldIcon("saved", MaterialTheme.colorScheme.onPrimary)
-            Spacer(Modifier.size(8.dp))
-            Text(if (saved) "Quitar de guardados" else "Guardar ficha")
-        }
-        PersonalNote(note, editNote)
-        if (entry.materials.isNotEmpty()) {
-            Plate {
-                FieldSection("Equipo")
-                entry.materials.forEach { Text(it) }
-                MaterialImport(entry.materials, gearList, entry.demo, addMaterials)
-            }
-        }
-        if (entry.warnings.isNotEmpty()) {
-            Plate {
-                FieldSection("Precauciones")
-                entry.warnings.forEach { Text(it) }
-            }
-        }
-        Heading("Guía")
-        entry.steps.forEachIndexed { index, step ->
-            Plate {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text((index + 1).toString().padStart(2, '0'), color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.titleMedium)
-                    Text(step.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+    val scope = rememberCoroutineScope()
+    var indexOpen by rememberSaveable { mutableStateOf(false) }
+    val sections = remember(entry) {
+        buildList {
+            add("Resumen")
+            if (entry.warnings.isNotEmpty()) add("Precauciones")
+            if (entry.materials.isNotEmpty()) add("Equipo")
+            add("Guía")
+            if (entry.mistakes.isNotEmpty()) add("Errores frecuentes")
+            add("Límites")
+            add("Fuentes y revisión")
+        }.associateWith { BringIntoViewRequester() }
+    }
+    Column(Modifier.fillMaxSize()) {
+        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+            Page {
+                val category = categories.first { it.id == entry.category }
+                Text(category.title, color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge)
+                Heading(entry.title)
+                if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
+                    Text("Demo / no revisada",
+                        Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
+                        color = MaterialTheme.colorScheme.onTertiaryContainer)
                 }
-                step.asset?.let { EditorialImage(it, step.alt) }
+                Text(listOf(entry.difficulty, "${entry.minutes} min", entry.type)
+                    .plus(entry.environments).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().height(156.dp))
+                Text(entry.summary, Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
+                    style = MaterialTheme.typography.bodyLarge)
+                PersonalNote(note, editNote)
+                if (entry.warnings.isNotEmpty()) {
+                    Plate(Modifier.bringIntoViewRequester(sections.getValue("Precauciones"))) {
+                        FieldSection("Precauciones")
+                        entry.warnings.forEach { Text(it) }
+                    }
+                }
+                if (entry.materials.isNotEmpty()) {
+                    Plate(Modifier.bringIntoViewRequester(sections.getValue("Equipo"))) {
+                        FieldSection("Equipo")
+                        entry.materials.forEach { Text(it) }
+                        MaterialImport(entry.materials, gearList, entry.demo, addMaterials)
+                    }
+                }
+                Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
+                entry.steps.forEachIndexed { index, step ->
+                    Plate {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text((index + 1).toString().padStart(2, '0'), color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.titleMedium)
+                            Text(step.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                        }
+                        step.asset?.let { EditorialImage(it, step.alt) }
+                    }
+                }
+                if (entry.mistakes.isNotEmpty()) {
+                    Heading("Errores frecuentes", Modifier.bringIntoViewRequester(sections.getValue("Errores frecuentes")))
+                    entry.mistakes.forEach { Text(it) }
+                }
+                Heading("Límites", Modifier.bringIntoViewRequester(sections.getValue("Límites")))
+                Text(entry.limitations)
+                Heading("Fuentes y revisión", Modifier.bringIntoViewRequester(sections.getValue("Fuentes y revisión")))
+                if (entry.demo) Text(if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
+                    else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada.")
+                else Text("${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
+                entry.sources.forEach { source ->
+                    TextButton(onClick = {
+                        linkError = !openSystemIntent(context, android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse(source.url)))
+                    }) { Text("${source.organization} · ${source.title} · ${source.accessDate}") }
+                }
+                if (linkError) Text("No hay una aplicación disponible para abrir el enlace.")
+                val related = entry.related.mapNotNull { id -> entries.find { it.id == id } }
+                if (related.isNotEmpty()) {
+                    HorizontalDivider()
+                    Heading("Relacionadas")
+                    related.forEach { EntryCard(it, open) }
+                }
             }
         }
-        if (entry.mistakes.isNotEmpty()) {
-            Heading("Errores frecuentes")
-            entry.mistakes.forEach { Text(it) }
-        }
-        Heading("Límites")
-        Text(entry.limitations)
-        Heading("Fuentes y revisión")
-        if (entry.demo) Text(if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
-            else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada.")
-        else Text("${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
-        entry.sources.forEach { source ->
-            TextButton(onClick = {
-                linkError = !openSystemIntent(context, android.content.Intent(android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse(source.url)))
-            }) { Text("${source.organization} · ${source.title} · ${source.accessDate}") }
-        }
-        if (linkError) Text("No hay una aplicación disponible para abrir el enlace.")
-        val related = entry.related.mapNotNull { id -> entries.find { it.id == id } }
-        if (related.isNotEmpty()) {
-            HorizontalDivider()
-            Heading("Relacionadas")
-            related.forEach { EntryCard(it, open) }
+        HorizontalDivider()
+        Surface(color = MaterialTheme.colorScheme.surface) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconAction("list", "Índice de la ficha") { indexOpen = true }
+                IconAction("book", "Nota personal", editNote)
+                TextButton(onClick = toggle, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                    Text(if (saved) "Quitar de guardados" else "Guardar ficha")
+                }
+            }
         }
     }
+    if (indexOpen) AlertDialog(
+        onDismissRequest = { indexOpen = false },
+        title = { Text("Índice de la ficha") },
+        text = {
+            LazyColumn {
+                items(sections.keys.toList()) { title ->
+                    TextButton(onClick = {
+                        indexOpen = false
+                        scope.launch { sections.getValue(title).bringIntoView() }
+                    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Text(title)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { indexOpen = false }) { Text("Cerrar") } },
+    )
 }
 
 @Suppress("DiscouragedApi")

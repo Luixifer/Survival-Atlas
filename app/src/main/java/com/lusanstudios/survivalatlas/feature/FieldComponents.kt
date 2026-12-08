@@ -99,7 +99,7 @@ internal fun Cover(@DrawableRes art: Int, modifier: Modifier = Modifier, alt: St
 }
 
 @Composable
-internal fun ExpeditionCover(@DrawableRes art: Int) {
+internal fun ExpeditionCover(@DrawableRes art: Int, search: () -> Unit) {
     val largeText = LocalDensity.current.fontScale > 1.35f
     Box(Modifier.fillMaxWidth().clip(FieldShape).background(Color(0xFF15231D))) {
         Image(painterResource(art), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
@@ -108,9 +108,15 @@ internal fun ExpeditionCover(@DrawableRes art: Int) {
             0.30f to if (largeText) Color(0xDB101C16) else Color(0x24101C16),
             0.55f to Color(0xDD101C16), 1f to Color(0xFF101C16),
         )))
-        Column(Modifier.fillMaxWidth().heightIn(min = 240.dp).padding(20.dp), verticalArrangement = Arrangement.Bottom) {
-            Text("Tu guía de campo, siempre contigo", Modifier.semantics { heading() },
+        Column(
+            Modifier.fillMaxWidth().padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Spacer(Modifier.height(if (largeText) 32.dp else 82.dp))
+            Text("Guía de campo", Modifier.semantics { heading() },
                 color = Color(0xFFF5F2E9), style = MaterialTheme.typography.displaySmall)
+            Text("Consulta sin conexión", color = Color(0xFFF5F2E9), style = MaterialTheme.typography.bodyLarge)
+            SearchShortcut(search)
         }
     }
 }

@@ -3,8 +3,12 @@ package com.lusanstudios.survivalatlas
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -38,21 +42,27 @@ class PremiumCaptureTest {
         fun scrollTap(label: String) { app.onNodeWithText(label).performScrollTo().performClick() }
         fun back() { app.onNodeWithContentDescription("Atrás").performClick() }
 
-        app.waitUntil(30_000) { app.onAllNodesWithText("1 ficha demo").fetchSemanticsNodes().isNotEmpty() }
-        capture("01-inicio", "Tu guía de campo, siempre contigo")
+        app.waitUntil(30_000) { app.onAllNodesWithText("28 fichas").fetchSemanticsNodes().isNotEmpty() }
+        capture("01-inicio", "Guía de campo")
         scrollTap("Buscar fichas")
         capture("02-busqueda", "Buscar por tema")
+        back()
+        scrollTap("Antes de salir")
+        capture("19-coleccion", "Antes de salir")
         back()
         tap("Explorar")
         capture("03-explorar", "16 categorías · 166 fichas")
         app.onNodeWithText("Emergencias domésticas").performScrollTo()
         capture("04-explorar-final", "Emergencias domésticas")
         scrollTap("Orientación")
-        capture("05-categoria", "Guarda el punto de inicio")
+        capture("05-categoria", "Orientación")
         val entry = "Guarda el punto de inicio"
+        app.onNodeWithTag("library-list").performScrollToKey("navigation_intro")
         scrollTap(entry)
         capture("06-ficha", "Orientación")
-        app.onNodeWithText("Guía").performScrollTo()
+        tap("Índice de la ficha")
+        capture("20-indice", "Índice de la ficha")
+        app.onNode(hasText("Guía") and hasClickAction()).performClick()
         capture("07-ficha-guia", "Guía")
         back()
         back()

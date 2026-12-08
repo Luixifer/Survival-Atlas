@@ -119,3 +119,12 @@ Dos fichas originales, total previsto 163 demos ES. Se complementa el rastreo re
 ## Lote editorial 014 · riesgos mecánicos, aves y residuos de pesca
 
 Tres fichas originales, total previsto 166 demos ES. Se amplían rastreo y pesca sin crear categorías. Referencias independientes consultadas; no se incluyen mecanismos operativos de trampas, armas automáticas ni ilustraciones del manual. Pruebas de importación y expectativas de captura visual actualizadas; validación integral, CI, revisión profesional y de PI pendientes. Solo debug.
+
+## 0.1.5 · guías de campo y lectura
+
+Inicio incorpora una nueva portada y entradas por momento de la salida.
+Secciones y categorías permiten buscar localmente. Explorar compone los
+resultados bajo demanda. Las fichas muestran el título y el estado editorial
+antes de la imagen, con un índice y acciones de lectura persistentes.
+El catálogo conserva 166 fichas demo ES en debug. Continúan pendientes la
+revisión cualificada de contenido y las pruebas en hardware físico.

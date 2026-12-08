@@ -1,0 +1,80 @@
+package com.lusanstudios.survivalatlas.feature
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.lusanstudios.survivalatlas.core.FieldIcon
+import com.lusanstudios.survivalatlas.data.Entry
+import com.lusanstudios.survivalatlas.data.GearList
+
+internal data class FieldCollection(val id: String, val title: String, val summary: String, val categories: Set<String>) {
+    fun entriesIn(entries: List<Entry>) = entries.filter { it.category in categories }
+}
+
+internal val fieldCollections = listOf(
+    FieldCollection("plan", "Antes de salir", "Equipo, meteorología y orientación", setOf("equipment", "weather", "navigation")),
+    FieldCollection("route", "Durante la ruta", "Agua, desplazamiento y protección térmica", setOf("water", "mobility", "shelter")),
+    FieldCollection("observe", "Observar el entorno", "Flora, rastros y distintos paisajes", setOf("plants", "tracking", "environments")),
+)
+
+@Composable
+internal fun FieldHome(
+    entries: List<Entry>,
+    recent: Entry?,
+    gear: GearList,
+    search: () -> Unit,
+    emergency: () -> Unit,
+    checklist: () -> Unit,
+    browse: () -> Unit,
+    tools: () -> Unit,
+    openCollection: (String) -> Unit,
+    openEntry: (String) -> Unit,
+) {
+    Page {
+        ExpeditionCover(Panorama, search)
+        EmergencyLink(emergency)
+        recent?.let {
+            FieldSection("Continuar leyendo")
+            EntryCard(it, openEntry)
+        }
+        FieldSection("Guías para tu salida", "Explorar", browse)
+        fieldCollections.forEach { collection ->
+            val count = collection.entriesIn(entries).size
+            Surface(
+                onClick = { openCollection(collection.id) },
+                shape = FieldShape,
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().padding(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Cover(categoryArt(collection.categories.first()), Modifier.size(72.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(collection.title, style = MaterialTheme.typography.titleLarge)
+                        Text(collection.summary, style = MaterialTheme.typography.bodyMedium)
+                        if (entries.isNotEmpty()) {
+                            Text(if (count == 1) "1 ficha" else "$count fichas",
+                                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    FieldIcon("next")
+                }
+            }
+        }
+        FieldSection("Tu equipo")
+        GearShortcut(gear, checklist)
+        ActionTile("tools", "Instrumentos", "Brújula, posición y luz", Modifier.fillMaxWidth(), tools)
+    }
+}

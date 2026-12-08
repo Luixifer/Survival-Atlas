@@ -5,9 +5,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToKey
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -41,11 +43,12 @@ class FieldRuntimeTest {
         assumeTrue(InstrumentationRegistry.getArguments().getString("restartProbe") == "true")
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Fuego").performScrollTo().performClick()
+        app.onNodeWithTag("library-list").performScrollToKey("fire_intro")
         val title = "Revisa las restricciones antes de salir"
         await(title)
         app.onNodeWithText(title).performScrollTo().performClick()
         await("Guardar ficha")
-        app.onNodeWithText("Guardar ficha").performScrollTo().performClick()
+        app.onNodeWithText("Guardar ficha").assertIsDisplayed().performClick()
         await("Quitar de guardados")
     }
 

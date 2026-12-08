@@ -2,7 +2,7 @@ package com.lusanstudios.survivalatlas.feature
 
 import com.lusanstudios.survivalatlas.R
 
-internal val Panorama = R.drawable.premium_panorama
+internal val Panorama = R.drawable.field_valley
 
 private val covers = mapOf(
     "fire" to R.drawable.premium_fire,
