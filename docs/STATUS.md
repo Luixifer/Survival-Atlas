@@ -128,3 +128,7 @@ resultados bajo demanda. Las fichas muestran el título y el estado editorial
 antes de la imagen, con un índice y acciones de lectura persistentes.
 El catálogo conserva 166 fichas demo ES en debug. Continúan pendientes la
 revisión cualificada de contenido y las pruebas en hardware físico.
+
+## Próxima iteración · centro de consulta de campo
+
+Rama feature/field-command-center, basada en 0.1.5. Acceso rápido a Emergencias desde la cabecera, ocho selecciones de consulta por situación, exclusión estricta de demos y fichas con revisión incompleta, navegación con estados vacíos seguros y tarjetas editoriales de guías con fotografías ya existentes. No añade protocolos médicos, permisos ni datos persistentes. Se añaden pruebas JVM y se amplía prueba de navegación. Compilación e instrumentación pendientes de CI; sin aprobación comercial ni afirmación de resultado visual verificado.

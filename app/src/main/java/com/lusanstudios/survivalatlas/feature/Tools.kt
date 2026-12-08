@@ -82,7 +82,10 @@ internal fun EmergencyLink(open: () -> Unit) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
             FieldIcon("phone", scheme.onErrorContainer)
-            Text("Emergencias", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Emergencias", style = MaterialTheme.typography.titleMedium)
+                Text("Ayuda y acceso por situación", style = MaterialTheme.typography.bodySmall)
+            }
             Text("112")
             FieldIcon("next", scheme.onErrorContainer)
         }
@@ -90,7 +93,7 @@ internal fun EmergencyLink(open: () -> Unit) {
 }
 
 @Composable
-internal fun EmergencyPage() {
+internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Entry>, openTopic: (String) -> Unit) {
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
     var error by remember { mutableStateOf(false) }
@@ -112,6 +115,8 @@ internal fun EmergencyPage() {
             }
         }
         Text("La llamada se inicia desde el marcador. Puedes leer tus coordenadas al operador. La app no realiza envíos ni confirma el rescate.")
+        EmergencySituationSection(entries, openTopic)
+        FieldSection("Tu posición")
         LocationPanel()
     }
 }
