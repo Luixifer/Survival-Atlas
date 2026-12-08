@@ -72,6 +72,7 @@ import com.lusanstudios.survivalatlas.data.Entry
 import com.lusanstudios.survivalatlas.data.FieldNote
 import com.lusanstudios.survivalatlas.data.Settings
 import com.lusanstudios.survivalatlas.data.categories
+import com.lusanstudios.survivalatlas.data.rankedSearch
 
 private data class Tab(val route: String, val label: String, val icon: String, val compactLabel: String = label)
 private val tabs = listOf(
@@ -174,7 +175,7 @@ fun Atlas(model: AtlasViewModel) {
                         var difficulty by rememberSaveable { mutableStateOf("") }
                         var environment by rememberSaveable { mutableStateOf("") }
                         var type by rememberSaveable { mutableStateOf("") }
-                        val shown = entries.filter { it.matches(query) && it.passes(difficulty, environment, type) }
+                        val shown = entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
                         val largeText = LocalDensity.current.fontScale > 1.35f
                         val visible = if (query.isBlank()) categories else categories.filter { section ->
                             shown.any { it.category == section.id }
@@ -229,7 +230,7 @@ fun Atlas(model: AtlasViewModel) {
                             if (saved.isEmpty()) EmptySaved { openTab("browse") }
                             else {
                                 SearchField(query, { query = it }, "Buscar en guardados")
-                                val shown = saved.filter { it.matches(query) }
+                                val shown = saved.rankedSearch(query)
                                 if (shown.isEmpty()) Plate { Text("Ninguna ficha guardada coincide con la búsqueda.") }
                                 shown.forEach { entry ->
                                     EntryCard(entry, openEntry)
@@ -352,7 +353,7 @@ private fun CatalogList(
     var difficulty by rememberSaveable { mutableStateOf("") }
     var environment by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf("") }
-    val shown = entries.filter { it.matches(query) && it.passes(difficulty, environment, type) }
+    val shown = entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
     LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

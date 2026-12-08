@@ -62,8 +62,7 @@ data class Entry(
     val related: List<String>, val sources: List<Source>, val demo: Boolean,
     val reviewer: String?, val revision: String?, val searchText: String,
 ) {
-    fun matches(query: String): Boolean =
-        normalized(query).split(Regex("\\s+")).all(searchText::contains)
+    fun matches(query: String): Boolean = searchMatches(query)
 }
 
 private fun JSONObject.strings(key: String) = getJSONArray(key).let { array ->
@@ -90,7 +89,9 @@ fun JSONObject.toEntry(): Entry {
         demo = getString("reviewStatus") == "demo", reviewer = optional("reviewerRole"),
         revision = optional("revisionDate"),
         searchText = normalized((listOf(title, summary, category.title, category.description) +
-            strings("tags") + strings("aliases") + strings("environments")).joinToString(" ")),
+            strings("tags") + strings("aliases") + strings("environments") +
+            strings("materials") + strings("warnings") + strings("mistakes") +
+            listOf(getString("limitations")) + objects("steps") { it.getString("text") }).joinToString(" ")),
     )
 }
 
