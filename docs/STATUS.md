@@ -75,3 +75,7 @@ Diez fichas originales a partir de los temas de las páginas 21–26, con fuente
 ## Lote editorial 003 · accidentes de transporte y coordinación del rescate
 
 Once fichas originales de los temas de las páginas 27–32. Total 44 demos ES. Se distinguen inmersión de vehículo y riada, pérdida de frenado y frenada de emergencia; se adapta la seguridad aérea a las órdenes de tripulación y la vial al contexto español. Se omiten saltos de vehículos, colisiones deliberadas, maniobras ferroviarias improvisadas y estereotipos. Se aprovechan las categorías existentes, sin crear categorías nuevas. Fuentes consultadas; revisión humana y CI pendientes, solo debug.
+
+## Lote editorial 004 · clima y frío
+
+Catorce fichas originales basadas temáticamente en páginas 33–39, total 58 demos ES. Se incorpora prevención de riesgos por viento, baja visibilidad, frío, humedad, radiación, hielo y fauna. Diagrama original de vestimenta por capas. Se excluyen pautas antiguas de supervivencia temporal, cruce de hielo, consumo de fauna y flora, caza y trampas. Se enlazan las fichas anteriores de hidratación y refugio sin duplicarlas. Fuentes consultadas, revisión cualificada y pruebas de Android pendientes. Solo debug.

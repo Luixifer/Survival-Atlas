@@ -41,3 +41,5 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_backup_kit | Vector original creado para Survival Atlas; no usa imágenes del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Tres compartimentos esquemáticos: brújula, linterna y cinta de reparación | equipment_pocket_backup | Pendiente de revisión; debug únicamente |
 
 | diagram_condensation_glass | Vector didáctico original; sin imágenes del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Vaso con hielo, gotas exteriores y flechas de vapor | water_condensation_demo | Pendiente de revisión; debug únicamente |
+
+| diagram_cold_layers | Vector didáctico original de tres prendas; sin material del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Capas interior, aislante y exterior esquemáticas | equipment_cold_layers | Pendiente de revisión; debug únicamente |
