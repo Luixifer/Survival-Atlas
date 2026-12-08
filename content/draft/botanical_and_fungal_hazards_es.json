@@ -1,0 +1,747 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "plants_corn_salad",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Canónigo: nombres científicos y confusiones",
+    "summary": "La nomenclatura botánica puede cambiar sin que cambie la identidad biológica de una especie.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "canónigo",
+      "taxonomía",
+      "flora"
+    ],
+    "aliases": [
+      "Valerianella locusta",
+      "Valeriana locusta",
+      "hierba de los canónigos"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "Una coincidencia de nombre o fotografía no certifica una planta silvestre."
+    ],
+    "mistakes": [
+      "Tomar un sinónimo taxonómico como otra especie sin contrastarlo."
+    ],
+    "steps": [
+      {
+        "text": "Consulta el nombre botánico en una base taxonómica: Kew recoge Valerianella locusta como sinónimo de Valeriana locusta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Cuando observes una planta espontánea, registra el ejemplar completo, sus flores o frutos visibles y la región. No determines su identidad por el parecido con hojas de ensalada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para consumo utiliza canónigos procedentes de una fuente alimentaria controlada.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo de nomenclatura; no autoriza recolección ni consumo de ejemplares.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests"
+    ],
+    "sources": [
+      {
+        "organization": "Kew Science",
+        "title": "Valeriana locusta L.",
+        "url": "https://powo.science.kew.org/taxon/859937-1",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_campion",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Colleja — Silene vulgaris",
+    "summary": "Planta de la familia Caryophyllaceae que puede estudiarse en las floras mediterráneas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "colleja",
+      "flora",
+      "botánica"
+    ],
+    "aliases": [
+      "Silene vulgaris"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes el ejemplar para comprobar su identidad."
+    ],
+    "mistakes": [
+      "Confundir cualquier Silene con la especie citada."
+    ],
+    "steps": [
+      {
+        "text": "Registra el porte, las hojas y las estructuras florales visibles sin arrancar el ejemplar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta el herbario regional y compara el registro con especies relacionadas; conserva el nombre científico y el nivel de certeza.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No atribuyas a una planta espontánea usos culinarios basándote en el nombre popular.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha educativa, no identificación de comestibilidad ni receta.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_observation_ethics"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Silene vulgaris",
+        "url": "https://herbarivirtual.uib.cat/en/catalunya/145/especie/silene-vulgaris-moench-garcke",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_toxic_contact",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Plantas irritantes y alérgenos de contacto",
+    "summary": "Algunas plantas provocan lesiones cutáneas; los residuos vegetales también pueden permanecer en objetos.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "contacto",
+      "dermatitis",
+      "savia"
+    ],
+    "aliases": [
+      "hiedra venenosa",
+      "zumaque venenoso",
+      "Toxicodendron"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [
+      "Agua limpia",
+      "Jabón",
+      "Guantes adecuados"
+    ],
+    "warnings": [
+      "No frotes plantas desconocidas sobre la piel para probar su identidad.",
+      "No apliques savia de otras plantas como tratamiento improvisado."
+    ],
+    "mistakes": [
+      "Olvidar los residuos en guantes y herramientas."
+    ],
+    "steps": [
+      {
+        "text": "Evita tocar vegetación desconocida y utiliza ropa que cubra la piel en zonas de exposición.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No quemes plantas sospechosas: determinadas especies irritantes pueden producir humo peligroso.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si hubo contacto, aléjate y lava cuanto antes la piel con agua y jabón. Limpia aparte la ropa y los objetos contaminados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Solicita asistencia si la reacción es intensa, afecta zonas sensibles o empeora; ante dificultad respiratoria llama al 112.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención y orientación inicial; no diagnostica dermatitis ni prescribe tratamiento.",
+    "relatedIds": [
+      "plants_nettle_contact",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "CDC/NIOSH",
+        "title": "Poisonous Plants and Work",
+        "url": "https://www.cdc.gov/niosh/outdoor-workers/about/poisonous-plants.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Poison Control",
+        "title": "Skin problems from outdoor plants",
+        "url": "https://www.poison.org/articles/skin-problems-from-outdoor-plants",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Poison Control",
+        "title": "Poison ivy, poison oak, and poison sumac",
+        "url": "https://www.poison.org/articles/poison-ivy-oak-and-sumac",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_foxglove_warning",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Dedalera: no utilizar como remedio silvestre",
+    "summary": "Digitalis es un género de plantas que puede causar intoxicaciones graves, incluidas alteraciones cardiacas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "dedalera",
+      "toxicidad",
+      "Digitalis"
+    ],
+    "aliases": [
+      "Digitalis purpurea",
+      "digital"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No prepares infusiones, extractos ni remedios con dedalera."
+    ],
+    "mistakes": [
+      "Considerar medicinal una planta por su uso farmacológico."
+    ],
+    "steps": [
+      {
+        "text": "Mantén la dedalera y cualquier planta dudosa fuera de las provisiones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No confundas el uso de medicamentos regulados con el consumo de la planta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si sospechas ingestión accidental, solicita ayuda médica o toxicológica inmediata y conserva una foto disponible.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta preventiva; no ofrece identificación concluyente, dosis ni tratamiento.",
+    "relatedIds": [
+      "plants_comfrey_warning",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "MedlinePlus",
+        "title": "Foxglove poisoning",
+        "url": "https://medlineplus.gov/ency/article/002878.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_datura_warning",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Estramonio: riesgo de confusión alimentaria",
+    "summary": "Se han registrado intoxicaciones graves al mezclar plantas de estramonio con verduras.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "estramonio",
+      "toxicidad",
+      "huerto"
+    ],
+    "aliases": [
+      "Datura stramonium",
+      "datura"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas ninguna parte de estramonio ni hagas pruebas de ingestión."
+    ],
+    "mistakes": [
+      "Suponer que todas las plantas de un huerto son alimentos."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba que cada alimento vegetal procede de una fuente identificada y controlada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No des por segura una planta espontánea por crecer junto a cultivos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén fuera de los alimentos cualquier material vegetal cuya identidad sea dudosa. Ante posible ingestión accidental, consulta sin demora.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de confusiones, sin instrucciones de preparación ni datos de dosis tóxicas.",
+    "relatedIds": [
+      "plants_false_edibility_tests",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Severe poisoning after consumption of toxic jimsonweed leaves from a vegetable patch",
+        "url": "https://www.anses.fr/en/news/severe-poisoning-after-consumption-toxic-jimsonweed-leaves-vegetable-patch",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_hemlock_warning",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Cicutas y otras plantas parecidas: evitar confusiones",
+    "summary": "Algunas plantas de la familia Apiaceae pueden confundirse con hierbas o raíces empleadas en cocina.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "cicuta",
+      "apiáceas",
+      "toxicidad"
+    ],
+    "aliases": [
+      "Conium",
+      "Cicuta",
+      "Oenanthe",
+      "umbelíferas"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes raíces, hojas o tallos desconocidos."
+    ],
+    "mistakes": [
+      "Confundir el parecido con una hierba culinaria con identidad confirmada."
+    ],
+    "steps": [
+      {
+        "text": "No determines la seguridad de una planta por sus flores agrupadas, olor o parecido con hierbas de cocina.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "La identificación debe hacerse con claves regionales y conocimientos especializados; no uses una aplicación como única referencia.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si alguien ha ingerido una planta de identidad dudosa, solicita valoración urgente incluso antes de que aparezcan síntomas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta general de confusiones, no clave de campo ni guía de consumo.",
+    "relatedIds": [
+      "plants_bulb_confusion",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_yew_warning",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Tejo y coníferas: no improvisar infusiones",
+    "summary": "Las coníferas no constituyen un grupo de plantas universalmente comestibles. El tejo puede causar intoxicaciones graves.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "tejo",
+      "coníferas",
+      "toxicidad"
+    ],
+    "aliases": [
+      "Taxus",
+      "agujas",
+      "té de abeto"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas partes del tejo ni utilices el parecido con otras coníferas como criterio alimentario."
+    ],
+    "mistakes": [
+      "Generalizar recetas de una especie a todas las coníferas."
+    ],
+    "steps": [
+      {
+        "text": "Distingue los nombres comunes de la identificación taxonómica confirmada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No prepares bebidas, extractos ni alimentos a partir de agujas, cortezas o resinas desconocidas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante una posible ingestión de tejo, solicita asistencia médica inmediata; no induzcas el vómito por iniciativa propia.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta preventiva; no identifica árboles por fotografías ni proporciona técnicas de extracción.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "MedlinePlus",
+        "title": "Yew poisoning",
+        "url": "https://medlineplus.gov/ency/article/002877.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_ornamental_berry_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Frutos ornamentales: proteger a niños y acompañantes",
+    "summary": "Plantas de jardines y espacios naturales pueden producir frutos atractivos que no son alimentos.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "bayas",
+      "ornamentales",
+      "niños"
+    ],
+    "aliases": [
+      "belladona",
+      "acebo",
+      "muérdago"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No deduzcas seguridad por el color o el parecido con frutos de supermercado."
+    ],
+    "mistakes": [
+      "Esperar a que aparezcan síntomas antes de consultar."
+    ],
+    "steps": [
+      {
+        "text": "Explica al grupo antes de la salida que los frutos desconocidos no deben llevarse a la boca.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No dejes a menores manipular frutos ornamentales y mantén los alimentos separados de muestras botánicas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si se sospecha ingestión, contacta con un servicio sanitario o toxicológico y facilita información sobre el ejemplar.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de exposición accidental, no clasificación exhaustiva de frutos ni diagnóstico.",
+    "relatedIds": [
+      "plants_berry_confusion",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Decorative plants – their ingestion can be toxic to both humans and animals",
+        "url": "https://www.anses.fr/en/news/decorative-plants-their-ingestion-can-be-toxic-both-humans-and-animals",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_amanita_confusion",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Amanitas: por qué las reglas visuales no bastan",
+    "summary": "En el género Amanita hay especies peligrosas; el aspecto de una seta aislada no certifica su comestibilidad.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "amanita",
+      "setas",
+      "micología",
+      "toxicidad"
+    ],
+    "aliases": [
+      "Amanita phalloides",
+      "farinera borda",
+      "amanita mortal",
+      "champiñón"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "Cocinar o secar una seta no garantiza eliminar sus toxinas."
+    ],
+    "mistakes": [
+      "Usar una tabla simplificada para distinguir amanitas de champiñones.",
+      "Confiar únicamente en una fotografía."
+    ],
+    "steps": [
+      {
+        "text": "Aprende la terminología micológica con guías y especialistas: sombrero, pie, láminas y base.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra los ejemplares de interés mediante fotografías sin mezclarlos con alimentos ni alterar el terreno.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No uses el olor, una sola característica visual o pruebas caseras para decidir si una seta es segura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para consumir setas silvestres es necesaria una identificación fiable por una persona experta.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha preventiva, no clave dicotómica ni autorización de consumo.",
+    "relatedIds": [
+      "plants_mushroom_safety",
+      "plants_identification_record"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya, Canal Salut",
+        "title": "Intoxicació per bolets",
+        "url": "https://canalsalut.gencat.cat/ca/salut-a-z/i/intoxicacio-bolets/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Recomanacions per prevenir intoxicacions per bolets",
+        "url": "https://canalsalut.gencat.cat/ca/videosalut/temes/salut-ambiental-alimentaria/recomanacions-bolets/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_mushroom_delay",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Intoxicación por setas: los síntomas pueden retrasarse",
+    "summary": "La ausencia inicial de molestias no descarta una intoxicación grave por hongos.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "setas",
+      "intoxicación",
+      "síntomas tardíos"
+    ],
+    "aliases": [
+      "amanitinas",
+      "urgencia",
+      "micología"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [
+      "Teléfono"
+    ],
+    "warnings": [
+      "No induzcas el vómito ni administres remedios caseros.",
+      "Una mejoría aparente no excluye una intoxicación grave."
+    ],
+    "mistakes": [
+      "Esperar hasta la mañana siguiente porque nadie tiene síntomas todavía."
+    ],
+    "steps": [
+      {
+        "text": "Si se sospecha una ingestión peligrosa, solicita valoración sanitaria de inmediato y no esperes a encontrarte mal.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comunica la hora de consumo, las personas expuestas y las cantidades aproximadas. Guarda restos o fotografías ya disponibles sin retrasar la consulta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante pérdida de conciencia, dificultad respiratoria o deterioro grave llama al 112 y sigue sus indicaciones.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Orientación inicial; revisión clínica pendiente. No establece diagnóstico ni tratamiento.",
+    "relatedIds": [
+      "plants_mushroom_safety",
+      "plants_amanita_confusion",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya, Canal Salut",
+        "title": "Intoxicació per bolets",
+        "url": "https://canalsalut.gencat.cat/ca/salut-a-z/i/intoxicacio-bolets/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya, Canal Salut",
+        "title": "Primers auxilis davant d'intoxicacions",
+        "url": "https://canalsalut.gencat.cat/ca/salut-a-z/p/primers-auxilis/intoxicacions/index.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

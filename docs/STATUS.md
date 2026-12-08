@@ -99,3 +99,7 @@ Diez fichas originales de los temas de las páginas 60–68; total 109 demos ES.
 ## Lote editorial 009 · referencias botánicas y seguridad alimentaria
 
 Dieciocho fichas nuevas, total 127 demos ES. Ocho perfiles botánicos educativos, nueve fichas de prevención y una de conservación de fruta. Selección independiente y parcial de temas de las páginas 69–76; referencia a herbarios y autoridades sanitarias. No se incluyen las imágenes del libro ni de terceros, ni se promete identificación o comestibilidad a partir de rasgos visuales. Pendiente de revisión humana, imágenes botánicas autenticadas con permisos comerciales y CI. Solo debug.
+
+## Lote editorial 010 · botánica y prevención de intoxicaciones
+
+Diez fichas originales; total 137 demos ES. Dos perfiles botánicos, siete alertas de flora y hongos y una ficha de primeros auxilios. Temas seleccionados de las páginas 77–81, desarrollados con referencias independientes de Kew, UIB, ANSES, CDC, Poison Control, MedlinePlus y Canal Salut. No se incluyen láminas del libro, reglas simplificadas de comestibilidad ni procedimientos de extracción o ingestión de especies tóxicas. Revisión profesional, auditoría de PI, imágenes verificadas y CI pendientes. Solo debug.
