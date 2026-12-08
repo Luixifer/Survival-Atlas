@@ -9,10 +9,19 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -74,11 +83,18 @@ internal fun EmergencySituationSection(entries: List<Entry>, open: (String) -> U
 
 @Composable
 internal fun EmergencyTopicPage(topic: EmergencyTopic, entries: List<Entry>, open: (String) -> Unit) {
+    val context = LocalContext.current
+    var dialError by remember { mutableStateOf(false) }
     Page {
         Heading(topic.title)
+        Button(onClick = { dialError = !openSystemIntent(context, Intent(Intent.ACTION_DIAL, Uri.parse("tel:112"))) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError)) { Text("Abrir marcador con 112") }
+        if (dialError) Text("Este dispositivo no dispone de un marcador accesible.")
         val reviewed = topic.reviewedEntries(entries)
         Plate {
-            Text("Si necesitas ayuda urgente, vuelve a Emergencias para abrir el marcador del 112 (España/UE) o utiliza el número local.")
+            Text("Si necesitas ayuda urgente, utiliza el marcador del 112 (España/UE) o el número local. La app no realiza la llamada automáticamente.")
             if (reviewed.isEmpty()) Text("Todavía no hay fichas revisadas para esta situación. No utilices borradores como instrucciones de emergencia.")
             else Text("Consulta de referencia. Sigue las instrucciones de los profesionales.")
         }

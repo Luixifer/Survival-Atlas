@@ -115,9 +115,9 @@ internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Ent
             }
         }
         Text("La llamada se inicia desde el marcador. Puedes leer tus coordenadas al operador. La app no realiza envíos ni confirma el rescate.")
-        EmergencySituationSection(entries, openTopic)
         FieldSection("Tu posición")
         LocationPanel()
+        EmergencySituationSection(entries, openTopic)
     }
 }
 
