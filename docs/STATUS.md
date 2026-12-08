@@ -172,3 +172,7 @@ Cinco borradores originales: un ejercicio de nudo simple sin carga, dos de carto
 ## Biblioteca · prácticas guiadas de cordones
 
 Tres fichas originales (ocho simple de práctica, llano decorativo y disposición en ocho), total previsto 174 demos ES y 16 diagramas debug. Cuatro nuevos vectores originales conceptuales, no representaciones completas de nudos ni certificación de montaje. Fuentes consultadas el 9-12-2026: Animated Knots by Grog (Figure 8, Square Knot, Figure 8 Flake). Modo paso a paso para fichas de nudos con múltiples pasos, progreso de sesión, avance, retroceso y retorno a guía completa; no califica habilidad. Actualizadas pruebas de importación, captura y navegación. CI, revisión humana técnica/visual y auditoría de PI pendientes. Contenidos solo debug.
+
+## Biblioteca · refugios y protección térmica
+
+Cuatro nuevas fichas originales de emplazamiento, condensación, resistencia térmica de esterilla y cuidados de tienda; 178 demos ES previstas, 19 diagramas debug. Fuentes públicas consultadas: National Park Service y REI Expert Advice (9-12-2026). Tres vectores conceptuales originales con texto alternativo. Se generaliza el modo guiado a refugios con precaución específica; no es una certificación ni un cálculo de temperatura segura. Se actualizan pruebas de catálogo, captura y navegación. CI y revisión técnica/visual/editorial/PI pendientes. Solo debug para las fichas y diagramas nuevos.

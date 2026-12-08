@@ -100,4 +100,18 @@ class AtlasTest {
         app.onNodeWithText("Ver todos los pasos").performScrollTo().performClick()
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().assertIsDisplayed()
     }
+
+    @Test fun shelterGuideKeepsCategorySpecificPrecautions() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Refugio").performScrollTo().performClick()
+        app.onNodeWithTag("library-list").performScrollToKey("shelter_condensation")
+        app.onNodeWithText("Condensación dentro de la tienda").performClick()
+        app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
+        app.onNodeWithText("Consulta guiada de refugio").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Paso 1 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Siguiente").performScrollTo().performClick()
+        app.onNodeWithText("Paso 2 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ver todos los pasos").performScrollTo().performClick()
+    }
 }
