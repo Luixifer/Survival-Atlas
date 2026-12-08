@@ -278,6 +278,10 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         }
     }
 
+    suspend fun addMaterials(listId: String, materials: List<String>) = updateList(listId) { list ->
+        list.withMaterials(materials) { UUID.randomUUID().toString() }
+    }
+
     suspend fun checkGear(listId: String, id: String, packed: Boolean) = updateList(listId) { list ->
         list.copy(items = list.items.map { if (it.id == id) it.copy(packed = packed) else it })
     }

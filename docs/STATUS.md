@@ -54,3 +54,12 @@ secundarias; se indexan también materiales, advertencias, errores, limitaciones
 pasos. Se toleran signos de puntuación y acentos. Sin permisos, dependencias, cambios
 de esquema ni cambios en contenido editorial. Cuatro pruebas JVM nuevas propuestas.
 Validación de Android, lint e instrumentación pendientes de resultados de CI.
+
+## Propuesta · material de fichas a listas de equipo
+
+Desde el apartado Equipo de una ficha se puede añadir material a la lista activa
+con confirmación. Se omiten nombres duplicados (incluidos acentos, mayúsculas y
+espacios) y nombres fuera de los límites existentes. Se preserva el estado de cada
+artículo, las demás listas y el almacenamiento local. Las demos conservan su aviso
+explícito y no se presentan como recomendaciones revisadas. Tres pruebas JVM nuevas;
+pendientes CI e instrumentación. No hay nuevos permisos ni cambios de esquema.

@@ -15,6 +15,20 @@ data class GearLists(val lists: List<GearList>, val activeId: String) {
 internal const val maxGearNameLength = 80
 internal fun gearName(text: String): String = text.trim()
 
+// Preserve existing entries (including their checked state) and add unique, valid names.
+internal fun missingGearNames(existing: List<GearItem>, materials: List<String>): List<String> {
+    fun key(name: String) = normalized(name.trim().replace(Regex("\\s+"), " "))
+    val seen = existing.mapTo(mutableSetOf()) { key(it.name) }
+    return materials.map(::gearName).filter { name ->
+        name.length in 1..maxGearNameLength && seen.add(key(name))
+    }
+}
+
+internal fun GearList.withMaterials(materials: List<String>, newId: () -> String): GearList {
+    val added = missingGearNames(items, materials).map { GearItem(newId(), it) }
+    return if (added.isEmpty()) this else copy(items = items + added)
+}
+
 private val starterGear = listOf(
     GearItem("water", "Agua"),
     GearItem("map", "Mapa de la ruta"),

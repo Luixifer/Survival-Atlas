@@ -218,7 +218,8 @@ fun Atlas(model: AtlasViewModel) {
                         } else {
                             LaunchedEffect(entry.id) { model.visit(entry.id) }
                             EntryPage(entry, entries, entry.id in favorites, { model.favorite(entry.id) }, openEntry,
-                                notesByEntry[entry.id], { editNote(entry.id) })
+                                notesByEntry[entry.id], { editNote(entry.id) },
+                                settings.gearLists.active, model::addMaterials)
                         }
                     }
                     composable("saved") {
@@ -432,6 +433,8 @@ private fun EntryCard(entry: Entry, open: (String) -> Unit) {
 private fun EntryPage(
     entry: Entry, entries: List<Entry>, saved: Boolean, toggle: () -> Unit, open: (String) -> Unit,
     note: FieldNote?, editNote: () -> Unit,
+    gearList: com.lusanstudios.survivalatlas.data.GearList,
+    addMaterials: (String, List<String>) -> Unit,
 ) {
     val context = LocalContext.current
     var linkError by rememberSaveable { mutableStateOf(false) }
@@ -456,6 +459,7 @@ private fun EntryPage(
             Plate {
                 FieldSection("Equipo")
                 entry.materials.forEach { Text(it) }
+                MaterialImport(entry.materials, gearList, entry.demo, addMaterials)
             }
         }
         if (entry.warnings.isNotEmpty()) {
