@@ -37,3 +37,5 @@ En Android 15 pasaron once pruebas instrumentadas, incluida la lista en modo avi
 ## 0.1.3 · listas para distintas salidas
 
 Desde «Preparar mi equipo» → «Mis listas» se puede crear una lista, copiar material de otra, cambiarle el nombre o borrarla con confirmación. El progreso se mantiene por separado y la lista activa se recuerda. La actualización conserva la lista de versiones anteriores.
+
+En Android 15 pasaron las 15 pruebas instrumentadas. También se comprobó el título largo de la cuadrícula adaptada a 360 dp y fuente al 200 %. Sigue pendiente la evaluación de sensores y TalkBack en un teléfono.

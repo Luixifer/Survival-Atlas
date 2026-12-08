@@ -72,3 +72,10 @@ La nueva prueba instrumentada recorre alta, edición, selección, reapertura de 
 ## 0.1.3 · varias listas offline
 
 Se amplió la prueba de Android para cubrir creación y renombrado, copia con casillas pendientes, progreso independiente, reapertura de la actividad y borrado. Dos pruebas de almacenamiento cubren la lectura de formatos anteriores, incluida una lista vacía. El flujo de evidencia también captura «Mis listas de equipo».
+
+- En `1e0fd58`, el validador confirmó 16 demos ES. `lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest -Pkotlin.incremental=false --offline` terminó correctamente en 1 min 21 s. Pasaron dos pruebas JVM. Lint registró cero errores y tres avisos por los diagramas referenciados desde JSON.
+- `assembleRelease` terminó correctamente. Se verificó que el APK release sin firmar excluye las demos y sus diagramas.
+- APK debug de entrega de 11 136 781 bytes con SHA-256 `a2a76b684d5d74c7bee8fd5e349ebd59af949600f59e15c35f75be61618ac529`. La descarga devuelve el mismo hash y la firma debug coincide con la de la 0.1.2.
+- GitHub Actions compiló y pasó lint y las pruebas JVM en 5 min 8 s. El paso de publicación falló por cuota de artefactos. [Build de CI](https://github.com/Luixifer/Survival-Atlas/actions/runs/48011601936)
+- Pasaron 15 pruebas instrumentadas en Android 15. Las cuatro nuevas comprobaron creación, renombrado, copia con casillas pendientes, progreso separado, reapertura de la actividad, borrado y lectura de los formatos anteriores. La ejecución se hizo en modo avión. [Instrumentación](https://github.com/Luixifer/Survival-Atlas/actions/runs/48011601776)
+- Se recuperaron 68 capturas del respaldo del job tras el fallo de cuota. La captura a 360 dp y fuente al 200 % muestra «Desplazamiento» completo y la última categoría visible. [Mis listas](evidence/0.1.3-mis-listas.jpg) · [Categorías al 200 %](evidence/0.1.3-categorias-200.jpg)
