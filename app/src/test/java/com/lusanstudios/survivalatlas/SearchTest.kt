@@ -3,6 +3,7 @@ package com.lusanstudios.survivalatlas
 import com.lusanstudios.survivalatlas.data.Entry
 import com.lusanstudios.survivalatlas.data.normalized
 import com.lusanstudios.survivalatlas.data.rankedSearch
+import com.lusanstudios.survivalatlas.data.spellingSuggestions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -66,5 +67,17 @@ class SearchTest {
         val entry = entry("a", "Agua", "Recipientes", "material limpio")
         assertTrue(entry.matches("recipientes limpio"))
         assertEquals(listOf(entry), listOf(entry).rankedSearch("limpio agua"))
+    }
+
+    @Test fun spellingSuggestionsRequireExplicitSelection() {
+        val catalogue = listOf(entry("a", "Orientación"), entry("b", "Refugio"), entry("c", "Agua"))
+        assertTrue(catalogue.rankedSearch("orientacoin").isEmpty())
+        assertEquals(listOf("orientacion"), catalogue.spellingSuggestions("orientacoin"))
+        assertEquals(listOf("refugio"), catalogue.spellingSuggestions("refugo"))
+        assertTrue(catalogue.spellingSuggestions("agua").isEmpty())
+        assertTrue(catalogue.spellingSuggestions("agu").isEmpty())
+        assertTrue(catalogue.spellingSuggestions("agua potable").isEmpty())
+        assertTrue(catalogue.spellingSuggestions("?!").isEmpty())
+        assertTrue(catalogue.filter { it.id == "b" }.spellingSuggestions("orientacoin").isEmpty())
     }
 }

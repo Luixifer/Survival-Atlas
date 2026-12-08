@@ -45,3 +45,7 @@ La prioridad de dirección es acceso inmediato y diseño editorial visual. Se a�
 ## Visor editorial
 
 Se prioriza la lectura detallada de diagramas sobre efectos decorativos. El visor no altera la imagen ni la ficha y funciona sin red. Los gestos tienen alternativa de botones, con límites de ampliación y desplazamiento y retorno a escala original. Criterios de referencia: https://developer.android.com/develop/ui/compose/accessibility/scalable-content y https://developer.android.com/develop/ui/compose/accessibility/api-defaults. No supone aprobar las ilustraciones existentes ni sus contenidos.
+
+## Biblioteca editorial y búsqueda explícita
+
+No confundir portada decorativa con identificación de especies. Las tarjetas utilizan diagramas locales existentes cuando están disponibles; no se generan imágenes de identificación. Las sugerencias de búsqueda no son resultados difusos automáticos: solo términos de títulos del ámbito visible a una edición ortográfica, si no hay coincidencias. Deben elegirse explícitamente; no se aplican al centro de emergencias. Se mantiene la etiqueta de borrador.
