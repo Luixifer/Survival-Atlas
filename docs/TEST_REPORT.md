@@ -79,3 +79,7 @@ Se amplió la prueba de Android para cubrir creación y renombrado, copia con ca
 - GitHub Actions compiló y pasó lint y las pruebas JVM en 5 min 8 s. El paso de publicación falló por cuota de artefactos. [Build de CI](https://github.com/Luixifer/Survival-Atlas/actions/runs/48011601936)
 - Pasaron 15 pruebas instrumentadas en Android 15. Las cuatro nuevas comprobaron creación, renombrado, copia con casillas pendientes, progreso separado, reapertura de la actividad, borrado y lectura de los formatos anteriores. La ejecución se hizo en modo avión. [Instrumentación](https://github.com/Luixifer/Survival-Atlas/actions/runs/48011601776)
 - Se recuperaron 68 capturas del respaldo del job tras el fallo de cuota. La captura a 360 dp y fuente al 200 % muestra «Desplazamiento» completo y la última categoría visible. [Mis listas](evidence/0.1.3-mis-listas.jpg) · [Categorías al 200 %](evidence/0.1.3-categorias-200.jpg)
+
+## 0.1.4 · notas personales
+
+Se añadió un recorrido instrumentado de escritura, reapertura de la actividad, búsqueda sin acentos, edición y borrado en modo avión. La prueba de migración abre una base histórica de versión 1, comprueba los datos de las tres tablas existentes y verifica la escritura de una nota tras actualizar a la versión 2.

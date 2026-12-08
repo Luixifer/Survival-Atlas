@@ -22,3 +22,8 @@
 
 - El documento local `gear_v2` guarda cada lista con su nombre, material y avance. Al actualizar, `gear_v1` se interpreta como «Salida de día», conservando los IDs y el progreso. Se mantiene la lectura de las cuatro marcas originales si aún no hay un documento de equipo. Una lista guardada vacía se conserva vacía.
 - Inicio sigue mostrando la lista activa. Duplicar crea una lista con el mismo material y todas sus casillas pendientes. Cada edición queda asociada al ID de lista y se aplica en una transacción de DataStore.
+
+## 0.1.4 · apuntes de campo
+
+- Una nota personal por ID de ficha. Se conserva el título de la ficha para que el apunte siga accesible si esa ficha deja de estar en el catálogo. Las notas no modifican el contenido editorial ni el estado de guardado de una ficha.
+- Room incorpora la tabla `FieldNote` mediante una migración aditiva de la versión 1 a la 2. La búsqueda de apuntes se ejecuta en el dispositivo y no entra en el historial de búsquedas. El diálogo de borrado de datos locales incluye los apuntes.

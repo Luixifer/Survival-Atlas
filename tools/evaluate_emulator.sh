@@ -60,6 +60,7 @@ device shell settings put system font_scale 1.0
 run_test offline-navigation -e class "$app.AtlasTest,$app.LibraryTest" || failed=1
 run_test offline-gear -e class "$app.GearTest" || failed=1
 run_test offline-gear-lists -e class "$app.GearListsTest,$app.GearStorageTest" || failed=1
+run_test offline-notes -e class "$app.FieldNotesTest,$app.NotesMigrationTest" || failed=1
 run_test permission-denied -e class "$app.FieldRuntimeTest#denyLocationInSystemDialog" || failed=1
 run_test favorites-write -e class "$app.FieldRuntimeTest#storeFavoriteBeforeRestart" -e restartProbe true || failed=1
 device shell am force-stop "$app"

@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.lusanstudios.survivalatlas.BuildConfig
+import com.lusanstudios.survivalatlas.data.FieldNote
 import com.lusanstudios.survivalatlas.data.Library
 import com.lusanstudios.survivalatlas.data.Settings
 import kotlinx.coroutines.CancellationException
@@ -24,6 +25,9 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val favorites = library.favorites.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
     val visits = library.visits.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val notes = library.notes
+        .catch { error.value = "No se pudieron leer tus notas." }
+        .stateIn<List<FieldNote>?>(viewModelScope, SharingStarted.Eagerly, null)
     val settings = library.settings.catch { error.value = "No se pudieron leer los ajustes." }
         .stateIn(viewModelScope, SharingStarted.Eagerly, Settings())
 
@@ -44,11 +48,12 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun change(action: suspend () -> Unit) {
+    private fun change(onSuccess: () -> Unit = {}, action: suspend () -> Unit) {
         viewModelScope.launch {
             writes.withLock {
                 try {
                     action()
+                    onSuccess()
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
@@ -73,5 +78,7 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun saveGear(listId: String, id: String?, name: String) = change { library.saveGear(listId, id, name) }
     fun removeGear(listId: String, id: String) = change { library.removeGear(listId, id) }
     fun resetGearProgress(listId: String) = change { library.resetGearProgress(listId) }
+    fun saveNote(id: String, title: String, body: String, onSaved: () -> Unit) = change(onSaved) { library.saveNote(id, title, body) }
+    fun deleteNote(id: String, onDeleted: () -> Unit) = change(onDeleted) { library.deleteNote(id) }
     fun reset() = change { library.reset() }
 }
