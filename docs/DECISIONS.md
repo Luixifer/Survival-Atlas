@@ -17,3 +17,8 @@
 - Se prioriza la preparación repetida de salidas. Inicio muestra el progreso de una lista personal reutilizable, accesible también desde Herramientas.
 - Un documento local `gear_v1` en DataStore conserva el nombre, ID y estado de cada elemento. Hasta la primera edición se leen las marcas `check_0` a `check_3` de 0.1.0 y 0.1.1 en su orden original. El esquema Room sigue siendo el mismo.
 - La biblioteca adopta una lista de ancho completo con fuentes grandes para evitar cortes de palabra en tarjetas estrechas. El selector lista/cuadrícula sigue disponible con la fuente normal.
+
+## 0.1.3 · varias listas de equipo
+
+- El documento local `gear_v2` guarda cada lista con su nombre, material y avance. Al actualizar, `gear_v1` se interpreta como «Salida de día», conservando los IDs y el progreso. Se mantiene la lectura de las cuatro marcas originales si aún no hay un documento de equipo. Una lista guardada vacía se conserva vacía.
+- Inicio sigue mostrando la lista activa. Duplicar crea una lista con el mismo material y todas sus casillas pendientes. Cada edición queda asociada al ID de lista y se aplica en una transacción de DataStore.
