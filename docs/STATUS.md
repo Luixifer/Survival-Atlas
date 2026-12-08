@@ -156,3 +156,7 @@ Panel original de coordenadas decimales, precisión horizontal estimada, origen 
 ## Instrumentos · barómetro y desnivel relativo
 
 Sensor Android TYPE_PRESSURE, pantalla original con dial semicircular de 300–1100 hPa y lectura numérica independiente, antigüedad, activación voluntaria, estado sin sensor y referencia relativa manual. Estimación de desnivel por diferencia de alturas de atmósfera estándar, no altitud absoluta ni previsión meteorológica. Referencia y lecturas solo en memoria durante la sesión visible; parada y limpieza al dejar RESUMED. Tres pruebas JVM añadidas; compilación, instrumentación y verificación física pendientes. Sensor opcional, sin permisos nuevos. Referencia técnica: https://developer.android.com/reference/android/hardware/SensorManager#getAltitude(float,%20float) .
+
+## Instrumentos · señalización manual
+
+Acceso desde Herramientas y Emergencias a SOS visual estático de alto contraste, aviso sonoro voluntario de 800 ms como máximo solicitado al generador Android y referencia Morse SOS estática. Sin destellos, bucles, modificación de volumen/brillo, envíos ni llamadas automáticas. Se cierra la señal visual al pausar y se detiene/libera el generador por cancelación o salida. Sin nuevos permisos ni recursos externos. Una prueba Compose de apertura/cierre y estado inicial sin sonido; compilación, instrumentación, revisión visual y pruebas físicas de sonido/ciclo de vida pendientes. No se garantiza alcance ni rescate.

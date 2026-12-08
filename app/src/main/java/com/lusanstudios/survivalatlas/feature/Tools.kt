@@ -87,7 +87,7 @@ internal fun EmergencyLink(open: () -> Unit) {
 }
 
 @Composable
-internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Entry>, openTopic: (String) -> Unit) {
+internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Entry>, openSignals: () -> Unit, openTopic: (String) -> Unit) {
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
     var error by remember { mutableStateOf(false) }
@@ -109,6 +109,7 @@ internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Ent
             }
         }
         Text("La llamada se inicia desde el marcador. Puedes leer tus coordenadas al operador. La app no realiza envíos ni confirma el rescate.")
+        ActionTile("rescue", "Señalización", "SOS fijo y aviso sonoro manual", Modifier.fillMaxWidth(), openSignals)
         FieldSection("Tu posición")
         LocationPanel()
         EmergencySituationSection(entries, openTopic)
@@ -127,6 +128,7 @@ internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit) {
             InstrumentTile("torch", "torch", "Linterna", "Flash del dispositivo"),
             InstrumentTile("checklist", "equipment", "Lista de equipo", "Material de expedición"),
             InstrumentTile("pressure", "weather", "Barómetro y altímetro", "Presión y desnivel estimado"),
+            InstrumentTile("signals", "rescue", "Señalización", "SOS visual y aviso sonoro"),
         )
         val columns = if (LocalDensity.current.fontScale > 1.35f) 1 else 2
         tiles.chunked(columns).forEach { group ->
@@ -148,6 +150,7 @@ internal fun InstrumentPage(id: String?) {
             "location" -> LocationPanel()
             "torch" -> TorchPanel()
             "pressure" -> PressurePanel()
+            "signals" -> SignalPanel()
             else -> Text("Instrumento no disponible.")
         }
     }

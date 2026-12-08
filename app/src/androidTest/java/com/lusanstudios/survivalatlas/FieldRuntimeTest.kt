@@ -77,4 +77,14 @@ class FieldRuntimeTest {
         app.onNodeWithText("Todavía no hay una lectura de ubicación.").assertIsDisplayed()
         app.onNodeWithText("Altitud").assertDoesNotExist()
     }
+
+    @Test fun signalScreenRequiresExplicitActivationAndCloses() {
+        app.onNodeWithContentDescription("Herramientas").performClick()
+        app.onNodeWithText("Señalización").performScrollTo().performClick()
+        app.onNodeWithText("Sonido desactivado").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().performClick()
+        app.onNodeWithText("AYUDA").assertIsDisplayed()
+        app.onNodeWithText("Cerrar señal visual").performScrollTo().performClick()
+        app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().assertIsDisplayed()
+    }
 }

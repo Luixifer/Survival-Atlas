@@ -65,3 +65,7 @@ Se conserva la consulta puntual y el acceso desde Emergencias. No se inventan co
 ## Instrumento barométrico
 
 Ampliación incremental del instrumental: presión ambiente medida, no presión reducida al nivel del mar. El desnivel es una estimación relativa según atmósfera estándar y requiere referencia voluntaria. No se interpreta el clima, no hay alertas de tormenta, no se presenta altitud absoluta. Se distingue dato anterior de nuevo evento; no se exige flujo continuo porque el sensor puede emitir por cambios. Sensor opcional, sin permisos ni persistencia. El dial es vectorial original; exige pruebas reales y revisión visual.
+
+## Señalización local
+
+Se priorizan señales manuales, no estroboscopio ni alarma continua. SOS fijo, aviso sonoro breve con STREAM_MUSIC respetando ajustes y rutas del usuario, y referencia Morse sin reproducción automática. Ninguna señal sustituye la llamada al servicio de emergencia. Sin modificar permisos, persistencia, brillo o volumen globales. Prueba real de audio y accesibilidad requerida antes de aprobación.
