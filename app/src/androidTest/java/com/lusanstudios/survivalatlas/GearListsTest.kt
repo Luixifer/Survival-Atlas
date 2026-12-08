@@ -1,6 +1,9 @@
 package com.lusanstudios.survivalatlas
 
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -32,6 +35,8 @@ class GearListsTest {
         await("0 de 4 preparados")
         tap("Mis listas")
         action("Abrir Salida de día")
+        await("Lista de equipo")
+        app.onNodeWithTag("gear-list").performScrollToNode(hasText("Agua"))
         await("1 de 4 preparados")
         app.onNodeWithText("Agua").assertIsOn()
         tap("Agua")
