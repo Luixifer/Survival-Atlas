@@ -55,3 +55,11 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | Recurso | Origen | Uso | Estado |
 |---|---|---|---|
 | field_valley | Imagen editorial original generada para Survival Atlas con OpenAI ImageGen y optimizada a WebP | Inicio. Paisaje de montaña inspirado en Picos de Europa. Decorativa. | Pendiente de aprobación visual |
+
+### Fundamentos de campo · diagramas originales
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_rope_open_loop | Vector original de Survival Atlas: bucle inicial, no nudo terminado; sin copiar fotografías o diagramas de terceros | knots_overhand_practice | Demo, revisión técnica pendiente |
+| diagram_contour_spacing | Vector original: comparación abstracta de separación de curvas; no reproduce cartografía real | navigation_contours_practice | Demo, revisión pendiente |
+| diagram_home_inventory | Vector original: cuatro iconos de inventario, no lista exhaustiva | home_kit_inventory | Demo, revisión pendiente |

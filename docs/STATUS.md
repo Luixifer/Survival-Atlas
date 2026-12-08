@@ -164,3 +164,7 @@ Acceso desde Herramientas y Emergencias a SOS visual estático de alto contraste
 ## Preparación · plantillas de expedición
 
 Cinco plantillas originales de ejemplo: senderismo de día, acampada, frío y lluvia, paseo por la costa y observación de naturaleza. Tarjetas con arte de categoría, vista previa, nombre editable y creación de una lista independiente mediante DataStore gear_v2. Todos los materiales comienzan pendientes; se conserva el estado de las listas previas. Acceso solo en debug hasta revisión editorial de ejemplos; no son listas completas ni garantías de preparación. Tres pruebas JVM y una Compose nuevas. Compilación, revisión visual e instrumentación pendientes. Sin permisos ni dependencias nuevos.
+
+## Biblioteca · fundamentos de campo
+
+Cinco borradores originales: un ejercicio de nudo simple sin carga, dos de cartografía y dos de preparación doméstica. Total previsto 171 demos ES, 12 diagramas debug. Se han consultado páginas públicas de Animated Knots by Grog, IGN y Protección Civil de la Generalitat (8-12-2026). Tres vectores originales, con texto alternativo y manifest. No se reutiliza el arte ni texto de fuentes; revisión humana y de PI pendientes. Actualizadas expectativas de importación y captura. Compilación, validación integral y pruebas físicas pendientes.

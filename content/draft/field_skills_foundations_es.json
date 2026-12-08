@@ -1,0 +1,335 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "knots_overhand_practice",
+    "categoryId": "knots",
+    "locale": "es",
+    "title": "Nudo simple: práctica de sobremesa",
+    "summary": "Aprende la forma elemental de un nudo de tope con un cordón sin carga.",
+    "tags": [
+      "cordón",
+      "nudo de tope"
+    ],
+    "aliases": [
+      "nudo sencillo",
+      "overhand"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Cordón de práctica"
+    ],
+    "warnings": [
+      "Solo para aprendizaje sin carga. No utilizar para escalar, asegurar personas, rescatar, remolcar ni suspender objetos."
+    ],
+    "steps": [
+      {
+        "text": "Deja el cordón sobre una superficie estable y cruza un extremo sobre el tramo largo para formar un bucle abierto.",
+        "assetId": "diagram_rope_open_loop",
+        "alt": "Cordón verde con un bucle abierto y cruce visible, antes de introducir el extremo. No representa un nudo terminado."
+      },
+      {
+        "text": "Introduce el extremo libre por el hueco del bucle y tira suavemente de ambos lados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Deshaz el ejercicio y repítelo, sin utilizar peso ni aplicar fuerza.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Confundir el bucle inicial con el nudo completo.",
+      "Emplear una práctica como elemento de seguridad."
+    ],
+    "limitations": "La resistencia depende del material y del montaje. No se evalúa resistencia ni se certifica ninguna aplicación de carga.",
+    "relatedIds": [
+      "knots_intro",
+      "bushcraft_intro"
+    ],
+    "sources": [
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Overhand Knot",
+        "url": "https://www.animatedknots.com/overhand-knot",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "navigation_contours_practice",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Lee las curvas de nivel",
+    "summary": "Compara cómo cambia la separación de las líneas en un relieve esquemático.",
+    "tags": [
+      "relieve",
+      "cartografía",
+      "pendiente"
+    ],
+    "aliases": [
+      "curvas de nivel",
+      "mapa topográfico",
+      "equidistancia"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa",
+      "sendero"
+    ],
+    "materials": [
+      "Mapa topográfico con leyenda"
+    ],
+    "warnings": [
+      "No determines si un paso es transitable solo por la separación de curvas."
+    ],
+    "steps": [
+      {
+        "text": "Localiza en la leyenda el intervalo de altura entre curvas sucesivas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En un mismo mapa, compara dos grupos de curvas: una separación menor señala una pendiente más pronunciada si la equidistancia es la misma.",
+        "assetId": "diagram_contour_spacing",
+        "alt": "Dos grupos de cinco curvas marrones con igual intervalo vertical: a la izquierda aparecen separadas y a la derecha juntas. Es un esquema, no un mapa real."
+      },
+      {
+        "text": "Busca las cotas y contrasta el relieve con otras fuentes antes de planificar.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Confundir distancia vertical entre curvas con distancia sobre el papel.",
+      "Comparar mapas con escalas distintas sin comprobar sus leyendas."
+    ],
+    "limitations": "Ejercicio de lectura de cartografía. No indica accesibilidad, dificultad técnica ni ausencia de riesgos.",
+    "relatedIds": [
+      "navigation_intro",
+      "navigation_field_log"
+    ],
+    "sources": [
+      {
+        "organization": "Instituto Geográfico Nacional",
+        "title": "Representación del relieve",
+        "url": "https://educativo.ign.es/atlas-didactico/cartografia-bach/representacin_del_relieve.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "navigation_map_scale_practice",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Calcula una distancia en el mapa",
+    "summary": "Entiende la escala numérica con un ejemplo de papel y una regla.",
+    "tags": [
+      "escala",
+      "distancia",
+      "cartografía"
+    ],
+    "aliases": [
+      "1:25000",
+      "medir mapa"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa",
+      "sendero"
+    ],
+    "materials": [
+      "Mapa en papel",
+      "Regla"
+    ],
+    "warnings": [
+      "El resultado de una medición recta no equivale a la distancia recorrida."
+    ],
+    "steps": [
+      {
+        "text": "Busca la escala del mapa; por ejemplo, 1:25 000.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En ese ejemplo, dos centímetros sobre el mapa representan 50 000 centímetros en el terreno, es decir, 500 metros.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba que el mapa no haya sido ampliado o reducido sin actualizar la escala. Compara el resultado con la escala gráfica.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Usar una escala original en una copia redimensionada.",
+      "Confundir distancia horizontal y recorrido real."
+    ],
+    "limitations": "Ejercicio de cálculo, no una estimación del tiempo, desnivel ni seguridad de una ruta.",
+    "relatedIds": [
+      "navigation_contours_practice",
+      "navigation_intro"
+    ],
+    "sources": [
+      {
+        "organization": "Instituto Geográfico Nacional",
+        "title": "Partes de un mapa",
+        "url": "https://educativo.ign.es/atlas-didactico/cartografia-bach/partes_de_un_mapa.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "home_kit_inventory",
+    "categoryId": "home",
+    "locale": "es",
+    "title": "Organiza el equipo doméstico de emergencia",
+    "summary": "Mantén un inventario accesible y adaptado a las necesidades de tu hogar.",
+    "tags": [
+      "inventario",
+      "hogar",
+      "preparación"
+    ],
+    "aliases": [
+      "kit emergencia",
+      "reserva doméstica"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Lista personal",
+      "Material de reserva"
+    ],
+    "warnings": [
+      "Adapta el inventario a los avisos oficiales, necesidades sanitarias y personas del hogar."
+    ],
+    "steps": [
+      {
+        "text": "Agrupa lo que ya tienes por función: iluminación, comunicación, documentación y suministros.",
+        "assetId": "diagram_home_inventory",
+        "alt": "Cuatro compartimentos de un inventario esquemático: linterna, radio, documento y recipiente. No es una lista completa."
+      },
+      {
+        "text": "Registra el lugar donde guardas cada elemento y revisa sus fechas o estado según corresponda.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba con las personas del hogar que todos conocen el lugar de almacenamiento.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Dar por completo el inventario sin comprobar su contenido.",
+      "Guardar el equipo en un lugar que nadie más conoce."
+    ],
+    "limitations": "No sustituye la lista oficial de tu localidad ni garantiza una reserva suficiente. Consulta las necesidades específicas del hogar.",
+    "relatedIds": [
+      "home_intro"
+    ],
+    "sources": [
+      {
+        "organization": "Protección Civil de la Generalitat de Catalunya",
+        "title": "Kit de emergencias",
+        "url": "https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencia/preparat_per_les_emergencies/equip_emergencies/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "home_pet_plan",
+    "categoryId": "home",
+    "locale": "es",
+    "title": "Incluye a tus mascotas en el plan familiar",
+    "summary": "Prepara una lista personalizada de necesidades y contactos para tus animales.",
+    "tags": [
+      "mascotas",
+      "plan familiar",
+      "hogar"
+    ],
+    "aliases": [
+      "evacuación mascotas",
+      "animales compañía"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Lista personal"
+    ],
+    "warnings": [
+      "Sigue las indicaciones de los servicios de emergencia y de tu veterinario."
+    ],
+    "steps": [
+      {
+        "text": "Anota las necesidades habituales de cada animal y quién puede ayudarte.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Localiza su documentación, los elementos habituales de transporte y los suministros que necesita.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Añade el contacto veterinario y revisa el plan familiar para que incluya a los animales.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Olvidar necesidades especiales de un animal.",
+      "Dar por hecho que cualquier destino admite mascotas."
+    ],
+    "limitations": "No es un protocolo de evacuación ni sustituye las instrucciones de las autoridades o del veterinario.",
+    "relatedIds": [
+      "home_intro",
+      "home_kit_inventory"
+    ],
+    "sources": [
+      {
+        "organization": "Protección Civil de la Generalitat de Catalunya",
+        "title": "Kit de emergencias",
+        "url": "https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencia/preparat_per_les_emergencies/equip_emergencies/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

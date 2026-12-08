@@ -73,3 +73,7 @@ Se priorizan señales manuales, no estroboscopio ni alarma continua. SOS fijo, a
 ## Plantillas de expedición
 
 Se utiliza la estructura local existente de listas, sin otra base de datos. Cada plantilla es un ejemplo original y parcial, con previsualización y confirmación de creación. No modifica ninguna lista anterior. Se restringe el catálogo de ejemplos a debug hasta revisión humana, sin recomendaciones de cantidades, actividades técnicas ni garantías de seguridad. Las fotografías de categoría son decorativas. Las listas creadas quedan bajo control del usuario.
+
+## Fundamentos de campo
+
+Se prioriza equilibrar categorías con menor catálogo: nudos, orientación y emergencias domésticas. Cinco fichas demo originales con referencias independientes y tres diagramas conceptuales; el dibujo de cuerda muestra exclusivamente el bucle inicial. No se autorizan usos de seguridad con carga, ni se afirma preparación suficiente de un hogar. Solo debug hasta revisión cualificada y de derechos. No se copian imágenes del libro ni de fuentes.
