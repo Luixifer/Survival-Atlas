@@ -1,0 +1,272 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "shelter_site_observation",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Evalúa el emplazamiento antes de montar",
+    "summary": "Practica la observación de terreno y obstáculos en una zona de acampada autorizada.",
+    "tags": [
+      "emplazamiento",
+      "campamento",
+      "terreno"
+    ],
+    "aliases": [
+      "lugar de acampada",
+      "dónde poner la tienda"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "campamento"
+    ],
+    "materials": [
+      "Información de la zona",
+      "Manual del refugio"
+    ],
+    "warnings": [
+      "No acampes en un cauce, bajo ramas dañadas ni en terreno inestable. Si existen avisos o incertidumbre, consulta a responsables del lugar o cambia el plan."
+    ],
+    "steps": [
+      {
+        "text": "Antes de viajar, comprueba los permisos, avisos y condiciones del lugar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En un emplazamiento autorizado, observa el suelo y el entorno superior. Descarta depresiones que puedan acumular agua y lugares expuestos a caída de ramas.",
+        "assetId": "diagram_campsite_terrain",
+        "alt": "Perfil esquemático del terreno con una tienda en una depresión y otra en una superficie nivelada más elevada. La depresión aparece marcada con agua; el dibujo no garantiza seguridad del segundo lugar."
+      },
+      {
+        "text": "Comprueba que el equipo puede instalarse según su manual sin invadir accesos ni dañar vegetación. Si no encuentras un sitio adecuado, no fuerces el montaje.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Elegir solo por comodidad o vistas.",
+      "Confundir un terreno seco en el momento con uno libre de inundaciones."
+    ],
+    "limitations": "La observación no descarta todos los riesgos. Las condiciones y normas locales prevalecen.",
+    "relatedIds": [
+      "shelter_intro",
+      "shelter_tropical_rain"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Finding and Setting Up a Campsite",
+        "url": "https://home.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shelter_condensation",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Condensación dentro de la tienda",
+    "summary": "Distingue humedad condensada de una posible entrada de lluvia y revisa la ventilación.",
+    "tags": [
+      "condensación",
+      "ventilación",
+      "tienda"
+    ],
+    "aliases": [
+      "gotas interior tienda",
+      "humedad refugio"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa",
+      "campamento"
+    ],
+    "materials": [
+      "Manual de la tienda"
+    ],
+    "warnings": [
+      "No bloquees las aberturas de ventilación previstas por el fabricante. No uses combustión dentro de la tienda."
+    ],
+    "steps": [
+      {
+        "text": "Localiza las aberturas de ventilación y los tejidos interior y exterior en el manual.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "La humedad del aire puede condensarse sobre una superficie fría. Observa si aparecen gotas en la cara interior del tejido, incluso sin lluvia.",
+        "assetId": "diagram_tent_condensation",
+        "alt": "Sección esquemática de una tienda de doble pared: flechas verdes atraviesan aberturas y gotas azules se sitúan en la cara interior de la cubierta exterior."
+      },
+      {
+        "text": "Mantén la ventilación recomendada por el fabricante y evita acumular material mojado junto al área de descanso. Si sospechas una filtración, revisa el tejido y las costuras según el manual.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Atribuir todas las gotas a una fuga.",
+      "Cerrar todas las ventilaciones para evitar el frío."
+    ],
+    "limitations": "El diseño de cada tienda es diferente. No se garantiza eliminar la condensación ni mantener una temperatura determinada.",
+    "relatedIds": [
+      "shelter_intro",
+      "shelter_cold_backup"
+    ],
+    "sources": [
+      {
+        "organization": "REI Expert Advice",
+        "title": "How to Prevent Condensation in a Tent",
+        "url": "https://www.rei.com/learn/expert-advice/how-to-prevent-condensation-in-a-tent.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shelter_ground_insulation",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Aislamiento del suelo y valor R",
+    "summary": "Comprende la función de la esterilla en el sistema de descanso y compara las especificaciones del equipo.",
+    "tags": [
+      "esterilla",
+      "aislamiento",
+      "valor r"
+    ],
+    "aliases": [
+      "colchoneta",
+      "aislamiento térmico",
+      "R-value"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa",
+      "campamento"
+    ],
+    "materials": [
+      "Ficha técnica de la esterilla",
+      "Ficha técnica del saco"
+    ],
+    "warnings": [
+      "No extrapoles un valor R a una temperatura segura. Consulta las condiciones previstas y el conjunto de equipo; evita pernoctar si no resulta adecuado."
+    ],
+    "steps": [
+      {
+        "text": "Identifica la esterilla como una pieza independiente del saco de dormir. Su función incluye limitar la transferencia de calor al suelo.",
+        "assetId": "diagram_sleep_insulation",
+        "alt": "Corte conceptual de un saco sobre una esterilla y el suelo. Flechas hacia abajo representan transferencia de calor; no muestran una medición real."
+      },
+      {
+        "text": "Busca el valor R declarado por el fabricante y el método de ensayo, si se informa. A igualdad de método, un valor mayor indica mayor resistencia térmica.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Compara el conjunto de saco, esterilla y ropa según el pronóstico y las instrucciones del fabricante. Comprueba el equipo antes de salir.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Elegir una esterilla solo por su grosor.",
+      "Interpretar el valor R como una clasificación directa de grados Celsius."
+    ],
+    "limitations": "No calcula una temperatura de uso segura ni sustituye una evaluación del equipo y de las condiciones.",
+    "relatedIds": [
+      "shelter_cold_backup",
+      "equipment_cold_layers"
+    ],
+    "sources": [
+      {
+        "organization": "REI Expert Advice",
+        "title": "Sleeping Pad Buying Guide",
+        "url": "https://www.rei.com/learn/expert-advice/sleeping-pads.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shelter_drying_storage",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Secado y almacenamiento de la tienda",
+    "summary": "Organiza una revisión después de la salida para mantener el refugio en buen estado.",
+    "tags": [
+      "secado",
+      "mantenimiento",
+      "tienda"
+    ],
+    "aliases": [
+      "guardar tienda",
+      "limpieza refugio"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Manual de la tienda",
+      "Zona de secado"
+    ],
+    "warnings": [
+      "Evita productos químicos, calor directo o métodos de limpieza no autorizados por el fabricante."
+    ],
+    "steps": [
+      {
+        "text": "Consulta los cuidados específicos del tejido, varillas y cremalleras en el manual.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Retira residuos sin dañar los materiales y deja que las piezas húmedas se sequen completamente antes de guardarlas durante un periodo prolongado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa costuras, cremalleras y piezas faltantes; anota las reparaciones necesarias antes de la siguiente salida.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Guardar una tienda húmeda durante semanas.",
+      "Usar productos de limpieza incompatibles."
+    ],
+    "limitations": "El mantenimiento no recupera necesariamente la resistencia o impermeabilidad de un equipo deteriorado. Sigue las instrucciones específicas.",
+    "relatedIds": [
+      "shelter_intro",
+      "bushcraft_repair_kit"
+    ],
+    "sources": [
+      {
+        "organization": "REI Expert Advice",
+        "title": "How to Clean, Waterproof & Care for a Tent",
+        "url": "https://www.rei.com/learn/expert-advice/caring-tent.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

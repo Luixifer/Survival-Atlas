@@ -605,8 +605,8 @@ private fun EntryPage(
                     }
                 }
                 Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                if (entry.category == "knots" && entry.steps.size > 1) {
-                    RopePractice(entry)
+                if (entry.category in setOf("knots", "shelter") && entry.steps.size > 1) {
+                    GuidedPractice(entry)
                 } else {
                     entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
                 }
@@ -682,7 +682,7 @@ private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step
 }
 
 @Composable
-private fun RopePractice(entry: Entry) {
+private fun GuidedPractice(entry: Entry) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
     var index by rememberSaveable(entry.id) { mutableStateOf(0) }
     if (!guided) {
@@ -693,11 +693,12 @@ private fun RopePractice(entry: Entry) {
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
         Plate {
-            Text("Práctica sin carga", style = MaterialTheme.typography.titleMedium)
+            Text(if (entry.category == "knots") "Práctica sin carga" else "Consulta guiada de refugio", style = MaterialTheme.typography.titleMedium)
             Text("Paso ${current + 1} de ${entry.steps.size}")
             LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
                 modifier = Modifier.fillMaxWidth())
-            Text("No uses este ejercicio para asegurar personas ni objetos.")
+            if (entry.category == "knots") Text("No uses este ejercicio para asegurar personas ni objetos.")
+            else Text("Consulta las precauciones y límites de la ficha y las instrucciones del fabricante.")
         }
         androidx.compose.runtime.key(current) { GuideStep(current, entry.steps[current]) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

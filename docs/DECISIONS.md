@@ -81,3 +81,7 @@ Se prioriza equilibrar categorías con menor catálogo: nudos, orientación y em
 ## Práctica guiada de cordones
 
 Se añade navegación manual por pasos a fichas de nudos sin ocultar las precauciones editoriales. Sin temporizadores, puntuaciones, cargas o afirmaciones de competencia. Las nuevas fichas son ejercicios de mesa con cordones sueltos; los diagramas de cruces son conceptuales, no ilustraciones de un montaje terminado. Se exige revisión visual y técnica antes de aprobarlos. No se copian recursos externos ni material del libro.
+
+## Refugio y aislamiento
+
+Se amplía el lector guiado de nudos a refugio sin trasladar el aviso de carga a una categoría diferente. Se evita duplicar la ficha de capas de ropa; el contenido nuevo cubre aislamiento bajo el cuerpo, condensación, evaluación del emplazamiento y mantenimiento. No se proponen estructuras improvisadas peligrosas ni temperaturas de uso garantizadas. Diagramas abstractos propios, sin material del libro ni de fuentes. Revisión humana y de PI obligatorias antes de publicación.

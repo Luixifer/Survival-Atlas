@@ -70,3 +70,11 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 |---|---|---|---|
 | diagram_square_cross_a / diagram_square_cross_b | Dos vectores originales de cruces aislados, no nudos completos ni dibujos copiados | knots_square_decorative | Demo; revisión técnica y visual pendiente |
 | diagram_eight_layout_a / diagram_eight_layout_b | Dos vectores originales de disposición de cordón en ocho, no nudos ni sistemas de seguridad | knots_figure_eight_layout | Demo; revisión técnica y visual pendiente |
+
+### Refugio y aislamiento
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_campsite_terrain | Vector original de perfil conceptual; no certifica emplazamientos | shelter_site_observation | Demo, revisión pendiente |
+| diagram_tent_condensation | Vector original de sección conceptual de tienda de doble pared | shelter_condensation | Demo, revisión pendiente |
+| diagram_sleep_insulation | Vector original de corte de saco, esterilla y suelo; no cuantifica flujo de calor | shelter_ground_insulation | Demo, revisión pendiente |
