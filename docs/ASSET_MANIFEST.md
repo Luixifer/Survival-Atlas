@@ -63,3 +63,10 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_rope_open_loop | Vector original de Survival Atlas: bucle inicial, no nudo terminado; sin copiar fotografías o diagramas de terceros | knots_overhand_practice | Demo, revisión técnica pendiente |
 | diagram_contour_spacing | Vector original: comparación abstracta de separación de curvas; no reproduce cartografía real | navigation_contours_practice | Demo, revisión pendiente |
 | diagram_home_inventory | Vector original: cuatro iconos de inventario, no lista exhaustiva | home_kit_inventory | Demo, revisión pendiente |
+
+### Prácticas de cordones · secuencias conceptuales
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_square_cross_a / diagram_square_cross_b | Dos vectores originales de cruces aislados, no nudos completos ni dibujos copiados | knots_square_decorative | Demo; revisión técnica y visual pendiente |
+| diagram_eight_layout_a / diagram_eight_layout_b | Dos vectores originales de disposición de cordón en ocho, no nudos ni sistemas de seguridad | knots_figure_eight_layout | Demo; revisión técnica y visual pendiente |

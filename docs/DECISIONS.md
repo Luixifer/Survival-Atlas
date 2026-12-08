@@ -77,3 +77,7 @@ Se utiliza la estructura local existente de listas, sin otra base de datos. Cada
 ## Fundamentos de campo
 
 Se prioriza equilibrar categorías con menor catálogo: nudos, orientación y emergencias domésticas. Cinco fichas demo originales con referencias independientes y tres diagramas conceptuales; el dibujo de cuerda muestra exclusivamente el bucle inicial. No se autorizan usos de seguridad con carga, ni se afirma preparación suficiente de un hogar. Solo debug hasta revisión cualificada y de derechos. No se copian imágenes del libro ni de fuentes.
+
+## Práctica guiada de cordones
+
+Se añade navegación manual por pasos a fichas de nudos sin ocultar las precauciones editoriales. Sin temporizadores, puntuaciones, cargas o afirmaciones de competencia. Las nuevas fichas son ejercicios de mesa con cordones sueltos; los diagramas de cruces son conceptuales, no ilustraciones de un montaje terminado. Se exige revisión visual y técnica antes de aprobarlos. No se copian recursos externos ni material del libro.

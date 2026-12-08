@@ -168,3 +168,7 @@ Cinco plantillas originales de ejemplo: senderismo de día, acampada, frío y ll
 ## Biblioteca · fundamentos de campo
 
 Cinco borradores originales: un ejercicio de nudo simple sin carga, dos de cartografía y dos de preparación doméstica. Total previsto 171 demos ES, 12 diagramas debug. Se han consultado páginas públicas de Animated Knots by Grog, IGN y Protección Civil de la Generalitat (8-12-2026). Tres vectores originales, con texto alternativo y manifest. No se reutiliza el arte ni texto de fuentes; revisión humana y de PI pendientes. Actualizadas expectativas de importación y captura. Compilación, validación integral y pruebas físicas pendientes.
+
+## Biblioteca · prácticas guiadas de cordones
+
+Tres fichas originales (ocho simple de práctica, llano decorativo y disposición en ocho), total previsto 174 demos ES y 16 diagramas debug. Cuatro nuevos vectores originales conceptuales, no representaciones completas de nudos ni certificación de montaje. Fuentes consultadas el 9-12-2026: Animated Knots by Grog (Figure 8, Square Knot, Figure 8 Flake). Modo paso a paso para fichas de nudos con múltiples pasos, progreso de sesión, avance, retroceso y retorno a guía completa; no califica habilidad. Actualizadas pruebas de importación, captura y navegación. CI, revisión humana técnica/visual y auditoría de PI pendientes. Contenidos solo debug.

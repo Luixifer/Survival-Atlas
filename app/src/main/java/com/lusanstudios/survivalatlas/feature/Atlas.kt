@@ -605,15 +605,10 @@ private fun EntryPage(
                     }
                 }
                 Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                entry.steps.forEachIndexed { index, step ->
-                    Plate {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text((index + 1).toString().padStart(2, '0'), color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.titleMedium)
-                            Text(step.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                        }
-                        step.asset?.let { EditorialImage(it, step.alt) }
-                    }
+                if (entry.category == "knots" && entry.steps.size > 1) {
+                    RopePractice(entry)
+                } else {
+                    entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
                 }
                 if (entry.mistakes.isNotEmpty()) {
                     Heading("Errores frecuentes", Modifier.bringIntoViewRequester(sections.getValue("Errores frecuentes")))
@@ -672,6 +667,51 @@ private fun EntryPage(
         },
         confirmButton = { TextButton(onClick = { indexOpen = false }) { Text("Cerrar") } },
     )
+}
+
+@Composable
+private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step) {
+    Plate {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text((index + 1).toString().padStart(2, '0'), color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleMedium)
+            Text(step.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        }
+        step.asset?.let { EditorialImage(it, step.alt) }
+    }
+}
+
+@Composable
+private fun RopePractice(entry: Entry) {
+    var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
+    var index by rememberSaveable(entry.id) { mutableStateOf(0) }
+    if (!guided) {
+        Button(onClick = { index = 0; guided = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text("Iniciar práctica guiada")
+        }
+        entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
+    } else {
+        val current = index.coerceIn(0, entry.steps.lastIndex)
+        Plate {
+            Text("Práctica sin carga", style = MaterialTheme.typography.titleMedium)
+            Text("Paso ${current + 1} de ${entry.steps.size}")
+            LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
+                modifier = Modifier.fillMaxWidth())
+            Text("No uses este ejercicio para asegurar personas ni objetos.")
+        }
+        androidx.compose.runtime.key(current) { GuideStep(current, entry.steps[current]) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { index = current - 1 }, enabled = current > 0,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Anterior") }
+            Button(onClick = { if (current == entry.steps.lastIndex) { guided = false; index = 0 } else index = current + 1 },
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                Text(if (current == entry.steps.lastIndex) "Finalizar" else "Siguiente")
+            }
+        }
+        TextButton(onClick = { guided = false; index = 0 }, modifier = Modifier.fillMaxWidth()) {
+            Text("Ver todos los pasos")
+        }
+    }
 }
 
 @Suppress("DiscouragedApi")
