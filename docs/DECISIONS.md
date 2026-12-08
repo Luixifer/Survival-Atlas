@@ -53,3 +53,7 @@ No confundir portada decorativa con identificación de especies. Las tarjetas ut
 ## Academia de campo
 
 Se implementa una práctica inicial separada de la biblioteca y de Emergencias. Acceso solo en debug hasta aprobar contenido y mecanismos de revisión. Progreso local por pregunta acertada al menos una vez, sin cuentas, rachas, premios ni certificaciones. IDs versionados permiten invalidar progreso al cambiar una pregunta. El borrado global incluye el progreso. Sin permisos ni dependencias nuevos. Los recursos de categoría son decorativos y no identifican especies.
+
+## Brújula de campo
+
+Se prioriza una presentación original de instrumento legible y coherente con la física: anillo móvil y marcador superior fijo, norte magnético explícito, sin prometer precisión certificada. La orientación se remapea a la pantalla; las lecturas no fiables, antiguas o fuera de la actividad visible no se presentan como rumbo. El texto accesible acompaña al dial decorativo, con menos graduaciones numéricas cuando la fuente es grande. Sin nuevos permisos ni recursos externos. Se exige comprobación con dispositivo y referencias independientes antes de aprobación visual y funcional.

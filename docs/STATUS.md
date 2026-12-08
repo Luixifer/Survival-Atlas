@@ -144,3 +144,7 @@ Sobre el visor de ilustraciones: tarjetas con categoría, resumen, tiempo, estad
 ## Academia de campo · prototipo
 
 Tres módulos con nueve preguntas originales de bajo riesgo (uso de la app, organización de equipo y descripción de observaciones), selección, corrección explicada, resultado de sesión y progreso local por ID versionado de pregunta acertada alguna vez. DataStore conserva el progreso; Borrar datos locales lo elimina. Interfaz solo accesible en debug, no se declara revisión ni certificación. No contiene protocolos de emergencia. Dos pruebas JVM nuevas; compilación, instrumentación y revisión visual/editorial pendientes.
+
+## Instrumentos · brújula de campo
+
+Nuevo dial vectorial original dibujado por Compose, escala de 5°, graduación y puntos cardinales sincronizados con el rumbo, marcador superior y aguja norte. Lectura numérica y sector de ocho direcciones; límites de sensor visibles. Se remapea la matriz según rotación de pantalla. Se retira la lectura tras tres segundos sin eventos, al salir de RESUMED, o si Android indica lectura no fiable; no se muestra aguja activa sin rumbo. Dos pruebas JVM y una prueba Compose de estado inicial sin rumbo; pendientes compilación, instrumentación y verificación física de rotación, precisión y lectura. No añade permisos ni datos persistentes; no calcula norte verdadero.

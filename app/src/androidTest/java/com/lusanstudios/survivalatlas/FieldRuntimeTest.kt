@@ -61,4 +61,12 @@ class FieldRuntimeTest {
         app.onNodeWithText("Quitar «$title»").performScrollTo().performClick()
         app.waitUntil(15_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isEmpty() }
     }
+
+    @Test fun pausedCompassDoesNotInventHeading() {
+        app.onNodeWithContentDescription("Herramientas").performClick()
+        app.onNodeWithText("Brújula").performScrollTo().performClick()
+        app.onNodeWithText("RUMBO MAGNÉTICO").assertIsDisplayed()
+        app.onNodeWithText("Sin rumbo disponible").assertIsDisplayed()
+        app.onNodeWithText("—°").assertIsDisplayed()
+    }
 }

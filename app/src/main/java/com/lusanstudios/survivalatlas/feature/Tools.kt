@@ -4,23 +4,14 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.lusanstudios.survivalatlas.core.FieldIcon
 import com.lusanstudios.survivalatlas.core.InstrumentText
-import kotlin.math.cos
-import kotlin.math.sin
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -63,6 +54,9 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
+import com.lusanstudios.survivalatlas.core.headingDegrees
+import com.lusanstudios.survivalatlas.core.headingSector
 import kotlinx.coroutines.launch
 
 internal fun openSystemIntent(context: Context, intent: Intent): Boolean = try {
@@ -165,81 +159,63 @@ private fun CompassPanel() {
     var reading by remember { mutableStateOf<Compass.Reading?>(null) }
     var active by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
+    val scheme = MaterialTheme.colorScheme
+    val value = reading?.takeIf { it.reliable }
     Heading("Brújula")
-    val value = reading
-    Plate {
-        CompassDial(value?.degrees, Modifier.align(Alignment.CenterHorizontally))
-        Text(value?.let { "${it.degrees.roundToInt() % 360}°" } ?: "—°",
-            Modifier.fillMaxWidth(), style = InstrumentText, textAlign = TextAlign.Center)
-        Text(when {
-            !compass.available -> "Sensor no disponible"
-            failed -> "No se pudo iniciar el sensor"
-            value != null -> value.accuracy
-            active -> "Esperando lectura del sensor"
-            else -> "Sensor en pausa"
-        }, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+    Surface(
+        modifier = Modifier.fillMaxWidth(), shape = FieldShape,
+        color = scheme.surfaceContainerLow,
+        border = androidx.compose.foundation.BorderStroke(1.dp, scheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("RUMBO MAGNÉTICO", color = scheme.primary, style = MaterialTheme.typography.labelLarge)
+            Text(value?.let { "${headingDegrees(it.degrees)}°" } ?: "—°",
+                Modifier.fillMaxWidth(), style = InstrumentText.copy(fontSize = 42.sp, lineHeight = 48.sp),
+                textAlign = TextAlign.Center)
+            Text(value?.let { headingSector(it.degrees) } ?: "Sin rumbo disponible",
+                style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+            PrecisionCompassDial(value?.degrees, Modifier.align(Alignment.CenterHorizontally))
+            Surface(shape = FieldShape, color = scheme.surfaceContainerHigh) {
+                Text(when {
+                    !compass.available -> "Sensor no disponible"
+                    failed -> "No se pudo iniciar el sensor"
+                    reading != null -> reading?.accuracy.orEmpty()
+                    active -> "Esperando lectura del sensor"
+                    else -> "Sensor en pausa"
+                }, Modifier.fillMaxWidth().padding(12.dp), textAlign = TextAlign.Center,
+                    color = if (reading?.reliable == false || failed) scheme.error else scheme.onSurface)
+            }
+        }
     }
     if (compass.available) {
         LaunchedEffect(owner, active) {
             if (active) owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 reading = null
-                compass.headings().catch { failed = true }.collect { reading = it }
+                try {
+                    compass.headings().catch { failed = true; active = false }
+                        .collectLatest { next ->
+                            reading = next
+                            kotlinx.coroutines.delay(3000)
+                            reading = null
+                        }
+                } finally {
+                    reading = null
+                }
             }
         }
         Button(onClick = {
             reading = null
             failed = false
             active = !active
-        }) { Text(if (active) "Detener brújula" else "Activar brújula") }
+        }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(if (active) "Detener brújula" else if (failed) "Reintentar brújula" else "Activar brújula")
+        }
     }
-    Text("Norte magnético. Mantén el teléfono horizontal. El metal y los equipos electrónicos pueden alterar la lectura.")
-}
-
-@Composable
-private fun CompassDial(degrees: Double?, modifier: Modifier) {
-    val textMeasurer = rememberTextMeasurer()
-    val scheme = MaterialTheme.colorScheme
-    val labels = listOf("N", "E", "S", "O").map {
-        textMeasurer.measure(it, style = InstrumentText.copy(fontSize = 15.sp, lineHeight = 18.sp,
-            color = if (it == "N") scheme.primary else scheme.onSurface))
-    }
-    Canvas(modifier.widthIn(max = 252.dp).fillMaxWidth().aspectRatio(1f)) {
-        val radius = size.minDimension * 0.46f
-        drawCircle(scheme.surfaceContainer, radius)
-        drawCircle(scheme.outlineVariant, radius, style = Stroke(1.dp.toPx()))
-        drawCircle(scheme.outlineVariant, radius * 0.57f, style = Stroke(1.dp.toPx()))
-        for (i in 0 until 72) {
-            val angle = i * Math.PI / 36
-            val v = Offset(sin(angle).toFloat(), -cos(angle).toFloat())
-            val major = i % 6 == 0
-            drawLine(if (major) scheme.primary else scheme.outlineVariant,
-                center + v * radius * (if (major) 0.85f else 0.90f), center + v * radius * 0.96f,
-                strokeWidth = (if (major) 2.dp else 1.dp).toPx())
-        }
-        labels.forEachIndexed { index, layout ->
-            val angle = index * Math.PI / 2
-            val anchor = center + Offset(sin(angle).toFloat(), -cos(angle).toFloat()) * radius * 0.72f
-            drawText(layout, topLeft = anchor - Offset(layout.size.width / 2f, layout.size.height / 2f))
-        }
-        if (degrees != null) rotate(-degrees.toFloat()) {
-            val tip = radius * 0.49f
-            val wing = radius * 0.12f
-            val upper = Path().apply {
-                moveTo(center.x, center.y - tip)
-                lineTo(center.x - wing, center.y)
-                lineTo(center.x + wing, center.y)
-                close()
-            }
-            val lower = Path().apply {
-                moveTo(center.x, center.y + tip)
-                lineTo(center.x - wing, center.y)
-                lineTo(center.x + wing, center.y)
-                close()
-            }
-            drawPath(lower, scheme.outline)
-            drawPath(upper, scheme.primary)
-        }
-        drawCircle(scheme.outline, 3.dp.toPx())
+    Plate {
+        Text("Cómo interpretar la lectura", style = MaterialTheme.typography.titleMedium)
+        Text("El indicador superior señala el rumbo del borde superior de la pantalla. La flecha apunta hacia el norte magnético.")
+        Text("Mantén el teléfono horizontal. El metal y los equipos electrónicos pueden alterar la lectura. La precisión indicada es la del sensor, no una certificación. Contrasta el rumbo con referencias independientes.")
     }
 }
 
