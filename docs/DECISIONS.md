@@ -69,3 +69,7 @@ Ampliación incremental del instrumental: presión ambiente medida, no presión 
 ## Señalización local
 
 Se priorizan señales manuales, no estroboscopio ni alarma continua. SOS fijo, aviso sonoro breve con STREAM_MUSIC respetando ajustes y rutas del usuario, y referencia Morse sin reproducción automática. Ninguna señal sustituye la llamada al servicio de emergencia. Sin modificar permisos, persistencia, brillo o volumen globales. Prueba real de audio y accesibilidad requerida antes de aprobación.
+
+## Plantillas de expedición
+
+Se utiliza la estructura local existente de listas, sin otra base de datos. Cada plantilla es un ejemplo original y parcial, con previsualización y confirmación de creación. No modifica ninguna lista anterior. Se restringe el catálogo de ejemplos a debug hasta revisión humana, sin recomendaciones de cantidades, actividades técnicas ni garantías de seguridad. Las fotografías de categoría son decorativas. Las listas creadas quedan bajo control del usuario.

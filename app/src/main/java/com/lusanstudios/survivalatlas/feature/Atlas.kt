@@ -308,7 +308,16 @@ fun Atlas(model: AtlasViewModel) {
                         }
                         else InstrumentPage(id)
                     }
-                    composable("gear-lists") { GearListsPage(settings.gearLists, model) { nav.popBackStack() } }
+                    composable("gear-lists") {
+                        GearListsPage(settings.gearLists, model,
+                            openTemplates = if (BuildConfig.DEBUG) ({ nav.navigate("gear-templates") }) else null
+                        ) { nav.popBackStack() }
+                    }
+                    if (BuildConfig.DEBUG) {
+                        composable("gear-templates") {
+                            GearTemplatesPage(model) { nav.popBackStack() }
+                        }
+                    }
                     composable("emergency") {
                         EmergencyPage(entries, openSignals = { instrument("signals") }) { id -> nav.navigate("emergency-topic/$id") }
                     }
