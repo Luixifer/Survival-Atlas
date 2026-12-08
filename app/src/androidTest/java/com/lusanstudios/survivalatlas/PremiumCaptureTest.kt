@@ -44,7 +44,7 @@ class PremiumCaptureTest {
         capture("02-busqueda", "Buscar por tema")
         back()
         tap("Explorar")
-        capture("03-explorar", "16 categorías · 150 fichas")
+        capture("03-explorar", "16 categorías · 161 fichas")
         app.onNodeWithText("Emergencias domésticas").performScrollTo()
         capture("04-explorar-final", "Emergencias domésticas")
         scrollTap("Orientación")

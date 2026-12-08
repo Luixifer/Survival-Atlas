@@ -107,3 +107,7 @@ Diez fichas originales; total 137 demos ES. Dos perfiles botánicos, siete alert
 ## Lote editorial 011 · micología y flora regional
 
 Trece fichas originales, total 150 demos ES, todas en flora. Selección independiente de los temas generales de las páginas 82–87, con referencias externas de NPS, ANSES, Canal Salut, CDC, US Forest Service, Health Canada, Kew y UIB. Se añaden ecología, prevención de intoxicaciones, seguridad alimentaria y perfiles regionales. No se incorporan ilustraciones del libro ni claves de comestibilidad, recetas de especies silvestres dudosas o métodos de extracción de líquidos vegetales. Validación de identificadores y referencias cruzadas previa al commit; CI, revisión humana y auditoría de PI pendientes. Solo debug.
+
+## Lote editorial 012 · flora tropical, litoral y seguridad de algas
+
+Once fichas originales, total 161 demos ES; diez de flora y una de agua. Perfiles de observación y alertas alimentarias elaborados a partir de referencias independientes de Kew, UIB, OMS, FSANZ, literatura clínica, Poison Control, AESAN, FSA y CDC. Identificadores y referencias cruzadas verificados antes del commit. No se incluyen imágenes del manual ni instrucciones de detoxificación de plantas silvestres. CI, revisión humana cualificada y auditoría de PI pendientes. Solo debug.
