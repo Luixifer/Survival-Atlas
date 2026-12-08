@@ -43,3 +43,5 @@ En Android 15 pasaron las 15 pruebas instrumentadas. También se comprobó el t�
 ## 0.1.4 · notas personales
 
 Las fichas permiten escribir una nota privada. Se puede encontrar, editar o borrar desde «Guardados → Notas personales», incluso si la ficha cambia de catálogo. Los apuntes se guardan en la base de datos local. El flujo de evaluación incluye escritura y búsqueda sin conexión y una prueba de actualización de la base de datos.
+
+En Android 15 pasaron las 17 pruebas instrumentadas. Se verificaron la escritura, búsqueda, edición y borrado de notas en modo avión y la conservación de catálogo, favoritos e historial al migrar Room.
