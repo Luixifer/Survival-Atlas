@@ -148,3 +148,7 @@ Tres módulos con nueve preguntas originales de bajo riesgo (uso de la app, orga
 ## Instrumentos · brújula de campo
 
 Nuevo dial vectorial original dibujado por Compose, escala de 5°, graduación y puntos cardinales sincronizados con el rumbo, marcador superior y aguja norte. Lectura numérica y sector de ocho direcciones; límites de sensor visibles. Se remapea la matriz según rotación de pantalla. Se retira la lectura tras tres segundos sin eventos, al salir de RESUMED, o si Android indica lectura no fiable; no se muestra aguja activa sin rumbo. Dos pruebas JVM y una prueba Compose de estado inicial sin rumbo; pendientes compilación, instrumentación y verificación física de rotación, precisión y lectura. No añade permisos ni datos persistentes; no calcula norte verdadero.
+
+## Instrumentos · panel de posición
+
+Panel original de coordenadas decimales, precisión horizontal estimada, origen de lectura, antigüedad actualizada, aviso a partir de 60 s (criterio visual de producto, no norma de seguridad), altitud opcional con referencia WGS84 o nivel medio del mar si Android lo informa desde API 34, precisión vertical si disponible. Consulta cancelable, actualización manual y borrado en memoria. Copia explícita con contexto opcional y marca de portapapeles sensible. Respeta permiso aproximado, sin altitud en ese modo. Sin seguimiento ni persistencia. Tres pruebas JVM y una Compose nuevas; compilación y pruebas pendientes. Fuente técnica: https://developer.android.com/reference/android/location/Location .

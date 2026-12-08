@@ -63,7 +63,7 @@ class Compass(context: Context) {
 }
 
 sealed interface Position {
-    data class Fixed(val location: Location) : Position
+    data class Fixed(val location: Location, val precisePermission: Boolean) : Position
     data object Disabled : Position
     data object Missing : Position
     data object Timeout : Position
@@ -87,7 +87,7 @@ class Coordinates(context: Context) {
                 kotlinx.coroutines.suspendCancellableCoroutine { result ->
                     val listener = object : LocationListener {
                         override fun onLocationChanged(location: Location) {
-                            if (result.isActive) result.resumeWith(Result.success(Position.Fixed(location)))
+                            if (result.isActive) result.resumeWith(Result.success(Position.Fixed(location, precise)))
                             service.removeUpdates(this)
                         }
                         override fun onProviderDisabled(provider: String) {
