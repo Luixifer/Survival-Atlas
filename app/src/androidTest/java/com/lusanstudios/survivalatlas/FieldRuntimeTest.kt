@@ -48,7 +48,7 @@ class FieldRuntimeTest {
         await(title)
         app.onNodeWithText(title).performScrollTo().performClick()
         await("Guardar ficha")
-        app.onNodeWithText("Guardar ficha").performScrollTo().performClick()
+        app.onNodeWithText("Guardar ficha").assertIsDisplayed().performClick()
         await("Quitar de guardados")
     }
 
