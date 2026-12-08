@@ -18,9 +18,13 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.withTimeoutOrNull
 
 class Compass(context: Context) {
-    data class Reading(val degrees: Double, val accuracy: String)
+    data class Reading(val degrees: Double, val accuracy: String, val reliable: Boolean)
     private val manager = context.getSystemService(SensorManager::class.java)
     private val sensor = manager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+    private val windows = context.getSystemService(android.view.WindowManager::class.java)
+
+    @Suppress("DEPRECATION")
+    private fun screenRotation(): Int = windows?.defaultDisplay?.rotation ?: android.view.Surface.ROTATION_0
     val available get() = sensor != null
 
     fun headings() = callbackFlow {
@@ -28,10 +32,18 @@ class Compass(context: Context) {
         val service = checkNotNull(manager)
         val rotation = FloatArray(9)
         val orientation = FloatArray(3)
+        val screenMatrix = FloatArray(9)
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
                 SensorManager.getRotationMatrixFromVector(rotation, event.values)
-                SensorManager.getOrientation(rotation, orientation)
+                val (x, y) = when (screenRotation()) {
+                    android.view.Surface.ROTATION_90 -> SensorManager.AXIS_Y to SensorManager.AXIS_MINUS_X
+                    android.view.Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_X to SensorManager.AXIS_MINUS_Y
+                    android.view.Surface.ROTATION_270 -> SensorManager.AXIS_MINUS_Y to SensorManager.AXIS_X
+                    else -> SensorManager.AXIS_X to SensorManager.AXIS_Y
+                }
+                if (!SensorManager.remapCoordinateSystem(rotation, x, y, screenMatrix)) return
+                SensorManager.getOrientation(screenMatrix, orientation)
                 val azimuth = Math.toDegrees(orientation[0].toDouble())
                 val accuracy = when (event.accuracy) {
                     SensorManager.SENSOR_STATUS_ACCURACY_HIGH -> "Precisión alta según el sensor"
@@ -40,7 +52,8 @@ class Compass(context: Context) {
                     SensorManager.SENSOR_STATUS_UNRELIABLE -> "Lectura poco fiable"
                     else -> "Precisión no informada"
                 }
-                if (azimuth.isFinite()) trySend(Reading((azimuth + 360.0) % 360.0, accuracy))
+                if (azimuth.isFinite()) trySend(Reading(normalizeHeading(azimuth), accuracy,
+                    event.accuracy != SensorManager.SENSOR_STATUS_UNRELIABLE))
             }
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
         }
