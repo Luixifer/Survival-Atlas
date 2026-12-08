@@ -1,0 +1,45 @@
+name: Deliver private debug APK
+on:
+  push:
+    branches: [feature/debug-apk-delivery-20261208]
+    paths: ['.github/workflows/private-debug-delivery.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b17deb917cfc85fd1f51c17bc3c7259c4e33086f
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
+      - name: Validate, test and build
+        run: |
+          python3 tools/validate_content.py
+          ./gradlew lintDebug testDebugUnitTest assembleDebug
+      - name: Publish APK as private repository prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "Luixifer/Survival-Atlas"
+          sha="$(git rev-parse HEAD)"
+          test "$sha" = "b17deb917cfc85fd1f51c17bc3c7259c4e33086f"
+          tag="test-0.1.4-search-b17deb9"
+          mkdir -p delivery
+          cp app/build/outputs/apk/debug/app-debug.apk delivery/Survival-Atlas-0.1.4-search-debug.apk
+          (cd delivery && sha256sum Survival-Atlas-0.1.4-search-debug.apk > SHA256SUMS && cat SHA256SUMS)
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite." >&2
+            exit 1
+          fi
+          gh release create "$tag" delivery/Survival-Atlas-0.1.4-search-debug.apk delivery/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$sha" --prerelease --title "Survival Atlas 0.1.4 - prueba privada de búsqueda" --notes "APK debug de prueba, sin publicar en Google Play. Código de b17deb9; lint y pruebas JVM ejecutados en CI. Contenido de demostración, no apto para distribución comercial."
