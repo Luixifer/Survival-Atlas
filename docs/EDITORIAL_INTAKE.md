@@ -51,3 +51,7 @@ Páginas 82–87 (seis fotografías). IDs: plants_fungi_ecology, plants_mushroom
 ## Lote 012
 
 Páginas 88–94 (siete fotografías). IDs: plants_mango_profile, plants_breadfruit_profile, plants_tamarind_profile, plants_cassava_processing_risk, plants_bamboo_food_risk, plants_starfruit_renal_risk, plants_castor_seed_warning, plants_sea_fennel_profile, plants_sea_holly_profile, plants_seaweed_food_risk, water_cyanobacteria_bloom. Los temas generales orientan una selección independiente de investigación: cultivos tropicales, seguridad de raíces y brotes, riesgo renal de carambola, semillas tóxicas, flora litoral y riesgos de algas y cianobacterias. No se reproduce el inventario completo, orden, redacción, láminas o disposición del manual. Fuentes independientes consultadas en web; sin ilustraciones añadidas. No se certifica comestibilidad de ejemplares silvestres. Revisión botánica, toxicológica, clínica y de propiedad intelectual pendiente. Solo debug.
+
+## Lote 013
+
+Página 95 (una fotografía). IDs: tracking_capture_restrictions, tracking_found_trap. Selección temática independiente centrada en prevención, selectividad, regulación de captura y aviso por dispositivos o fauna atrapada. Fuentes BOE, Agents Rurals y ASPCAT consultadas. No se reproducen textos, dibujos, instrucciones de fabricación, colocación o cebado del manual. Solo debug; revisión normativa, de fauna y de propiedad intelectual pendiente.

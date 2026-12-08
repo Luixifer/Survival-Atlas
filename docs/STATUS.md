@@ -111,3 +111,7 @@ Trece fichas originales, total 150 demos ES, todas en flora. Selección independ
 ## Lote editorial 012 · flora tropical, litoral y seguridad de algas
 
 Once fichas originales, total 161 demos ES; diez de flora y una de agua. Perfiles de observación y alertas alimentarias elaborados a partir de referencias independientes de Kew, UIB, OMS, FSANZ, literatura clínica, Poison Control, AESAN, FSA y CDC. Identificadores y referencias cruzadas verificados antes del commit. No se incluyen imágenes del manual ni instrucciones de detoxificación de plantas silvestres. CI, revisión humana cualificada y auditoría de PI pendientes. Solo debug.
+
+## Lote editorial 013 · riesgos de captura y fauna atrapada
+
+Dos fichas originales, total previsto 163 demos ES. Se complementa el rastreo responsable con regulación de métodos no selectivos y aviso seguro ante dispositivos o fauna atrapada. Fuentes públicas independientes consultadas; no se incluyen instrucciones de captura ni ilustraciones del manual. CI, validación integral y revisión cualificada pendientes. Solo debug.

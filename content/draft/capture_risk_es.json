@@ -1,0 +1,164 @@
+[
+  {
+    "schemaVersion": 1,
+    "categoryId": "tracking",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "tracking_capture_restrictions",
+    "title": "Captura de fauna: selectividad, permisos y riesgos",
+    "summary": "La captura de fauna está regulada y un dispositivo no selectivo puede afectar a animales que no eran su objetivo.",
+    "tags": [
+      "captura",
+      "selectividad",
+      "bienestar animal",
+      "normativa"
+    ],
+    "aliases": [
+      "trampas",
+      "cepos",
+      "lazos",
+      "caza de supervivencia"
+    ],
+    "materials": [
+      "Información oficial del territorio"
+    ],
+    "warnings": [
+      "No instales dispositivos de captura improvisados.",
+      "Una situación de aislamiento no constituye por sí sola una autorización general de captura."
+    ],
+    "mistakes": [
+      "Suponer que un dispositivo es legal por venderse o aparecer en un manual.",
+      "Confundir captura selectiva con autorización administrativa."
+    ],
+    "steps": [
+      {
+        "text": "Distingue las actividades de observación de las de captura o retención de fauna.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En España, la Ley 42/2007 restringe métodos masivos o no selectivos. Consulta la normativa autonómica y del espacio concreto; la especie y las autorizaciones también importan.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si tu objetivo es preparar una salida, lleva reservas alimentarias suficientes y un margen para retrasos; no dependas de capturar fauna.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Reserva cualquier actividad de gestión o captura autorizada a personal con formación y permisos aplicables.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Información general sobre prevención y normativa española; no es una guía de fabricación, emplazamiento, cebo o activación de dispositivos.",
+    "relatedIds": [
+      "tracking_legal_observation",
+      "equipment_food_energy",
+      "equipment_wild_game_safety"
+    ],
+    "sources": [
+      {
+        "organization": "BOE",
+        "title": "Ley 42/2007 del Patrimonio Natural y de la Biodiversidad",
+        "url": "https://www.boe.es/eli/es/l/2007/12/13/42/con",
+        "accessDate": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "categoryId": "tracking",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "tracking_found_trap",
+    "title": "Encontrar una trampa o un animal atrapado",
+    "summary": "Evita lesiones adicionales y comunica el hallazgo a los responsables de fauna del territorio.",
+    "tags": [
+      "trampa encontrada",
+      "animal atrapado",
+      "seguridad",
+      "aviso"
+    ],
+    "aliases": [
+      "cepo encontrado",
+      "lazo encontrado",
+      "rescate de fauna"
+    ],
+    "materials": [
+      "Teléfono móvil",
+      "Mapa o coordenadas"
+    ],
+    "warnings": [
+      "No manipules, actives ni desarmes un dispositivo desconocido.",
+      "Un animal atrapado puede morder o arañar aunque parezca inmóvil."
+    ],
+    "mistakes": [
+      "Intentar liberar al animal sin indicaciones profesionales.",
+      "Acercar niños o mascotas al dispositivo."
+    ],
+    "steps": [
+      {
+        "text": "Detén el avance y mantén una distancia segura; evita que otras personas o mascotas se acerquen.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra la ubicación desde un punto seguro y, si no implica acercarte, toma una fotografía del entorno.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En Cataluña, contacta con Agents Rurals para recibir indicaciones; ante una emergencia utiliza el 112. En otros territorios contacta con la autoridad local competente.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si ha habido contacto con fauna, solicita valoración sanitaria según las circunstancias. Sigue las instrucciones del personal competente.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No describe rescates físicos ni manipulación de dispositivos. La intervención depende de la especie, el mecanismo y la autoridad competente.",
+    "relatedIds": [
+      "tracking_legal_observation",
+      "first_aid_wildlife_exposure",
+      "tracking_capture_restrictions"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya · Agents Rurals",
+        "title": "Preguntes freqüents",
+        "url": "https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/preguntes-frequents/index.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Agència de Salut Pública de Catalunya",
+        "title": "Eviteu tocar ratpenats i animals salvatges per risc de ràbia",
+        "url": "https://salutpublica.gencat.cat/ca/detalls/Article/ratpenats-cuitadania-00001",
+        "accessDate": "2026-12-08"
+      }
+    ]
+  }
+]
