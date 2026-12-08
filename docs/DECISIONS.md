@@ -57,3 +57,7 @@ Se implementa una práctica inicial separada de la biblioteca y de Emergencias. 
 ## Brújula de campo
 
 Se prioriza una presentación original de instrumento legible y coherente con la física: anillo móvil y marcador superior fijo, norte magnético explícito, sin prometer precisión certificada. La orientación se remapea a la pantalla; las lecturas no fiables, antiguas o fuera de la actividad visible no se presentan como rumbo. El texto accesible acompaña al dial decorativo, con menos graduaciones numéricas cuando la fuente es grande. Sin nuevos permisos ni recursos externos. Se exige comprobación con dispositivo y referencias independientes antes de aprobación visual y funcional.
+
+## Panel de posición
+
+Se conserva la consulta puntual y el acceso desde Emergencias. No se inventan coordenadas, altitud ni precisión; el valor de Location.altitude es elipsoidal WGS84, no nivel del mar. Se usa MSL solo si disponible explícitamente en API 34+. El aviso de 60 s indica antigüedad, no una garantía de fiabilidad. El permiso aproximado limita decimales visibles y no presenta altitud. No se añaden permisos, almacenamiento ni servicios externos. La copia es voluntaria y no envía datos. Se requiere validación física.

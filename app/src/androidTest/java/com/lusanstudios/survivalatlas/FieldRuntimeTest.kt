@@ -69,4 +69,12 @@ class FieldRuntimeTest {
         app.onNodeWithText("Sin rumbo disponible").assertIsDisplayed()
         app.onNodeWithText("—°").assertIsDisplayed()
     }
+
+    @Test fun positionStartsWithoutInventedCoordinates() {
+        app.onNodeWithContentDescription("Herramientas").performClick()
+        app.onNodeWithText("Coordenadas").performScrollTo().performClick()
+        app.onNodeWithText("Consultar posición").assertIsDisplayed()
+        app.onNodeWithText("Todavía no hay una lectura de ubicación.").assertIsDisplayed()
+        app.onNodeWithText("Altitud").assertDoesNotExist()
+    }
 }

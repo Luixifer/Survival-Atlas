@@ -239,13 +239,14 @@ private fun LocationPanel() {
             pending = false
         }
     }
+    fun clear() {
+        request?.cancel()
+        pending = false
+        result = null
+    }
     LaunchedEffect(owner) {
         owner.lifecycle.currentStateFlow.collect {
-            if (!it.isAtLeast(Lifecycle.State.STARTED)) {
-                request?.cancel()
-                pending = false
-                result = null
-            }
+            if (!it.isAtLeast(Lifecycle.State.STARTED)) clear()
         }
     }
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
@@ -256,47 +257,23 @@ private fun LocationPanel() {
         }
     }
     Heading("Coordenadas")
-    Text("El GPS puede tardar y perder señal en interiores. La consulta no guarda ni envía tu posición.")
-    OutlinedButton(enabled = !pending, onClick = {
+    Text("Consulta puntual del dispositivo. Puede tardar o fallar sin señal. No se guarda ni envía tu posición.")
+    Button(enabled = !pending, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), onClick = {
         when {
             context.checkSelfPermission(fine) == PackageManager.PERMISSION_GRANTED -> locate(true)
             context.checkSelfPermission(coarse) == PackageManager.PERMISSION_GRANTED -> locate(false)
             else -> permissions.launch(arrayOf(fine, coarse))
         }
-    }) { Text(if (pending) "Buscando posición…" else "Consultar posición") }
+    }) { Text(if (pending) "Buscando posición…" else if (result is Position.Fixed) "Actualizar posición" else "Consultar posición") }
+    if (pending) {
+        androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
+        OutlinedButton(onClick = { clear() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text("Cancelar consulta")
+        }
+    }
     when (val value = result) {
         is Position.Fixed -> {
-            val location = value.location
-            val latitude = String.format(Locale.ROOT, "%.5f", location.latitude)
-            val longitude = String.format(Locale.ROOT, "%.5f", location.longitude)
-            var copied by remember(location) { mutableStateOf(false) }
-            var age by remember(location) { mutableLongStateOf(0L) }
-            LaunchedEffect(location) {
-                while (true) {
-                    age = ((SystemClock.elapsedRealtimeNanos() - location.elapsedRealtimeNanos) / 1_000_000_000).coerceAtLeast(0)
-                    kotlinx.coroutines.delay(1000)
-                }
-            }
-            Plate {
-                Text("Latitud", style = MaterialTheme.typography.labelLarge)
-                Text(latitude, style = InstrumentText)
-                HorizontalDivider()
-                Text("Longitud", style = MaterialTheme.typography.labelLarge)
-                Text(longitude, style = InstrumentText)
-                Text(if (location.hasAccuracy()) "Precisión estimada ±${location.accuracy.roundToInt()} m"
-                    else "Precisión no informada")
-                Text("Antigüedad de lectura ${age} s")
-                OutlinedButton(onClick = {
-                    context.getSystemService(ClipboardManager::class.java)?.let { clipboard ->
-                        val clip = ClipData.newPlainText("Coordenadas", "$latitude, $longitude")
-                        clip.description.extras = android.os.PersistableBundle().apply {
-                            putBoolean("android.content.extra.IS_SENSITIVE", true)
-                        }
-                        clipboard.setPrimaryClip(clip)
-                        copied = true
-                    }
-                }) { Text(if (copied) "Coordenadas copiadas" else "Copiar coordenadas") }
-            }
+            FieldPositionCard(value, clear = { clear() })
         }
         Position.Denied -> Text("Permiso denegado. Puedes concederlo desde los ajustes de Android.")
         Position.Disabled -> Text("Activa la ubicación en los ajustes de Android.")
