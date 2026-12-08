@@ -61,3 +61,7 @@ Se prioriza una presentación original de instrumento legible y coherente con la
 ## Panel de posición
 
 Se conserva la consulta puntual y el acceso desde Emergencias. No se inventan coordenadas, altitud ni precisión; el valor de Location.altitude es elipsoidal WGS84, no nivel del mar. Se usa MSL solo si disponible explícitamente en API 34+. El aviso de 60 s indica antigüedad, no una garantía de fiabilidad. El permiso aproximado limita decimales visibles y no presenta altitud. No se añaden permisos, almacenamiento ni servicios externos. La copia es voluntaria y no envía datos. Se requiere validación física.
+
+## Instrumento barométrico
+
+Ampliación incremental del instrumental: presión ambiente medida, no presión reducida al nivel del mar. El desnivel es una estimación relativa según atmósfera estándar y requiere referencia voluntaria. No se interpreta el clima, no hay alertas de tormenta, no se presenta altitud absoluta. Se distingue dato anterior de nuevo evento; no se exige flujo continuo porque el sensor puede emitir por cambios. Sensor opcional, sin permisos ni persistencia. El dial es vectorial original; exige pruebas reales y revisión visual.

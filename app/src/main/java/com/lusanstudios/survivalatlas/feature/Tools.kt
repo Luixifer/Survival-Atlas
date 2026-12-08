@@ -126,6 +126,7 @@ internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit) {
             InstrumentTile("location", "pin", "Coordenadas", "Ubicación y precisión"),
             InstrumentTile("torch", "torch", "Linterna", "Flash del dispositivo"),
             InstrumentTile("checklist", "equipment", "Lista de equipo", "Material de expedición"),
+            InstrumentTile("pressure", "weather", "Barómetro y altímetro", "Presión y desnivel estimado"),
         )
         val columns = if (LocalDensity.current.fontScale > 1.35f) 1 else 2
         tiles.chunked(columns).forEach { group ->
@@ -146,6 +147,7 @@ internal fun InstrumentPage(id: String?) {
             "compass" -> CompassPanel()
             "location" -> LocationPanel()
             "torch" -> TorchPanel()
+            "pressure" -> PressurePanel()
             else -> Text("Instrumento no disponible.")
         }
     }

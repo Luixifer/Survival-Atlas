@@ -152,3 +152,7 @@ Nuevo dial vectorial original dibujado por Compose, escala de 5°, graduación y
 ## Instrumentos · panel de posición
 
 Panel original de coordenadas decimales, precisión horizontal estimada, origen de lectura, antigüedad actualizada, aviso a partir de 60 s (criterio visual de producto, no norma de seguridad), altitud opcional con referencia WGS84 o nivel medio del mar si Android lo informa desde API 34, precisión vertical si disponible. Consulta cancelable, actualización manual y borrado en memoria. Copia explícita con contexto opcional y marca de portapapeles sensible. Respeta permiso aproximado, sin altitud en ese modo. Sin seguimiento ni persistencia. Tres pruebas JVM y una Compose nuevas; compilación y pruebas pendientes. Fuente técnica: https://developer.android.com/reference/android/location/Location .
+
+## Instrumentos · barómetro y desnivel relativo
+
+Sensor Android TYPE_PRESSURE, pantalla original con dial semicircular de 300–1100 hPa y lectura numérica independiente, antigüedad, activación voluntaria, estado sin sensor y referencia relativa manual. Estimación de desnivel por diferencia de alturas de atmósfera estándar, no altitud absoluta ni previsión meteorológica. Referencia y lecturas solo en memoria durante la sesión visible; parada y limpieza al dejar RESUMED. Tres pruebas JVM añadidas; compilación, instrumentación y verificación física pendientes. Sensor opcional, sin permisos nuevos. Referencia técnica: https://developer.android.com/reference/android/hardware/SensorManager#getAltitude(float,%20float) .
