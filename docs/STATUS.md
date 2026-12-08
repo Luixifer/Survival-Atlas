@@ -115,3 +115,7 @@ Once fichas originales, total 161 demos ES; diez de flora y una de agua. Perfile
 ## Lote editorial 013 · riesgos de captura y fauna atrapada
 
 Dos fichas originales, total previsto 163 demos ES. Se complementa el rastreo responsable con regulación de métodos no selectivos y aviso seguro ante dispositivos o fauna atrapada. Fuentes públicas independientes consultadas; no se incluyen instrucciones de captura ni ilustraciones del manual. CI, validación integral y revisión cualificada pendientes. Solo debug.
+
+## Lote editorial 014 · riesgos mecánicos, aves y residuos de pesca
+
+Tres fichas originales, total previsto 166 demos ES. Se amplían rastreo y pesca sin crear categorías. Referencias independientes consultadas; no se incluyen mecanismos operativos de trampas, armas automáticas ni ilustraciones del manual. Pruebas de importación y expectativas de captura visual actualizadas; validación integral, CI, revisión profesional y de PI pendientes. Solo debug.

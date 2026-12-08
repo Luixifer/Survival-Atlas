@@ -55,3 +55,7 @@ Páginas 88–94 (siete fotografías). IDs: plants_mango_profile, plants_breadfr
 ## Lote 013
 
 Página 95 (una fotografía). IDs: tracking_capture_restrictions, tracking_found_trap. Selección temática independiente centrada en prevención, selectividad, regulación de captura y aviso por dispositivos o fauna atrapada. Fuentes BOE, Agents Rurals y ASPCAT consultadas. No se reproducen textos, dibujos, instrucciones de fabricación, colocación o cebado del manual. Solo debug; revisión normativa, de fauna y de propiedad intelectual pendiente.
+
+## Lote 014
+
+Páginas 96–104 (nueve fotografías). IDs: tracking_mechanical_hazards, tracking_bird_capture_protection, fishing_line_waste_prevention. Selección independiente de prevención de lesiones mecánicas, protección de aves y residuos que enredan fauna. Fuentes consultadas: BOE, EUR-Lex, Agents Rurals y organismos ambientales australianos. No se reproducen dibujos, texto ni instrucciones de montaje, ocultación, cebo, activación o desactivación de trampas. Solo debug; revisión cualificada y de PI pendiente.

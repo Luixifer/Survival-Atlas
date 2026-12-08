@@ -1,0 +1,265 @@
+[
+  {
+    "schemaVersion": 1,
+    "locale": "es",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "tracking_mechanical_hazards",
+    "categoryId": "tracking",
+    "title": "Peligros de dispositivos mecánicos abandonados",
+    "summary": "Los elementos bajo tensión, cargas inestables y objetos punzantes pueden provocar lesiones graves incluso si parecen abandonados.",
+    "tags": [
+      "riesgo mecánico",
+      "trampas",
+      "seguridad"
+    ],
+    "aliases": [
+      "lazos de muelle",
+      "pesos suspendidos",
+      "trampas con picas",
+      "dispositivo de captura"
+    ],
+    "materials": [
+      "Teléfono móvil",
+      "Mapa"
+    ],
+    "warnings": [
+      "No pruebes el funcionamiento ni intentes neutralizar un mecanismo desconocido.",
+      "No existe una posición de aproximación universalmente segura."
+    ],
+    "mistakes": [
+      "Suponer que un dispositivo antiguo está inactivo.",
+      "Recoger un objeto sospechoso como recuerdo."
+    ],
+    "steps": [
+      {
+        "text": "Si encuentras un dispositivo sospechoso, interrumpe el avance y mantén al grupo alejado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No cruces cuerdas o alambres desconocidos ni muevas elementos que puedan estar conectados al dispositivo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Retírate por una ruta conocida y segura si puedes hacerlo sin exponerte; comunica el lugar a la autoridad competente.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si hay peligro inmediato para personas, llama al 112 y sigue sus indicaciones.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de accidentes; no enseña construcción, activación, desactivación ni reconocimiento técnico de mecanismos.",
+    "relatedIds": [
+      "tracking_found_trap",
+      "tracking_capture_restrictions"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya · Agents Rurals",
+        "title": "Preguntes freqüents",
+        "url": "https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/preguntes-frequents/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "BOE",
+        "title": "Ley 42/2007 del Patrimonio Natural y de la Biodiversidad",
+        "url": "https://www.boe.es/eli/es/l/2007/12/13/42",
+        "accessDate": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "locale": "es",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "tracking_bird_capture_protection",
+    "categoryId": "tracking",
+    "title": "Protección de aves frente a métodos de captura",
+    "summary": "La observación de aves no requiere capturarlas. Las técnicas no selectivas pueden afectar a especies protegidas y causar sufrimiento.",
+    "tags": [
+      "aves",
+      "conservación",
+      "captura",
+      "normativa"
+    ],
+    "aliases": [
+      "trampas para aves",
+      "redes",
+      "ligas",
+      "anzuelos para aves"
+    ],
+    "materials": [
+      "Prismáticos",
+      "Cuaderno"
+    ],
+    "warnings": [
+      "No captures aves silvestres sin las autorizaciones aplicables.",
+      "No manipules aves heridas sin consultar a especialistas."
+    ],
+    "mistakes": [
+      "Confundir una práctica tradicional con una actividad autorizada.",
+      "Alterar nidos o usar dispositivos de captura para observar aves."
+    ],
+    "steps": [
+      {
+        "text": "Consulta la normativa de fauna y las restricciones del espacio antes de cualquier actividad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "La Directiva europea de aves exige prohibir métodos de captura masiva o no selectiva y enumera métodos restringidos; las excepciones están sujetas a condiciones legales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para aprender sobre aves, utiliza observación a distancia, fotografías y anotaciones sin alterar su conducta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si detectas un posible método ilegal, comunica el hallazgo sin tocarlo.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Información general de conservación en la UE y España, no asesoramiento jurídico ni guía de captura.",
+    "relatedIds": [
+      "tracking_legal_observation",
+      "tracking_capture_restrictions",
+      "tracking_found_trap"
+    ],
+    "sources": [
+      {
+        "organization": "Unión Europea",
+        "title": "Directiva 2009/147/CE relativa a la conservación de las aves silvestres",
+        "url": "https://eur-lex.europa.eu/eli/dir/2009/147/oj/spa",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "BOE",
+        "title": "Ley 42/2007 del Patrimonio Natural y de la Biodiversidad",
+        "url": "https://www.boe.es/eli/es/l/2007/12/13/42",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya · Agents Rurals",
+        "title": "Preguntes freqüents",
+        "url": "https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/preguntes-frequents/",
+        "accessDate": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "locale": "es",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "costa",
+      "río",
+      "lago",
+      "campamento"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "fishing_line_waste_prevention",
+    "categoryId": "fishing",
+    "title": "Evitar que sedales y redes dañen a la fauna",
+    "summary": "Los residuos de pesca pueden enredar animales o causar lesiones por ingestión. Gestiona tu material antes de abandonar la zona.",
+    "tags": [
+      "sedales",
+      "residuos",
+      "pesca responsable",
+      "fauna"
+    ],
+    "aliases": [
+      "hilos de pesca",
+      "redes abandonadas",
+      "aves enredadas"
+    ],
+    "materials": [
+      "Recipiente para residuos propios"
+    ],
+    "warnings": [
+      "No entres en el agua ni te acerques a un animal enredado para liberarlo por tu cuenta.",
+      "No manipules anzuelos o redes ajenos que supongan un riesgo."
+    ],
+    "mistakes": [
+      "Abandonar recortes de sedal aunque sean pequeños.",
+      "Intentar desenredar fauna sin indicaciones de personal cualificado."
+    ],
+    "steps": [
+      {
+        "text": "Guarda tus recortes de hilo y material de pesca en un recipiente seguro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Antes de marcharte comprueba tu zona de actividad y retira tus residuos accesibles sin asumir riesgos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Deposita el material en un punto autorizado o contenedor adecuado según las instrucciones locales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si observas fauna enredada, comunica su ubicación a la autoridad competente y sigue sus indicaciones desde una posición segura.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención ambiental; no sustituye un protocolo profesional de rescate ni autoriza la retirada de aparejos ajenos.",
+    "relatedIds": [
+      "tracking_found_trap",
+      "tracking_bird_capture_protection"
+    ],
+    "sources": [
+      {
+        "organization": "Government of South Australia",
+        "title": "Be responsible with your fishing gear",
+        "url": "https://www.environment.sa.gov.au/goodliving/posts/2016/11/fishing-line-safety",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Australian Government · DCCEEW",
+        "title": "Marine debris including plastic pollution",
+        "url": "https://www.dcceew.gov.au/environment/marine/marine-pollution/marine-debris",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya · Agents Rurals",
+        "title": "Preguntes freqüents",
+        "url": "https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/preguntes-frequents/",
+        "accessDate": "2026-12-08"
+      }
+    ]
+  }
+]
