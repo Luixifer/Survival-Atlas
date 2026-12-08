@@ -80,6 +80,9 @@ import com.lusanstudios.survivalatlas.data.FieldNote
 import com.lusanstudios.survivalatlas.data.Settings
 import com.lusanstudios.survivalatlas.data.categories
 import com.lusanstudios.survivalatlas.data.rankedSearch
+import com.lusanstudios.survivalatlas.data.spellingSuggestions
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.layout.ContentScale
 
 private data class Tab(val route: String, val label: String, val icon: String, val compactLabel: String = label)
 private val tabs = listOf(
@@ -210,7 +213,11 @@ fun Atlas(model: AtlasViewModel) {
                             }
                             if (results) {
                                 if (shown.isEmpty()) item {
-                                    Plate { Text("No hay coincidencias. Cambia la búsqueda o limpia los filtros.") }
+                                    SearchEmptyState(
+                                        query, entries.filter { it.passes(difficulty, environment, type) },
+                                        onSuggestion = { query = it },
+                                        clear = { query = ""; difficulty = ""; environment = ""; type = "" },
+                                    )
                                 }
                                 items(shown, key = { it.id }) { entry ->
                                     EntryCard(entry) { id -> model.rememberSearch(query); openEntry(id) }
@@ -418,7 +425,11 @@ private fun CatalogList(
             }
         }
         if (shown.isEmpty()) item {
-            Plate { Text("No hay fichas que coincidan. Prueba otro término o quita los filtros.") }
+            SearchEmptyState(
+                query, entries.filter { it.passes(difficulty, environment, type) },
+                onSuggestion = { query = it },
+                clear = { query = ""; difficulty = ""; environment = ""; type = "" },
+            )
         }
         items(shown, key = { it.id }) { entry ->
             EntryCard(entry) { id -> rememberSearch(query); open(id) }
@@ -461,16 +472,61 @@ private fun Choices(label: String, options: List<String>, current: String, selec
 }
 
 @Composable
+private fun SearchEmptyState(query: String, scoped: List<Entry>, onSuggestion: (String) -> Unit, clear: () -> Unit) {
+    val suggestions = remember(query, scoped) { scoped.spellingSuggestions(query) }
+    Plate {
+        Text("No hay coincidencias", style = MaterialTheme.typography.titleMedium)
+        Text("Prueba otro término o elimina los filtros. No se ha cambiado tu búsqueda.")
+        if (suggestions.isNotEmpty()) {
+            Choices("¿Querías buscar…?", suggestions, "") { onSuggestion(it) }
+            Text("Estas son sugerencias de escritura, no identificaciones ni recomendaciones de seguridad.",
+                style = MaterialTheme.typography.bodySmall)
+        }
+        OutlinedButton(onClick = clear, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text("Limpiar búsqueda y filtros")
+        }
+    }
+}
+
+@Suppress("DiscouragedApi")
+@Composable
 internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
-    Card(onClick = { open(entry.id) }, modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            Cover(categoryArt(entry.category), Modifier.size(68.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val context = LocalContext.current
+    val category = categories.firstOrNull { it.id == entry.category }
+    val diagram = remember(entry, context) {
+        entry.steps.firstNotNullOfOrNull { step ->
+            step.asset?.let { context.resources.getIdentifier(it, "drawable", context.packageName) }
+                ?.takeIf { it != 0 }
+        }
+    }
+    val largeText = LocalDensity.current.fontScale > 1.35f
+    Card(onClick = { open(entry.id) }, modifier = Modifier.fillMaxWidth(), shape = FieldShape,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top) {
+            if (!largeText) {
+                if (diagram != null) {
+                    Surface(shape = FieldShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                        Image(painterResource(diagram), null, Modifier.size(80.dp).padding(5.dp),
+                            contentScale = ContentScale.Fit)
+                    }
+                } else {
+                    Cover(categoryArt(entry.category), Modifier.size(80.dp))
+                }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(category?.title.orEmpty(), style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary)
                 Text(entry.title, style = MaterialTheme.typography.titleMedium)
-                Text("${entry.difficulty} · ${entry.minutes} min", style = MaterialTheme.typography.bodyMedium,
+                if (entry.demo) Text("Demo / no revisada", style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error)
+                if (entry.summary.isNotBlank()) Text(entry.summary, style = MaterialTheme.typography.bodyMedium,
+                    maxLines = if (largeText) 2 else 3, overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (entry.demo) Text("Demo / no revisada", style = MaterialTheme.typography.labelMedium)
+                Text("${entry.difficulty} · ${entry.minutes} min", style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (diagram != null) Text("Incluye ilustración", style = MaterialTheme.typography.labelMedium)
             }
         }
     }

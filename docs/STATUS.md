@@ -136,3 +136,7 @@ Rama feature/field-command-center, basada en 0.1.5. Acceso rápido a Emergencias
 ## Visor de ilustraciones de campo
 
 Propuesta sobre feature/field-command-center: imágenes de pasos ampliables en diálogo local de pantalla completa, gestos de zoom/desplazamiento, controles accesibles de 48 dp, ampliación 100–400 % y restablecimiento. Conserva texto alternativo y recursos locales. Prueba instrumentada nueva; pendiente de compilación, ejecución y evaluación visual/física. Sin nuevos permisos, contenido ni dependencias.
+
+## Biblioteca editorial y recuperación de búsquedas
+
+Sobre el visor de ilustraciones: tarjetas con categoría, resumen, tiempo, estado editorial visible y miniatura de diagrama existente si está disponible; si no, portada decorativa de categoría. Con fuente grande se prioriza el texto. Búsquedas vacías en Explorar y guías ofrecen reinicio y hasta tres sugerencias ortográficas de una palabra, limitadas al ámbito filtrado, sin aplicar cambios automáticamente. La búsqueda de emergencia no cambia. Nueva prueba JVM; compilación, ejecución y revisión visual pendientes. Sin nuevos recursos ni permisos.
