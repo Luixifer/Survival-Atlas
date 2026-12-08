@@ -103,3 +103,7 @@ Dieciocho fichas nuevas, total 127 demos ES. Ocho perfiles botánicos educativos
 ## Lote editorial 010 · botánica y prevención de intoxicaciones
 
 Diez fichas originales; total 137 demos ES. Dos perfiles botánicos, siete alertas de flora y hongos y una ficha de primeros auxilios. Temas seleccionados de las páginas 77–81, desarrollados con referencias independientes de Kew, UIB, ANSES, CDC, Poison Control, MedlinePlus y Canal Salut. No se incluyen láminas del libro, reglas simplificadas de comestibilidad ni procedimientos de extracción o ingestión de especies tóxicas. Revisión profesional, auditoría de PI, imágenes verificadas y CI pendientes. Solo debug.
+
+## Lote editorial 011 · micología y flora regional
+
+Trece fichas originales, total 150 demos ES, todas en flora. Selección independiente de los temas generales de las páginas 82–87, con referencias externas de NPS, ANSES, Canal Salut, CDC, US Forest Service, Health Canada, Kew y UIB. Se añaden ecología, prevención de intoxicaciones, seguridad alimentaria y perfiles regionales. No se incorporan ilustraciones del libro ni claves de comestibilidad, recetas de especies silvestres dudosas o métodos de extracción de líquidos vegetales. Validación de identificadores y referencias cruzadas previa al commit; CI, revisión humana y auditoría de PI pendientes. Solo debug.

@@ -1,0 +1,950 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "plants_fungi_ecology",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Hongos del bosque: observar su función ecológica",
+    "summary": "Los hongos forman un reino distinto de las plantas y participan en procesos de descomposición y relaciones con otros organismos.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "micología",
+      "hongos",
+      "bosque"
+    ],
+    "aliases": [
+      "micelio",
+      "seta",
+      "hongos de madera"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "El sustrato donde crece una seta no certifica que sea comestible."
+    ],
+    "mistakes": [
+      "Confundir todos los hongos con plantas.",
+      "Suponer que los hongos de árbol son seguros."
+    ],
+    "steps": [
+      {
+        "text": "Distingue la seta visible de las estructuras fúngicas que pueden extenderse en el sustrato.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra si la seta aparece en suelo, madera u otro material sin deducir por ello su seguridad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Observa la variedad de formas y registra fotografías desde varios ángulos sin usar el material como alimento.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_mushroom_safety",
+      "plants_mushroom_profiles"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Mushrooms and Other Fungi",
+        "url": "https://www.nps.gov/sapu/learn/nature/mushrooms.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Mushrooms and Other Fungi, Katahdin Woods and Waters",
+        "url": "https://www.nps.gov/kaww/learn/nature/mushrooms.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Intoxicació per bolets",
+        "url": "https://canalsalut.gencat.cat/ca/detalls/article/Intoxicacions_per_bolets",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_mushroom_profiles",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Setas de interés gastronómico: nombres y familias de formas",
+    "summary": "La seta de ostra, el rebozuelo y el cep son nombres habituales en gastronomía, pero su parecido con un ejemplar silvestre no confirma su identidad.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "seta de ostra",
+      "rebozuelo",
+      "cep",
+      "micología"
+    ],
+    "aliases": [
+      "Pleurotus ostreatus",
+      "Cantharellus cibarius",
+      "Boletus edulis",
+      "porcini",
+      "rossinyol"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas ejemplares silvestres sin identificación experta.",
+      "No utilices una fotografía o esta ficha como único método de identificación."
+    ],
+    "mistakes": [
+      "Asumir que todas las setas con poros o forma de abanico son comestibles."
+    ],
+    "steps": [
+      {
+        "text": "Usa los nombres científicos para consultar referencias micológicas actualizadas y distinguir denominaciones comerciales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En un registro de campo describe por separado sombrero, parte inferior, pie y sustrato. No conviertas estos rasgos en una prueba de comestibilidad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si quieres incorporar setas a las provisiones, adquiere productos etiquetados de un proveedor alimentario fiable.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_fungi_ecology",
+      "plants_amanita_confusion",
+      "plants_mushroom_safety"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Mushrooms and Other Fungi",
+        "url": "https://www.nps.gov/sapu/learn/nature/mushrooms.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Food Science & Nutrition",
+        "title": "Development of a Sensory Flavor Lexicon for Mushrooms and Subsequent Characterization of Fresh and Dried Mushrooms",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7466268/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Intoxicació per bolets",
+        "url": "https://canalsalut.gencat.cat/ca/detalls/article/Intoxicacions_per_bolets",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_fungi_safe_handling",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Setas para consumo: control de origen y conservación",
+    "summary": "La identificación correcta no elimina los riesgos de deterioro, contaminación y preparación inadecuada.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "setas",
+      "conservación",
+      "higiene"
+    ],
+    "aliases": [
+      "hongos secos",
+      "setas cultivadas",
+      "champiñones"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "Cocinar o deshidratar no neutraliza necesariamente las toxinas de una especie venenosa."
+    ],
+    "mistakes": [
+      "Secar setas desconocidas para consumirlas más tarde."
+    ],
+    "steps": [
+      {
+        "text": "Compra setas de origen controlado y respeta las condiciones de conservación indicadas por el proveedor.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén los ejemplares silvestres de observación separados de las provisiones; no mezcles especies de identidad dudosa.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Evita productos deteriorados y sigue las indicaciones de preparación específicas de cada alimento.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Seguridad alimentaria básica; no incluye métodos para hacer comestibles especies tóxicas.",
+    "relatedIds": [
+      "plants_mushroom_profiles",
+      "first_aid_mushroom_delay",
+      "equipment_fruit_preservation"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Beware of the risk of poisoning when picking and eating mushrooms",
+        "url": "https://www.anses.fr/en/news/beware-risk-poisoning-when-picking-and-eating-mushrooms",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Intoxicació per bolets",
+        "url": "https://canalsalut.gencat.cat/ca/detalls/article/Intoxicacions_per_bolets",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_fungi_amatoxin_alert",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Amanita phalloides: alerta por daño hepático",
+    "summary": "La ingestión accidental de algunas amanitas puede producir una intoxicación grave que requiere asistencia urgente.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "amanita",
+      "amatoxinas",
+      "intoxicación"
+    ],
+    "aliases": [
+      "Amanita phalloides",
+      "oronja verde",
+      "farinera borda"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No esperes síntomas ni confíes en una mejoría temporal."
+    ],
+    "mistakes": [
+      "Descartar intoxicación grave porque al principio no hay molestias."
+    ],
+    "steps": [
+      {
+        "text": "No incorpores setas silvestres sin confirmación experta a los alimentos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante posible ingestión de una seta tóxica, contacta con asistencia médica o toxicología de inmediato.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comunica la hora de consumo y conserva las fotografías o restos que ya tengas, sin retrasar la atención.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta clínica educativa; no es una descripción diagnóstica, ni ofrece dosis o tratamientos.",
+    "relatedIds": [
+      "plants_amanita_confusion",
+      "first_aid_mushroom_delay"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Amanita phalloides Mushroom Poisonings — Northern California, December 2016",
+        "url": "https://www.cdc.gov/mmwr/volumes/66/wr/mm6621a1.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Intoxicació per bolets",
+        "url": "https://canalsalut.gencat.cat/ca/detalls/article/Intoxicacions_per_bolets",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_lichen_tundra",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Líquenes de tundra y bosques boreales",
+    "summary": "Los líquenes son asociaciones biológicas con un papel ecológico relevante en ambientes fríos.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "líquenes",
+      "tundra",
+      "bosque boreal"
+    ],
+    "aliases": [
+      "Cetraria islandica",
+      "Cladonia",
+      "liquen de los renos",
+      "musgo de Islandia"
+    ],
+    "environments": [
+      "montaña",
+      "campo",
+      "nieve"
+    ],
+    "materials": [],
+    "warnings": [
+      "No prepares alimentos o infusiones con líquenes desconocidos."
+    ],
+    "mistakes": [
+      "Confundir lo que come un animal con un alimento humano seguro."
+    ],
+    "steps": [
+      {
+        "text": "Observa las formas de crecimiento sobre rocas, suelo y árboles sin arrancarlas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Los líquenes del género Cladonia forman parte de la dieta de renos y caribúes. Esta relación ecológica no demuestra aptitud alimentaria humana.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Planifica las provisiones para regiones frías sin depender de la recolección de líquenes.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "environments_polar_planning",
+      "plants_observation_ethics"
+    ],
+    "sources": [
+      {
+        "organization": "US Forest Service",
+        "title": "Cladonia spp., reindeer lichens",
+        "url": "https://research.fs.usda.gov/feis/species-reviews/claspp",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "US Forest Service",
+        "title": "Cetraria islandica, island cetraria lichen",
+        "url": "https://research.fs.usda.gov/feis/species-reviews/cetisl",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_cloudberry",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Mora de los pantanos — Rubus chamaemorus",
+    "summary": "Rosácea asociada a regiones septentrionales, distinta de las zarzas mediterráneas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "flora boreal",
+      "Rubus",
+      "frutos"
+    ],
+    "aliases": [
+      "Rubus chamaemorus",
+      "mora ártica",
+      "cloudberry"
+    ],
+    "environments": [
+      "campo",
+      "montaña"
+    ],
+    "materials": [],
+    "warnings": [
+      "No extrapoles la seguridad alimentaria a otras partes de la planta ni a especies similares."
+    ],
+    "mistakes": [
+      "Determinar la identidad por un solo rasgo."
+    ],
+    "steps": [
+      {
+        "text": "Consulta su distribución en Plants of the World Online y compara las observaciones con una flora local; no traslades automáticamente rasgos de una zarza mediterránea a otra región.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra el ejemplar y su entorno sin dañarlo; comprueba el nombre científico en una flora regional y consulta a una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para comer, utiliza únicamente alimentos de identidad y procedencia confirmadas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_bramble",
+      "plants_berry_confusion"
+    ],
+    "sources": [
+      {
+        "organization": "Kew Science",
+        "title": "Rubus chamaemorus L.",
+        "url": "https://powo.science.kew.org/taxon/735780-1",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Poisonings, Envenomations, and Toxic Exposures During Travel",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_fern_shoot_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Brotes de helecho: la especie importa",
+    "summary": "El consumo alimentario de brotes de una especie concreta no demuestra que todos los helechos jóvenes sean seguros.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "helechos",
+      "brotes",
+      "toxicidad"
+    ],
+    "aliases": [
+      "fiddleheads",
+      "Matteuccia struthiopteris"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No apliques procedimientos de una especie a otra."
+    ],
+    "mistakes": [
+      "Suponer que la forma enrollada de un brote demuestra comestibilidad."
+    ],
+    "steps": [
+      {
+        "text": "Health Canada describe medidas de seguridad para brotes de helecho avestruz destinados a alimentación, no para cualquier helecho.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Estudia las especies con una flora regional y no recolectes brotes desconocidos para comer.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prioriza productos alimentarios identificados y sigue las instrucciones de su proveedor.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_bracken_warning",
+      "plants_false_edibility_tests"
+    ],
+    "sources": [
+      {
+        "organization": "Health Canada",
+        "title": "Food safety tips for fiddleheads",
+        "url": "https://www.canada.ca/en/health-canada/services/food-safety-fruits-vegetables/fiddlehead-safety-tips.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Poisonings, Envenomations, and Toxic Exposures During Travel",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_cactus_water_myth",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Cactus: almacenar agua no equivale a ofrecer agua potable",
+    "summary": "Los cactus están adaptados a ambientes secos, pero sus tejidos pueden contener líquidos inadecuados para beber.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "cactus",
+      "desierto",
+      "hidratación"
+    ],
+    "aliases": [
+      "Ferocactus",
+      "nopal",
+      "suculentas",
+      "agua de cactus"
+    ],
+    "environments": [
+      "campo",
+      "desierto"
+    ],
+    "materials": [],
+    "warnings": [
+      "No sustituyas agua potable por savia o líquido extraído de cactus."
+    ],
+    "mistakes": [
+      "Confundir la adaptación de la planta a la sequía con un suministro seguro."
+    ],
+    "steps": [
+      {
+        "text": "Planifica una ruta árida con agua potable suficiente y puntos de abastecimiento verificados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "El National Park Service advierte de que los líquidos almacenados en cactus pueden contener abundantes ácidos orgánicos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No cortes ni pruebes cactus o suculentas como método de hidratación. Si faltan reservas, prioriza reducir la exposición al calor y solicitar ayuda.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de deshidratación; no incluye procedimientos de extracción ni identificación de plantas para beber.",
+    "relatedIds": [
+      "plants_water_risks",
+      "environments_desert_planning",
+      "water_hydration_plan"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Cacti and Desert Succulents",
+        "url": "https://home.nps.gov/sagu/learn/nature/cacti-and-desert-succulents.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Surviving in the Desert",
+        "url": "https://www.nps.gov/articles/seug-desert-survival-strat.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_gourd_toxicity",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Calabazas desconocidas: riesgo de cucurbitacinas",
+    "summary": "Algunas cucurbitáceas producen sustancias irritantes y tóxicas que pueden persistir después de la cocción.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "calabaza",
+      "cucurbitáceas",
+      "toxicidad"
+    ],
+    "aliases": [
+      "cucurbitacinas",
+      "calabaza silvestre",
+      "coloquíntida"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes frutos silvestres para comprobar su identidad.",
+      "Cocinar no elimina necesariamente las cucurbitacinas."
+    ],
+    "mistakes": [
+      "Suponer que cualquier calabaza es comestible una vez cocida."
+    ],
+    "steps": [
+      {
+        "text": "Distingue los alimentos cultivados de plantas ornamentales y ejemplares silvestres desconocidos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No utilices el parecido con una calabaza comercial para determinar si una especie es segura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si un alimento de esta familia presenta un amargor anormal, deja de consumirlo. Si existe sospecha de intoxicación, solicita orientación sanitaria.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Beware of inedible gourds!",
+        "url": "https://www.anses.fr/en/news/beware-inedible-gourds-0",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Poisonings, Envenomations, and Toxic Exposures During Travel",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_carob",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Algarrobo — Ceratonia siliqua",
+    "summary": "Árbol mediterráneo conocido por sus frutos en vaina y por productos alimentarios elaborados a partir de la algarroba.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "algarrobo",
+      "mediterráneo",
+      "árbol"
+    ],
+    "aliases": [
+      "Ceratonia siliqua",
+      "garrofer"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No extrapoles la seguridad alimentaria a otras partes de la planta ni a especies similares."
+    ],
+    "mistakes": [
+      "Determinar la identidad por un solo rasgo."
+    ],
+    "steps": [
+      {
+        "text": "Consulta la ficha regional del herbario y registra las hojas, el porte y los frutos visibles. Las vainas de otros árboles no se identifican por parecido.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra el ejemplar y su entorno sin dañarlo; comprueba el nombre científico en una flora regional y consulta a una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para comer, utiliza únicamente alimentos de identidad y procedencia confirmadas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_part_specific_risks"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Ceratonia siliqua L.",
+        "url": "https://herbarivirtual.uib.cat/en/catalunya/1200/especie/ceratonia-siliqua-l-",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Poisonings, Envenomations, and Toxic Exposures During Travel",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_date_palm",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Palmera datilera — Phoenix dactylifera",
+    "summary": "Palmera de interés agrícola en regiones cálidas, conocida por el dátil.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "palmera",
+      "dátil",
+      "clima árido"
+    ],
+    "aliases": [
+      "Phoenix dactylifera",
+      "palmer datiler"
+    ],
+    "environments": [
+      "campo",
+      "desierto"
+    ],
+    "materials": [],
+    "warnings": [
+      "No extrapoles la seguridad alimentaria a otras partes de la planta ni a especies similares."
+    ],
+    "mistakes": [
+      "Determinar la identidad por un solo rasgo."
+    ],
+    "steps": [
+      {
+        "text": "Documenta la planta desde el suelo y consulta una referencia botánica para distinguirla de otras palmeras. No trepes para alcanzar frutos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra el ejemplar y su entorno sin dañarlo; comprueba el nombre científico en una flora regional y consulta a una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para comer, utiliza únicamente alimentos de identidad y procedencia confirmadas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "environments_desert_planning"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Phoenix dactylifera L.",
+        "url": "https://herbarivirtual.uib.cat/en/general/1151/especie/phoenix-dactylifera-l-",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Poisonings, Envenomations, and Toxic Exposures During Travel",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_coconut",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Cocotero — Cocos nucifera",
+    "summary": "Palmera tropical de la que se obtienen productos comerciales como coco, aceite y fibra.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "coco",
+      "palmera",
+      "trópico"
+    ],
+    "aliases": [
+      "Cocos nucifera",
+      "cocotero"
+    ],
+    "environments": [
+      "campo",
+      "costa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No extrapoles la seguridad alimentaria a otras partes de la planta ni a especies similares."
+    ],
+    "mistakes": [
+      "Determinar la identidad por un solo rasgo."
+    ],
+    "steps": [
+      {
+        "text": "Consulta la distribución de la especie y sus usos documentados por Kew. Mantente fuera del alcance de frutos que puedan caer y no trepes a la palmera.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra el ejemplar y su entorno sin dañarlo; comprueba el nombre científico en una flora regional y consulta a una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para comer, utiliza únicamente alimentos de identidad y procedencia confirmadas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "environments_tropical_planning",
+      "plants_part_specific_risks"
+    ],
+    "sources": [
+      {
+        "organization": "Kew Science",
+        "title": "Cocos nucifera L.",
+        "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A666160-1/general-information",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Poisonings, Envenomations, and Toxic Exposures During Travel",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_papaya",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Papaya — Carica papaya",
+    "summary": "Especie tropical cultivada por su fruto; los usos de un producto alimentario no se extienden automáticamente a hojas, tallos o savia.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "papaya",
+      "fruto",
+      "trópico"
+    ],
+    "aliases": [
+      "Carica papaya",
+      "papayo"
+    ],
+    "environments": [
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No extrapoles la seguridad alimentaria a otras partes de la planta ni a especies similares."
+    ],
+    "mistakes": [
+      "Determinar la identidad por un solo rasgo."
+    ],
+    "steps": [
+      {
+        "text": "Consulta el nombre botánico y la distribución de la especie. No manipules savia ni pruebes otras estructuras vegetales para comprobar su identidad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra el ejemplar y su entorno sin dañarlo; comprueba el nombre científico en una flora regional y consulta a una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para comer, utiliza únicamente alimentos de identidad y procedencia confirmadas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo, no clave de identificación ni autorización de recolección o consumo. Revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "environments_tropical_planning"
+    ],
+    "sources": [
+      {
+        "organization": "Kew Science",
+        "title": "Carica papaya L.",
+        "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30011248-2/general-information",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Poisonings, Envenomations, and Toxic Exposures During Travel",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/poisonings-envenomations-and-toxic-exposures-during-travel.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
