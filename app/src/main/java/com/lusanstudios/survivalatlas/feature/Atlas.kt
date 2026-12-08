@@ -172,7 +172,16 @@ fun Atlas(model: AtlasViewModel) {
                             search = { nav.navigate("search") }, emergency = emergency,
                             checklist = { instrument("checklist") }, browse = { openTab("browse") },
                             tools = { openTab("tools") },
-                            openCollection = { nav.navigate("collection/$it") }, openEntry = openEntry)
+                            openCollection = { nav.navigate("collection/$it") }, openEntry = openEntry,
+                            academy = if (BuildConfig.DEBUG) ({ nav.navigate("academy") }) else null)
+                    }
+                    if (BuildConfig.DEBUG) {
+                        composable("academy") { AcademyHome(settings.academyCorrect) { nav.navigate("academy/$it") } }
+                        composable("academy/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
+                            val module = com.lusanstudios.survivalatlas.data.academyModules.firstOrNull { it.id == back.arguments?.getString("id") }
+                            if (module == null) Page { Text("Módulo no disponible.") }
+                            else AcademyLesson(module, model::recordAcademyCorrect)
+                        }
                     }
                     composable("collection/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
                         val collection = fieldCollections.first { it.id == back.arguments?.getString("id") }
@@ -715,7 +724,7 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("¿Borrar tus datos locales?") },
-        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo y tus notas personales.") },
+        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo, tus notas personales y tu progreso de aprendizaje.") },
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )

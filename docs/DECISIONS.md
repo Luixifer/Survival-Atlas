@@ -49,3 +49,7 @@ Se prioriza la lectura detallada de diagramas sobre efectos decorativos. El viso
 ## Biblioteca editorial y búsqueda explícita
 
 No confundir portada decorativa con identificación de especies. Las tarjetas utilizan diagramas locales existentes cuando están disponibles; no se generan imágenes de identificación. Las sugerencias de búsqueda no son resultados difusos automáticos: solo términos de títulos del ámbito visible a una edición ortográfica, si no hay coincidencias. Deben elegirse explícitamente; no se aplican al centro de emergencias. Se mantiene la etiqueta de borrador.
+
+## Academia de campo
+
+Se implementa una práctica inicial separada de la biblioteca y de Emergencias. Acceso solo en debug hasta aprobar contenido y mecanismos de revisión. Progreso local por pregunta acertada al menos una vez, sin cuentas, rachas, premios ni certificaciones. IDs versionados permiten invalidar progreso al cambiar una pregunta. El borrado global incluye el progreso. Sin permisos ni dependencias nuevos. Los recursos de categoría son decorativos y no identifican especies.
