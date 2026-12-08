@@ -71,3 +71,7 @@ Siete fichas originales de preparación, inspiradas temáticamente en las págin
 ## Lote editorial 002 · decisiones, agua y diario
 
 Diez fichas originales a partir de los temas de las páginas 21–26, con fuentes oficiales consultadas y advertencias explícitas; 33 demos ES acumuladas. No se trasladan las pruebas de ingestión, dosis salinas ni promesas de potabilidad del libro. Se añade un diagrama didáctico original de condensación. El diario aprovecha las notas personales ya existentes, no incorpora una nueva función de registro automático. Pendiente de revisión humana, pruebas de Android y publicación; solo debug.
+
+## Lote editorial 003 · accidentes de transporte y coordinación del rescate
+
+Once fichas originales de los temas de las páginas 27–32. Total 44 demos ES. Se distinguen inmersión de vehículo y riada, pérdida de frenado y frenada de emergencia; se adapta la seguridad aérea a las órdenes de tripulación y la vial al contexto español. Se omiten saltos de vehículos, colisiones deliberadas, maniobras ferroviarias improvisadas y estereotipos. Se aprovechan las categorías existentes, sin crear categorías nuevas. Fuentes consultadas; revisión humana y CI pendientes, solo debug.
