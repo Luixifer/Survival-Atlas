@@ -83,3 +83,7 @@ Catorce fichas originales basadas temáticamente en páginas 33–39, total 58 d
 ## Lote editorial 005 · montaña, costas y zonas áridas
 
 Diecinueve fichas originales de los temas de páginas 40–49, total 77 demos ES. Se enlaza la prevención del frío con el lote anterior; se añaden planificación de montaña y aludes, formación en cuerdas, seguridad costera, mareas y corrientes, riesgos de alimentos y fauna marina, espera en islas, calor, sombra, polvo y crecidas. Diagrama original de corriente de retorno. Fuentes consultadas, sin revisión humana declarada; solo debug. No se incluyen maniobras improvisadas de rápel o rescate glaciar, captura de fauna, ingestión de especies desconocidas ni tiempos de supervivencia fijos. CI pendiente.
+
+## Lote editorial 006 · trópicos, salud y vehículos
+
+Trece fichas originales de los temas de las páginas 50–54, total 90 demos ES. Incluye prevención de rozaduras, heridas superficiales, conservación de alimentos, planificación tropical, orientación, humedales, refugio ventilado, prevención de picaduras, exposición a agua dulce, preparación de vehículos, sobrecalentamiento y bloqueo por nieve. Referencias externas consultadas. No se incluyen reparaciones improvisadas, ingestión de flora o fauna desconocida ni remedios peligrosos. Sin nuevas ilustraciones en este lote; revisión humana y CI pendientes, solo debug.
