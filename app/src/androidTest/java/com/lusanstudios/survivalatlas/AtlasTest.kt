@@ -85,4 +85,19 @@ class AtlasTest {
         app.onNodeWithText("Cerrar visor").performClick()
         app.onNodeWithText("Ampliar ilustración").assertIsDisplayed()
     }
+
+    @Test fun ropeGuideCanMoveForwardAndBackWithoutLosingFullGuide() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Nudos").performScrollTo().performClick()
+        app.onNodeWithTag("library-list").performScrollToKey("knots_square_decorative")
+        app.onNodeWithText("Nudo llano: práctica con dos colores").performClick()
+        app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
+        app.onNodeWithText("Paso 1 de 4").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Siguiente").performScrollTo().performClick()
+        app.onNodeWithText("Paso 2 de 4").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Anterior").performScrollTo().performClick()
+        app.onNodeWithText("Paso 1 de 4").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ver todos los pasos").performScrollTo().performClick()
+        app.onNodeWithText("Iniciar práctica guiada").performScrollTo().assertIsDisplayed()
+    }
 }
