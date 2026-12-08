@@ -1,0 +1,1196 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "weather_climate_terrain",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Adaptar el equipo al clima y al terreno",
+    "summary": "Distingue el clima habitual de un lugar de las condiciones concretas de una salida y anticipa los peligros de cada ambiente.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "clima",
+      "biomas",
+      "terreno"
+    ],
+    "aliases": [
+      "zonas climáticas",
+      "tundra",
+      "taiga",
+      "sabana",
+      "desierto",
+      "bosque mediterráneo",
+      "selva",
+      "pradera"
+    ],
+    "environments": [
+      "montaña",
+      "sendero",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Mapa de la ruta",
+      "Pronóstico meteorológico"
+    ],
+    "warnings": [
+      "Un bioma no determina por sí solo si un lugar es seguro ni qué recursos están disponibles.",
+      "No uses un mapa climático general como predicción meteorológica local."
+    ],
+    "mistakes": [
+      "Suponer que todos los desiertos son calurosos.",
+      "Confundir un bosque templado con ausencia de riesgo de frío.",
+      "Planificar únicamente a partir de la temperatura media."
+    ],
+    "steps": [
+      {
+        "text": "Identifica el ambiente previsto: tundra y zonas polares, bosques boreales y templados, praderas, ambientes mediterráneos, tropicales o áridos. Son categorías generales, no fronteras exactas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Anota los peligros relevantes: exposición al frío, calor, radiación, precipitaciones, incendios, crecidas o aislamiento. Pueden coincidir en un mismo lugar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta previsiones, avisos y condiciones de acceso para la altitud y fecha concretas. Prevé cambios entre día y noche.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Adapta ropa, reservas de agua, protección y comunicaciones; fija condiciones para acortar o cancelar la salida.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Introducción a la planificación ambiental, no clasificación climática exhaustiva ni pronóstico en tiempo real.",
+    "relatedIds": [
+      "equipment_daypack",
+      "environments_polar_planning",
+      "water_hydration_plan"
+    ],
+    "sources": [
+      {
+        "organization": "National Geographic Education",
+        "title": "MapMaker: Biomes",
+        "url": "https://education.nationalgeographic.org/resource/mapmaker-biomes/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AEMET",
+        "title": "Predicción meteorológica y nivológica de montaña",
+        "url": "https://www.aemet.es/es/lineas_de_interes/por_sectores/deporte_y_turismo/montana",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_polar_planning",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Preparar una salida en regiones polares",
+    "summary": "El aislamiento, el frío, el viento y la variación estacional de luz hacen imprescindible una planificación especializada.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "ártico",
+      "antártida",
+      "frío",
+      "aislamiento"
+    ],
+    "aliases": [
+      "regiones polares",
+      "tundra",
+      "taiga"
+    ],
+    "environments": [
+      "frío",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Ropa de abrigo",
+      "Mapa de la ruta",
+      "Medios de comunicación adecuados",
+      "Alimentos de reserva",
+      "Agua potable"
+    ],
+    "warnings": [
+      "No emprendas una expedición polar sin experiencia, medios de rescate y asesoramiento local.",
+      "No presupongas que un río helado o el hielo marino son rutas transitables."
+    ],
+    "mistakes": [
+      "Extrapolar la experiencia de un invierno templado a una expedición polar.",
+      "Depender de animales o plantas silvestres para alimentarse.",
+      "Salir sin un plan de comunicación."
+    ],
+    "steps": [
+      {
+        "text": "Consulta a operadores y autoridades del destino sobre acceso, condiciones del hielo, fauna y comunicaciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba las horas de luz disponibles y los márgenes de meteorología. Prevé retrasos y recursos adicionales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Organiza un plan de contacto y de emergencia con responsables en tierra. El móvil puede no tener cobertura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Elige actividades que se ajusten a tu experiencia y equipo; recurre a guías cualificados cuando el terreno lo exija.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Lista de preparación general, no manual de expediciones polares ni autorización para viajar sobre hielo.",
+    "relatedIds": [
+      "weather_wind_chill",
+      "navigation_whiteout",
+      "environments_ice_hazards",
+      "environments_polar_wildlife"
+    ],
+    "sources": [
+      {
+        "organization": "Parks Canada",
+        "title": "Navigation – Auyuittuq National Park",
+        "url": "https://parks.canada.ca/pn-np/nu/auyuittuq/securite-safety/navigation",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Parks Canada",
+        "title": "Avoiding an encounter – Auyuittuq",
+        "url": "https://parks.canada.ca/pn-np/nu/auyuittuq/securite-safety/ours-bears/eviter-avoid",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Winter Hiking Tips",
+        "url": "https://www.nps.gov/articles/000/winterhikingtips.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_wind_chill",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Comprender la sensación térmica por viento",
+    "summary": "El viento acelera la pérdida de calor de la piel expuesta y puede agravar la exposición al frío.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "viento",
+      "sensación térmica",
+      "frío"
+    ],
+    "aliases": [
+      "wind chill",
+      "ventisca",
+      "enfriamiento eólico"
+    ],
+    "environments": [
+      "montaña",
+      "frío"
+    ],
+    "materials": [
+      "Pronóstico meteorológico",
+      "Chaqueta cortaviento"
+    ],
+    "warnings": [
+      "La sensación térmica no es la temperatura medida del aire ni predice con exactitud cuánto resistirá una persona.",
+      "La humedad, ropa mojada y agotamiento pueden aumentar el riesgo de hipotermia."
+    ],
+    "mistakes": [
+      "Usar una tabla como garantía de seguridad.",
+      "Ignorar el viento durante una parada."
+    ],
+    "steps": [
+      {
+        "text": "Consulta temperatura real y viento previstos, en particular en crestas o zonas abiertas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba si el servicio meteorológico publica una sensación térmica o avisos de frío. Usa estos datos para planificar, no para calcular un tiempo seguro individual.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Protege la piel del viento, conserva capas secas y reduce el tiempo de exposición.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el frío supera tu equipo o aparecen señales de deterioro, busca protección y suspende la actividad.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Explicación del índice de enfriamiento eólico del NWS; no estima riesgo clínico individual ni implementa un cálculo automático en la app.",
+    "relatedIds": [
+      "equipment_cold_layers",
+      "first_aid_cold_warning",
+      "environments_polar_planning"
+    ],
+    "sources": [
+      {
+        "organization": "National Weather Service",
+        "title": "Wind Chill Questions",
+        "url": "https://www.weather.gov/safety/cold-faqs",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Hypothermia",
+        "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "navigation_whiteout",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Orientación cuando desaparecen las referencias visuales",
+    "summary": "La nieve, niebla y luz difusa pueden ocultar relieve, horizonte y caminos incluso en terreno conocido.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "orientación",
+      "niebla",
+      "visibilidad"
+    ],
+    "aliases": [
+      "whiteout",
+      "ventisca",
+      "nieve blanca",
+      "perdido en la nieve"
+    ],
+    "environments": [
+      "montaña",
+      "frío"
+    ],
+    "materials": [
+      "Mapa de la ruta",
+      "Brújula",
+      "Dispositivo de navegación con mapa offline",
+      "Batería externa"
+    ],
+    "warnings": [
+      "No avances hacia terreno desconocido si no puedes confirmar que la ruta es segura.",
+      "Una posición GPS no revela grietas, cornisas ni pendientes peligrosas."
+    ],
+    "mistakes": [
+      "Seguir caminando sin saber dónde conduce el terreno.",
+      "Depender solo de la batería del móvil."
+    ],
+    "steps": [
+      {
+        "text": "Prepara alternativas, referencias y puntos de retorno antes de salir. Practica navegación en terreno conocido con formación adecuada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si pierdes referencias, detente en un punto seguro y compara la última posición confirmada con tus instrumentos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No confíes en huellas, aves, reflejos de nubes o una lectura aislada de brújula para determinar una ruta segura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no puedes recuperar la orientación con seguridad, protégete de la exposición y comunica tu posición o última ubicación conocida.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No enseña navegación polar avanzada ni sustituye formación práctica; las brújulas magnéticas tienen limitaciones regionales.",
+    "relatedIds": [
+      "rescue_report_location",
+      "environments_ice_hazards",
+      "navigation_field_log"
+    ],
+    "sources": [
+      {
+        "organization": "Parks Canada",
+        "title": "Navigation – Auyuittuq National Park",
+        "url": "https://parks.canada.ca/pn-np/nu/auyuittuq/securite-safety/navigation",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Winter Hiking Tips",
+        "url": "https://www.nps.gov/articles/000/winterhikingtips.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_snowshoes",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Elegir y revisar las raquetas de nieve",
+    "summary": "Las raquetas reparten la carga sobre nieve blanda, pero no convierten un terreno invernal en un camino seguro.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "raquetas",
+      "nieve",
+      "material"
+    ],
+    "aliases": [
+      "caminar sobre nieve",
+      "snowshoes"
+    ],
+    "environments": [
+      "montaña",
+      "frío"
+    ],
+    "materials": [
+      "Raquetas de nieve",
+      "Botas compatibles",
+      "Bastones"
+    ],
+    "warnings": [
+      "Las raquetas no evitan aludes ni sustituyen crampones, técnicas de progresión o formación en terreno técnico.",
+      "No improvises material de seguridad con ramas o cuerdas."
+    ],
+    "mistakes": [
+      "Considerar que una ruta con raquetas carece de riesgo de aludes.",
+      "Usarlas como sustituto universal de material de tracción."
+    ],
+    "steps": [
+      {
+        "text": "Consulta las condiciones de la ruta, el boletín de peligro de aludes y la clasificación del terreno cuando esté disponible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Selecciona material compatible con tu calzado, carga y tipo de nieve. Revisa fijaciones y ajustes según el fabricante.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Practica con un guía o en un espacio seguro, sin exposición a pendientes peligrosas, antes de una ruta real.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si la nieve o el terreno requieren técnicas que no dominas, cambia el itinerario.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No contiene instrucciones de fabricación ni progresión en pendientes; requiere formación específica en montaña invernal.",
+    "relatedIds": [
+      "environments_ice_hazards",
+      "equipment_cold_feet",
+      "navigation_whiteout"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Winter Hiking Tips",
+        "url": "https://www.nps.gov/articles/000/winterhikingtips.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Clasificación del terreno de aludes",
+        "url": "https://montanasegura.com/ates/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AEMET",
+        "title": "Predicción meteorológica y nivológica de montaña",
+        "url": "https://www.aemet.es/es/lineas_de_interes/por_sectores/deporte_y_turismo/montana",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_cold_layers",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Vestirse por capas para el frío",
+    "summary": "Combina prendas que gestionen humedad, aislamiento y protección exterior, con ajustes según actividad y pausas.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "vestimenta",
+      "capas",
+      "abrigo"
+    ],
+    "aliases": [
+      "ropa térmica",
+      "cortavientos",
+      "sistema de capas"
+    ],
+    "environments": [
+      "montaña",
+      "frío"
+    ],
+    "materials": [
+      "Capa base",
+      "Capa aislante",
+      "Chaqueta exterior",
+      "Gorro",
+      "Guantes",
+      "Ropa seca de repuesto"
+    ],
+    "warnings": [
+      "No dependas de una prenda concreta como garantía de protección.",
+      "Evita que la ropa limite la circulación o dificulte el movimiento."
+    ],
+    "mistakes": [
+      "Esperar a estar empapado para ajustar la ropa.",
+      "Comprimir tanto las capas que pierdan comodidad.",
+      "Dejar el abrigo al fondo de la mochila."
+    ],
+    "steps": [
+      {
+        "text": "Elige una capa interior que gestione el sudor, una capa aislante y una protección exterior adecuada al viento y precipitación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Piensa en funciones complementarias, no en un número obligatorio de prendas: añade o retira aislamiento según la actividad y el tiempo.",
+        "assetId": "diagram_cold_layers",
+        "alt": "Tres prendas esquemáticas superpuestas, desde una capa interior hasta una chaqueta exterior."
+      },
+      {
+        "text": "Ventila o ajusta capas antes de empaparte de sudor; añade abrigo en las paradas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Guarda prendas de repuesto protegidas de la humedad. Cubre manos, orejas y otras zonas expuestas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "La elección depende de humedad, viento, intensidad, temperatura y características individuales. No proporciona una clasificación térmica certificada.",
+    "relatedIds": [
+      "equipment_cold_feet",
+      "weather_wind_chill",
+      "shelter_cold_backup"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Preventing Hypothermia",
+        "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Weather Service",
+        "title": "Winter Weather Safety",
+        "url": "https://www.weather.gov/eax/winterweathersafety",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_cold_feet",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Mantener los pies protegidos y secos",
+    "summary": "El calzado y los calcetines adecuados ayudan a reducir lesiones relacionadas con humedad, presión y frío.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "pies",
+      "calcetines",
+      "botas",
+      "humedad"
+    ],
+    "aliases": [
+      "pie de trinchera",
+      "pie de inmersión",
+      "calzado polar"
+    ],
+    "environments": [
+      "montaña",
+      "frío",
+      "campamento"
+    ],
+    "materials": [
+      "Botas adecuadas",
+      "Calcetines de repuesto",
+      "Bolsa para ropa seca"
+    ],
+    "warnings": [
+      "El pie de inmersión puede aparecer sin temperaturas bajo cero.",
+      "Entumecimiento persistente, cambios de color o dolor requieren valoración sanitaria."
+    ],
+    "mistakes": [
+      "Añadir calcetines hasta apretar el calzado.",
+      "Ignorar la pérdida de sensibilidad."
+    ],
+    "steps": [
+      {
+        "text": "Prueba el calzado con los calcetines que usarás y comprueba que no comprime los dedos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Lleva repuestos secos y revisa el estado de los pies durante descansos seguros.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Cambia los calcetines mojados cuando puedas hacerlo protegido del frío y seca el material según el fabricante.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si aparecen síntomas preocupantes, interrumpe la exposición y pide asistencia.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Medidas preventivas, no diagnóstico ni tratamiento de lesiones por frío o humedad.",
+    "relatedIds": [
+      "equipment_cold_layers",
+      "first_aid_cold_warning",
+      "mobility_snowshoes"
+    ],
+    "sources": [
+      {
+        "organization": "CDC / NIOSH",
+        "title": "Cold-related Illnesses in Workers",
+        "url": "https://www.cdc.gov/niosh/cold-stress/about/related-illness.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Hypothermia",
+        "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_snow_uv",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Proteger los ojos y la piel sobre nieve",
+    "summary": "La radiación ultravioleta reflejada por la nieve aumenta la exposición incluso cuando el ambiente se siente frío.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "radiación",
+      "gafas",
+      "nieve",
+      "UV"
+    ],
+    "aliases": [
+      "ceguera de la nieve",
+      "fotoqueratitis",
+      "resplandor"
+    ],
+    "environments": [
+      "montaña",
+      "frío"
+    ],
+    "materials": [
+      "Gafas con protección UVA y UVB",
+      "Protección solar",
+      "Ropa protectora"
+    ],
+    "warnings": [
+      "Una lente oscura por sí sola no acredita protección ultravioleta.",
+      "No sustituyas gafas adecuadas por carbón, tizne o protecciones improvisadas."
+    ],
+    "mistakes": [
+      "Equiparar ausencia de calor con ausencia de radiación.",
+      "Confiar solo en el color de la lente."
+    ],
+    "steps": [
+      {
+        "text": "Escoge gafas de protección UV apropiadas para el entorno y comprueba su ajuste lateral.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Lleva protección de repuesto en actividades aisladas y protege las zonas de piel expuesta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén la protección aunque el día esté nublado; considera la exposición reflejada por nieve y hielo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si aparecen dolor ocular, sensibilidad intensa a la luz o cambios de visión, evita más exposición y solicita atención sanitaria.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de exposición UV, no diagnóstico ni tratamiento oftalmológico.",
+    "relatedIds": [
+      "equipment_cold_layers",
+      "environments_polar_planning"
+    ],
+    "sources": [
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Sun Exposure in Travelers",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_cold_warning",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Reconocer señales de alarma por frío",
+    "summary": "Identifica cambios que justifican detener la exposición y solicitar asistencia, sin esperar a confirmar un diagnóstico.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "hipotermia",
+      "congelación",
+      "frío"
+    ],
+    "aliases": [
+      "tiritar",
+      "entumecimiento",
+      "confusión",
+      "lesión por frío"
+    ],
+    "environments": [
+      "montaña",
+      "frío",
+      "campamento"
+    ],
+    "materials": [
+      "Ropa seca",
+      "Manta térmica de emergencia",
+      "Teléfono móvil"
+    ],
+    "warnings": [
+      "La hipotermia es una urgencia médica; llama al 112 en España o al número local.",
+      "No frotes tejidos posiblemente congelados ni uses calor directo intenso.",
+      "No des bebida a quien no pueda tragar con seguridad."
+    ],
+    "mistakes": [
+      "Suponer que dejar de tiritar siempre indica mejoría.",
+      "Hacer que una persona confusa continúe caminando.",
+      "Frotar la piel para calentarla."
+    ],
+    "steps": [
+      {
+        "text": "Observa si aparecen temblores, torpeza, confusión, habla alterada o somnolencia inusual durante la exposición al frío.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Busca un lugar protegido si puede hacerse con seguridad y avisa a emergencias. Manipula con cuidado a la persona afectada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Protege del viento y la humedad con aislamiento seco; evita más pérdida de calor y sigue las instrucciones del operador.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Presta atención también a zonas de piel insensibles o con color anormal. Solicita valoración sanitaria y evita traumatizar esas áreas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Información de reconocimiento y prevención de daños adicionales; no sustituye un protocolo clínico de recalentamiento ni formación de primeros auxilios. Revisión sanitaria obligatoria.",
+    "relatedIds": [
+      "equipment_cold_feet",
+      "shelter_cold_backup",
+      "mobility_cold_water"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Preventing Hypothermia",
+        "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Frostbite",
+        "url": "https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC / NIOSH",
+        "title": "Cold-related Illnesses in Workers",
+        "url": "https://www.cdc.gov/niosh/cold-stress/about/related-illness.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_ice_hazards",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Reconocer peligros de glaciares y hielo flotante",
+    "summary": "La apariencia de una superficie helada no demuestra su resistencia ni la seguridad de una ruta.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "glaciar",
+      "hielo marino",
+      "grietas",
+      "aludes"
+    ],
+    "aliases": [
+      "témpano",
+      "iceberg",
+      "cornisa",
+      "río helado"
+    ],
+    "environments": [
+      "montaña",
+      "frío",
+      "costa"
+    ],
+    "materials": [
+      "Mapa de la ruta"
+    ],
+    "warnings": [
+      "No camines sobre hielo desconocido ni te acerques a témpanos o frentes glaciares para explorarlos.",
+      "Las grietas pueden estar ocultas por nieve y el hielo marino puede desplazarse o romperse."
+    ],
+    "mistakes": [
+      "Seguir huellas previas sobre hielo.",
+      "Asumir que un curso de agua congelado equivale a un camino.",
+      "Acercarse a hielo inestable para observarlo."
+    ],
+    "steps": [
+      {
+        "text": "Distingue hielo glaciar formado en tierra, hielo marino flotante y hielo de lagos o ríos. Presentan dinámicas y riesgos diferentes.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta restricciones y condiciones locales, no señales visuales aisladas de grosor o color.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Evita el terreno glaciar sin guía, material y formación de rescate en grietas. Consulta el riesgo de aludes en rutas nevadas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Planifica alternativas que no requieran cruzar superficies heladas y respeta cierres de seguridad.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Reconocimiento de peligros; no incluye umbrales de grosor ni procedimientos de rescate glaciar, navegación marítima o cruce de hielo.",
+    "relatedIds": [
+      "navigation_whiteout",
+      "mobility_snowshoes",
+      "mobility_cold_water"
+    ],
+    "sources": [
+      {
+        "organization": "NSIDC",
+        "title": "Science of Sea Ice",
+        "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Parks Canada",
+        "title": "Backcountry safety – Jasper",
+        "url": "https://parks.canada.ca/pn-np/ab/jasper/activ/passez-stay/arrierepays-backcountry/securite-safety",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Clasificación del terreno de aludes",
+        "url": "https://montanasegura.com/ates/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_cold_water",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Caída accidental en agua fría",
+    "summary": "El choque por frío puede alterar de forma inmediata la respiración y el control del cuerpo; prepara la prevención y la petición de ayuda.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "agua fría",
+      "inmersión",
+      "ahogamiento"
+    ],
+    "aliases": [
+      "choque térmico",
+      "cold water shock",
+      "caída al agua helada"
+    ],
+    "environments": [
+      "costa",
+      "frío",
+      "río"
+    ],
+    "materials": [
+      "Chaleco salvavidas adecuado",
+      "Medio de aviso"
+    ],
+    "warnings": [
+      "No entres al agua para rescatar a alguien si no tienes formación y medios adecuados.",
+      "No hay un número fijo de minutos de supervivencia aplicable a todo el mundo."
+    ],
+    "mistakes": [
+      "Nadar desesperadamente sin controlar la respiración.",
+      "Entrar sin protección para ayudar a otra persona."
+    ],
+    "steps": [
+      {
+        "text": "Evita acercarte a bordes inestables o hielo desconocido; usa protección y flotación apropiadas para la actividad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si caes accidentalmente en agua abierta y no hay salida inmediata segura, intenta mantener las vías respiratorias fuera del agua, flotar y recuperar el control de la respiración, según la RNLI.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Una vez controlada la respiración, pide ayuda y busca una salida segura si es viable. Las corrientes, el hielo y el atrapamiento requieren pautas específicas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Tras salir, protege del frío y solicita asistencia si existe sospecha de hipotermia u otros síntomas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Pauta general de choque por frío en agua abierta, no técnica de autorrescate sobre hielo ni de aguas bravas. Revisión especializada pendiente.",
+    "relatedIds": [
+      "first_aid_cold_warning",
+      "environments_ice_hazards",
+      "rescue_visibility_kit"
+    ],
+    "sources": [
+      {
+        "organization": "RNLI",
+        "title": "The Dangers of Cold Water Shock",
+        "url": "https://rnli.org/water-safety/know-the-risks/cold-water-shock",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Hypothermia",
+        "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fire_cold_co",
+    "categoryId": "fire",
+    "locale": "es",
+    "title": "Calor en invierno sin riesgo de monóxido",
+    "summary": "La necesidad de calor no justifica encender un aparato de combustión dentro de una tienda o refugio cerrado.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "monóxido de carbono",
+      "fuego",
+      "calefacción"
+    ],
+    "aliases": [
+      "hornillo",
+      "CO",
+      "refugio de nieve"
+    ],
+    "environments": [
+      "campamento",
+      "frío"
+    ],
+    "materials": [
+      "Ropa de abrigo",
+      "Equipo de aislamiento"
+    ],
+    "warnings": [
+      "El monóxido de carbono es invisible e inodoro y puede causar intoxicación mortal.",
+      "No uses hornillos portátiles de gas, carbón ni fuego improvisado dentro de tiendas, vehículos o refugios cerrados."
+    ],
+    "mistakes": [
+      "Confiar en una abertura pequeña para garantizar ventilación.",
+      "Usar el hornillo para dormir caliente.",
+      "Creer que el olor permite detectar el monóxido."
+    ],
+    "steps": [
+      {
+        "text": "Antes de salir, planifica protección térmica que no dependa de mantener un fuego encendido.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Usa los aparatos de cocción en condiciones permitidas y siguiendo las instrucciones del fabricante, en un espacio exterior adecuado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén distancia de material inflamable y de combustible. No improvises calefacción con restos de vehículos o aeronaves.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si sospechas exposición al monóxido, sal al aire libre sin ponerte en peligro y llama a emergencias.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de intoxicación e incendio, no instrucciones de construcción de refugios de nieve o de instalación de calefacción.",
+    "relatedIds": [
+      "shelter_cold_backup",
+      "equipment_cold_layers",
+      "first_aid_cold_warning"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Carbon Monoxide Poisoning Basics",
+        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Hypothermia",
+        "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_polar_wildlife",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Evitar encuentros peligrosos con fauna polar",
+    "summary": "Los viajes por regiones con grandes animales requieren medidas locales de prevención; observar fauna no debe convertirse en una aproximación.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "fauna",
+      "oso polar",
+      "foca",
+      "morsa"
+    ],
+    "aliases": [
+      "animales árticos",
+      "seguridad con osos",
+      "rastros en nieve"
+    ],
+    "environments": [
+      "entorno extremo",
+      "frío",
+      "costa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No te acerques a fauna, crías, restos de presas ni zonas de descanso.",
+      "No atraigas animales con comida ni intentes cazar o capturar fauna para resolver una emergencia."
+    ],
+    "mistakes": [
+      "Confundir inmovilidad de un animal con ausencia de peligro.",
+      "Separarse del grupo para observar huellas."
+    ],
+    "steps": [
+      {
+        "text": "Consulta a las autoridades del área sobre actividad reciente de animales y restricciones; contrata guía cualificado donde corresponda.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén unido al grupo y evita zonas de encuentro conocidas según las recomendaciones locales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Gestiona alimentos y residuos conforme a las normas del destino y comunica avistamientos a los responsables del área.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante la presencia de animales peligrosos, no improvises tácticas: aplica el plan específico aprendido antes del viaje.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de encuentros, no guía de defensa, caza o manipulación de animales.",
+    "relatedIds": [
+      "environments_polar_planning",
+      "rescue_group_support",
+      "environments_polar_food"
+    ],
+    "sources": [
+      {
+        "organization": "Parks Canada",
+        "title": "Avoiding an encounter – Auyuittuq",
+        "url": "https://parks.canada.ca/pn-np/nu/auyuittuq/securite-safety/ours-bears/eviter-avoid",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_polar_food",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Reservas alimentarias y riesgos de carne silvestre en frío",
+    "summary": "Planificar alimentos transportables evita depender de recursos silvestres de disponibilidad y seguridad desconocidas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "alimentación",
+      "reservas",
+      "triquinosis"
+    ],
+    "aliases": [
+      "comida polar",
+      "carne de oso",
+      "foca",
+      "alimentos de emergencia"
+    ],
+    "environments": [
+      "frío",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Alimentos de reserva"
+    ],
+    "warnings": [
+      "La congelación no elimina necesariamente los parásitos presentes en carne silvestre.",
+      "No ingieras carne de procedencia desconocida ni órganos de fauna silvestre."
+    ],
+    "mistakes": [
+      "Suponer que carne congelada o seca es segura.",
+      "Contar con capturar animales durante la ruta."
+    ],
+    "steps": [
+      {
+        "text": "Calcula las reservas según la actividad, el aislamiento y los retrasos previsibles, con asesoramiento especializado si procede.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Selecciona alimentos adecuados a tus necesidades y condiciones de conservación; protege envases y separa residuos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Recuerda que el frío ambiental no convierte automáticamente en seguro un alimento contaminado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No confíes en la fauna o flora local como sustituto de reservas planificadas. Si faltan recursos, comunica la necesidad al responsable de la expedición o al rescate.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No ofrece instrucciones de captura, despiece o consumo de fauna, ni recomendaciones de comestibilidad de plantas. Revisión sanitaria pendiente.",
+    "relatedIds": [
+      "environments_polar_wildlife",
+      "rescue_resource_inventory",
+      "water_hydration_plan"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "How to Prevent Trichinellosis",
+        "url": "https://www.cdc.gov/Trichinellosis/prevention/index.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Winter Hiking Tips",
+        "url": "https://www.nps.gov/articles/000/winterhikingtips.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

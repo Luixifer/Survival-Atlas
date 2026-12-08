@@ -1,0 +1,1118 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "equipment_hot_feet",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Proteger los pies en terreno caliente y abrasivo",
+    "summary": "La arena, las piedras y el roce pueden lesionar los pies e impedir continuar una ruta.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "calzado",
+      "arena",
+      "ampollas"
+    ],
+    "aliases": [
+      "pies en el desierto",
+      "rozaduras",
+      "botas"
+    ],
+    "environments": [
+      "calor",
+      "sendero",
+      "entorno extremo"
+    ],
+    "materials": [
+      "Calzado adecuado",
+      "Calcetines de repuesto",
+      "Apósitos para ampollas"
+    ],
+    "warnings": [
+      "No camines descalzo sobre superficies calientes o desconocidas.",
+      "Dolor creciente o signos de infección requieren valoración sanitaria."
+    ],
+    "mistakes": [
+      "Estrenar calzado en una ruta larga.",
+      "Ignorar el roce hasta que aparezca una herida."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba que el calzado protege y se ajusta sin comprimir los dedos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Durante paradas seguras, retira arena y piedras del calzado y cambia calcetines húmedos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si notas un punto de roce, detén la marcha y protege la zona antes de que empeore.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa los pies al terminar y no fuerces la marcha con lesiones importantes.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención, no tratamiento de quemaduras ni lesiones complejas.",
+    "relatedIds": [
+      "equipment_cold_feet",
+      "equipment_hot_weather",
+      "first_aid_minor_wounds"
+    ],
+    "sources": [
+      {
+        "organization": "NHS",
+        "title": "Blisters",
+        "url": "https://www.nhs.uk/conditions/blisters/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Hawaii Division of State Parks",
+        "title": "Hiking in Hawaii",
+        "url": "https://dlnr.hawaii.gov/dsp/hiking/hiking-in-hawaii/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_minor_wounds",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Cuidar cortes y rozaduras superficiales en campo",
+    "summary": "Una lesión pequeña merece atención temprana, especialmente si hay polvo, humedad o suciedad.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "herida",
+      "corte",
+      "rozadura",
+      "infección"
+    ],
+    "aliases": [
+      "llaga",
+      "rasguño",
+      "cura básica"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "calor"
+    ],
+    "materials": [
+      "Agua potable",
+      "Gasas estériles",
+      "Apósito limpio",
+      "Guantes desechables adecuados"
+    ],
+    "warnings": [
+      "No extraigas objetos profundamente clavados ni apliques sustancias irritantes.",
+      "Una hemorragia que no cede, una herida profunda o pérdida de sensibilidad requiere asistencia urgente."
+    ],
+    "mistakes": [
+      "Aplicar tierra, ceniza o savia.",
+      "Continuar caminando con una herida que empeora."
+    ],
+    "steps": [
+      {
+        "text": "Lávate las manos y utiliza protección apropiada antes de tocar una herida.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si sangra y no tiene un objeto clavado, aplica presión directa con una gasa limpia.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Cuando el sangrado esté controlado, enjuaga una herida superficial con agua potable y cúbrela con un apósito limpio.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa el apósito y solicita valoración si hay suciedad que no puedes retirar, enrojecimiento que aumenta, pus, fiebre o dudas sobre protección antitetánica.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Solo heridas superficiales; no sustituye formación ni atención sanitaria. Revisión profesional pendiente.",
+    "relatedIds": [
+      "first_aid_pack_review",
+      "equipment_hot_feet"
+    ],
+    "sources": [
+      {
+        "organization": "NHS",
+        "title": "Cuts and grazes",
+        "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_food_hot_storage",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Conservar los alimentos durante una salida calurosa",
+    "summary": "Planifica alimentos adecuados a la temperatura y evita consumir productos perecederos cuya cadena de frío se haya perdido.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "alimentos",
+      "conservación",
+      "calor"
+    ],
+    "aliases": [
+      "comida en desierto",
+      "cadena de frío",
+      "intoxicación alimentaria"
+    ],
+    "environments": [
+      "campamento",
+      "calor",
+      "trópico"
+    ],
+    "materials": [
+      "Alimentos de conservación estable",
+      "Nevera portátil si procede",
+      "Agua potable",
+      "Jabón"
+    ],
+    "warnings": [
+      "No uses el olor o el aspecto como única prueba de seguridad.",
+      "Los alimentos silvestres no son una alternativa segura por defecto."
+    ],
+    "mistakes": [
+      "Dejar alimentos perecederos en un coche caliente.",
+      "Refrigerar tarde un alimento que ya ha permanecido demasiado tiempo al calor."
+    ],
+    "steps": [
+      {
+        "text": "Elige alimentos que puedan conservarse según las condiciones reales de la ruta y sus etiquetas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si llevas perecederos, mantenlos refrigerados; evita dejar la nevera al sol.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Como referencia FDA, descarta perecederos que hayan permanecido sin refrigeración más de dos horas, o más de una hora si el ambiente supera aproximadamente 32 °C.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Lávate las manos y separa los alimentos crudos de los listos para consumir.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Referencia de seguridad alimentaria estadounidense, pendiente de adaptación editorial a España; no establece caducidades de productos concretos.",
+    "relatedIds": [
+      "rescue_resource_inventory",
+      "environments_polar_food"
+    ],
+    "sources": [
+      {
+        "organization": "FDA",
+        "title": "Handling Food Safely While Eating Outdoors",
+        "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Food and Water Precautions for Travelers",
+        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_tropical_planning",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Preparar una salida en bosque tropical",
+    "summary": "La humedad, la vegetación densa, las lluvias y el aislamiento requieren planificación diferente de una ruta templada.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "selva",
+      "bosque tropical",
+      "humedad"
+    ],
+    "aliases": [
+      "jungla primaria",
+      "jungla secundaria",
+      "bosque subtropical",
+      "montaña tropical"
+    ],
+    "environments": [
+      "trópico",
+      "sendero",
+      "montaña"
+    ],
+    "materials": [
+      "Mapa de la ruta",
+      "Ropa protectora",
+      "Agua potable",
+      "Medio de aviso",
+      "Repelente autorizado"
+    ],
+    "warnings": [
+      "No te adentres fuera de rutas conocidas sin formación y asesoramiento local.",
+      "Consulta los riesgos sanitarios del destino con suficiente antelación."
+    ],
+    "mistakes": [
+      "Considerar que la vegetación abundante garantiza agua potable.",
+      "Subestimar el tiempo de recorrido por mala visibilidad."
+    ],
+    "steps": [
+      {
+        "text": "Identifica accesos, rutas autorizadas, horas de luz y posibilidades de comunicación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta avisos de lluvias intensas y crecidas, también en zonas situadas aguas arriba.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Planifica descansos, protección contra insectos y reservas de agua sin depender de plantas o fauna.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comparte itinerario y retorno previsto; modifica la actividad si las condiciones superan tu preparación.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Preparación general; no guía de expedición, desbroce o navegación sin sendero.",
+    "relatedIds": [
+      "weather_climate_terrain",
+      "navigation_tropical_visibility",
+      "equipment_mosquito_protection"
+    ],
+    "sources": [
+      {
+        "organization": "Hawaii Division of State Parks",
+        "title": "Hiking in Hawaii",
+        "url": "https://dlnr.hawaii.gov/dsp/hiking/hiking-in-hawaii/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Hawaii Division of State Parks",
+        "title": "Health and Safety",
+        "url": "https://dlnr.hawaii.gov/dsp/health-safety/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Mosquito Bites While Traveling",
+        "url": "https://www.cdc.gov/mosquitoes/prevention/preventing-mosquito-bites-while-traveling.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "navigation_tropical_visibility",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Mantener la orientación bajo vegetación densa",
+    "summary": "La visibilidad limitada dificulta reconocer referencias y puede ocultar pendientes o cauces.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "orientación",
+      "selva",
+      "sendero",
+      "visibilidad"
+    ],
+    "aliases": [
+      "navegación tropical",
+      "bosque denso",
+      "perderse en jungla"
+    ],
+    "environments": [
+      "trópico",
+      "sendero"
+    ],
+    "materials": [
+      "Mapa de la ruta",
+      "Brújula",
+      "Mapa offline",
+      "Linterna frontal"
+    ],
+    "warnings": [
+      "No sigas un río o una línea recta suponiendo que conduce a una salida segura.",
+      "No cruces barrancos o cauces crecidos para recuperar un camino."
+    ],
+    "mistakes": [
+      "Usar solo una aplicación con conexión.",
+      "Abandonar el sendero por un atajo no verificado."
+    ],
+    "steps": [
+      {
+        "text": "Confirma el trazado antes de partir y marca puntos de retorno reconocibles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén el contacto con el grupo y verifica la posición en cruces o descansos seguros.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si pierdes la ruta, detente y revisa la última posición confirmada. Regresa solo si conoces un camino seguro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no puedes orientarte sin exponerte, comunica la posición o referencias disponibles y organiza la espera.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No describe navegación técnica en selva ni promete precisión de instrumentos bajo cobertura vegetal.",
+    "relatedIds": [
+      "navigation_whiteout",
+      "navigation_field_log",
+      "rescue_report_location"
+    ],
+    "sources": [
+      {
+        "organization": "Hawaii Division of State Parks",
+        "title": "Hiking in Hawaii",
+        "url": "https://dlnr.hawaii.gov/dsp/hiking/hiking-in-hawaii/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Hawaii Division of State Parks",
+        "title": "Health and Safety",
+        "url": "https://dlnr.hawaii.gov/dsp/health-safety/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_wetland_risks",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Manglares, ciénagas y humedales: reconocer riesgos",
+    "summary": "El agua, el barro, la fauna y las mareas pueden ocultar peligros y bloquear el regreso.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "manglar",
+      "ciénaga",
+      "humedal",
+      "fango"
+    ],
+    "aliases": [
+      "pantano",
+      "agua salada",
+      "agua dulce",
+      "estuario tropical"
+    ],
+    "environments": [
+      "trópico",
+      "costa"
+    ],
+    "materials": [
+      "Mapa de accesos",
+      "Calzado apropiado"
+    ],
+    "warnings": [
+      "No vadees aguas de profundidad o corriente desconocidas.",
+      "No acampes en áreas inundables ni te acerques a fauna potencialmente peligrosa."
+    ],
+    "mistakes": [
+      "Suponer que un cauce pequeño es fácil de cruzar.",
+      "Considerar un manglar un lugar seguro para pasar la noche sin comprobar las mareas."
+    ],
+    "steps": [
+      {
+        "text": "Consulta accesos autorizados y condiciones de marea o lluvia antes de visitar un humedal.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Usa rutas establecidas y mantente fuera de canales, barro profundo y zonas con restricciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Evita el contacto innecesario con agua posiblemente contaminada y protege las heridas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el camino de salida queda inundado, no improvises un cruce; pide ayuda desde un lugar seguro.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No enseña travesías de pantanos, construcción de balsas ni identificación de fauna.",
+    "relatedIds": [
+      "weather_coastal_tides",
+      "weather_desert_flood",
+      "water_tropical_exposure"
+    ],
+    "sources": [
+      {
+        "organization": "Hawaii Division of State Parks",
+        "title": "Health and Safety",
+        "url": "https://dlnr.hawaii.gov/dsp/health-safety/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Leptospirosis",
+        "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Hawaii Emergency Management Agency",
+        "title": "Flash Flooding",
+        "url": "https://dod.hawaii.gov/hiema/flood/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shelter_tropical_rain",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Elegir un refugio ventilado frente a lluvia tropical",
+    "summary": "Un emplazamiento seguro y la protección frente a lluvia e insectos importan más que improvisar una estructura compleja.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "refugio",
+      "lluvia",
+      "ventilación",
+      "humedad"
+    ],
+    "aliases": [
+      "toldo tropical",
+      "campamento en selva",
+      "techo doble"
+    ],
+    "environments": [
+      "trópico",
+      "campamento"
+    ],
+    "materials": [
+      "Tienda o toldo adecuado",
+      "Mosquitera",
+      "Bolsa para ropa seca"
+    ],
+    "warnings": [
+      "No instales el refugio en cauces, zonas de crecida, bajo ramas inestables o en terrenos prohibidos.",
+      "No enciendas aparatos de combustión dentro de una tienda o refugio cerrado."
+    ],
+    "mistakes": [
+      "Confundir suelo seco en ese momento con ausencia de riesgo de inundación.",
+      "Cerrar el refugio sin ventilación."
+    ],
+    "steps": [
+      {
+        "text": "Identifica un lugar autorizado, estable y alejado de zonas inundables.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Instala el equipo de acuerdo con su manual, manteniendo ventilación y protección frente a la lluvia.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Conserva una zona seca para el descanso, ropa y material sanitario; revisa el estado de la mosquitera.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si cambia el tiempo o el emplazamiento se vuelve inseguro, trasládate por una salida segura y comunica el cambio si procede.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Selección de emplazamiento y equipo, no diseño estructural ni garantía frente a tormentas.",
+    "relatedIds": [
+      "equipment_mosquito_protection",
+      "fire_cold_co",
+      "environments_wetland_risks"
+    ],
+    "sources": [
+      {
+        "organization": "Hawaii Emergency Management Agency",
+        "title": "Flash Flooding",
+        "url": "https://dod.hawaii.gov/hiema/flood/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "About Mosquito Nets",
+        "url": "https://www.cdc.gov/mosquitoes/prevention/about-mosquito-nets.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Hawaii Division of State Parks",
+        "title": "Health and Safety",
+        "url": "https://dlnr.hawaii.gov/dsp/health-safety/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_mosquito_protection",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Prevenir picaduras de mosquitos durante el día y la noche",
+    "summary": "Combina barreras físicas, repelente autorizado y planificación sanitaria específica del destino.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "mosquitos",
+      "repelente",
+      "mosquitera"
+    ],
+    "aliases": [
+      "malaria",
+      "dengue",
+      "insectos tropicales"
+    ],
+    "environments": [
+      "trópico",
+      "campamento",
+      "costa"
+    ],
+    "materials": [
+      "Repelente autorizado",
+      "Ropa de manga larga",
+      "Mosquitera"
+    ],
+    "warnings": [
+      "No todos los mosquitos pican a la misma hora.",
+      "Sigue la etiqueta del repelente, especialmente con menores; no lo apliques en heridas, ojos o mucosas."
+    ],
+    "mistakes": [
+      "Depender solo de humo o remedios caseros.",
+      "Protegerse únicamente al anochecer."
+    ],
+    "steps": [
+      {
+        "text": "Consulta los riesgos del destino y la necesidad de vacunas o prevención de malaria con un profesional sanitario antes de viajar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Usa ropa protectora y repelente adecuado para la edad y circunstancias conforme a su etiqueta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Al dormir, utiliza una mosquitera sin roturas, correctamente instalada, evitando que la piel quede apoyada contra ella.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si presentas fiebre o enfermedad durante o después del viaje, busca atención e informa del destino visitado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No prescribe fármacos ni sustituye una consulta de medicina del viajero.",
+    "relatedIds": [
+      "shelter_tropical_rain",
+      "first_aid_insect_exposure",
+      "environments_tropical_planning"
+    ],
+    "sources": [
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Mosquitoes, Ticks, and Other Arthropods",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/mosquitoes-ticks-and-other-arthropods.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "About Mosquito Nets",
+        "url": "https://www.cdc.gov/mosquitoes/prevention/about-mosquito-nets.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Mosquito Bites While Traveling",
+        "url": "https://www.cdc.gov/mosquitoes/prevention/preventing-mosquito-bites-while-traveling.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_insect_exposure",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Responder a picaduras y contactos irritantes",
+    "summary": "Reduce la exposición y reconoce cuándo una lesión por artrópodos requiere atención urgente.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "picaduras",
+      "insectos",
+      "reacción",
+      "orugas"
+    ],
+    "aliases": [
+      "avispas",
+      "abejas",
+      "sanguijuelas",
+      "arañas",
+      "escorpiones"
+    ],
+    "environments": [
+      "trópico",
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Agua limpia",
+      "Jabón",
+      "Apósito limpio"
+    ],
+    "warnings": [
+      "No uses llamas, cigarrillos, disolventes ni sustancias irritantes sobre la piel.",
+      "Dificultad para respirar, hinchazón de lengua o garganta o desmayo requieren ayuda urgente."
+    ],
+    "mistakes": [
+      "Aplicar el mismo tratamiento a todos los organismos.",
+      "Manipular nidos o animales para identificarlos."
+    ],
+    "steps": [
+      {
+        "text": "Aléjate del foco de exposición por un camino seguro y evita nuevos contactos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En una picadura menor común, limpia la zona con agua y jabón y evita rascarla.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si queda un organismo adherido, material incrustado o sospechas una especie peligrosa, busca instrucciones sanitarias específicas; no fuerces su extracción.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Vigila la evolución y solicita atención si aparecen signos graves, dolor intenso, síntomas generales o infección.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No es un protocolo de extracción de garrapatas o sanguijuelas ni tratamiento de envenenamiento; requiere revisión sanitaria.",
+    "relatedIds": [
+      "equipment_mosquito_protection",
+      "first_aid_minor_wounds",
+      "first_aid_jellyfish"
+    ],
+    "sources": [
+      {
+        "organization": "NHS",
+        "title": "Insect bites and stings",
+        "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Mosquitoes, Ticks, and Other Arthropods",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/mosquitoes-ticks-and-other-arthropods.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "water_tropical_exposure",
+    "categoryId": "water",
+    "locale": "es",
+    "title": "Evitar infecciones por contacto con agua dulce tropical",
+    "summary": "Los ríos, charcas y suelos húmedos pueden transmitir enfermedades aunque el agua parezca limpia.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "agua dulce",
+      "leptospirosis",
+      "contaminación"
+    ],
+    "aliases": [
+      "baño en ríos tropicales",
+      "parásitos",
+      "agua estancada"
+    ],
+    "environments": [
+      "trópico",
+      "sendero"
+    ],
+    "materials": [
+      "Agua potable",
+      "Calzado protector",
+      "Apósito impermeable"
+    ],
+    "warnings": [
+      "La transparencia no demuestra ausencia de microorganismos o parásitos.",
+      "No nades ni vadees aguas con riesgo sanitario, especialmente tras inundaciones."
+    ],
+    "mistakes": [
+      "Confundir agua corriente con agua libre de patógenos.",
+      "Dar por seguro un río por la presencia de peces."
+    ],
+    "steps": [
+      {
+        "text": "Consulta las recomendaciones sanitarias del destino sobre contacto con agua dulce.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prioriza fuentes potables y evita baños en aguas desconocidas o restringidas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Protege las lesiones cutáneas y evita contacto innecesario con agua o barro posiblemente contaminados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si enfermas después de una exposición, informa al profesional sanitario de dónde y cuándo ocurrió.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención general, no diagnóstico, tratamiento ni mapa actualizado de enfermedades.",
+    "relatedIds": [
+      "water_treatment_basics",
+      "environments_wetland_risks",
+      "water_source_assessment"
+    ],
+    "sources": [
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Leptospirosis",
+        "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Food and Water Precautions for Travelers",
+        "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_vehicle_climate",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Preparar el vehículo para temperaturas extremas",
+    "summary": "Revisa el coche y los recursos de sus ocupantes antes de viajar con calor, nieve o aislamiento previstos.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "vehículo",
+      "mantenimiento",
+      "invierno",
+      "calor"
+    ],
+    "aliases": [
+      "coche en desierto",
+      "coche en frío",
+      "revisión previa"
+    ],
+    "environments": [
+      "carretera",
+      "calor",
+      "frío"
+    ],
+    "materials": [
+      "Agua potable",
+      "Ropa de abrigo",
+      "Teléfono móvil",
+      "Baliza V16 conectada homologada"
+    ],
+    "warnings": [
+      "No dejes a menores, personas vulnerables ni animales en un coche estacionado expuesto al calor.",
+      "No improvises modificaciones del sistema de combustible, frenos o refrigeración."
+    ],
+    "mistakes": [
+      "Salir con avisos graves ignorando las restricciones.",
+      "Confiar en que todos los vehículos necesitan los mismos líquidos o ajustes."
+    ],
+    "steps": [
+      {
+        "text": "Consulta previsiones, restricciones de tráfico y disponibilidad de asistencia en la ruta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa neumáticos, batería, limpiaparabrisas y refrigerante conforme al fabricante; encarga a un taller cualquier anomalía.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Lleva recursos apropiados para los ocupantes y comprueba la autonomía del vehículo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Aprende antes del viaje a utilizar los sistemas de climatización y tracción específicos de tu modelo.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Preparación general; no manual de reparación ni sustituto de mantenimiento profesional.",
+    "relatedIds": [
+      "mobility_vehicle_overheat",
+      "mobility_snow_stranded",
+      "mobility_road_accident"
+    ],
+    "sources": [
+      {
+        "organization": "DGT",
+        "title": "Emergencias en carretera: ¿sabe qué hacer?",
+        "url": "https://www.dgt.es/comunicacion/noticias/20250605-emergencias-en-carretera-sabe-que-hacer",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "DGT",
+        "title": "Conducción invernal: preparados para el mal tiempo",
+        "url": "https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2024/1217-Conduccion-invernal.shtml",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_vehicle_overheat",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Actuar ante un aviso de sobrecalentamiento del motor",
+    "summary": "Una alerta de temperatura o refrigeración requiere detenerse de forma segura y evitar quemaduras o averías mayores.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "motor",
+      "refrigerante",
+      "radiador"
+    ],
+    "aliases": [
+      "coche recalentado",
+      "temperatura del motor",
+      "avería en calor"
+    ],
+    "environments": [
+      "carretera",
+      "calor"
+    ],
+    "materials": [],
+    "warnings": [
+      "No abras el tapón del radiador o vaso de expansión con el motor caliente.",
+      "No abras el capó si hay vapor o líquido saliendo a presión."
+    ],
+    "mistakes": [
+      "Abrir el circuito para liberar presión.",
+      "Añadir productos caseros al refrigerante.",
+      "Continuar conduciendo con aviso activo."
+    ],
+    "steps": [
+      {
+        "text": "Si aparece un aviso de sobrecalentamiento, busca un lugar seguro para detenerte y sigue el manual del vehículo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Apaga el motor cuando estés detenido de forma segura y pide asistencia. Mantén a los ocupantes protegidos del tráfico y del calor.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No manipules el circuito caliente ni improvises sellados, aditivos o reparaciones eléctricas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No reanudes la marcha si persiste la alerta o no se ha resuelto la causa de la avería.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No diagnostica averías ni indica reparaciones; los procedimientos dependen del vehículo.",
+    "relatedIds": [
+      "mobility_vehicle_climate",
+      "mobility_road_accident"
+    ],
+    "sources": [
+      {
+        "organization": "RACE",
+        "title": "Cómo comprobar si funciona el ventilador del coche",
+        "url": "https://www.race.es/comprobar-ventilador-coche",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "RACE",
+        "title": "Qué hacer si se enciende el símbolo del líquido refrigerante",
+        "url": "https://www.race.es/testigo-liquido-refrigerante",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_snow_stranded",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Vehículo bloqueado por una nevada",
+    "summary": "La espera dentro de un vehículo seguro puede facilitar el rescate, pero exige controlar el frío y el riesgo de gases de escape.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "nieve",
+      "vehículo",
+      "monóxido",
+      "rescate"
+    ],
+    "aliases": [
+      "aislado en nieve",
+      "coche atrapado",
+      "ventisca"
+    ],
+    "environments": [
+      "carretera",
+      "frío"
+    ],
+    "materials": [
+      "Mantas",
+      "Ropa de abrigo",
+      "Agua potable",
+      "Teléfono móvil"
+    ],
+    "warnings": [
+      "No mantengas el motor encendido si el escape está obstruido o sospechas entrada de gases.",
+      "No uses hornillos ni combustión dentro del habitáculo. No duermas con el motor en marcha."
+    ],
+    "mistakes": [
+      "Abandonar el vehículo sin saber dónde está el refugio.",
+      "Ignorar acumulaciones de nieve junto al escape.",
+      "Agotar batería o combustible sin planificación."
+    ],
+    "steps": [
+      {
+        "text": "Si quedas bloqueado, informa al 112 cuando exista una emergencia y facilita carretera, sentido y ubicación. Sigue instrucciones oficiales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Permanece en el vehículo si es un lugar seguro y no hay amenaza inmediata. No emprendas una marcha a pie en plena ventisca.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Usa abrigo y mantas. Si necesitas calefacción de un motor de combustión, utilízala por intervalos breves, con ventilación y solo si el escape está libre y puedes mantenerlo así sin exponerte.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante sospecha de monóxido, apaga el motor, busca aire fresco de forma segura y solicita ayuda urgente.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Pauta general adaptada a vehículos de combustión; eléctricos e híbridos requieren consultar su manual. No aplica si hay riesgo inmediato de incendio, avalancha o colisión. Revisión especializada pendiente.",
+    "relatedIds": [
+      "mobility_vehicle_climate",
+      "first_aid_cold_warning",
+      "fire_cold_co"
+    ],
+    "sources": [
+      {
+        "organization": "DGT",
+        "title": "Emergencias en carretera: ¿sabe qué hacer?",
+        "url": "https://www.dgt.es/comunicacion/noticias/20250605-emergencias-en-carretera-sabe-que-hacer",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Weather Service",
+        "title": "Winter Preparedness",
+        "url": "https://www.weather.gov/fsd/winter_preparedness",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

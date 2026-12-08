@@ -72,6 +72,7 @@ import com.lusanstudios.survivalatlas.data.Entry
 import com.lusanstudios.survivalatlas.data.FieldNote
 import com.lusanstudios.survivalatlas.data.Settings
 import com.lusanstudios.survivalatlas.data.categories
+import com.lusanstudios.survivalatlas.data.rankedSearch
 
 private data class Tab(val route: String, val label: String, val icon: String, val compactLabel: String = label)
 private val tabs = listOf(
@@ -174,7 +175,7 @@ fun Atlas(model: AtlasViewModel) {
                         var difficulty by rememberSaveable { mutableStateOf("") }
                         var environment by rememberSaveable { mutableStateOf("") }
                         var type by rememberSaveable { mutableStateOf("") }
-                        val shown = entries.filter { it.matches(query) && it.passes(difficulty, environment, type) }
+                        val shown = entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
                         val largeText = LocalDensity.current.fontScale > 1.35f
                         val visible = if (query.isBlank()) categories else categories.filter { section ->
                             shown.any { it.category == section.id }
@@ -217,7 +218,8 @@ fun Atlas(model: AtlasViewModel) {
                         } else {
                             LaunchedEffect(entry.id) { model.visit(entry.id) }
                             EntryPage(entry, entries, entry.id in favorites, { model.favorite(entry.id) }, openEntry,
-                                notesByEntry[entry.id], { editNote(entry.id) })
+                                notesByEntry[entry.id], { editNote(entry.id) },
+                                settings.gearLists.active, model::addMaterials)
                         }
                     }
                     composable("saved") {
@@ -229,7 +231,7 @@ fun Atlas(model: AtlasViewModel) {
                             if (saved.isEmpty()) EmptySaved { openTab("browse") }
                             else {
                                 SearchField(query, { query = it }, "Buscar en guardados")
-                                val shown = saved.filter { it.matches(query) }
+                                val shown = saved.rankedSearch(query)
                                 if (shown.isEmpty()) Plate { Text("Ninguna ficha guardada coincide con la búsqueda.") }
                                 shown.forEach { entry ->
                                     EntryCard(entry, openEntry)
@@ -352,7 +354,7 @@ private fun CatalogList(
     var difficulty by rememberSaveable { mutableStateOf("") }
     var environment by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf("") }
-    val shown = entries.filter { it.matches(query) && it.passes(difficulty, environment, type) }
+    val shown = entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
     LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -431,6 +433,8 @@ private fun EntryCard(entry: Entry, open: (String) -> Unit) {
 private fun EntryPage(
     entry: Entry, entries: List<Entry>, saved: Boolean, toggle: () -> Unit, open: (String) -> Unit,
     note: FieldNote?, editNote: () -> Unit,
+    gearList: com.lusanstudios.survivalatlas.data.GearList,
+    addMaterials: (String, List<String>) -> Unit,
 ) {
     val context = LocalContext.current
     var linkError by rememberSaveable { mutableStateOf(false) }
@@ -455,6 +459,7 @@ private fun EntryPage(
             Plate {
                 FieldSection("Equipo")
                 entry.materials.forEach { Text(it) }
+                MaterialImport(entry.materials, gearList, entry.demo, addMaterials)
             }
         }
         if (entry.warnings.isNotEmpty()) {
@@ -481,7 +486,8 @@ private fun EntryPage(
         Heading("Límites")
         Text(entry.limitations)
         Heading("Fuentes y revisión")
-        if (entry.demo) Text("Pendiente de revisión humana. Esta demo no contiene referencias verificadas.")
+        if (entry.demo) Text(if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
+            else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada.")
         else Text("${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
         entry.sources.forEach { source ->
             TextButton(onClick = {

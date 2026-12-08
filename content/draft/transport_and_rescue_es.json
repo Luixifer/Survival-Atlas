@@ -1,0 +1,915 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "mobility_road_accident",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Actuar ante un siniestro vial",
+    "summary": "Prioriza la seguridad de las personas y solicita ayuda sin generar un segundo accidente.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "tráfico",
+      "accidente",
+      "PAS",
+      "112"
+    ],
+    "aliases": [
+      "accidente de coche",
+      "proteger avisar socorrer",
+      "colisión"
+    ],
+    "environments": [
+      "carretera"
+    ],
+    "materials": [
+      "Baliza V16 conectada homologada",
+      "Chaleco reflectante",
+      "Teléfono móvil"
+    ],
+    "warnings": [
+      "No cruces carriles activos ni te expongas al tráfico para prestar ayuda.",
+      "No muevas a una persona lesionada salvo peligro inmediato o instrucciones de emergencias."
+    ],
+    "mistakes": [
+      "Detenerse en un punto que impida el paso del rescate.",
+      "Fotografiar en lugar de avisar.",
+      "Dar por supuesto que otra persona ya ha llamado."
+    ],
+    "steps": [
+      {
+        "text": "Evalúa el peligro desde un lugar seguro. Si tu vehículo ha quedado inmovilizado, señalízalo cuando sea posible sin exponerte; en España la referencia vigente para los vehículos sujetos a esta obligación es la V16 conectada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si existe una salida y refugio seguros fuera de la vía, abandona el vehículo por el lado alejado del tráfico. Si salir resulta más peligroso, permanece dentro con el cinturón abrochado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Llama al 112 desde un lugar seguro; indica carretera, sentido, punto kilométrico si lo conoces, peligros y número aproximado de afectados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Presta ayuda únicamente si puedes hacerlo sin aumentar el riesgo y siguiendo las indicaciones del operador.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Pauta general PAS adaptada a España; no sustituye formación sanitaria ni órdenes de los servicios de emergencia.",
+    "relatedIds": [
+      "rescue_first_priorities",
+      "mobility_brake_failure",
+      "rescue_report_location"
+    ],
+    "sources": [
+      {
+        "organization": "DGT",
+        "title": "En caso de emergencia",
+        "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "DGT",
+        "title": "Dispositivos de preseñalización V16",
+        "url": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_brake_failure",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Pérdida de capacidad de frenado",
+    "summary": "Distingue una avería de los frenos de una frenada de emergencia normal y prepara la respuesta según tu vehículo.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "frenos",
+      "avería",
+      "conducción"
+    ],
+    "aliases": [
+      "coche sin frenos",
+      "fallo de freno",
+      "freno de mano"
+    ],
+    "environments": [
+      "carretera"
+    ],
+    "materials": [],
+    "warnings": [
+      "No apagues el motor mientras necesitas mantener el control del vehículo.",
+      "No saltes del coche ni provoques deliberadamente una colisión.",
+      "No consultes esta ficha mientras conduces."
+    ],
+    "mistakes": [
+      "Confundir el funcionamiento del ABS con una avería.",
+      "Accionar bruscamente el freno de estacionamiento.",
+      "Continuar circulando tras recuperar temporalmente presión."
+    ],
+    "steps": [
+      {
+        "text": "Antes de viajar, revisa el manual de tu coche y atiende cualquier anomalía de frenado con ayuda de un taller.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si pierdes capacidad de frenado, retira el pie del acelerador, intenta advertir a otros usuarios y mantén el control de la dirección.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante un pedal que deja de responder, la DGT describe intentar recuperar presión accionándolo repetidamente. Esto no es la pauta de una frenada normal con ABS operativo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Reduce progresivamente la velocidad mediante las marchas si el sistema lo permite. El uso del freno de estacionamiento depende del modelo; uno mecánico puede aplicarse de forma gradual, nunca de golpe. Consulta previamente el procedimiento específico para sistemas eléctricos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Busca una salida segura, evita maniobras bruscas y, una vez detenido, pide asistencia. No vuelvas a circular con la avería.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No es un procedimiento universal para vehículos eléctricos, automáticos o con freno de estacionamiento electrónico. Requiere revisión de un especialista en seguridad vial.",
+    "relatedIds": [
+      "mobility_road_accident",
+      "mobility_collision_protection"
+    ],
+    "sources": [
+      {
+        "organization": "DGT",
+        "title": "Frenos, un elemento clave para la seguridad",
+        "url": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "DGT",
+        "title": "Cómo reaccionar a subvirajes, sobrevirajes y frenadas de emergencia",
+        "url": "https://www.dgt.es/comunicacion/noticias/20260720-reaccion-frenadas-de-emergencia/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_collision_protection",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Reducir el riesgo de lesión en una colisión",
+    "summary": "La protección de los ocupantes comienza antes de arrancar: sistemas de retención adecuados y conducción con margen de reacción.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "cinturón",
+      "colisión",
+      "prevención"
+    ],
+    "aliases": [
+      "choque",
+      "impacto",
+      "airbag"
+    ],
+    "environments": [
+      "carretera"
+    ],
+    "materials": [],
+    "warnings": [
+      "No desabroches el cinturón ni adoptes posturas improvisadas ante un impacto.",
+      "No enseñes ni practiques saltos desde vehículos en movimiento."
+    ],
+    "mistakes": [
+      "Confiar en que el airbag sustituye el cinturón.",
+      "Sujetar a un menor en brazos durante el viaje.",
+      "Intentar elegir objetos contra los que chocar."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba que cada ocupante usa correctamente su sistema de retención y que los menores disponen de uno apropiado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ajusta asiento y reposacabezas según el manual; guarda objetos sueltos para que no se conviertan en proyectiles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén distancia, adapta la velocidad y evita distracciones. Aprende en formación segura cómo funciona la frenada de emergencia de tu vehículo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si ocurre un siniestro, aplica la conducta PAS y sigue las indicaciones de los equipos de emergencia.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha preventiva; no prescribe maniobras de impacto, posiciones corporales improvisadas ni conducción evasiva.",
+    "relatedIds": [
+      "mobility_road_accident",
+      "mobility_brake_failure"
+    ],
+    "sources": [
+      {
+        "organization": "DGT",
+        "title": "En caso de emergencia",
+        "url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "DGT",
+        "title": "Cómo reaccionar a subvirajes, sobrevirajes y frenadas de emergencia",
+        "url": "https://www.dgt.es/comunicacion/noticias/20260720-reaccion-frenadas-de-emergencia/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_vehicle_submersion",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Salir de un vehículo que se hunde",
+    "summary": "Una caída accidental en agua profunda exige aprovechar la oportunidad de salida antes de que aumente la inmersión.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "inmersión",
+      "vehículo",
+      "ventanilla"
+    ],
+    "aliases": [
+      "coche bajo el agua",
+      "coche hundido",
+      "escape del vehículo"
+    ],
+    "environments": [
+      "carretera",
+      "costa"
+    ],
+    "materials": [
+      "Herramienta de escape compatible con el vehículo"
+    ],
+    "warnings": [
+      "No esperes deliberadamente a que el habitáculo se llene de agua.",
+      "No pierdas tiempo recuperando equipaje ni realizando una llamada que retrase una salida inmediata posible.",
+      "No todos los cristales pueden romperse con una herramienta de escape."
+    ],
+    "mistakes": [
+      "Intentar salir por una puerta sometida a presión exterior cuando existe una ventana utilizable.",
+      "Confiar en un tiempo fijo de flotación.",
+      "Creer que cualquier cristal o herramienta funciona igual."
+    ],
+    "steps": [
+      {
+        "text": "Como preparación, identifica qué ventanillas pueden abrirse y qué tipo de vidrio lleva tu modelo. Guarda cualquier herramienta compatible donde sea accesible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el coche cae al agua, una vez terminado el impacto, desabrocha el cinturón y abre una ventanilla lateral cuanto antes.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Libera a los menores de sus sistemas de retención y ayúdales a salir antes que los adultos capaces de hacerlo por sí mismos. Abandona el habitáculo por una salida utilizable sin esperar a que se hunda.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Busca un lugar seguro y contacta con emergencias tan pronto como puedas sin retrasar la evacuación.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Basado en estudios sobre inmersión accidental; no es la misma situación que un coche atrapado por una corriente de inundación. No describe procedimientos de buceo ni una salida garantizada. Revisión especializada obligatoria.",
+    "relatedIds": [
+      "mobility_flood_vehicle",
+      "mobility_road_accident"
+    ],
+    "sources": [
+      {
+        "organization": "Giesbrecht y McDonald",
+        "title": "My car is sinking: automobile submersion, lessons in vehicle escape",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20681239/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Giesbrecht y McDonald",
+        "title": "Vehicle submersion: a review of the problem, associated risks, and survival information",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23713216/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AAA",
+        "title": "Vehicle Escape Tools",
+        "url": "https://ww2.aaa.com/autorepair/articles/vehicle-escape-tools",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_flood_vehicle",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Vehículo atrapado en una riada",
+    "summary": "Distingue la amenaza de una corriente de inundación de la inmersión en agua tranquila y evita atravesar tramos anegados.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "inundación",
+      "riada",
+      "corriente"
+    ],
+    "aliases": [
+      "coche inundado",
+      "carretera inundada",
+      "avenida de agua"
+    ],
+    "environments": [
+      "carretera",
+      "costa"
+    ],
+    "materials": [
+      "Teléfono móvil"
+    ],
+    "warnings": [
+      "Nunca atravieses una corriente en coche aunque parezca poco profunda.",
+      "Salir directamente a una corriente fuerte puede ser mortal."
+    ],
+    "mistakes": [
+      "Calcular la profundidad solo por el aspecto de la calzada.",
+      "Entrar a pie en la corriente para recuperar objetos.",
+      "Confundir una riada con agua quieta."
+    ],
+    "steps": [
+      {
+        "text": "Consulta avisos meteorológicos y cortes de carretera antes de viajar; da la vuelta ante un tramo inundado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si estás atrapado por la subida del agua y puedes comunicarte, avisa al 112 e indica tu posición.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Según DGT y Protección Civil, si debes salir del coche, prioriza una ventanilla frente a una puerta cuando sea viable. Si hay peligro de hundimiento inmediato, no demores una salida posible para llamar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si la corriente impide alcanzar tierra segura y puedes hacerlo sin aumentar el riesgo, busca una posición visible de espera como el techo del vehículo, siguiendo las instrucciones del rescate.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Las decisiones dependen de la corriente, la estabilidad del vehículo y la posibilidad de evacuación. Pendiente de revisión de rescate acuático.",
+    "relatedIds": [
+      "mobility_vehicle_submersion",
+      "rescue_report_location"
+    ],
+    "sources": [
+      {
+        "organization": "DGT y Protección Civil",
+        "title": "Emergencias en carretera: ¿sabe qué hacer?",
+        "url": "https://www.dgt.es/comunicacion/noticias/20250605-emergencias-en-carretera-sabe-que-hacer/index.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_rail_crossing",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Vehículo inmovilizado en un paso a nivel",
+    "summary": "Un obstáculo sobre una vía férrea exige evacuar a los ocupantes y alertar de inmediato desde una posición segura.",
+    "difficulty": "Inicial",
+    "minutes": 4,
+    "type": "Preparación",
+    "tags": [
+      "ferrocarril",
+      "paso a nivel",
+      "vías"
+    ],
+    "aliases": [
+      "coche en raíles",
+      "tren",
+      "barrera ferroviaria"
+    ],
+    "environments": [
+      "carretera"
+    ],
+    "materials": [],
+    "warnings": [
+      "No permanezcas sobre las vías para empujar el coche si existe peligro.",
+      "No camines por la vía para intentar detener un tren."
+    ],
+    "mistakes": [
+      "Quedarse atrapado al cruzar sin espacio de salida.",
+      "Priorizar el vehículo frente a la seguridad de los pasajeros.",
+      "Suponer que no viene otro tren."
+    ],
+    "steps": [
+      {
+        "text": "Antes de cruzar, comprueba que existe espacio para salir completamente del paso y respeta las señales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el vehículo queda inmovilizado, desaloja rápidamente a los ocupantes y aléjalos de las vías.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Desde una posición segura, avisa al 112 e indica que hay un vehículo obstaculizando un paso a nivel. Facilita referencias o identificadores visibles sin acercarte al peligro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No regreses al vehículo ni a las vías hasta recibir autorización de los responsables de la emergencia.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Adaptado al artículo 96 del Reglamento General de Circulación español. Las actuaciones ferroviarias corresponden al operador y a emergencias.",
+    "relatedIds": [
+      "mobility_road_accident",
+      "rescue_report_location"
+    ],
+    "sources": [
+      {
+        "organization": "BOE",
+        "title": "Reglamento General de Circulación, artículo 96",
+        "url": "https://www.boe.es/eli/es/rd/2003/11/21/1428/con/20260626",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mobility_aircraft_evacuation",
+    "categoryId": "mobility",
+    "locale": "es",
+    "title": "Preparación y evacuación de una aeronave",
+    "summary": "Conoce las instrucciones específicas de tu vuelo y sigue las indicaciones de la tripulación durante una evacuación.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "avión",
+      "evacuación",
+      "tripulación"
+    ],
+    "aliases": [
+      "accidente aéreo",
+      "aterrizaje de emergencia",
+      "amerizaje"
+    ],
+    "environments": [
+      "viaje"
+    ],
+    "materials": [],
+    "warnings": [
+      "No improvises una postura de impacto: sigue la tarjeta de seguridad y las instrucciones de la tripulación.",
+      "No recojas equipaje durante una evacuación ni regreses al avión.",
+      "En una evacuación sobre agua, sigue la instrucción específica sobre cuándo inflar el chaleco; no lo infles dentro del avión."
+    ],
+    "mistakes": [
+      "Dar por hecho que todos los aviones tienen la misma configuración.",
+      "Detenerse para filmar.",
+      "Bloquear una salida con equipaje."
+    ],
+    "steps": [
+      {
+        "text": "Presta atención a la demostración de seguridad y localiza las salidas posibles a ambos lados de tu asiento.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén el cinturón ajustado cuando corresponda y consulta a la tripulación si no entiendes una instrucción.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante una emergencia, adopta la posición indicada para tu asiento y espera las órdenes de evacuación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Cuando se ordene salir, deja tus pertenencias, sigue la ruta utilizable indicada y evita detenerte o empujar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Una vez fuera, despeja la zona y sigue las indicaciones del personal de emergencia.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No sustituye la formación de tripulaciones ni describe procedimientos para operar puertas, balsas o equipos de aeronaves.",
+    "relatedIds": [
+      "rescue_after_transport_accident",
+      "rescue_first_priorities"
+    ],
+    "sources": [
+      {
+        "organization": "FAA",
+        "title": "Passenger Evacuations",
+        "url": "https://www.faa.gov/evacuations",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "EASA",
+        "title": "Passengers general",
+        "url": "https://www.easa.europa.eu/en/the-agency/faqs/passengers-general",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "FAA",
+        "title": "Flying Safe",
+        "url": "https://www.faa.gov/travelers/fly_safe",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rescue_after_transport_accident",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Organizar la espera después de una evacuación",
+    "summary": "Tras abandonar un transporte siniestrado, concentra la atención en evitar nuevos peligros y facilitar la intervención de los equipos de rescate.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "evacuación",
+      "espera",
+      "protección"
+    ],
+    "aliases": [
+      "después del accidente",
+      "restos de avión",
+      "refugio tras siniestro"
+    ],
+    "environments": [
+      "montaña",
+      "campo",
+      "viaje"
+    ],
+    "materials": [
+      "Ropa de abrigo",
+      "Agua potable",
+      "Silbato"
+    ],
+    "warnings": [
+      "No vuelvas a entrar en restos de vehículos o aeronaves ni manipules combustible, baterías o cargas desconocidas.",
+      "Evita humo, fuego, piezas inestables y cualquier zona acordonada.",
+      "No muevas lesionados salvo peligro inmediato o instrucciones de emergencias."
+    ],
+    "mistakes": [
+      "Regresar por objetos personales.",
+      "Encender fuego junto a combustible o restos.",
+      "Dispersarse para buscar material sin coordinación."
+    ],
+    "steps": [
+      {
+        "text": "Sigue a la tripulación y a los equipos de emergencia si están presentes. Mantén distancia de los restos hasta que se indique que es seguro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Cuenta a las personas que están contigo y comunica necesidades urgentes o desaparecidos al personal responsable.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En un entorno aislado, busca protección próxima frente al tiempo sin exponerte a nuevos peligros.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Una vez comunicada una ubicación segura, evita desplazamientos innecesarios. Si el lugar deja de ser seguro, informa del traslado cuando sea posible.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No es un protocolo de rescate aéreo, triaje ni intervención en mercancías peligrosas. Requiere revisión de especialistas.",
+    "relatedIds": [
+      "mobility_aircraft_evacuation",
+      "shelter_cold_backup",
+      "rescue_report_location",
+      "rescue_group_support"
+    ],
+    "sources": [
+      {
+        "organization": "FAA",
+        "title": "Flying Safe",
+        "url": "https://www.faa.gov/travelers/fly_safe",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Emergency Plan",
+        "url": "https://www.nps.gov/articles/gtgemergencyplan.htm?mod=article_inline%3Fmod%3Darticle_inline",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rescue_report_location",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Comunicar tu posición y decidir si permanecer",
+    "summary": "Una ubicación comunicada con claridad y una espera en un lugar seguro pueden reducir la incertidumbre de los equipos que buscan al grupo.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "ubicación",
+      "coordenadas",
+      "rescate"
+    ],
+    "aliases": [
+      "localización",
+      "esperar rescate",
+      "navegación de emergencia"
+    ],
+    "environments": [
+      "sendero",
+      "montaña",
+      "carretera"
+    ],
+    "materials": [
+      "Mapa de la ruta",
+      "Teléfono móvil",
+      "Silbato"
+    ],
+    "warnings": [
+      "No te traslades solo por impaciencia tras comunicar la posición.",
+      "Las coordenadas pueden ser imprecisas o antiguas; no afirmes que se han transmitido automáticamente."
+    ],
+    "mistakes": [
+      "Confundir la posición prevista con la real.",
+      "Dispersar al grupo en terreno desconocido.",
+      "Encender señales de fuego cerca de combustible o vegetación seca."
+    ],
+    "steps": [
+      {
+        "text": "Identifica tu posición con un mapa, referencias del entorno o coordenadas actuales si están disponibles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Al contactar con el 112, explica dónde estás, qué ha ocurrido, cuántas personas necesitan ayuda y qué peligros existen.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el emplazamiento es seguro, permanece allí y usa recursos de señalización sin exponerte a nuevos riesgos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si una amenaza inmediata obliga a cambiar de lugar, comunica el nuevo punto o la dirección del traslado siempre que sea posible.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No sustituye las órdenes del operador de emergencias. La herramienta de coordenadas de la app solo muestra datos disponibles; no los envía al rescate.",
+    "relatedIds": [
+      "rescue_visibility_kit",
+      "navigation_field_log",
+      "rescue_first_priorities"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Emergency Plan",
+        "url": "https://www.nps.gov/articles/gtgemergencyplan.htm?mod=article_inline%3Fmod%3Darticle_inline",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rescue_resource_inventory",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Gestionar los recursos durante una espera",
+    "summary": "Organiza los suministros existentes sin retrasar el rescate ni asumir que los recursos naturales son seguros.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "reservas",
+      "agua",
+      "alimentos",
+      "energía"
+    ],
+    "aliases": [
+      "raciones de emergencia",
+      "inventario",
+      "espera de rescate"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Agua potable",
+      "Alimentos de reserva",
+      "Ropa de abrigo"
+    ],
+    "warnings": [
+      "No restrinjas arbitrariamente el agua ni la medicación prescrita.",
+      "No recurras a plantas desconocidas, trampas o líquidos animales para sustituir suministros.",
+      "No dejes a personas vulnerables solas para buscar recursos."
+    ],
+    "mistakes": [
+      "Dar por segura una fuente natural desconocida.",
+      "Depender de una cantidad fija de recursos sin evaluar el entorno.",
+      "Consumir batería en tareas innecesarias."
+    ],
+    "steps": [
+      {
+        "text": "Haz un inventario de agua potable, alimentos apropiados, abrigo, luz y medios de comunicación disponibles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prioriza las necesidades urgentes y reduce esfuerzos evitables. Revisa las existencias conforme cambian las condiciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Considera necesidades individuales, alergias y tratamientos; no impongas una ración idéntica a todo el grupo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si falta un recurso esencial, comunícalo al rescate. No emprendas una búsqueda peligrosa para conseguirlo.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Organización general, sin pautas clínicas de hidratación ni cantidades de racionamiento. No incluye técnicas de obtención de alimentos silvestres.",
+    "relatedIds": [
+      "water_hydration_plan",
+      "water_source_assessment",
+      "rescue_group_support"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Emergency Plan",
+        "url": "https://www.nps.gov/articles/gtgemergencyplan.htm?mod=article_inline%3Fmod%3Darticle_inline",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "OMS",
+        "title": "Psychological first aid: Guide for field workers",
+        "url": "https://www.who.int/publications/i/item/9789241548205",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rescue_group_support",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Coordinar un grupo y atender necesidades individuales",
+    "summary": "Organiza tareas y apoyo práctico respetando las capacidades, necesidades y dignidad de cada persona.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "grupo",
+      "niños",
+      "personas vulnerables",
+      "cooperación"
+    ],
+    "aliases": [
+      "liderazgo",
+      "organización de supervivientes",
+      "apoyo psicológico"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "viaje"
+    ],
+    "materials": [],
+    "warnings": [
+      "No asignes responsabilidades según estereotipos de sexo, edad u origen.",
+      "No separes a menores de sus cuidadores salvo necesidad inmediata de seguridad.",
+      "No obligues a nadie a contar lo sucedido ni a realizar tareas que excedan su capacidad."
+    ],
+    "mistakes": [
+      "Ignorar necesidades de accesibilidad.",
+      "Hacer promesas de rescate que no puedes confirmar.",
+      "Confundir liderazgo con imposición."
+    ],
+    "steps": [
+      {
+        "text": "Cuenta a los integrantes y determina quién necesita asistencia urgente, apoyo de movilidad, comunicación o abrigo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si hay profesionales de emergencia o tripulación, coopera con su coordinación. En otro caso, acuerda responsabilidades sencillas y comprensibles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén a menores con sus cuidadores cuando sea seguro, utiliza explicaciones apropiadas a su edad y pregunta qué apoyo necesita cada persona.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba regularmente el estado del grupo, comparte información verificable y evita búsquedas individuales que compliquen el rescate.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Apoyo práctico inspirado en principios de primeros auxilios psicológicos; no es tratamiento psicológico, triaje ni formación en mando de emergencias.",
+    "relatedIds": [
+      "rescue_stress_decisions",
+      "rescue_resource_inventory",
+      "rescue_after_transport_accident"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Psychological first aid: Guide for field workers",
+        "url": "https://www.who.int/publications/i/item/9789241548205",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Hiking with a Group",
+        "url": "https://www.nps.gov/thingstodo/gumo_grouphiking.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Emergency Plan",
+        "url": "https://www.nps.gov/articles/gtgemergencyplan.htm?mod=article_inline%3Fmod%3Darticle_inline",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

@@ -1,0 +1,734 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "plants_mango_profile",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Mango — Mangifera indica",
+    "summary": "Árbol frutal de la familia Anacardiaceae cultivado en numerosas regiones cálidas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "mango",
+      "flora tropical",
+      "frutal"
+    ],
+    "aliases": [
+      "Mangifera indica"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No extrapoles la aptitud alimentaria del fruto a todas las partes del árbol."
+    ],
+    "mistakes": [
+      "Confundir cualquier fruto parecido con un mango."
+    ],
+    "steps": [
+      {
+        "text": "Consulta el nombre aceptado y su distribución en el catálogo de Kew.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra el árbol y sus estructuras visibles desde una posición segura, sin trepar ni manipular ejemplares desconocidos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Distingue los frutos comercializados como alimentos de los encontrados sin identificación ni control de origen.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo de observación; no confirma la identidad de ejemplares ni autoriza su consumo. Revisión botánica pendiente.",
+    "relatedIds": [
+      "plants_papaya",
+      "plants_part_specific_risks"
+    ],
+    "sources": [
+      {
+        "organization": "Kew Science",
+        "title": "Mangifera indica L.",
+        "url": "https://powo.science.kew.org/taxon/69913-1",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_breadfruit_profile",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Árbol del pan — Artocarpus altilis",
+    "summary": "Cultivo tropical con una larga historia agrícola en Oceanía y el sudeste asiático.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "árbol del pan",
+      "flora tropical",
+      "cultivo"
+    ],
+    "aliases": [
+      "Artocarpus altilis",
+      "breadfruit"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes frutos o savias de árboles desconocidos."
+    ],
+    "mistakes": [
+      "Tratar todas las especies de Artocarpus como equivalentes."
+    ],
+    "steps": [
+      {
+        "text": "Consulta las referencias taxonómicas para distinguir el árbol del pan de especies relacionadas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el hábitat y el aspecto general sin cortar ramas ni trepar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para las provisiones elige productos alimentarios identificados y sigue sus instrucciones de preparación.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo de observación; no confirma la identidad de ejemplares ni autoriza su consumo. Revisión botánica pendiente.",
+    "relatedIds": [
+      "plants_identification_record",
+      "environments_tropical_planning"
+    ],
+    "sources": [
+      {
+        "organization": "Kew Science",
+        "title": "Artocarpus altilis (Parkinson) Fosberg",
+        "url": "https://powo.science.kew.org/taxon/582598-1",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_tamarind_profile",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Tamarindo — Tamarindus indica",
+    "summary": "Especie arbórea de las leguminosas con frutos utilizados en productos alimentarios comerciales.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "tamarindo",
+      "leguminosas",
+      "flora tropical"
+    ],
+    "aliases": [
+      "Tamarindus indica"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "Evita consumir semillas, hojas o frutos de identidad incierta."
+    ],
+    "mistakes": [
+      "Dar por comestible cualquier vaina de árbol."
+    ],
+    "steps": [
+      {
+        "text": "Verifica la nomenclatura en Kew y registra el entorno de observación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Conserva fotografías de la planta completa y de las estructuras visibles si puedes hacerlo sin dañarla.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No uses el parecido de una vaina para atribuir usos alimentarios a otras leguminosas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo de observación; no confirma la identidad de ejemplares ni autoriza su consumo. Revisión botánica pendiente.",
+    "relatedIds": [
+      "plants_carob",
+      "plants_part_specific_risks"
+    ],
+    "sources": [
+      {
+        "organization": "Kew Science",
+        "title": "Tamarindus indica L.",
+        "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A520167-1/general-information",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_cassava_processing_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Mandioca: seguridad antes de consumirla",
+    "summary": "La mandioca contiene compuestos naturales que pueden liberar cianuro; su preparación segura depende de un procesamiento adecuado.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "mandioca",
+      "yuca",
+      "seguridad alimentaria"
+    ],
+    "aliases": [
+      "Manihot esculenta",
+      "cassava",
+      "tapioca"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No comas mandioca cruda. Una cocción improvisada no garantiza la seguridad de todas las variedades."
+    ],
+    "mistakes": [
+      "Confundir un tubérculo silvestre con mandioca cultivada."
+    ],
+    "steps": [
+      {
+        "text": "Para una salida utiliza derivados alimentarios de mandioca de procedencia controlada y aptos para el uso previsto.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No recolectes raíces desconocidas ni improvises el procesamiento de mandioca cruda o amarga.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante sospecha de ingestión de material mal procesado, solicita valoración sanitaria sin demora.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de intoxicaciones; no es un protocolo de detoxificación ni una receta.",
+    "relatedIds": [
+      "plants_bulb_confusion",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Natural toxins in food",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Food Standards Australia New Zealand",
+        "title": "Cassava and bamboo shoots",
+        "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_bamboo_food_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Bambú: diferenciar material de campo y alimento",
+    "summary": "Los brotes de bambú pueden contener compuestos cianogénicos y requieren controles de seguridad alimentaria.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "bambú",
+      "brotes",
+      "toxicidad"
+    ],
+    "aliases": [
+      "bamboo shoots",
+      "cañas"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas brotes crudos ni confíes en el aspecto como criterio de seguridad."
+    ],
+    "mistakes": [
+      "Suponer que todos los bambúes admiten la misma preparación."
+    ],
+    "steps": [
+      {
+        "text": "Distingue el uso de bambú como material del uso de brotes comercializados como alimento.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si llevas brotes en tus provisiones, elige productos aptos para consumo y sigue las indicaciones del envase.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No recolectes ni prepares brotes de especies desconocidas en el campo.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha preventiva; no ofrece procedimientos para eliminar toxinas de especies silvestres.",
+    "relatedIds": [
+      "plants_cassava_processing_risk",
+      "plants_false_edibility_tests"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Natural toxins in food",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Food Standards Australia New Zealand",
+        "title": "Cassava and bamboo shoots",
+        "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_starfruit_renal_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Carambola: precaución especial para los riñones",
+    "summary": "Se han documentado lesiones renales y alteraciones neurológicas asociadas al consumo de carambola, especialmente en personas con enfermedad renal.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "carambola",
+      "riñón",
+      "fruta tropical"
+    ],
+    "aliases": [
+      "Averrhoa carambola",
+      "fruta estrella"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No utilices el zumo concentrado como remedio o sustituto del agua."
+    ],
+    "mistakes": [
+      "Creer que una fruta comercial es apropiada para todas las condiciones de salud."
+    ],
+    "steps": [
+      {
+        "text": "No dependas de la carambola como fuente de hidratación durante una emergencia.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Las personas con enfermedad renal deben evitarla salvo indicación expresa de su equipo sanitario.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante síntomas después de ingerirla, informa al personal sanitario del alimento consumido.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Información preventiva; revisión clínica pendiente, sin diagnóstico ni tratamiento.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "International Urology and Nephrology",
+        "title": "Nephrotoxicity and neurotoxicity following star fruit ingestion: a narrative review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33693950/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_castor_seed_warning",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Ricino: mantener sus semillas fuera de los alimentos",
+    "summary": "Las semillas de Ricinus communis pueden producir intoxicaciones graves si se ingieren.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "ricino",
+      "semillas",
+      "toxicidad"
+    ],
+    "aliases": [
+      "Ricinus communis",
+      "higuera del infierno"
+    ],
+    "environments": [
+      "campo",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes ni manipules semillas con fines alimentarios."
+    ],
+    "mistakes": [
+      "Confundir un producto comercial regulado con la semilla de la planta."
+    ],
+    "steps": [
+      {
+        "text": "No recojas semillas desconocidas para incorporarlas a las provisiones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén las muestras botánicas fuera del alcance de menores y separadas de alimentos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si se sospecha ingestión de semillas de ricino, solicita orientación médica o toxicológica inmediata.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta de prevención de exposición accidental, sin instrucciones de extracción o procesamiento.",
+    "relatedIds": [
+      "plants_ornamental_berry_risk",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "Poison Control",
+        "title": "What happens if I eat castor beans?",
+        "url": "https://www.poison.org/articles/what-happens-if-i-eat-castor-beans-222",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_sea_fennel_profile",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Hinojo marino — Crithmum maritimum",
+    "summary": "Planta litoral mediterránea cuyo nombre popular puede confundirse con el de otras plantas aromáticas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "hinojo marino",
+      "litoral",
+      "flora"
+    ],
+    "aliases": [
+      "Crithmum maritimum",
+      "fonoll marí"
+    ],
+    "environments": [
+      "costa",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "No recolectes en espacios protegidos ni consumas plantas de identidad dudosa."
+    ],
+    "mistakes": [
+      "Identificar una especie solo por el nombre popular o su aroma."
+    ],
+    "steps": [
+      {
+        "text": "Consulta la ficha del herbario regional antes de catalogar una observación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Fotografía el ejemplar y su hábitat sin arrancar hojas ni flores.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba las normas de protección del lugar y no utilices el olor para establecer comestibilidad.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo de observación; no confirma la identidad de ejemplares ni autoriza su consumo. Revisión botánica pendiente.",
+    "relatedIds": [
+      "plants_hemlock_warning",
+      "plants_observation_ethics"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Crithmum maritimum L.",
+        "url": "https://herbarivirtual.uib.es/es/general/697/especie/fonoll-mari",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_sea_holly_profile",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Cardo marino — Eryngium maritimum",
+    "summary": "Especie característica de ambientes litorales arenosos, de hojas rígidas y espinosas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "cardo marino",
+      "dunas",
+      "litoral"
+    ],
+    "aliases": [
+      "Eryngium maritimum",
+      "card de mar"
+    ],
+    "environments": [
+      "costa"
+    ],
+    "materials": [],
+    "warnings": [
+      "Evita tocar hojas espinosas y respeta las restricciones ambientales."
+    ],
+    "mistakes": [
+      "Confundir el nombre cardo con una categoría alimentaria."
+    ],
+    "steps": [
+      {
+        "text": "Observa las dunas desde senderos permitidos; evita pisar la vegetación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra los caracteres visibles y contrástalos con el herbario regional.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No arranques ejemplares ni utilices la presencia de una planta como autorización de recolección.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Perfil educativo de observación; no confirma la identidad de ejemplares ni autoriza su consumo. Revisión botánica pendiente.",
+    "relatedIds": [
+      "plants_sea_fennel_profile",
+      "plants_observation_ethics"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Eryngium maritimum L.",
+        "url": "https://herbarivirtual.uib.es/es/general/329/especie/eryngium-maritimum-l-",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_seaweed_food_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Algas marinas: yodo, contaminantes y procedencia",
+    "summary": "El contenido de yodo y de contaminantes varía entre especies y productos de algas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "algas",
+      "yodo",
+      "costa"
+    ],
+    "aliases": [
+      "kombu",
+      "kelp",
+      "Laminaria",
+      "Saccharina"
+    ],
+    "environments": [
+      "costa",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "Lavar o hervir no garantiza eliminar todos los contaminantes."
+    ],
+    "mistakes": [
+      "Dar por segura un alga por su color, textura o procedencia marina."
+    ],
+    "steps": [
+      {
+        "text": "No uses algas encontradas en la orilla como alimento de emergencia sin evaluación experta y control sanitario.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para provisiones elige productos destinados a alimentación, con etiquetado y origen conocidos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta las recomendaciones sanitarias sobre yodo; las personas con trastornos tiroideos o ciertos tratamientos requieren especial precaución.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Seguridad alimentaria general, sin identificación de algas para consumo ni pautas de ingesta.",
+    "relatedIds": [
+      "plants_aquatic_food_risk",
+      "fishing_marine_food_safety"
+    ],
+    "sources": [
+      {
+        "organization": "AESAN",
+        "title": "Recomendaciones sobre el consumo de algas por presencia de yodo",
+        "url": "https://www.aesan.gob.es/actualidad/publicaciones-seguridad-alimentaria/recomendaciones-sobre-el-consumo-de-algas-por-presencia-de-yodo",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Food Standards Agency",
+        "title": "Surveillance Sampling Programme (2022-23)",
+        "url": "https://science.food.gov.uk/article/127614-surveillance-sampling-programme-2022-23",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "water_cyanobacteria_bloom",
+    "categoryId": "water",
+    "locale": "es",
+    "title": "Proliferaciones de algas: cuándo descartar una fuente de agua",
+    "summary": "Las cianobacterias y otras proliferaciones nocivas pueden contaminar agua dulce o salada con toxinas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "cianobacterias",
+      "agua",
+      "toxinas"
+    ],
+    "aliases": [
+      "floración algal",
+      "verdín",
+      "HAB"
+    ],
+    "environments": [
+      "campo",
+      "costa",
+      "sendero"
+    ],
+    "materials": [],
+    "warnings": [
+      "El agua aparentemente limpia tampoco garantiza ausencia de toxinas.",
+      "No uses filtros de campo comunes como garantía contra una proliferación nociva."
+    ],
+    "mistakes": [
+      "Confundir desinfección microbiológica con eliminación de toxinas."
+    ],
+    "steps": [
+      {
+        "text": "Respeta los avisos sanitarios y evita fuentes con espumas, manchas anómalas o animales muertos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén alejados a niños y animales domésticos de masas de agua sospechosas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Busca otro suministro potable: hervir agua con estas toxinas no las elimina y puede aumentar su concentración.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de exposición; no sustituye un análisis del agua ni los avisos de las autoridades.",
+    "relatedIds": [
+      "water_source_assessment",
+      "water_treatment_basics",
+      "plants_seaweed_food_risk"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Preventing Illnesses Caused by Harmful Algal Blooms",
+        "url": "https://www.cdc.gov/harmful-algal-blooms/prevention/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "How to Recognize a Harmful Algal Bloom",
+        "url": "https://www.cdc.gov/harmful-algal-blooms/about/how-to-recognize-a-harmful-algal-bloom.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

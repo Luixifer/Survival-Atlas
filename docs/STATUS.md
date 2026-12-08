@@ -45,3 +45,77 @@ En Android 15 pasaron las 15 pruebas instrumentadas. También se comprobó el t�
 Las fichas permiten escribir una nota privada. Se puede encontrar, editar o borrar desde «Guardados → Notas personales», incluso si la ficha cambia de catálogo. Los apuntes se guardan en la base de datos local. El flujo de evaluación incluye escritura y búsqueda sin conexión y una prueba de actualización de la base de datos.
 
 En Android 15 pasaron las 17 pruebas instrumentadas. Se verificaron la escritura, búsqueda, edición y borrado de notas en modo avión y la conservación de catálogo, favoritos e historial al migrar Room.
+
+## Propuesta · búsqueda offline por relevancia
+
+Rama `feature/offline-search-relevance`, basada en la revisión 0.1.4 `229d00e`.
+Explorar, Buscar y Guardados priorizan coincidencias del título frente a menciones
+secundarias; se indexan también materiales, advertencias, errores, limitaciones y
+pasos. Se toleran signos de puntuación y acentos. Sin permisos, dependencias, cambios
+de esquema ni cambios en contenido editorial. Cuatro pruebas JVM nuevas propuestas.
+Validación de Android, lint e instrumentación pendientes de resultados de CI.
+
+## Propuesta · material de fichas a listas de equipo
+
+Desde el apartado Equipo de una ficha se puede añadir material a la lista activa
+con confirmación. Se omiten nombres duplicados (incluidos acentos, mayúsculas y
+espacios) y nombres fuera de los límites existentes. Se preserva el estado de cada
+artículo, las demás listas y el almacenamiento local. Las demos conservan su aviso
+explícito y no se presentan como recomendaciones revisadas. Tres pruebas JVM nuevas;
+pendientes CI e instrumentación. No hay nuevos permisos ni cambios de esquema.
+
+## Lote editorial 001 · preparación de campo
+
+Siete fichas originales de preparación, inspiradas temáticamente en las páginas 16–20 aportadas por dirección de producto, con fuentes externas consultadas. Total de 23 fichas demo ES. Incluye vector original de un kit de respaldo. Se han mantenido IDs previos y actualizado las comprobaciones del catálogo y capturas. No se incluyen fotografías del libro ni pautas antiguas de medicación, trampas o procedimientos de riesgo. Sin revisión humana declarada; solo debug. CI y prueba en dispositivo pendientes.
+
+## Lote editorial 002 · decisiones, agua y diario
+
+Diez fichas originales a partir de los temas de las páginas 21–26, con fuentes oficiales consultadas y advertencias explícitas; 33 demos ES acumuladas. No se trasladan las pruebas de ingestión, dosis salinas ni promesas de potabilidad del libro. Se añade un diagrama didáctico original de condensación. El diario aprovecha las notas personales ya existentes, no incorpora una nueva función de registro automático. Pendiente de revisión humana, pruebas de Android y publicación; solo debug.
+
+## Lote editorial 003 · accidentes de transporte y coordinación del rescate
+
+Once fichas originales de los temas de las páginas 27–32. Total 44 demos ES. Se distinguen inmersión de vehículo y riada, pérdida de frenado y frenada de emergencia; se adapta la seguridad aérea a las órdenes de tripulación y la vial al contexto español. Se omiten saltos de vehículos, colisiones deliberadas, maniobras ferroviarias improvisadas y estereotipos. Se aprovechan las categorías existentes, sin crear categorías nuevas. Fuentes consultadas; revisión humana y CI pendientes, solo debug.
+
+## Lote editorial 004 · clima y frío
+
+Catorce fichas originales basadas temáticamente en páginas 33–39, total 58 demos ES. Se incorpora prevención de riesgos por viento, baja visibilidad, frío, humedad, radiación, hielo y fauna. Diagrama original de vestimenta por capas. Se excluyen pautas antiguas de supervivencia temporal, cruce de hielo, consumo de fauna y flora, caza y trampas. Se enlazan las fichas anteriores de hidratación y refugio sin duplicarlas. Fuentes consultadas, revisión cualificada y pruebas de Android pendientes. Solo debug.
+
+## Lote editorial 005 · montaña, costas y zonas áridas
+
+Diecinueve fichas originales de los temas de páginas 40–49, total 77 demos ES. Se enlaza la prevención del frío con el lote anterior; se añaden planificación de montaña y aludes, formación en cuerdas, seguridad costera, mareas y corrientes, riesgos de alimentos y fauna marina, espera en islas, calor, sombra, polvo y crecidas. Diagrama original de corriente de retorno. Fuentes consultadas, sin revisión humana declarada; solo debug. No se incluyen maniobras improvisadas de rápel o rescate glaciar, captura de fauna, ingestión de especies desconocidas ni tiempos de supervivencia fijos. CI pendiente.
+
+## Lote editorial 006 · trópicos, salud y vehículos
+
+Trece fichas originales de los temas de las páginas 50–54, total 90 demos ES. Incluye prevención de rozaduras, heridas superficiales, conservación de alimentos, planificación tropical, orientación, humedales, refugio ventilado, prevención de picaduras, exposición a agua dulce, preparación de vehículos, sobrecalentamiento y bloqueo por nieve. Referencias externas consultadas. No se incluyen reparaciones improvisadas, ingestión de flora o fauna desconocida ni remedios peligrosos. Sin nuevas ilustraciones en este lote; revisión humana y CI pendientes, solo debug.
+
+## Lote editorial 007 · alimentación y botánica
+
+Nueve fichas originales de los temas de las páginas 55–59, total 99 demos ES. Incluye cálculo de energía de provisiones, macronutrientes, micronutrientes, documentación botánica, mitos de comestibilidad, riesgos por partes vegetales, observación responsable, setas e intoxicaciones. Diagrama original de disposiciones foliares. Se rechazan explícitamente los ensayos de ingestión y contacto de plantas y los remedios caseros del libro; no se incluyen listados de especies comestibles sin revisión. Fuentes consultadas OMS, UE, INTCF, herbarios, AESAN, ACSA, NHS y Poison Control. Revisión cualificada y CI pendientes; solo debug.
+
+## Lote editorial 008 · fauna y rastreo
+
+Diez fichas originales de los temas de las páginas 60–68; total 109 demos ES. Se amplía la categoría tracking con cinco fichas de observación y una de conservación. Se añaden riesgos de encuentros, zoonosis, carne de caza e invertebrados. Diagrama original de patrones abstractos de huellas. Se excluyen instrucciones de captura y métodos de consumo no validados. Validación de referencias e IDs previa al commit; CI y revisión humana pendientes, solo debug.
+
+## Lote editorial 009 · referencias botánicas y seguridad alimentaria
+
+Dieciocho fichas nuevas, total 127 demos ES. Ocho perfiles botánicos educativos, nueve fichas de prevención y una de conservación de fruta. Selección independiente y parcial de temas de las páginas 69–76; referencia a herbarios y autoridades sanitarias. No se incluyen las imágenes del libro ni de terceros, ni se promete identificación o comestibilidad a partir de rasgos visuales. Pendiente de revisión humana, imágenes botánicas autenticadas con permisos comerciales y CI. Solo debug.
+
+## Lote editorial 010 · botánica y prevención de intoxicaciones
+
+Diez fichas originales; total 137 demos ES. Dos perfiles botánicos, siete alertas de flora y hongos y una ficha de primeros auxilios. Temas seleccionados de las páginas 77–81, desarrollados con referencias independientes de Kew, UIB, ANSES, CDC, Poison Control, MedlinePlus y Canal Salut. No se incluyen láminas del libro, reglas simplificadas de comestibilidad ni procedimientos de extracción o ingestión de especies tóxicas. Revisión profesional, auditoría de PI, imágenes verificadas y CI pendientes. Solo debug.
+
+## Lote editorial 011 · micología y flora regional
+
+Trece fichas originales, total 150 demos ES, todas en flora. Selección independiente de los temas generales de las páginas 82–87, con referencias externas de NPS, ANSES, Canal Salut, CDC, US Forest Service, Health Canada, Kew y UIB. Se añaden ecología, prevención de intoxicaciones, seguridad alimentaria y perfiles regionales. No se incorporan ilustraciones del libro ni claves de comestibilidad, recetas de especies silvestres dudosas o métodos de extracción de líquidos vegetales. Validación de identificadores y referencias cruzadas previa al commit; CI, revisión humana y auditoría de PI pendientes. Solo debug.
+
+## Lote editorial 012 · flora tropical, litoral y seguridad de algas
+
+Once fichas originales, total 161 demos ES; diez de flora y una de agua. Perfiles de observación y alertas alimentarias elaborados a partir de referencias independientes de Kew, UIB, OMS, FSANZ, literatura clínica, Poison Control, AESAN, FSA y CDC. Identificadores y referencias cruzadas verificados antes del commit. No se incluyen imágenes del manual ni instrucciones de detoxificación de plantas silvestres. CI, revisión humana cualificada y auditoría de PI pendientes. Solo debug.
+
+## Lote editorial 013 · riesgos de captura y fauna atrapada
+
+Dos fichas originales, total previsto 163 demos ES. Se complementa el rastreo responsable con regulación de métodos no selectivos y aviso seguro ante dispositivos o fauna atrapada. Fuentes públicas independientes consultadas; no se incluyen instrucciones de captura ni ilustraciones del manual. CI, validación integral y revisión cualificada pendientes. Solo debug.
+
+## Lote editorial 014 · riesgos mecánicos, aves y residuos de pesca
+
+Tres fichas originales, total previsto 166 demos ES. Se amplían rastreo y pesca sin crear categorías. Referencias independientes consultadas; no se incluyen mecanismos operativos de trampas, armas automáticas ni ilustraciones del manual. Pruebas de importación y expectativas de captura visual actualizadas; validación integral, CI, revisión profesional y de PI pendientes. Solo debug.

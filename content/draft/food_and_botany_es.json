@@ -1,0 +1,776 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "equipment_food_energy",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Calcular la energía de las provisiones",
+    "summary": "Aprende a interpretar las etiquetas de alimentos y estimar la energía disponible en una mochila.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "energía",
+      "calorías",
+      "nutrición",
+      "provisiones"
+    ],
+    "aliases": [
+      "necesidades energéticas",
+      "kcal",
+      "raciones"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "casa"
+    ],
+    "materials": [
+      "Alimentos envasados",
+      "Lista de equipo"
+    ],
+    "warnings": [
+      "Las calorías disponibles no determinan por sí solas cuánto tiempo puede sobrevivir una persona.",
+      "No uses una cifra fija de calorías para todas las edades, actividades o condiciones médicas."
+    ],
+    "mistakes": [
+      "Confundir kcal por 100 g con kcal del envase completo.",
+      "Elegir alimentos exclusivamente por su densidad energética."
+    ],
+    "steps": [
+      {
+        "text": "Consulta el valor energético por 100 g y el peso de la porción que transportarás.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Multiplica las kcal por 100 g por el peso en gramos de la porción y divide el resultado entre 100. Por ejemplo, 60 g de un alimento de 400 kcal por 100 g aportan 240 kcal.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Suma los valores de las porciones previstas y ten en cuenta duración, esfuerzo, condiciones ambientales y necesidades individuales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Incluye margen para retrasos y selecciona alimentos que puedas conservar y consumir con los recursos de agua y preparación disponibles.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Cálculo educativo de etiquetas, no prescripción nutricional ni herramienta de racionamiento de emergencia.",
+    "relatedIds": [
+      "equipment_food_nutrients",
+      "equipment_food_hot_storage",
+      "rescue_resource_inventory"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Alimentación saludable",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Unión Europea",
+        "title": "Reglamento 1169/2011, anexo XIV: factores de conversión energética",
+        "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=es",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_food_nutrients",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Carbohidratos, grasas y proteínas en la alimentación de campo",
+    "summary": "Distingue las funciones de los principales nutrientes y combina alimentos variados y conocidos.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "carbohidratos",
+      "grasas",
+      "proteínas",
+      "macronutrientes"
+    ],
+    "aliases": [
+      "hidratos de carbono",
+      "lípidos",
+      "aminoácidos",
+      "valor nutritivo"
+    ],
+    "environments": [
+      "casa",
+      "sendero",
+      "campamento"
+    ],
+    "materials": [],
+    "warnings": [
+      "No elimines grupos de alimentos siguiendo reglas generales de supervivencia.",
+      "Ten en cuenta alergias, intolerancias y necesidades médicas."
+    ],
+    "mistakes": [
+      "Suponer que las proteínas solo están presentes en carne.",
+      "Basar todas las reservas en un único nutriente."
+    ],
+    "steps": [
+      {
+        "text": "Los carbohidratos aportan energía; cereales integrales y legumbres pueden formar parte de las provisiones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Las grasas aportan energía concentrada y cumplen funciones biológicas; frutos secos y aceites son ejemplos de alimentos habituales que las contienen.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Las proteínas contribuyen al mantenimiento y reparación de tejidos; pueden obtenerse de alimentos animales y vegetales conocidos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para interpretar etiquetas, los factores generales de conversión en la UE son 4 kcal/g para carbohidratos (excepto polialcoholes), 4 para proteínas y 9 para grasas. El cálculo completo incluye otros componentes.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Combina alimentos apropiados para el viaje, priorizando una dieta variada y segura.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Información nutricional general; no prescribe proporciones ni cantidades individuales.",
+    "relatedIds": [
+      "equipment_food_energy",
+      "equipment_food_micronutrients"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Alimentación saludable",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Unión Europea",
+        "title": "Reglamento 1169/2011, anexo XIV: factores de conversión energética",
+        "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj?locale=es",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_food_micronutrients",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Vitaminas y minerales: por qué importa la variedad",
+    "summary": "Los micronutrientes cumplen funciones esenciales que no quedan reflejadas solo en el número de calorías.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "vitaminas",
+      "minerales",
+      "micronutrientes",
+      "fibra"
+    ],
+    "aliases": [
+      "oligoelementos",
+      "sales minerales",
+      "dieta variada"
+    ],
+    "environments": [
+      "casa",
+      "campamento"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas suplementos, sales o minerales improvisados para compensar una dieta desconocida.",
+      "No todos los elementos químicos presentes en el cuerpo son nutrientes esenciales."
+    ],
+    "mistakes": [
+      "Confundir densidad energética con calidad nutricional.",
+      "Suponer que cualquier mineral es un suplemento necesario."
+    ],
+    "steps": [
+      {
+        "text": "Revisa si las provisiones previstas incluyen diferentes grupos de alimentos apropiados para su conservación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Considera opciones habituales como legumbres, cereales integrales, frutos secos y alimentos vegetales y proteicos seguros, según necesidades individuales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En salidas largas o expediciones, planifica la alimentación con asesoramiento cualificado cuando sea necesario.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No uses plantas silvestres sin identificar como fuente de vitaminas o minerales.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No describe carencias clínicas, dosis de suplementos ni menús médicos.",
+    "relatedIds": [
+      "equipment_food_nutrients",
+      "water_hydration_plan",
+      "equipment_food_energy"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Alimentación saludable",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_identification_record",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Identificación botánica: qué observar y registrar",
+    "summary": "Reúne características útiles para una identificación experta sin arrancar ni probar ejemplares desconocidos.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "identificación",
+      "hojas",
+      "flores",
+      "frutos",
+      "botánica"
+    ],
+    "aliases": [
+      "reconocer plantas",
+      "identificar flora",
+      "guía de campo",
+      "morfología"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "casa"
+    ],
+    "materials": [
+      "Cámara o móvil",
+      "Cuaderno y lápiz"
+    ],
+    "warnings": [
+      "No toques, huelas de cerca ni ingieras plantas desconocidas para identificarlas.",
+      "Una imagen o coincidencia en una aplicación no certifica que una especie sea comestible."
+    ],
+    "mistakes": [
+      "Identificar solo por el color de una flor.",
+      "Confundir una sugerencia automática con una confirmación experta.",
+      "Arrancar raíces para hacer una foto."
+    ],
+    "steps": [
+      {
+        "text": "Fotografía la planta completa desde una distancia segura. Registra tamaño aproximado, hábitat, fecha y región.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta la disposición de las hojas: alternas, opuestas o verticiladas. La ilustración representa ejemplos genéricos, no especies comestibles.",
+        "assetId": "diagram_leaf_arrangement",
+        "alt": "Tres tallos esquemáticos: hojas alternas a distintas alturas, pares opuestos y tres hojas en un mismo nudo."
+      },
+      {
+        "text": "Si son visibles, fotografía flores, frutos, tallo y hojas por separado sin manipular la planta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Contrasta los rasgos con una flora regional y un especialista. Registra también las dudas y posibles especies similares.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no se confirma la identidad, conserva la observación como desconocida, sin asignarle una utilidad alimentaria.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Método de documentación, no clave taxonómica exhaustiva ni identificación de comestibilidad.",
+    "relatedIds": [
+      "plants_intro",
+      "plants_false_edibility_tests",
+      "plants_observation_ethics"
+    ],
+    "sources": [
+      {
+        "organization": "Australian National Herbarium",
+        "title": "The herbarium specimen: leaves",
+        "url": "https://www.anbg.gov.au/cpbr/herbarium/specimen/about_leaves.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "University of Florida Herbarium",
+        "title": "Florida Plant Identification Help",
+        "url": "https://www.floridamuseum.ufl.edu/herbarium/florida-plant-identification-help/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Poison Control",
+        "title": "Poisonous and non-poisonous plants",
+        "url": "https://www.poison.org/articles/plant",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_false_edibility_tests",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Por qué no existe una prueba universal de comestibilidad",
+    "summary": "La ausencia de irritación o síntomas inmediatos no demuestra que una planta sea segura.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "toxicidad",
+      "comestibilidad",
+      "mitos"
+    ],
+    "aliases": [
+      "prueba universal de comestibilidad",
+      "test de plantas",
+      "probar plantas silvestres"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes, mastiques ni apliques savia de plantas desconocidas sobre piel o labios.",
+      "No esperes a que aparezcan síntomas para consultar si has ingerido una planta posiblemente tóxica."
+    ],
+    "mistakes": [
+      "Creer que una planta de sabor agradable es segura.",
+      "Usar animales como indicadores de comestibilidad humana.",
+      "Considerar que cocinar elimina cualquier toxina."
+    ],
+    "steps": [
+      {
+        "text": "Distingue entre identificación botánica y seguridad alimentaria: ambas requieren conocimiento específico.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Descarta el olor, sabor, color, presencia de insectos y consumo por animales como pruebas de seguridad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Algunas intoxicaciones pueden manifestarse con retraso. Una pequeña exposición sin reacción no valida una ingestión posterior.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si existe cualquier duda sobre una planta, no la consumas y consulta a un especialista antes de atribuirle usos.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha de prevención; no reproduce ni propone secuencias experimentales de ingestión.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_part_specific_risks",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "Instituto Nacional de Toxicología y Ciencias Forenses",
+        "title": "Intoxicaciones por plantas",
+        "url": "https://www.mjusticia.gob.es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/intoxicaciones-frecuentes/plantas",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Poison Control",
+        "title": "Poisonous and non-poisonous plants",
+        "url": "https://www.poison.org/articles/plant",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "NHS",
+        "title": "Poisoning",
+        "url": "https://www.nhs.uk/conditions/Poisoning/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_part_specific_risks",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Hojas, frutos, raíces y semillas: riesgos diferentes",
+    "summary": "Una especie puede tener partes con propiedades distintas y parecerse a otras plantas de toxicidad muy diferente.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "raíces",
+      "semillas",
+      "frutos",
+      "hojas",
+      "toxicidad"
+    ],
+    "aliases": [
+      "tubérculos silvestres",
+      "bayas",
+      "nueces",
+      "granos",
+      "plantas venenosas"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [],
+    "warnings": [
+      "No interpretes madurez, color, savia o forma de un fruto como señal de comestibilidad.",
+      "No pruebes semillas o raíces desconocidas, ni siquiera en cantidades pequeñas."
+    ],
+    "mistakes": [
+      "Suponer que toda la planta es comestible porque alguna parte se utiliza como alimento.",
+      "Deducir toxicidad o seguridad por una sola característica visible."
+    ],
+    "steps": [
+      {
+        "text": "En la documentación botánica distingue hojas, tallos, flores, frutos, semillas y estructuras subterráneas cuando puedan observarse sin dañar la planta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Recuerda que conocer un uso de una parte de una especie no permite extenderlo al resto de la planta ni a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Considera también posibles contaminantes del entorno, como plaguicidas o metales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra cualquier parecido dudoso como riesgo de confusión y solicita confirmación especializada.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No contiene instrucciones de recolección para consumo, preparación de plantas tóxicas ni dosis de sustancias.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests",
+      "plants_observation_ethics"
+    ],
+    "sources": [
+      {
+        "organization": "Poison Control",
+        "title": "Poisonous and non-poisonous plants",
+        "url": "https://www.poison.org/articles/plant",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Instituto Nacional de Toxicología y Ciencias Forenses",
+        "title": "Intoxicaciones por plantas",
+        "url": "https://www.mjusticia.gob.es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/intoxicaciones-frecuentes/plantas",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Poison Control",
+        "title": "Can poison hemlock be deadly?",
+        "url": "https://www.poison.org/articles/can-poison-hemlock-be-deadly-184",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_observation_ethics",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Documentar flora sin dañar el entorno",
+    "summary": "Una observación fotográfica bien registrada puede ser útil para aprender botánica y conservar la vegetación.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "observación",
+      "flora",
+      "conservación",
+      "registro"
+    ],
+    "aliases": [
+      "recolección de plantas",
+      "cuaderno botánico",
+      "hábitat"
+    ],
+    "environments": [
+      "sendero",
+      "casa"
+    ],
+    "materials": [
+      "Cámara o móvil",
+      "Cuaderno y lápiz"
+    ],
+    "warnings": [
+      "No recolectes especies protegidas ni entres en terrenos restringidos.",
+      "Evita divulgar ubicaciones precisas de ejemplares sensibles."
+    ],
+    "mistakes": [
+      "Arrancar una planta para identificarla por primera vez.",
+      "Presentar observaciones dudosas como identificaciones confirmadas."
+    ],
+    "steps": [
+      {
+        "text": "Consulta las reglas del espacio antes de cualquier actividad de recolección.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prioriza fotografías y notas sobre el hábitat, época y aspecto de la planta sin arrancarla.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Organiza registros con fecha y una identificación provisional; anota la fuente y el grado de certeza.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Utiliza la nota personal de la ficha para guardar un resumen de tus observaciones si lo deseas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Propuesta editorial de observación responsable; las normas concretas dependen del territorio. La aplicación no verifica especies ni almacena automáticamente coordenadas.",
+    "relatedIds": [
+      "plants_identification_record",
+      "navigation_field_log"
+    ],
+    "sources": [
+      {
+        "organization": "Australian National Herbarium",
+        "title": "The herbarium specimen: leaves",
+        "url": "https://www.anbg.gov.au/cpbr/herbarium/specimen/about_leaves.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "University of Florida Herbarium",
+        "title": "Florida Plant Identification Help",
+        "url": "https://www.floridamuseum.ufl.edu/herbarium/florida-plant-identification-help/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_mushroom_safety",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Setas silvestres: evitar confusiones e intoxicaciones",
+    "summary": "Los hongos requieren identificación micológica específica; una fotografía o un parecido superficial no bastan.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "setas",
+      "hongos",
+      "micología",
+      "intoxicación"
+    ],
+    "aliases": [
+      "setas venenosas",
+      "amanitas",
+      "recolección de hongos"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas setas silvestres sin identificación fiable por una persona experta.",
+      "Cocinar, secar o congelar no elimina necesariamente sus toxinas."
+    ],
+    "mistakes": [
+      "Confiar en que los insectos han comido la seta.",
+      "Pensar que una mejoría temporal excluye intoxicación."
+    ],
+    "steps": [
+      {
+        "text": "Aprende con especialistas locales y no utilices una regla visual única para distinguir especies.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No pruebes ejemplares desconocidos ni mezcles muestras dudosas con alimentos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si se sospecha ingestión de una seta tóxica, solicita atención médica inmediatamente aunque todavía no existan síntomas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Conserva fotografías o restos disponibles para facilitar la identificación sanitaria sin retrasar la consulta.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No es un catálogo de especies comestibles ni una autorización de consumo. Revisión micológica y sanitaria pendiente.",
+    "relatedIds": [
+      "plants_false_edibility_tests",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "AESAN",
+        "title": "Consejos para la recolección y el autoconsumo de setas silvestres",
+        "url": "https://www.aesan.gob.es/actualidad/publicaciones-seguridad-alimentaria/consejos-para-la-recoleccion-y-el-autoconsumo-de-setas-silvestres",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Agencia Catalana de Seguridad Alimentaria",
+        "title": "Setas",
+        "url": "https://acsa.gencat.cat/es/detall/article/Setas",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_plant_poisoning",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Actuar ante sospecha de intoxicación por plantas o setas",
+    "summary": "La consulta temprana permite valorar exposiciones cuya gravedad no siempre es evidente al principio.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "intoxicación",
+      "plantas",
+      "setas",
+      "toxicología"
+    ],
+    "aliases": [
+      "envenenamiento vegetal",
+      "planta venenosa",
+      "ingestión accidental"
+    ],
+    "environments": [
+      "casa",
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Teléfono móvil"
+    ],
+    "warnings": [
+      "No provoques el vómito ni administres carbón, ceniza, leche o remedios caseros por iniciativa propia.",
+      "Ante dificultad respiratoria, pérdida de conciencia u otros síntomas graves, llama al 112."
+    ],
+    "mistakes": [
+      "Esperar a que aparezca dolor para consultar.",
+      "Intentar neutralizar el tóxico con remedios caseros.",
+      "Interpretar ausencia de síntomas como seguridad."
+    ],
+    "steps": [
+      {
+        "text": "Interrumpe la exposición y evita que otras personas consuman el mismo material.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Solicita asesoramiento toxicológico o médico de inmediato ante una ingestión sospechosa, incluso sin síntomas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Describe qué se ha ingerido, cuándo y cuánto aproximadamente, sin inventar una identificación. Conserva una foto o restos ya disponibles si hacerlo es seguro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Sigue las indicaciones del profesional y comunica cualquier cambio. No retrases la atención para identificar por tu cuenta la especie.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Orientación inicial, no protocolo de descontaminación ni tratamiento. Revisión sanitaria cualificada obligatoria.",
+    "relatedIds": [
+      "plants_false_edibility_tests",
+      "plants_mushroom_safety",
+      "rescue_first_priorities"
+    ],
+    "sources": [
+      {
+        "organization": "Instituto Nacional de Toxicología y Ciencias Forenses",
+        "title": "Intoxicaciones por plantas",
+        "url": "https://www.mjusticia.gob.es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/intoxicaciones-frecuentes/plantas",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Instituto Nacional de Toxicología y Ciencias Forenses",
+        "title": "Alertas y prevención",
+        "url": "https://www.mjusticia.gob.es/institucional/organismos/instituto-nacional/servicios/servicio-informacion/alertas",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "NHS",
+        "title": "Poisoning",
+        "url": "https://www.nhs.uk/conditions/Poisoning/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AESAN",
+        "title": "Consejos para la recolección y el autoconsumo de setas silvestres",
+        "url": "https://www.aesan.gob.es/actualidad/publicaciones-seguridad-alimentaria/consejos-para-la-recoleccion-y-el-autoconsumo-de-setas-silvestres",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

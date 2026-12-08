@@ -37,3 +37,15 @@ La portada y las 16 ilustraciones se generaron para Survival Atlas con OpenAI Im
 | diagram_bulletin | weather_intro | Bloques separados para publicación y horas de un pronóstico. | Vector original de Survival Atlas, demo sin revisión |
 
 El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vectores originales de Survival Atlas, sin licencia pública añadida. Las fichas usan el nombre de la categoría como etiqueta accesible junto a las fotografías decorativas. Los diagramas tienen texto alternativo en su paso JSON y se empaquetan solo en debug.
+
+| diagram_backup_kit | Vector original creado para Survival Atlas; no usa imágenes del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Tres compartimentos esquemáticos: brújula, linterna y cinta de reparación | equipment_pocket_backup | Pendiente de revisión; debug únicamente |
+
+| diagram_condensation_glass | Vector didáctico original; sin imágenes del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Vaso con hielo, gotas exteriores y flechas de vapor | water_condensation_demo | Pendiente de revisión; debug únicamente |
+
+| diagram_cold_layers | Vector didáctico original de tres prendas; sin material del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Capas interior, aislante y exterior esquemáticas | equipment_cold_layers | Pendiente de revisión; debug únicamente |
+
+| diagram_rip_current | Vector conceptual original, no reproduce dibujos del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Corriente hacia mar abierto y salidas laterales esquemáticas | mobility_rip_current | Pendiente de revisión acuática; debug únicamente |
+
+| diagram_leaf_arrangement | Vector botánico conceptual original (alternas, opuestas y verticiladas); no reproduce material del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Tres tallos con disposiciones de hojas esquemáticas | plants_identification_record | Pendiente de revisión botánica; debug únicamente |
+
+| diagram_track_families | Vector original de formas abstractas, no reproduce huellas del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Almohadilla con cuatro dedos, pezuña dividida y almohadilla con cinco dedos, sin escala | tracking_mammal_patterns | Pendiente de revisión naturalista; debug únicamente |

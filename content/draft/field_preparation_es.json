@@ -1,0 +1,631 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "equipment_pocket_backup",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Kit personal de respaldo",
+    "summary": "Un pequeño conjunto de recursos accesibles complementa la mochila principal si necesitas consultar un mapa, hacerte visible o resolver un contratiempo menor.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "equipo de bolsillo",
+      "reserva",
+      "prevención"
+    ],
+    "aliases": [
+      "kit de emergencia",
+      "EDC",
+      "estuche de supervivencia"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Estuche resistente al agua",
+      "Silbato",
+      "Linterna compacta",
+      "Pilas compatibles de repuesto",
+      "Brújula",
+      "Apósito adhesivo",
+      "Cinta de reparación"
+    ],
+    "warnings": [
+      "El estuche no reemplaza el agua, la ropa, el botiquín ni la planificación de la salida.",
+      "Mantén las pilas protegidas contra cortocircuitos y los artículos cortantes separados."
+    ],
+    "mistakes": [
+      "Depender del kit como único equipo.",
+      "Guardar pilas sueltas junto a objetos metálicos.",
+      "Llevar material que no conoces."
+    ],
+    "steps": [
+      {
+        "text": "Elige una bolsa pequeña que puedas abrir y cerrar con facilidad. El objetivo es tener recursos a mano, no comprimir todo el equipo en el menor espacio posible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Distribuye los elementos por función: orientación, aviso e iluminación, y pequeñas reparaciones. Comprueba que cada uno se pueda localizar sin vaciar la bolsa.",
+        "assetId": "diagram_backup_kit",
+        "alt": "Tres compartimentos esquemáticos: una brújula, una linterna y una tira de cinta de reparación."
+      },
+      {
+        "text": "Prueba la linterna y revisa cierres, estado de los artículos y carga de las pilas antes de salir.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Guarda el estuche en un bolsillo seguro y recuerda reponer lo que utilices al regresar.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ejemplo de organización para actividades recreativas; no constituye un equipo completo ni garantiza protección en una emergencia.",
+    "relatedIds": [
+      "equipment_daypack",
+      "equipment_light_check",
+      "rescue_visibility_kit"
+    ],
+    "sources": [
+      {
+        "organization": "Federación Madrileña de Montañismo",
+        "title": "A la montaña siempre seguro",
+        "url": "https://fmm.es/a-la-montana-siempre-seguro/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "REI",
+        "title": "Hiking Essentials Checklist",
+        "url": "https://www.rei.com/learn/expert-advice/day-hiking-checklist.html?related-style-id=232244",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_daypack",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Prepara una mochila para una salida de día",
+    "summary": "Organiza los recursos según lo que necesitas durante la ruta y lo que podrías necesitar si se retrasa el regreso.",
+    "difficulty": "Inicial",
+    "minutes": 12,
+    "type": "Preparación",
+    "tags": [
+      "mochila",
+      "senderismo",
+      "inventario"
+    ],
+    "aliases": [
+      "mochila de supervivencia",
+      "equipaje de montaña"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Mochila",
+      "Agua",
+      "Comida de reserva",
+      "Ropa de abrigo",
+      "Chaqueta impermeable",
+      "Mapa de la ruta",
+      "Brújula",
+      "Linterna frontal",
+      "Botiquín personal",
+      "Manta térmica",
+      "Teléfono móvil",
+      "Batería externa",
+      "Protección solar"
+    ],
+    "warnings": [
+      "Adapta el equipo a la duración, el terreno, el pronóstico y la distancia a la ayuda.",
+      "No salgas si faltan recursos esenciales para las condiciones previstas."
+    ],
+    "mistakes": [
+      "Confiar toda la orientación a un teléfono sin carga.",
+      "Preparar el equipo sin conocer el recorrido.",
+      "Dejar el material de aviso en el fondo de la mochila."
+    ],
+    "steps": [
+      {
+        "text": "Antes de preparar la mochila, revisa el itinerario, la previsión meteorológica y la hora de regreso. Comparte el plan con una persona de confianza.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Reúne lo necesario para beber, comer, protegerte del tiempo y orientarte. Ajusta las cantidades a la actividad y prevé un margen para retrasos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Protege el contenido sensible a la humedad con bolsas adecuadas. Deja accesibles el mapa, el frontal y los medios de aviso.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ajusta la mochila en casa, comprueba el peso y verifica que todos los cierres funcionan.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Tras la salida, limpia, seca y repón el material que hayas utilizado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Lista orientativa de preparación; una ruta técnica o de varios días requiere material, conocimientos y planificación específicos.",
+    "relatedIds": [
+      "equipment_pocket_backup",
+      "first_aid_pack_review",
+      "shelter_cold_backup",
+      "navigation_intro"
+    ],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Alta montaña en verano con seguridad",
+        "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Federación Madrileña de Montañismo",
+        "title": "A la montaña siempre seguro",
+        "url": "https://fmm.es/a-la-montana-siempre-seguro/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_pack_review",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Organiza y revisa el botiquín de campo",
+    "summary": "Un botiquín ordenado permite identificar rápidamente el material disponible y detectar lo que falta antes de salir.",
+    "difficulty": "Inicial",
+    "minutes": 10,
+    "type": "Preparación",
+    "tags": [
+      "botiquín",
+      "curas",
+      "inventario"
+    ],
+    "aliases": [
+      "primeros auxilios",
+      "material sanitario",
+      "tiritas"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Bolsa identificable",
+      "Guantes desechables adecuados",
+      "Gasas estériles",
+      "Apósitos adhesivos",
+      "Venda",
+      "Esparadrapo",
+      "Suero fisiológico en envases individuales"
+    ],
+    "warnings": [
+      "Esta ficha no enseña a tratar heridas ni sustituye la formación sanitaria.",
+      "No uses antibióticos por iniciativa propia ni compartas medicamentos.",
+      "Mantén la medicación personal identificada y consulta a un profesional si necesitas adaptar su transporte o conservación."
+    ],
+    "mistakes": [
+      "Llevar medicamentos sin identificar.",
+      "Conservar material estéril con el envoltorio roto.",
+      "Incluir instrumental clínico que no sabes manejar."
+    ],
+    "steps": [
+      {
+        "text": "Revisa qué material sanitario tienes y compáralo con las necesidades previsibles de la actividad. Pide asesoramiento profesional para personalizar el botiquín.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Separa el material de protección del material de cura. Mantén intactos los envoltorios estériles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba las caducidades y el estado de los envases; sustituye lo que esté deteriorado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Deja la bolsa accesible y registra cualquier elemento utilizado para reponerlo al volver.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Contenido de organización, no de diagnóstico, tratamiento ni dosificación. Pendiente de revisión sanitaria cualificada antes de publicación.",
+    "relatedIds": [
+      "equipment_daypack",
+      "first_aid_intro",
+      "rescue_visibility_kit"
+    ],
+    "sources": [
+      {
+        "organization": "Cruz Roja Española",
+        "title": "Todo lo que debe tener el botiquín de primeros auxilios en casa",
+        "url": "https://www2.cruzroja.es/web/ahora/-/todo-lo-que-debe-tener-botiquin-primeros-auxilios-casa",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AEMPS",
+        "title": "Campaña para el uso prudente de los antibióticos",
+        "url": "https://www.aemps.gob.es/informa/campana-para-el-uso-prudente-de-los-antibioticos-los-antibioticos-no-valen-para-todo/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Alta montaña en verano con seguridad",
+        "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_light_check",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Comprueba tu iluminación de reserva",
+    "summary": "Verifica el equipo de luz antes de partir, incluso si tienes previsto regresar durante el día.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "linterna",
+      "frontal",
+      "baterías"
+    ],
+    "aliases": [
+      "luz de emergencia",
+      "pilas",
+      "iluminación nocturna"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Linterna frontal",
+      "Pilas compatibles de repuesto",
+      "Estuche de protección"
+    ],
+    "warnings": [
+      "Utiliza únicamente las pilas o baterías admitidas por el fabricante.",
+      "No mires directamente al haz intenso ni lo dirijas hacia los ojos de otras personas."
+    ],
+    "mistakes": [
+      "Confiar exclusivamente en el flash del móvil.",
+      "Dar por cargada una batería que lleva meses guardada."
+    ],
+    "steps": [
+      {
+        "text": "Enciende la linterna en casa y revisa que los mandos y la sujeción funcionan.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba el nivel de carga o instala pilas en buen estado según el manual del dispositivo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Protege los repuestos individualmente y evita la activación accidental durante el transporte.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Guarda la linterna en un lugar que puedas alcanzar sin depender de otra fuente de luz.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "La autonomía depende del modelo, la temperatura y el modo de iluminación. No sustituye una planificación que evite desplazamientos nocturnos innecesarios.",
+    "relatedIds": [
+      "equipment_daypack",
+      "equipment_pocket_backup",
+      "rescue_visibility_kit"
+    ],
+    "sources": [
+      {
+        "organization": "Guardia Civil",
+        "title": "Consejos de seguridad en la montaña",
+        "url": "https://web.guardiacivil.es/gl/colaboracion/consejos/montana/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Alta montaña en verano con seguridad",
+        "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "REI",
+        "title": "Hiking Essentials Checklist",
+        "url": "https://www.rei.com/learn/expert-advice/day-hiking-checklist.html?related-style-id=232244",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rescue_visibility_kit",
+    "categoryId": "rescue",
+    "locale": "es",
+    "title": "Equipo para hacerte visible y pedir ayuda",
+    "summary": "Prepara medios sencillos de aviso que no dependan exclusivamente de la cobertura móvil.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "señalización",
+      "rescate",
+      "aviso"
+    ],
+    "aliases": [
+      "silbato de emergencia",
+      "chaleco reflectante",
+      "señales de auxilio"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Silbato",
+      "Chaleco de alta visibilidad",
+      "Linterna",
+      "Teléfono móvil cargado"
+    ],
+    "warnings": [
+      "En una emergencia real, llama al 112 cuando sea posible y sigue las indicaciones del operador.",
+      "No uses fuego ni bengalas como señal improvisada; pueden causar incendios y lesiones.",
+      "No te expongas a precipicios, tráfico u otros peligros para intentar ser visto."
+    ],
+    "mistakes": [
+      "Dejar el medio de aviso inaccesible.",
+      "Suponer que una señal ha sido recibida sin confirmación.",
+      "Confiar en que siempre habrá cobertura."
+    ],
+    "steps": [
+      {
+        "text": "Identifica los medios de aviso que llevas y sitúalos en un bolsillo accesible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba que la luz funciona y que el silbato está en buen estado antes de salir.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Practica en casa localizar en el mapa el punto de partida y las referencias útiles para comunicar tu posición.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si necesitas ayuda, prioriza un lugar seguro y comunica lo ocurrido, tu ubicación y las necesidades del grupo cuando consigas contactar con emergencias.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No describe códigos universales de señalización ni garantiza detección o rescate. Pendiente de revisión por especialistas.",
+    "relatedIds": [
+      "equipment_light_check",
+      "navigation_intro",
+      "equipment_pocket_backup"
+    ],
+    "sources": [
+      {
+        "organization": "Guardia Civil",
+        "title": "Consejos de seguridad en la montaña",
+        "url": "https://web.guardiacivil.es/gl/colaboracion/consejos/montana/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Federación Madrileña de Montañismo",
+        "title": "A la montaña siempre seguro",
+        "url": "https://fmm.es/a-la-montana-siempre-seguro/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shelter_cold_backup",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Prepara protección térmica de emergencia",
+    "summary": "Revisa qué recursos tienes para protegerte si el tiempo empeora o una parada se prolonga.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "manta térmica",
+      "frío",
+      "protección"
+    ],
+    "aliases": [
+      "bolsa de vivac",
+      "manta de emergencia",
+      "abrigo"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Manta térmica de emergencia",
+      "Ropa de abrigo",
+      "Chaqueta impermeable",
+      "Bolsa de protección"
+    ],
+    "warnings": [
+      "Una manta ligera no sustituye la ropa, un refugio adecuado ni un saco de dormir apropiado.",
+      "No uses bolsas cerradas sobre la cabeza ni bloquees la respiración.",
+      "Si alguien presenta síntomas de hipotermia, solicita ayuda médica."
+    ],
+    "mistakes": [
+      "Suponer que una manta de emergencia equivale a un saco de dormir.",
+      "Ignorar la posibilidad de lluvia o viento."
+    ],
+    "steps": [
+      {
+        "text": "Revisa el pronóstico y selecciona prendas de abrigo y protección contra lluvia y viento.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba que la manta de emergencia permanece en buen estado y lee las instrucciones del fabricante antes de necesitarla.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Protege la ropa seca de la humedad y sitúa los recursos de emergencia en un lugar accesible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si las condiciones superan el equipo o la experiencia del grupo, cambia el plan o cancela la salida.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No es una guía de tratamiento de hipotermia ni un procedimiento de vivac; requiere revisión técnica antes de publicar.",
+    "relatedIds": [
+      "equipment_daypack",
+      "shelter_intro",
+      "rescue_visibility_kit"
+    ],
+    "sources": [
+      {
+        "organization": "Guardia Civil",
+        "title": "Consejos de seguridad en la montaña",
+        "url": "https://web.guardiacivil.es/gl/colaboracion/consejos/montana/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Alta montaña en verano con seguridad",
+        "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bushcraft_repair_kit",
+    "categoryId": "bushcraft",
+    "locale": "es",
+    "title": "Revisa tus herramientas y el kit de reparación",
+    "summary": "Un pequeño conjunto de reparación ayuda a mantener el equipamiento en buen estado sin recurrir a improvisaciones peligrosas.",
+    "difficulty": "Inicial",
+    "minutes": 8,
+    "type": "Preparación",
+    "tags": [
+      "herramientas",
+      "mantenimiento",
+      "reparaciones"
+    ],
+    "aliases": [
+      "navaja multiusos",
+      "cuchillo de campo",
+      "cinta de reparación",
+      "costura"
+    ],
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Cinta de reparación",
+      "Bridas",
+      "Hilo y aguja protegidos",
+      "Estuche para herramientas"
+    ],
+    "warnings": [
+      "Las herramientas cortantes solo deben transportarse y utilizarse cuando resulte lícito y apropiado para la actividad.",
+      "No manipules herramientas deterioradas ni realices reparaciones improvisadas de material de seguridad.",
+      "Mantén las herramientas fuera del alcance de menores."
+    ],
+    "mistakes": [
+      "Llevar herramientas innecesarias.",
+      "Guardar elementos punzantes sin protección.",
+      "Confiar en una reparación improvisada para soportar cargas o asegurar personas."
+    ],
+    "steps": [
+      {
+        "text": "Identifica qué averías menores podrían surgir en el equipo, como una correa suelta o un cierre deteriorado, y lleva material compatible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Inspecciona mangos, cierres y fundas de las herramientas. Retira del equipo las que estén dañadas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Protege agujas y elementos cortantes en sus propios estuches. Sigue las instrucciones del fabricante para la limpieza y el mantenimiento.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Al regresar, comprueba lo que se ha utilizado y sustituye los consumibles.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No incluye técnicas de corte, afilado, caza ni reparación de material de protección individual.",
+    "relatedIds": [
+      "equipment_pocket_backup",
+      "equipment_daypack",
+      "bushcraft_intro"
+    ],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Alta montaña en verano con seguridad",
+        "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "REI",
+        "title": "Hiking Essentials Checklist",
+        "url": "https://www.rei.com/learn/expert-advice/day-hiking-checklist.html?related-style-id=232244",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
