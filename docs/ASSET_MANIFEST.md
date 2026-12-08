@@ -45,3 +45,5 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_cold_layers | Vector didáctico original de tres prendas; sin material del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Capas interior, aislante y exterior esquemáticas | equipment_cold_layers | Pendiente de revisión; debug únicamente |
 
 | diagram_rip_current | Vector conceptual original, no reproduce dibujos del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Corriente hacia mar abierto y salidas laterales esquemáticas | mobility_rip_current | Pendiente de revisión acuática; debug únicamente |
+
+| diagram_leaf_arrangement | Vector botánico conceptual original (alternas, opuestas y verticiladas); no reproduce material del libro | Proyecto Survival Atlas, sin licencia pública añadida | Borrador | Tres tallos con disposiciones de hojas esquemáticas | plants_identification_record | Pendiente de revisión botánica; debug únicamente |

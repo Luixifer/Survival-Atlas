@@ -87,3 +87,7 @@ Diecinueve fichas originales de los temas de páginas 40–49, total 77 demos ES
 ## Lote editorial 006 · trópicos, salud y vehículos
 
 Trece fichas originales de los temas de las páginas 50–54, total 90 demos ES. Incluye prevención de rozaduras, heridas superficiales, conservación de alimentos, planificación tropical, orientación, humedales, refugio ventilado, prevención de picaduras, exposición a agua dulce, preparación de vehículos, sobrecalentamiento y bloqueo por nieve. Referencias externas consultadas. No se incluyen reparaciones improvisadas, ingestión de flora o fauna desconocida ni remedios peligrosos. Sin nuevas ilustraciones en este lote; revisión humana y CI pendientes, solo debug.
+
+## Lote editorial 007 · alimentación y botánica
+
+Nueve fichas originales de los temas de las páginas 55–59, total 99 demos ES. Incluye cálculo de energía de provisiones, macronutrientes, micronutrientes, documentación botánica, mitos de comestibilidad, riesgos por partes vegetales, observación responsable, setas e intoxicaciones. Diagrama original de disposiciones foliares. Se rechazan explícitamente los ensayos de ingestión y contacto de plantas y los remedios caseros del libro; no se incluyen listados de especies comestibles sin revisión. Fuentes consultadas OMS, UE, INTCF, herbarios, AESAN, ACSA, NHS y Poison Control. Revisión cualificada y CI pendientes; solo debug.
