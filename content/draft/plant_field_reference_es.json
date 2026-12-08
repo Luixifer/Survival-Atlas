@@ -1,0 +1,1441 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "plants_chicory",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Achicoria — Cichorium intybus",
+    "summary": "Especie de la familia Asteraceae con variedades cultivadas de interés alimentario.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "achicoria",
+      "asteráceas"
+    ],
+    "aliases": [
+      "Cichorium intybus"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "En una observación botánica presta atención a los capítulos florales, normalmente azules, y a las hojas basales y del tallo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra si crece en un borde de camino o terreno alterado; esos lugares pueden estar contaminados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Cichorium intybus",
+        "url": "https://herbarivirtual.uib.cat/en/general/91/especie/cichorium-intybus-l-",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_oregano",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Orégano — Origanum vulgare",
+    "summary": "Hierba aromática conocida en cocina; la identidad de las plantas espontáneas debe confirmarse.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "orégano",
+      "aromáticas"
+    ],
+    "aliases": [
+      "Origanum vulgare",
+      "orégano silvestre"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "Observa las hojas opuestas y los grupos de flores, sin depender del olor para determinar la especie.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "El herbario mediterráneo distingue taxones dentro del género; registra el nombre científico completo cuando sea posible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Origanum vulgare subsp. virens",
+        "url": "https://herbarivirtual.uib.cat/en/general/2116/especie/origanum-vulgare-l-subsp-virens-hoffmans-link-bonnier-layens",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_strawberry",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Fresa silvestre — Fragaria vesca",
+    "summary": "Rosácea de porte herbáceo cuyo fruto es conocido en alimentación.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "fresa",
+      "frutos",
+      "rosáceas"
+    ],
+    "aliases": [
+      "Fragaria vesca",
+      "fresal silvestre"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "Registra las hojas divididas en tres folíolos, las flores y la estructura del fruto si está presente.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No atribuyas a una planta desconocida la identidad de fresa únicamente por tener un fruto rojo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests",
+      "plants_berry_confusion"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Fragaria vesca subsp. vesca",
+        "url": "https://herbarivirtual.uib.cat/en/general/1276/especie/fragaria-vesca-l-subsp-vesca",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_bramble",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Zarza mediterránea — Rubus ulmifolius",
+    "summary": "Arbusto de la familia Rosaceae con frutos compuestos y tallos frecuentemente provistos de aguijones.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "zarza",
+      "moras",
+      "rosáceas"
+    ],
+    "aliases": [
+      "Rubus ulmifolius",
+      "zarzamora"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "Observa la planta desde fuera del matorral: forma de los folíolos, tallos, flores y frutos agrupados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "El género Rubus comprende especies próximas; una mora negra no confirma por sí sola la identidad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests",
+      "plants_berry_confusion"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Rubus ulmifolius",
+        "url": "https://herbarivirtual.uib.cat/es/illes-balears/1090/especie/rubus-ulmifolius-schott",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_blackthorn",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Endrino — Prunus spinosa",
+    "summary": "Arbusto espinoso del género Prunus, conocido por sus frutos llamados endrinas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "endrino",
+      "frutos",
+      "rosáceas"
+    ],
+    "aliases": [
+      "Prunus spinosa",
+      "arañón",
+      "endrinas"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "Documenta ramas, hojas, flores blancas y frutos cuando estén presentes; la combinación de rasgos es más útil que el color de un fruto aislado.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Distingue la parte carnosa del hueso; no se debe asumir que la semilla tiene la misma seguridad alimentaria que la pulpa.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests",
+      "plants_berry_confusion",
+      "plants_kernel_risk"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Prunus spinosa",
+        "url": "https://herbarivirtual.uib.cat/en/general/489/especie/prunus-spinosa-l-",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_walnut",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Nogal común — Juglans regia",
+    "summary": "Árbol del que proceden las nueces de consumo habitual, distinto de otras especies del género.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "nogal",
+      "nueces",
+      "árbol"
+    ],
+    "aliases": [
+      "Juglans regia",
+      "nuez"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "En el registro botánico incluye la hoja compuesta, el porte del árbol y las distintas cubiertas del fruto.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "El consumo de nueces comerciales de identidad confirmada no debe confundirse con la identificación de cualquier fruto silvestre de aspecto similar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests",
+      "plants_chestnut_confusion"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Juglans regia",
+        "url": "https://herbarivirtual.uib.cat/ca/catalunya/123/especie/juglans-regia-l-",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_jerusalem_artichoke",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Topinambur — Helianthus tuberosus",
+    "summary": "Asterácea cultivada por sus tubérculos e introducida en distintas regiones, incluida Cataluña.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "topinambur",
+      "tubérculos",
+      "asteráceas"
+    ],
+    "aliases": [
+      "Helianthus tuberosus",
+      "pataca",
+      "aguaturma"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "Registra el porte, las hojas y los capítulos amarillos visibles sin excavar ni dañar ejemplares.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No determines la identidad de un tubérculo por su parecido con un alimento comercial.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests",
+      "plants_bulb_confusion"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Helianthus tuberosus",
+        "url": "https://herbarivirtual.uib.cat/ca/catalunya/1208/especie/helianthus-tuberosus-l-",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_ribwort",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Llantén menor — Plantago lanceolata",
+    "summary": "Herbácea con hojas basales alargadas y flores agrupadas en espigas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "llantén",
+      "espiga",
+      "roseta"
+    ],
+    "aliases": [
+      "Plantago lanceolata",
+      "llantén lanceolado"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "La ficha no permite identificar de manera concluyente un ejemplar ni autoriza su consumo.",
+      "No pruebes plantas silvestres para verificar su identidad."
+    ],
+    "mistakes": [
+      "Identificar por una sola característica.",
+      "Confundir un nombre común con una identificación taxonómica."
+    ],
+    "steps": [
+      {
+        "text": "Registra la disposición basal de las hojas, sus nervios y las espigas visibles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Compara con otros Plantago; no atribuyas propiedades medicinales o alimentarias a un ejemplar basándote en el parecido.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Documenta el ejemplar completo y sus estructuras visibles sin arrancarlo. Contrasta el registro con una flora regional y una persona experta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para alimentación utiliza productos de identidad y procedencia confirmadas; no extrapoles usos a especies parecidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Ficha botánica educativa sin diagnóstico de comestibilidad del ejemplar. Revisión botánica y alimentaria pendiente; sin ilustración de identificación validada.",
+    "relatedIds": [
+      "plants_identification_record",
+      "plants_false_edibility_tests"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Plantago lanceolata",
+        "url": "https://herbarivirtual.uib.cat/en/general/553/especie/plantago-lanceolata-l-",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Comestible o usos alimenticios, Cataluña",
+        "url": "https://herbarivirtual.uib.cat/es/catalunya/usos-i-propietats/3/especies?slug=comestible-o-usos-alimenticios",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_nettle_contact",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Ortigas y falsas ortigas: precauciones de contacto",
+    "summary": "Algunas Urtica poseen pelos urticantes; otras plantas de aspecto parecido pertenecen a familias diferentes.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "ortiga",
+      "contacto",
+      "pelos urticantes"
+    ],
+    "aliases": [
+      "Urtica",
+      "Lamium",
+      "ortiga muerta"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No utilices el contacto cutáneo como prueba botánica.",
+      "No uses plantas silvestres para tratar lesiones."
+    ],
+    "mistakes": [
+      "Comprobar la identidad tocando la hoja.",
+      "Suponer que una ortiga que no irrita es comestible."
+    ],
+    "steps": [
+      {
+        "text": "Observa las hojas y flores a distancia; evita tocar la planta para comprobar si produce escozor.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Contrasta los rasgos con una flora regional. El parecido no implica identidad ni propiedades equivalentes.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si ocurre una irritación, interrumpe el contacto y consulta si es intensa o persiste.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de contacto, no instrucciones de preparación ni tratamiento.",
+    "relatedIds": [
+      "plants_identification_record",
+      "first_aid_insect_exposure"
+    ],
+    "sources": [
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Urticaceae",
+        "url": "https://herbarivirtual.uib.cat/es/comunitat-valenciana/familia/92/urticaceae/generes",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Kew",
+        "title": "Plants of the World Online",
+        "url": "https://powo.science.kew.org/?locale=en_US",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_garlic_confusion",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Ajo silvestre y cólquico: confusión de alto riesgo",
+    "summary": "Se han documentado intoxicaciones graves y mortales al confundir Allium ursinum con Colchicum autumnale.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "ajo silvestre",
+      "cólquico",
+      "toxicidad"
+    ],
+    "aliases": [
+      "ajo de oso",
+      "Allium ursinum",
+      "Colchicum autumnale",
+      "azafrán de otoño"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "El cólquico puede causar intoxicaciones mortales.",
+      "No pruebes ni prepares ejemplares dudosos."
+    ],
+    "mistakes": [
+      "Suponer que todas las hojas recogidas juntas son de la misma especie."
+    ],
+    "steps": [
+      {
+        "text": "No recolectes hojas mezcladas ni utilices olor, aspecto o aplicaciones automáticas como prueba suficiente.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Estudia las diferencias con un especialista antes de atribuir una identidad a plantas espontáneas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante cualquier ingestión sospechosa, solicita asesoramiento toxicológico sin esperar síntomas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta de confusión, no clave de identificación ni instrucciones de consumo.",
+    "relatedIds": [
+      "plants_false_edibility_tests",
+      "first_aid_plant_poisoning",
+      "plants_bulb_confusion"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Confusion entre colchique et ail des ours",
+        "url": "https://www.anses.fr/fr/actualite/actu-confusion-colchique-ail-des-ours",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_bulb_confusion",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Bulbos, raíces y tubérculos desconocidos",
+    "summary": "El parecido con cebollas u otros alimentos no permite descartar especies tóxicas.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "bulbos",
+      "raíces",
+      "tubérculos",
+      "toxicidad"
+    ],
+    "aliases": [
+      "cebolla silvestre",
+      "narciso",
+      "Ornithogalum",
+      "Arum maculatum",
+      "cala"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "Hervir una raíz desconocida no garantiza eliminar sus toxinas."
+    ],
+    "mistakes": [
+      "Determinar seguridad por el ablandamiento tras cocción."
+    ],
+    "steps": [
+      {
+        "text": "Distingue el uso botánico de términos como bulbo, rizoma y tubérculo del uso alimentario.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No excaves o pruebes estructuras subterráneas desconocidas para determinar si son comestibles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "ANSES documenta confusiones entre bulbos tóxicos y especies alimentarias, y entre aro y hojas utilizadas como verdura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Utiliza exclusivamente alimentos de identidad confirmada; si hay una ingestión sospechosa, solicita atención.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta general; no clasifica todos los taxones mencionados ni ofrece métodos de detoxificación.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "plants_garlic_confusion",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_comfrey_warning",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Consuelda: riesgo de toxicidad hepática",
+    "summary": "La consuelda contiene alcaloides pirrolizidínicos y no debe presentarse como alimento de supervivencia.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "consuelda",
+      "alcaloides",
+      "hígado"
+    ],
+    "aliases": [
+      "Symphytum officinale"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No ingieras consuelda como alimento o remedio improvisado."
+    ],
+    "mistakes": [
+      "Considerar que una planta de uso tradicional es inocua."
+    ],
+    "steps": [
+      {
+        "text": "Diferencia el estudio botánico de los usos medicinales regulados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "La EMA advierte de sustancias presentes en la raíz con efectos tóxicos hepáticos por vía oral.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No prepares infusiones ni alimentos de consuelda silvestre; solicita atención si sospechas ingestión problemática.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta sanitaria sin dosificación ni tratamiento; revisión profesional pendiente.",
+    "relatedIds": [
+      "plants_false_edibility_tests",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "EMA",
+        "title": "Symphyti radix",
+        "url": "https://www.ema.europa.eu/en/medicines/herbal/symphyti-radix",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "EFSA",
+        "title": "Pyrrolizidine alkaloids in tea, herbal infusions and food supplements",
+        "url": "https://www.efsa.europa.eu/en/press/news/170727",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_bracken_warning",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Helecho común: no confundir brotes con alimentos seguros",
+    "summary": "Pteridium aquilinum contiene sustancias tóxicas; el aspecto joven de un brote no demuestra seguridad.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "helecho",
+      "toxicidad",
+      "brotes"
+    ],
+    "aliases": [
+      "Pteridium aquilinum",
+      "helecho águila",
+      "arcos de violín"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No se ofrece un método casero para convertirlo en alimento seguro."
+    ],
+    "mistakes": [
+      "Generalizar entre especies de helechos."
+    ],
+    "steps": [
+      {
+        "text": "Identifica las observaciones de helechos con una referencia botánica especializada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "El helecho común se asocia a ptaquilósido, una sustancia de preocupación toxicológica.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No lo utilices como alimento de emergencia ni pruebes brotes desconocidos.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta preventiva; no identifica todos los helechos ni establece dosis seguras.",
+    "relatedIds": [
+      "plants_false_edibility_tests",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "DAERA Northern Ireland",
+        "title": "Management notes for July 2019",
+        "url": "https://www.daera-ni.gov.uk/news/management-notes-july-2019",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Kew",
+        "title": "Plants of the World Online",
+        "url": "https://powo.science.kew.org/?locale=en_US",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_aquatic_food_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Plantas acuáticas: riesgos de contaminación",
+    "summary": "Las plantas de agua dulce pueden transportar parásitos incluso cuando el agua parece limpia.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "plantas acuáticas",
+      "berros",
+      "parásitos"
+    ],
+    "aliases": [
+      "Nasturtium",
+      "berro",
+      "espadaña",
+      "Typha",
+      "Sagittaria",
+      "Trapa"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes plantas acuáticas silvestres ni confíes en la transparencia del agua."
+    ],
+    "mistakes": [
+      "Suponer que una corriente de agua elimina parásitos."
+    ],
+    "steps": [
+      {
+        "text": "Registra la vegetación acuática desde una orilla segura sin entrar al agua.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Los CDC relacionan el consumo de berros crudos contaminados con fascioliasis.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prioriza productos alimentarios de origen controlado y evita ingerir plantas de aguas desconocidas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención general, no guía de cosecha, identificación de especies comestibles ni tratamiento.",
+    "relatedIds": [
+      "water_tropical_exposure",
+      "plants_false_edibility_tests"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "About Liver Flukes",
+        "url": "https://www.cdc.gov/liver-flukes/about/index.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_chestnut_confusion",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Castaño y castaño de Indias: no son equivalentes",
+    "summary": "Castanea sativa y Aesculus hippocastanum pertenecen a grupos diferentes; sus frutos pueden confundirse.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "castaña",
+      "castaño de Indias",
+      "toxicidad"
+    ],
+    "aliases": [
+      "Castanea sativa",
+      "Aesculus hippocastanum",
+      "castaña dulce"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "El fruto del castaño de Indias no es una castaña comestible."
+    ],
+    "mistakes": [
+      "Identificar solo por el color marrón del fruto."
+    ],
+    "steps": [
+      {
+        "text": "Registra el árbol completo, las hojas y las cubiertas del fruto. La castaña comestible suele estar en una cubierta con numerosas espinas finas; el castaño de Indias presenta una cubierta diferente.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Las hojas y el conjunto de rasgos deben confirmarse con una referencia experta; ninguna señal aislada autoriza el consumo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Ante duda, no recolectes para comer y utiliza castañas de procedencia conocida.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta de confusión, no identificación definitiva ni receta.",
+    "relatedIds": [
+      "plants_false_edibility_tests",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "How to avoid confusing horse chestnuts with sweet chestnuts",
+        "url": "https://www.anses.fr/en/news/how-avoid-confusing-horse-chestnuts-sweet-chestnuts",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_berry_confusion",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Bayas y frutos de arbustos: evitar falsas identificaciones",
+    "summary": "La madurez, forma y color de un fruto no determinan por sí mismos su seguridad.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "bayas",
+      "frutos",
+      "confusión"
+    ],
+    "aliases": [
+      "saúco",
+      "enebro",
+      "serbal",
+      "arándanos",
+      "espino",
+      "escaramujo",
+      "moras"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas frutos silvestres desconocidos aunque se parezcan a bayas comerciales."
+    ],
+    "mistakes": [
+      "Usar el color o el consumo por aves como prueba de seguridad."
+    ],
+    "steps": [
+      {
+        "text": "Documenta las hojas, ramas y frutos en el contexto de la planta, sin probarlos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Los nombres populares pueden referirse a distintas especies; utiliza una identificación científica confirmada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No extrapoles el uso alimentario de un fruto a sus semillas, hojas, tallos o a otras especies del género.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Busca orientación profesional si hay una ingestión dudosa.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No es un catálogo de comestibilidad de las especies citadas como términos de búsqueda.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Toxic plants",
+        "url": "https://www.anses.fr/en/article/toxic-plants",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Universitat de les Illes Balears",
+        "title": "Rosaceae",
+        "url": "https://herbarivirtual.uib.cat/es/illes-balears/familia/90/rosaceae/generes",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plants_kernel_risk",
+    "categoryId": "plants",
+    "locale": "es",
+    "title": "Huesos y semillas: riesgo de compuestos cianogénicos",
+    "summary": "Algunas semillas contienen compuestos capaces de liberar cianuro; la pulpa y la semilla no son equivalentes.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "semillas",
+      "huesos",
+      "cianuro"
+    ],
+    "aliases": [
+      "almendra amarga",
+      "hueso de albaricoque",
+      "Prunus"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No consumas huesos de albaricoque como alimento de emergencia."
+    ],
+    "mistakes": [
+      "Suponer que todas las partes de un fruto comestible son seguras."
+    ],
+    "steps": [
+      {
+        "text": "Distingue semillas comerciales destinadas a alimentación de semillas extraídas de huesos o frutos silvestres.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "EFSA advierte de que la amigdalina de los huesos de albaricoque puede generar cianuro tras su ingestión.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No tritures ni pruebes semillas de procedencia desconocida ni uses tratamientos improvisados para intentar neutralizarlas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Alerta preventiva sin dosis, extracción química ni métodos de detoxificación.",
+    "relatedIds": [
+      "plants_part_specific_risks",
+      "first_aid_plant_poisoning"
+    ],
+    "sources": [
+      {
+        "organization": "EFSA",
+        "title": "Apricot kernels pose risk of cyanide poisoning",
+        "url": "https://www.efsa.europa.eu/en/press/news/160427",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ANSES",
+        "title": "Beware of confusion between edible and toxic plants",
+        "url": "https://www.anses.fr/en/news/beware-confusion-between-edible-and-toxic-plants",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_fruit_preservation",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Conservar fruta con métodos verificados",
+    "summary": "La elaboración de conservas y el secado requieren procesos controlados; un envase cerrado no basta.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "tags": [
+      "fruta",
+      "conservación",
+      "mermelada",
+      "deshidratación"
+    ],
+    "aliases": [
+      "jalea",
+      "frutos secos",
+      "conservas de frutas"
+    ],
+    "environments": [
+      "sendero",
+      "campo",
+      "casa"
+    ],
+    "materials": [],
+    "warnings": [
+      "No guardes una conserva improvisada a temperatura ambiente suponiendo que hervir y cerrar es suficiente."
+    ],
+    "mistakes": [
+      "Reducir azúcar o cambiar ingredientes de una receta de conserva sin un método validado."
+    ],
+    "steps": [
+      {
+        "text": "Parte de frutas de identidad y procedencia alimentaria confirmadas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para conservar a temperatura ambiente usa recetas ensayadas, con cantidades, envase y tratamiento térmico específicos; no improvises tiempos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En deshidratación sigue un método validado, protege el producto de humedad y revisa signos de deterioro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no puedes garantizar las condiciones del proceso, prioriza productos comerciales estables o consumo seguro inmediato.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Introducción a conservación, no receta completa ni garantía de estabilidad microbiológica.",
+    "relatedIds": [
+      "equipment_food_hot_storage",
+      "equipment_food_energy"
+    ],
+    "sources": [
+      {
+        "organization": "National Center for Home Food Preservation",
+        "title": "Storing Home-Canned Jams and Jellies",
+        "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams-jellies-general-information/storing-home-canned-jams-and-jellies/",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Center for Home Food Preservation",
+        "title": "El secado de frutas y vegetales",
+        "url": "https://nchfp.uga.edu/how/dry/drying-general/el-secado-de-frutas-y-vegetales-deshidratacion-spanish/",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

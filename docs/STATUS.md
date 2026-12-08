@@ -95,3 +95,7 @@ Nueve fichas originales de los temas de las páginas 55–59, total 99 demos ES.
 ## Lote editorial 008 · fauna y rastreo
 
 Diez fichas originales de los temas de las páginas 60–68; total 109 demos ES. Se amplía la categoría tracking con cinco fichas de observación y una de conservación. Se añaden riesgos de encuentros, zoonosis, carne de caza e invertebrados. Diagrama original de patrones abstractos de huellas. Se excluyen instrucciones de captura y métodos de consumo no validados. Validación de referencias e IDs previa al commit; CI y revisión humana pendientes, solo debug.
+
+## Lote editorial 009 · referencias botánicas y seguridad alimentaria
+
+Dieciocho fichas nuevas, total 127 demos ES. Ocho perfiles botánicos educativos, nueve fichas de prevención y una de conservación de fruta. Selección independiente y parcial de temas de las páginas 69–76; referencia a herbarios y autoridades sanitarias. No se incluyen las imágenes del libro ni de terceros, ni se promete identificación o comestibilidad a partir de rasgos visuales. Pendiente de revisión humana, imágenes botánicas autenticadas con permisos comerciales y CI. Solo debug.
