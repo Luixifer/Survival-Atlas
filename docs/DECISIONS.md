@@ -41,3 +41,7 @@ versionCode a 6 y conserva el esquema y el identificador de la aplicación.
 ## Centro de consulta de campo
 
 La prioridad de dirección es acceso inmediato y diseño editorial visual. Se añade una selección explícita de ocho situaciones que solo ofrece fichas aprobadas con metadatos de revisión y fuentes; si no existen, informa del estado sin mostrar borradores. La llamada sigue siendo manual mediante marcador, sin envío automático de ubicación. Las tarjetas de Inicio reutilizan arte ya registrado, adaptan su presentación al tamaño de fuente y no cambian datos ni permisos. Sin nuevas instrucciones clínicas ni publicación automática.
+
+## Visor editorial
+
+Se prioriza la lectura detallada de diagramas sobre efectos decorativos. El visor no altera la imagen ni la ficha y funciona sin red. Los gestos tienen alternativa de botones, con límites de ampliación y desplazamiento y retorno a escala original. Criterios de referencia: https://developer.android.com/develop/ui/compose/accessibility/scalable-content y https://developer.android.com/develop/ui/compose/accessibility/api-defaults. No supone aprobar las ilustraciones existentes ni sus contenidos.

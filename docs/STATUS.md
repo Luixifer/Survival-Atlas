@@ -132,3 +132,7 @@ revisión cualificada de contenido y las pruebas en hardware físico.
 ## Próxima iteración · centro de consulta de campo
 
 Rama feature/field-command-center, basada en 0.1.5. Acceso rápido a Emergencias desde la cabecera, ocho selecciones de consulta por situación, exclusión estricta de demos y fichas con revisión incompleta, navegación con estados vacíos seguros y tarjetas editoriales de guías con fotografías ya existentes. No añade protocolos médicos, permisos ni datos persistentes. Se añaden pruebas JVM y se amplía prueba de navegación. Compilación e instrumentación pendientes de CI; sin aprobación comercial ni afirmación de resultado visual verificado.
+
+## Visor de ilustraciones de campo
+
+Propuesta sobre feature/field-command-center: imágenes de pasos ampliables en diálogo local de pantalla completa, gestos de zoom/desplazamiento, controles accesibles de 48 dp, ampliación 100–400 % y restablecimiento. Conserva texto alternativo y recursos locales. Prueba instrumentada nueva; pendiente de compilación, ejecución y evaluación visual/física. Sin nuevos permisos, contenido ni dependencias.
