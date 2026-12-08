@@ -20,7 +20,7 @@ class GearListsTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
     @Test fun duplicateStartsUnpackedAndOriginalRetainsItsProgress() {
-        tap("Preparar mi equipo")
+        app.onNodeWithText("Preparar mi equipo").performScrollTo().performClick()
         tap("Agua")
         await("1 de 4 preparados")
         tap("Mis listas")
@@ -51,7 +51,7 @@ class GearListsTest {
     }
 
     @Test fun createEmptyListAndRenameIt() {
-        tap("Preparar mi equipo")
+        app.onNodeWithText("Preparar mi equipo").performScrollTo().performClick()
         tap("Mis listas")
         tap("Nueva lista")
         app.onNodeWithText("Nombre de la lista").performTextInput("Travesía")
