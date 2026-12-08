@@ -91,3 +91,7 @@ Trece fichas originales de los temas de las páginas 50–54, total 90 demos ES.
 ## Lote editorial 007 · alimentación y botánica
 
 Nueve fichas originales de los temas de las páginas 55–59, total 99 demos ES. Incluye cálculo de energía de provisiones, macronutrientes, micronutrientes, documentación botánica, mitos de comestibilidad, riesgos por partes vegetales, observación responsable, setas e intoxicaciones. Diagrama original de disposiciones foliares. Se rechazan explícitamente los ensayos de ingestión y contacto de plantas y los remedios caseros del libro; no se incluyen listados de especies comestibles sin revisión. Fuentes consultadas OMS, UE, INTCF, herbarios, AESAN, ACSA, NHS y Poison Control. Revisión cualificada y CI pendientes; solo debug.
+
+## Lote editorial 008 · fauna y rastreo
+
+Diez fichas originales de los temas de las páginas 60–68; total 109 demos ES. Se amplía la categoría tracking con cinco fichas de observación y una de conservación. Se añaden riesgos de encuentros, zoonosis, carne de caza e invertebrados. Diagrama original de patrones abstractos de huellas. Se excluyen instrucciones de captura y métodos de consumo no validados. Validación de referencias e IDs previa al commit; CI y revisión humana pendientes, solo debug.

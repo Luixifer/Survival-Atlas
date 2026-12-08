@@ -1,0 +1,880 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "tracking_record_prints",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Leer y documentar huellas de animales",
+    "summary": "Una huella proporciona pistas sobre el tipo de apoyo y el movimiento, pero rara vez basta para confirmar una especie.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "huellas",
+      "rastros",
+      "sustrato"
+    ],
+    "aliases": [
+      "pisadas",
+      "rastro animal",
+      "identificación de huellas"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Cámara o móvil",
+      "Regla",
+      "Cuaderno"
+    ],
+    "warnings": [
+      "No persigas al animal ni abandones un itinerario seguro para seguir sus huellas.",
+      "No deduzcas la hora exacta de paso a partir del aspecto de una sola impresión."
+    ],
+    "mistakes": [
+      "Medir una impresión deformada como si fuera exacta.",
+      "Identificar la especie por un solo dedo o marca de uña."
+    ],
+    "steps": [
+      {
+        "text": "Observa desde el sendero varias impresiones del mismo conjunto; registra si están en barro, arena, nieve u otro sustrato.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Fotografía perpendicularmente una impresión clara con una referencia de escala situada a su lado sin alterar la marca.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Anota número de dedos visibles, presencia de almohadillas, forma, longitud y anchura aproximadas; deja constancia de los rasgos que no se distinguen.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Compara la secuencia completa con referencias regionales y registra el grado de certeza. El sustrato y la erosión pueden cambiar la forma.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Guía de observación naturalista; no sirve para certificar especie, edad del rastro ni presencia inmediata de un animal.",
+    "relatedIds": [
+      "tracking_intro",
+      "tracking_mammal_patterns",
+      "navigation_field_log"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Wildlife Tracks – White Sands",
+        "url": "https://www.nps.gov/whsa/learn/nature/wildlife-tracks.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Tracks On the Trail",
+        "url": "https://home.nps.gov/teachers/classrooms/tracks-on-the-trail.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Respect Wildlife",
+        "url": "https://www.nps.gov/articles/000/idkt_lnt6.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tracking_mammal_patterns",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Comparar huellas de mamíferos",
+    "summary": "Reconoce familias de formas y registra diferencias sin asignar una especie únicamente por su silueta.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "mamíferos",
+      "pezuñas",
+      "almohadillas",
+      "dedos"
+    ],
+    "aliases": [
+      "felinos",
+      "cánidos",
+      "osos",
+      "mustélidos",
+      "jabalí",
+      "ciervo",
+      "conejo",
+      "liebre",
+      "nutria",
+      "tejón",
+      "ardilla",
+      "castor"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Cámara o móvil",
+      "Regla"
+    ],
+    "warnings": [
+      "Los patrones se solapan y el número de dedos visible puede variar.",
+      "No te acerques a grandes mamíferos para confirmar una identificación."
+    ],
+    "mistakes": [
+      "Confundir una huella de perro con una identificación segura de lobo.",
+      "Usar el dibujo como escala real."
+    ],
+    "steps": [
+      {
+        "text": "Compara tres formas generales: almohadilla con dedos, pezuña dividida y huella con cinco dedos. Son ejemplos abstractos, no plantillas a escala.",
+        "assetId": "diagram_track_families",
+        "alt": "Tres impresiones esquemáticas: cuatro dedos con almohadilla, dos marcas de pezuña y cinco dedos con almohadilla."
+      },
+      {
+        "text": "En muchos cánidos y felinos aparecen cuatro dedos; las uñas pueden marcarse o no. No uses ese rasgo como prueba definitiva.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En muchos ungulados se observan dos partes principales de pezuña; otras marcas pueden aparecer según el apoyo y el suelo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Osos y diversos mustélidos pueden mostrar cinco dedos. Los lagomorfos pueden dejar grupos de cuatro impresiones de tamaños distintos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Combina medidas, secuencia y distribución geográfica antes de proponer una identificación.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Comparación conceptual, no clave taxonómica ni instrucciones para localizar, capturar o perseguir fauna.",
+    "relatedIds": [
+      "tracking_record_prints",
+      "tracking_other_signs"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Wildlife Tracks – White Sands",
+        "url": "https://www.nps.gov/whsa/learn/nature/wildlife-tracks.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Tracks On the Trail",
+        "url": "https://home.nps.gov/teachers/classrooms/tracks-on-the-trail.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tracking_other_signs",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Interpretar marcas de alimentación y actividad",
+    "summary": "Los restos vegetales, excavaciones y otras modificaciones del terreno pueden complementar una observación de huellas.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "rastros",
+      "corteza",
+      "excavaciones",
+      "alimentación"
+    ],
+    "aliases": [
+      "hojas mordidas",
+      "piñas roídas",
+      "hozaduras",
+      "marcas en árboles"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Cámara o móvil"
+    ],
+    "warnings": [
+      "No manipules restos animales ni introduzcas las manos en agujeros.",
+      "Una marca puede tener origen humano, meteorológico o de varias especies."
+    ],
+    "mistakes": [
+      "Dar por hecho que cualquier excavación es de jabalí.",
+      "Atribuir una marca antigua a un animal presente en ese momento."
+    ],
+    "steps": [
+      {
+        "text": "Observa el contexto de la marca: altura aproximada, tipo de vegetación y estado del suelo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Fotografía restos vegetales, corteza dañada o tierra removida sin moverlos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Anota si hay otras señales compatibles en el mismo lugar, manteniéndote en un acceso seguro.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Contrasta interpretaciones posibles y evita presentar una hipótesis como un hecho.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Observación de indicios, sin uso para captura ni estimación exacta de la antigüedad.",
+    "relatedIds": [
+      "tracking_record_prints",
+      "tracking_dens_droppings"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Tracks On the Trail",
+        "url": "https://home.nps.gov/teachers/classrooms/tracks-on-the-trail.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Respect Wildlife",
+        "url": "https://www.nps.gov/articles/000/idkt_lnt6.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tracking_dens_droppings",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Madrigueras, excrementos y refugios: observar sin contacto",
+    "summary": "Las señales de ocupación aportan información ecológica y también pueden representar un riesgo sanitario.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "madriguera",
+      "excrementos",
+      "refugio animal"
+    ],
+    "aliases": [
+      "guarida",
+      "nido",
+      "deyecciones",
+      "egagrópilas"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Cámara o móvil"
+    ],
+    "warnings": [
+      "No toques ni desmenuces excrementos, ni entres en madrigueras o cavidades ocupadas.",
+      "No tapes entradas, desplaces nidos ni provoques la salida de un animal."
+    ],
+    "mistakes": [
+      "Identificar un animal solo por sus excrementos.",
+      "Introducir objetos en una madriguera."
+    ],
+    "steps": [
+      {
+        "text": "Observa desde una posición segura, sin acercarte a entradas o zonas de cría.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra forma general y contexto mediante fotografías a distancia; evita levantar polvo o manipular muestras.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si una zona presenta abundantes residuos de animales, evita instalar allí un campamento.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén higiene de manos y consulta a un profesional si se produce contacto de riesgo.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No describe toma de muestras ni localización de animales para captura.",
+    "relatedIds": [
+      "tracking_other_signs",
+      "first_aid_wildlife_exposure"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Tracks On the Trail",
+        "url": "https://home.nps.gov/teachers/classrooms/tracks-on-the-trail.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Zoonotic Exposures: Bites, Scratches, and Other Hazards",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/zoonotic-exposures.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Risks to People from Wildlife",
+        "url": "https://www.nps.gov/subjects/watchingwildlife/people.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tracking_birds_reptiles",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Distinguir rastros de aves, reptiles y otros vertebrados",
+    "summary": "Las marcas de dedos, desplazamiento y arrastre ayudan a describir señales sin identificar automáticamente al animal.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "aves",
+      "reptiles",
+      "anfibios",
+      "rastros"
+    ],
+    "aliases": [
+      "huellas de pájaro",
+      "rastros de serpiente",
+      "lagartos",
+      "tortugas",
+      "cocodrilos"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Cámara o móvil",
+      "Cuaderno"
+    ],
+    "warnings": [
+      "No sigas rastros hacia nidos, orillas peligrosas o escondites.",
+      "No manipules reptiles o anfibios desconocidos aunque parezcan inmóviles."
+    ],
+    "mistakes": [
+      "Identificar una serpiente por una marca sinuosa aislada.",
+      "Acercarse a una orilla con fauna peligrosa para medir huellas."
+    ],
+    "steps": [
+      {
+        "text": "En rastros de aves, describe la disposición de los dedos y si se aprecia membrana, sin asumir especie.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En algunos reptiles pueden quedar impresiones de patas y una marca central de arrastre; su ausencia no descarta su presencia.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Registra el sustrato y el contexto desde un lugar seguro y compara con guías de la región.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Respeta zonas de reproducción y evita divulgar localizaciones sensibles.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No proporciona pautas de captura, manipulación ni identificación de especies venenosas.",
+    "relatedIds": [
+      "tracking_record_prints",
+      "environments_marine_wildlife"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Wildlife Tracks – White Sands",
+        "url": "https://www.nps.gov/whsa/learn/nature/wildlife-tracks.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Respect Wildlife",
+        "url": "https://www.nps.gov/articles/000/idkt_lnt6.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "BOE",
+        "title": "Ley 42/2007 del Patrimonio Natural y de la Biodiversidad",
+        "url": "https://www.boe.es/eli/es/l/2007/12/13/42/con",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "environments_wildlife_encounters",
+    "categoryId": "environments",
+    "locale": "es",
+    "title": "Prevenir encuentros peligrosos con fauna silvestre",
+    "summary": "Mantener distancia y evitar alterar la conducta de los animales es una medida general de prevención.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "fauna",
+      "distancia",
+      "encuentros"
+    ],
+    "aliases": [
+      "jabalí",
+      "oso",
+      "lobo",
+      "serpiente",
+      "animal peligroso"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Prismáticos"
+    ],
+    "warnings": [
+      "No acorrales, alimentes ni persigas animales.",
+      "Las respuestas ante un ataque varían según especie y contexto; no existe una maniobra universal."
+    ],
+    "mistakes": [
+      "Acercarte para fotografiar un animal.",
+      "Aplicar la misma conducta defensiva a todas las especies."
+    ],
+    "steps": [
+      {
+        "text": "Consulta avisos y pautas específicas de fauna antes de visitar una zona.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Observa a distancia, deja una vía de retirada al animal y evita acercarte a crías o restos de presas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén perros bajo control según las normas del lugar y guarda comida y residuos conforme a las indicaciones locales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no puedes continuar manteniendo distancia segura, retrocede por una ruta conocida. Ante peligro inmediato o lesión, pide ayuda.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Prevención de encuentros; no protocolo de defensa ante ataques de especies concretas.",
+    "relatedIds": [
+      "environments_polar_wildlife",
+      "first_aid_wildlife_exposure",
+      "tracking_legal_observation"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Respect Wildlife",
+        "url": "https://www.nps.gov/articles/000/idkt_lnt6.htm",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Risks to People from Wildlife",
+        "url": "https://www.nps.gov/subjects/watchingwildlife/people.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "first_aid_wildlife_exposure",
+    "categoryId": "first_aid",
+    "locale": "es",
+    "title": "Mordeduras, arañazos y contacto con fauna: riesgos sanitarios",
+    "summary": "Incluso una lesión pequeña o un contacto poco evidente puede requerir valoración sanitaria.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "zoonosis",
+      "mordedura",
+      "rabia",
+      "arañazo"
+    ],
+    "aliases": [
+      "murciélago",
+      "roedores",
+      "contacto animal",
+      "saliva"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Agua potable",
+      "Jabón",
+      "Apósito limpio",
+      "Teléfono móvil"
+    ],
+    "warnings": [
+      "No intentes capturar al animal para identificarlo.",
+      "Ante contacto directo con un murciélago o posible exposición a rabia, solicita valoración urgente incluso sin una herida visible."
+    ],
+    "mistakes": [
+      "Restar importancia a una mordedura pequeña.",
+      "Tocar un animal enfermo o muerto."
+    ],
+    "steps": [
+      {
+        "text": "Aléjate del animal sin exponerte a una nueva lesión.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Lava las heridas con abundante agua y jabón y solicita atención sanitaria. Si existe hemorragia grave o dificultad respiratoria, llama al 112.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Explica qué animal pudo estar implicado, lugar, fecha y tipo de contacto. Indica si no puedes descartar una mordedura o arañazo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Sigue las indicaciones sanitarias sobre prevención de infecciones y vacunas. No esperes síntomas para consultar una posible exposición a rabia.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Orientación inicial; no prescribe vacunas, antibióticos ni tratamiento de envenenamiento. Revisión sanitaria pendiente.",
+    "relatedIds": [
+      "first_aid_minor_wounds",
+      "tracking_dens_droppings"
+    ],
+    "sources": [
+      {
+        "organization": "CDC Yellow Book",
+        "title": "Zoonotic Exposures: Bites, Scratches, and Other Hazards",
+        "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/zoonotic-exposures.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Rabies from Bats",
+        "url": "https://www.cdc.gov/rabies/prevention/bats.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_wild_game_safety",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Carne de caza: controles y seguridad alimentaria",
+    "summary": "El origen silvestre de la carne exige comprobar controles sanitarios, conservación y preparación segura.",
+    "difficulty": "Inicial",
+    "minutes": 7,
+    "type": "Preparación",
+    "tags": [
+      "carne de caza",
+      "triquina",
+      "higiene",
+      "parásitos"
+    ],
+    "aliases": [
+      "jabalí",
+      "carne silvestre",
+      "conejo",
+      "triquinosis"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Alimentos de procedencia controlada",
+      "Termómetro alimentario"
+    ],
+    "warnings": [
+      "No consumas carne de animales encontrados muertos o de origen desconocido.",
+      "La congelación no garantiza eliminar los parásitos de algunas carnes silvestres; los controles obligatorios no se sustituyen con una inspección visual."
+    ],
+    "mistakes": [
+      "Confiar en que un animal de aspecto sano carece de patógenos.",
+      "Dar por seguro un producto por estar seco, ahumado o congelado."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba que la carne procede de una obtención legal y cumple los controles sanitarios aplicables; para especies sensibles a triquina en España consulta el procedimiento de análisis previo al consumo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén la cadena de frío y separa carne cruda de alimentos listos para comer.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Limpia manos, superficies y utensilios y cocina según recomendaciones sanitarias específicas del alimento.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Planifica una dieta variada con suministros seguros: una única carne muy magra no es una provisión equilibrada.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Seguridad alimentaria, no enseña caza, sacrificio, evisceración ni certificación veterinaria.",
+    "relatedIds": [
+      "equipment_food_nutrients",
+      "equipment_food_hot_storage",
+      "rescue_resource_inventory"
+    ],
+    "sources": [
+      {
+        "organization": "AESAN",
+        "title": "Carne y productos cárnicos",
+        "url": "https://aesan.gob.es/seguridad-alimentaria/higiene-alimentos/carne-carnicos",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "How to Prevent Trichinellosis",
+        "url": "https://www.cdc.gov/Trichinellosis/prevention/index.html",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AESAN",
+        "title": "Higiene de los alimentos",
+        "url": "https://www.aesan.gob.es/es/seguridad-alimentaria/higiene-alimentos",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_invertebrate_food_risks",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Insectos, caracoles y otros invertebrados: riesgos alimentarios",
+    "summary": "La autorización de determinados productos alimentarios no implica que cualquier invertebrado silvestre sea seguro.",
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Preparación",
+    "tags": [
+      "insectos",
+      "caracoles",
+      "babosas",
+      "parásitos"
+    ],
+    "aliases": [
+      "termitas",
+      "hormigas",
+      "abejas",
+      "avispas",
+      "grillos",
+      "saltamontes",
+      "gusanos"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [],
+    "warnings": [
+      "No pruebes invertebrados silvestres desconocidos ni manipules nidos de insectos.",
+      "Los caracoles y babosas crudos o insuficientemente cocinados pueden transmitir parásitos."
+    ],
+    "mistakes": [
+      "Suponer que todos los insectos de una familia son comestibles.",
+      "Creer que una regla basada en colores excluye toxicidad."
+    ],
+    "steps": [
+      {
+        "text": "Distingue productos alimentarios autorizados de ejemplares encontrados en la naturaleza.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Considera contaminación, alergias y riesgos microbiológicos o parasitarios, que no se descartan por color o tamaño.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No recurras a pruebas de ingestión ni a reglas genéricas de cocción para decidir si una especie es comestible.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prioriza provisiones de procedencia segura; ante enfermedad tras una ingestión sospechosa, solicita atención y explica qué se consumió.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "No identifica especies aptas para consumo ni incluye técnicas de captura o preparación de animales silvestres.",
+    "relatedIds": [
+      "equipment_wild_game_safety",
+      "first_aid_insect_exposure"
+    ],
+    "sources": [
+      {
+        "organization": "AESAN",
+        "title": "Otros productos de origen animal",
+        "url": "https://aesan.gob.es/seguridad-alimentaria/higiene-alimentos/otros-productos-animales",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Rat Lungworm",
+        "url": "https://www.cdc.gov/angiostrongylus/prevention/index.html",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tracking_legal_observation",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Rastreo responsable y protección de la fauna",
+    "summary": "Aprender a reconocer señales es compatible con respetar la vida silvestre y las restricciones del territorio.",
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "tags": [
+      "conservación",
+      "fauna",
+      "normativa",
+      "observación"
+    ],
+    "aliases": [
+      "caza",
+      "trampas",
+      "nidos",
+      "especies protegidas"
+    ],
+    "environments": [
+      "sendero",
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Mapa de accesos"
+    ],
+    "warnings": [
+      "La observación no autoriza capturar, alterar nidos o recolectar animales.",
+      "La normativa de caza, pesca y acceso depende del territorio, la especie y la temporada."
+    ],
+    "mistakes": [
+      "Asumir que un método descrito en un manual antiguo es legal.",
+      "Publicar ubicaciones sensibles de cría."
+    ],
+    "steps": [
+      {
+        "text": "Consulta la regulación del espacio y las autorizaciones necesarias antes de realizar actividades relacionadas con fauna.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prioriza fotografía, prismáticos y registro de señales desde accesos permitidos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No instales dispositivos de captura ni utilices comida o reclamos para atraer fauna durante una observación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si encuentras un animal herido o un dispositivo peligroso, mantén distancia y avisa al personal competente.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "limitations": "Marco general para España, no asesoramiento jurídico ni listado actualizado de permisos autonómicos.",
+    "relatedIds": [
+      "tracking_record_prints",
+      "tracking_dens_droppings",
+      "environments_wildlife_encounters"
+    ],
+    "sources": [
+      {
+        "organization": "BOE",
+        "title": "Ley 42/2007 del Patrimonio Natural y de la Biodiversidad",
+        "url": "https://www.boe.es/eli/es/l/2007/12/13/42/con",
+        "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Respect Wildlife",
+        "url": "https://www.nps.gov/articles/000/idkt_lnt6.htm",
+        "accessDate": "2026-12-08"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
