@@ -72,6 +72,8 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun history(value: Boolean) = change { library.history(value) }
     fun selectGearList(id: String) = change { library.selectGearList(id) }
     fun createGearList(name: String, sourceId: String?) = change { library.createGearList(name, sourceId) }
+    fun createGearFromTemplate(templateId: String, name: String, onSaved: () -> Unit) =
+        change(onSaved) { library.createGearFromTemplate(templateId, name) }
     fun renameGearList(id: String, name: String) = change { library.renameGearList(id, name) }
     fun removeGearList(id: String) = change { library.removeGearList(id) }
     fun checkGear(listId: String, id: String, packed: Boolean) = change { library.checkGear(listId, id, packed) }

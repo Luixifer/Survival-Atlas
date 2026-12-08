@@ -160,3 +160,7 @@ Sensor Android TYPE_PRESSURE, pantalla original con dial semicircular de 300–1
 ## Instrumentos · señalización manual
 
 Acceso desde Herramientas y Emergencias a SOS visual estático de alto contraste, aviso sonoro voluntario de 800 ms como máximo solicitado al generador Android y referencia Morse SOS estática. Sin destellos, bucles, modificación de volumen/brillo, envíos ni llamadas automáticas. Se cierra la señal visual al pausar y se detiene/libera el generador por cancelación o salida. Sin nuevos permisos ni recursos externos. Una prueba Compose de apertura/cierre y estado inicial sin sonido; compilación, instrumentación, revisión visual y pruebas físicas de sonido/ciclo de vida pendientes. No se garantiza alcance ni rescate.
+
+## Preparación · plantillas de expedición
+
+Cinco plantillas originales de ejemplo: senderismo de día, acampada, frío y lluvia, paseo por la costa y observación de naturaleza. Tarjetas con arte de categoría, vista previa, nombre editable y creación de una lista independiente mediante DataStore gear_v2. Todos los materiales comienzan pendientes; se conserva el estado de las listas previas. Acceso solo en debug hasta revisión editorial de ejemplos; no son listas completas ni garantías de preparación. Tres pruebas JVM y una Compose nuevas. Compilación, revisión visual e instrumentación pendientes. Sin permisos ni dependencias nuevos.

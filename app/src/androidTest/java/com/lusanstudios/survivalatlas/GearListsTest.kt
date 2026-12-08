@@ -81,4 +81,25 @@ class GearListsTest {
     private fun awaitAction(description: String) = app.waitUntil(10_000) {
         app.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty()
     }
+
+    @Test fun templateCreatesIndependentEditableList() {
+        tap("Preparar mi equipo")
+        tap("Mis listas")
+        tap("Plantillas de expedición")
+        app.onNodeWithText("Senderismo de día").performScrollTo().performClick()
+        app.onNodeWithText("Nombre de la nueva lista").performTextClearance()
+        app.onNodeWithText("Nombre de la nueva lista").performTextInput("Mi ruta de prueba")
+        app.onNodeWithText("Crear lista desde plantilla").performScrollTo().performClick()
+        awaitAction("Abrir Mi ruta de prueba")
+        action("Abrir Mi ruta de prueba")
+        await("0 de 10 preparados")
+        tap("Mis listas")
+        action("Editar lista Mi ruta de prueba")
+        tap("Borrar lista")
+        tap("Borrar")
+        app.waitUntil(10_000) {
+            app.onAllNodesWithContentDescription("Abrir Mi ruta de prueba").fetchSemanticsNodes().isEmpty()
+        }
+        action("Abrir Salida de día")
+    }
 }

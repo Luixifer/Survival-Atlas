@@ -32,7 +32,7 @@ import com.lusanstudios.survivalatlas.data.maxGearNameLength
 private enum class ListEdit { New, Duplicate, Rename }
 
 @Composable
-internal fun GearListsPage(state: GearLists, model: AtlasViewModel, openActive: () -> Unit) {
+internal fun GearListsPage(state: GearLists, model: AtlasViewModel, openTemplates: (() -> Unit)? = null, openActive: () -> Unit) {
     var edit by rememberSaveable { mutableStateOf<ListEdit?>(null) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var draft by rememberSaveable { mutableStateOf("") }
@@ -51,6 +51,7 @@ internal fun GearListsPage(state: GearLists, model: AtlasViewModel, openActive: 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Heading("Mis listas de equipo")
                 Button(onClick = { selected = null; draft = ""; edit = ListEdit.New }) { Text("Nueva lista") }
+                if (openTemplates != null) TextButton(onClick = openTemplates) { Text("Plantillas de expedición") }
             }
         }
         items(state.lists, key = { it.id }) { list ->

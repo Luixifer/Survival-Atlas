@@ -259,6 +259,9 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         }
     }
 
+    suspend fun createGearFromTemplate(templateId: String, name: String) =
+        updateGearLists { state -> state.fromTemplate(templateId, name) { UUID.randomUUID().toString() } }
+
     suspend fun renameGearList(id: String, text: String) {
         val name = gearName(text)
         if (name.length !in 1..maxGearNameLength) return
