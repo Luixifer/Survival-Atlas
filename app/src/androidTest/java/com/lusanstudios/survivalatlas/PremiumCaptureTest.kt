@@ -3,6 +3,8 @@ package com.lusanstudios.survivalatlas
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -60,7 +62,7 @@ class PremiumCaptureTest {
         capture("06-ficha", "Orientación")
         tap("Índice de la ficha")
         capture("20-indice", "Índice de la ficha")
-        app.onNodeWithText("Guía").performClick()
+        app.onNode(hasText("Guía") and hasClickAction()).performClick()
         capture("07-ficha-guia", "Guía")
         back()
         back()

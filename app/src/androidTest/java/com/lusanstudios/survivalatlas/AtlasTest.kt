@@ -1,6 +1,7 @@
 package com.lusanstudios.survivalatlas
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -46,7 +47,7 @@ class AtlasTest {
         app.onNodeWithTag("library-list").performScrollToKey("weather_intro")
         app.onNodeWithText("Lee la hora de un pronóstico").performClick()
         app.onNodeWithContentDescription("Índice de la ficha").performClick()
-        app.onNodeWithText("Fuentes y revisión").performScrollTo().performClick()
+        app.onNode(hasText("Fuentes y revisión") and hasClickAction()).performScrollTo().performClick()
         app.onNodeWithText("Fuentes y revisión").assertIsDisplayed()
         app.onNodeWithText("Guardar ficha").assertIsDisplayed()
         app.onNodeWithContentDescription("Nota personal").assertIsDisplayed()
