@@ -153,7 +153,7 @@ fun Atlas(model: AtlasViewModel) {
                             ExpeditionCover(Panorama)
                             SearchShortcut { nav.navigate("search") }
                             EmergencyLink(emergency)
-                            GearShortcut(settings.gear) { instrument("checklist") }
+                            GearShortcut(settings.gearLists.active) { instrument("checklist") }
                             if (settings.history) visits.firstNotNullOfOrNull { id -> entries.find { it.id == id } }?.let {
                                 FieldSection("Continuar leyendo")
                                 EntryCard(it, openEntry)
@@ -241,9 +241,13 @@ fun Atlas(model: AtlasViewModel) {
                     composable("tools") { ToolsPage(instrument, emergency) }
                     composable("instrument/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                         val id = it.arguments?.getString("id")
-                        if (id == "checklist") GearPage(settings.gear, model)
+                        if (id == "checklist") {
+                            val list = settings.gearLists.active
+                            androidx.compose.runtime.key(list.id) { GearPage(list, model) { nav.navigate("gear-lists") } }
+                        }
                         else InstrumentPage(id)
                     }
+                    composable("gear-lists") { GearListsPage(settings.gearLists, model) { nav.popBackStack() } }
                     composable("emergency") { EmergencyPage() }
                     composable("settings") { SettingsPage(settings, model) }
                 }
@@ -520,7 +524,7 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("¿Borrar tus datos locales?") },
-        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tu lista de equipo.") },
+        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo.") },
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )

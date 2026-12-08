@@ -3,7 +3,6 @@ package com.lusanstudios.survivalatlas.data
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Dao
@@ -126,20 +125,8 @@ abstract class AtlasDatabase : RoomDatabase() {
 }
 
 private val Context.settingsStore by preferencesDataStore("atlas")
-data class GearItem(val id: String, val name: String, val packed: Boolean = false)
-
-private val starterGear = listOf(
-    GearItem("water", "Agua"),
-    GearItem("map", "Mapa de la ruta"),
-    GearItem("layers", "Ropa según el pronóstico"),
-    GearItem("first_aid", "Botiquín personal"),
-)
-
-internal const val maxGearNameLength = 80
-internal fun gearName(text: String): String = text.trim()
-
 data class Settings(val theme: String = "Sistema", val textSize: String = "Sistema",
-                    val history: Boolean = false, val gear: List<GearItem> = starterGear,
+                    val history: Boolean = false, val gearLists: GearLists = readGearLists(androidx.datastore.preferences.core.emptyPreferences()),
                     val searches: List<String> = emptyList())
 
 class Library(private val context: Context, private val db: AtlasDatabase) {
@@ -148,7 +135,6 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val themeKey = stringPreferencesKey("theme")
     private val sizeKey = stringPreferencesKey("text_size")
     private val historyKey = booleanPreferencesKey("history")
-    private val gearKey = stringPreferencesKey("gear_v1")
     private val searchesKey = stringPreferencesKey("recent_searches")
 
     val entries = dao.catalog().map { rows ->
@@ -159,7 +145,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
             preferences[historyKey] ?: false,
-            readGear(preferences),
+            readGearLists(preferences),
             recentSearches(preferences[searchesKey]))
     }
 
@@ -221,46 +207,64 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         }
         if (!value) dao.clearVisits()
     }
-    private fun readGear(preferences: Preferences): List<GearItem> {
-        val saved = preferences[gearKey]
-        if (saved == null) {
-            return starterGear.mapIndexed { index, item ->
-                item.copy(packed = preferences[booleanPreferencesKey("check_$index")] == true)
-            }
-        }
-        val array = JSONArray(saved)
-        return List(array.length()) { index ->
-            val item = array.getJSONObject(index)
-            GearItem(item.getString("id"), item.getString("name"), item.getBoolean("packed"))
-        }
-    }
-
-    private suspend fun updateGear(transform: (List<GearItem>) -> List<GearItem>) {
+    private suspend fun updateGearLists(transform: (GearLists) -> GearLists) {
         store.edit { preferences ->
-            val current = readGear(preferences)
+            val current = readGearLists(preferences)
             val updated = transform(current)
-            if (updated != current) {
-                val array = JSONArray()
-                updated.forEach { item ->
-                    array.put(JSONObject().put("id", item.id).put("name", item.name).put("packed", item.packed))
-                }
-                preferences[gearKey] = array.toString()
-            }
+            if (updated != current) preferences[gearListsKey] = updated.encode()
         }
     }
 
-    suspend fun saveGear(id: String?, text: String) {
+    private suspend fun updateList(id: String, transform: (GearList) -> GearList) =
+        updateGearLists { state -> state.copy(lists = state.lists.map { if (it.id == id) transform(it) else it }) }
+
+    suspend fun selectGearList(id: String) = updateGearLists { state ->
+        if (state.lists.any { it.id == id }) state.copy(activeId = id) else state
+    }
+
+    suspend fun createGearList(text: String, sourceId: String?) {
         val name = gearName(text)
         if (name.length !in 1..maxGearNameLength) return
-        updateGear { current ->
-            if (id == null) current + GearItem(UUID.randomUUID().toString(), name)
-            else current.map { if (it.id == id) it.copy(name = name) else it }
+        updateGearLists { state ->
+            val source = state.lists.firstOrNull { it.id == sourceId }
+            if (sourceId != null && source == null) return@updateGearLists state
+            val id = UUID.randomUUID().toString()
+            val list = GearList(id, name, source?.items.orEmpty().map { it.copy(packed = false) })
+            state.copy(lists = state.lists + list, activeId = id)
         }
     }
-    suspend fun checkGear(id: String, packed: Boolean) =
-        updateGear { list -> list.map { if (it.id == id) it.copy(packed = packed) else it } }
-    suspend fun removeGear(id: String) = updateGear { it.filterNot { item -> item.id == id } }
-    suspend fun resetGearProgress() = updateGear { it.map { item -> item.copy(packed = false) } }
+
+    suspend fun renameGearList(id: String, text: String) {
+        val name = gearName(text)
+        if (name.length !in 1..maxGearNameLength) return
+        updateList(id) { it.copy(name = name) }
+    }
+
+    suspend fun removeGearList(id: String) = updateGearLists { state ->
+        val remaining = state.lists.filterNot { it.id == id }
+        if (remaining.isEmpty()) state
+        else GearLists(remaining, if (state.activeId == id) remaining.first().id else state.activeId)
+    }
+
+    suspend fun saveGear(listId: String, id: String?, text: String) {
+        val name = gearName(text)
+        if (name.length !in 1..maxGearNameLength) return
+        updateList(listId) { list ->
+            val updated = if (id == null) list.items + GearItem(UUID.randomUUID().toString(), name)
+            else list.items.map { if (it.id == id) it.copy(name = name) else it }
+            list.copy(items = updated)
+        }
+    }
+
+    suspend fun checkGear(listId: String, id: String, packed: Boolean) = updateList(listId) { list ->
+        list.copy(items = list.items.map { if (it.id == id) it.copy(packed = packed) else it })
+    }
+    suspend fun removeGear(listId: String, id: String) = updateList(listId) { list ->
+        list.copy(items = list.items.filterNot { it.id == id })
+    }
+    suspend fun resetGearProgress(listId: String) = updateList(listId) { list ->
+        list.copy(items = list.items.map { it.copy(packed = false) })
+    }
 
     suspend fun reset() {
         db.withTransaction {

@@ -68,3 +68,7 @@ La nueva prueba instrumentada recorre alta, edición, selección, reapertura de 
 - Android 15 completó once pruebas instrumentadas de `db0d562`. La prueba de equipo pasó en modo avión y el marcado se conservó tras recrear la actividad. CI solo falló al cargar artefactos por cuota. [Instrumentación](https://github.com/Luixifer/Survival-Atlas/actions/runs/47865140236) · [Build](https://github.com/Luixifer/Survival-Atlas/actions/runs/47865140246)
 - Las capturas confirmaron el uso de una columna a 360 dp y 200 % y revelaron un corte en «Desplazamiento». En el ajuste posterior se redujo la miniatura y se quitó la flecha decorativa en ese modo. Pasaron lint, dos pruebas JVM y el build debug tras el ajuste. Queda pendiente repetir la captura de la cuadrícula adaptada con este último cambio.
 - APK debug de entrega de 11 293 759 bytes. SHA-256 `8178e9980110bea9c685b40e9be9b14046edf8619d181c7d7becf56fd6589db9`. Firma verificada y hash confirmado en la descarga.
+
+## 0.1.3 · varias listas offline
+
+Se amplió la prueba de Android para cubrir creación y renombrado, copia con casillas pendientes, progreso independiente, reapertura de la actividad y borrado. Dos pruebas de almacenamiento cubren la lectura de formatos anteriores, incluida una lista vacía. El flujo de evidencia también captura «Mis listas de equipo».

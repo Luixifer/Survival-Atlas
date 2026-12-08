@@ -33,15 +33,16 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.lusanstudios.survivalatlas.core.FieldIcon
 import com.lusanstudios.survivalatlas.data.GearItem
+import com.lusanstudios.survivalatlas.data.GearList
 import com.lusanstudios.survivalatlas.data.gearName
 import com.lusanstudios.survivalatlas.data.maxGearNameLength
 
-private fun gearProgress(gear: List<GearItem>): String =
+internal fun gearProgress(gear: List<GearItem>): String =
     if (gear.isEmpty()) "Añade lo que necesitas para tu salida"
     else "${gear.count(GearItem::packed)} de ${gear.size} preparados"
 
 @Composable
-internal fun GearShortcut(gear: List<GearItem>, open: () -> Unit) {
+internal fun GearShortcut(list: GearList, open: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(onClick = open, modifier = Modifier.fillMaxWidth(), shape = FieldShape,
         color = colors.primaryContainer, contentColor = colors.onPrimaryContainer) {
@@ -50,7 +51,7 @@ internal fun GearShortcut(gear: List<GearItem>, open: () -> Unit) {
             FieldIcon("equipment", colors.onPrimaryContainer)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Preparar mi equipo", style = MaterialTheme.typography.titleMedium)
-                Text(gearProgress(gear))
+                Text("${list.name} · ${gearProgress(list.items)}")
             }
             FieldIcon("next", colors.onPrimaryContainer)
         }
@@ -58,7 +59,8 @@ internal fun GearShortcut(gear: List<GearItem>, open: () -> Unit) {
 }
 
 @Composable
-internal fun GearPage(gear: List<GearItem>, model: AtlasViewModel) {
+internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Unit) {
+    val gear = list.items
     var pendingOnly by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf(false) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -74,7 +76,9 @@ internal fun GearPage(gear: List<GearItem>, model: AtlasViewModel) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Heading("Lista de equipo")
+                TextButton(onClick = openLists) { Text("Mis listas") }
                 Plate {
+                    Text(list.name, style = MaterialTheme.typography.titleMedium)
                     Text(gearProgress(gear), style = MaterialTheme.typography.titleLarge)
                     if (gear.isNotEmpty()) LinearProgressIndicator(
                         progress = { (gear.size - pending.size).toFloat() / gear.size },
@@ -102,7 +106,7 @@ internal fun GearPage(gear: List<GearItem>, model: AtlasViewModel) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f).heightIn(min = 52.dp)
                         .toggleable(item.packed, role = Role.Checkbox,
-                            onValueChange = { model.checkGear(item.id, it) })
+                            onValueChange = { model.checkGear(list.id, item.id, it) })
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -143,7 +147,7 @@ internal fun GearPage(gear: List<GearItem>, model: AtlasViewModel) {
             },
             confirmButton = {
                 TextButton(enabled = valid, onClick = {
-                    model.saveGear(selectedId, draft)
+                    model.saveGear(list.id, selectedId, draft)
                     editing = false
                 }) { Text("Guardar") }
             },
@@ -157,7 +161,7 @@ internal fun GearPage(gear: List<GearItem>, model: AtlasViewModel) {
             title = { Text("¿Quitar este material?") },
             text = { Text(gear.firstOrNull { it.id == id }?.name.orEmpty()) },
             confirmButton = {
-                TextButton(onClick = { model.removeGear(id); removeId = null }) { Text("Quitar") }
+                TextButton(onClick = { model.removeGear(list.id, id); removeId = null }) { Text("Quitar") }
             },
             dismissButton = { TextButton(onClick = { removeId = null }) { Text("Cancelar") } },
         )
@@ -168,7 +172,7 @@ internal fun GearPage(gear: List<GearItem>, model: AtlasViewModel) {
         title = { Text("¿Desmarcar todo?") },
         text = { Text("Podrás usar la misma lista para preparar la próxima salida.") },
         confirmButton = {
-            TextButton(onClick = { model.resetGearProgress(); reset = false }) { Text("Desmarcar") }
+            TextButton(onClick = { model.resetGearProgress(list.id); reset = false }) { Text("Desmarcar") }
         },
         dismissButton = { TextButton(onClick = { reset = false }) { Text("Cancelar") } },
     )
