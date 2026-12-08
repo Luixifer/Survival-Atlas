@@ -67,4 +67,22 @@ class AtlasTest {
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithText("Abrir marcador con 112").performScrollTo().assertIsDisplayed()
     }
+
+    @Test fun illustrationViewerSupportsAccessibleZoomAndReset() {
+        val title = "Lee la hora de un pronóstico"
+        app.onNodeWithText("Buscar fichas").performClick()
+        app.onNode(hasText("Buscar por tema")).performTextInput("PRONOSTICO")
+        app.onNode(hasText("Buscar por tema")).performImeAction()
+        app.waitUntil(10_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText(title).performClick()
+        app.onNodeWithText("Ampliar ilustración").performScrollTo().performClick()
+        app.onNodeWithTag("illustration-canvas").assertIsDisplayed()
+        app.onNodeWithText("Ampliación 100 %").assertIsDisplayed()
+        app.onNodeWithText("Ampliar", substring = false).performClick()
+        app.onNodeWithText("Ampliación 150 %").assertIsDisplayed()
+        app.onNodeWithText("Restablecer vista").performClick()
+        app.onNodeWithText("Ampliación 100 %").assertIsDisplayed()
+        app.onNodeWithText("Cerrar visor").performClick()
+        app.onNodeWithText("Ampliar ilustración").assertIsDisplayed()
+    }
 }

@@ -605,7 +605,16 @@ private fun EntryPage(
 private fun EditorialImage(asset: String, alt: String?) {
     val context = LocalContext.current
     val resource = context.resources.getIdentifier(asset, "drawable", context.packageName)
-    if (resource != 0) Image(painterResource(resource), alt, Modifier.fillMaxWidth())
+    if (resource != 0) {
+        var open by rememberSaveable(asset) { mutableStateOf(false) }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Image(painterResource(resource), alt, Modifier.fillMaxWidth())
+            OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("Ampliar ilustración")
+            }
+        }
+        if (open) IllustrationViewer(resource, alt) { open = false }
+    }
 }
 
 @Composable
