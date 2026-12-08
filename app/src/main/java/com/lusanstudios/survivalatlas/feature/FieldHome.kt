@@ -64,8 +64,10 @@ internal fun FieldHome(
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(collection.title, style = MaterialTheme.typography.titleLarge)
                         Text(collection.summary, style = MaterialTheme.typography.bodyMedium)
-                        Text(if (count == 1) "1 ficha" else "$count fichas",
-                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        if (entries.isNotEmpty()) {
+                            Text(if (count == 1) "1 ficha" else "$count fichas",
+                                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        }
                     }
                     FieldIcon("next")
                 }
