@@ -67,3 +67,7 @@ pendientes CI e instrumentación. No hay nuevos permisos ni cambios de esquema.
 ## Lote editorial 001 · preparación de campo
 
 Siete fichas originales de preparación, inspiradas temáticamente en las páginas 16–20 aportadas por dirección de producto, con fuentes externas consultadas. Total de 23 fichas demo ES. Incluye vector original de un kit de respaldo. Se han mantenido IDs previos y actualizado las comprobaciones del catálogo y capturas. No se incluyen fotografías del libro ni pautas antiguas de medicación, trampas o procedimientos de riesgo. Sin revisión humana declarada; solo debug. CI y prueba en dispositivo pendientes.
+
+## Lote editorial 002 · decisiones, agua y diario
+
+Diez fichas originales a partir de los temas de las páginas 21–26, con fuentes oficiales consultadas y advertencias explícitas; 33 demos ES acumuladas. No se trasladan las pruebas de ingestión, dosis salinas ni promesas de potabilidad del libro. Se añade un diagrama didáctico original de condensación. El diario aprovecha las notas personales ya existentes, no incorpora una nueva función de registro automático. Pendiente de revisión humana, pruebas de Android y publicación; solo debug.
