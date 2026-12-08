@@ -69,6 +69,7 @@ import com.lusanstudios.survivalatlas.core.AtlasTheme
 import com.lusanstudios.survivalatlas.core.FieldIcon
 import com.lusanstudios.survivalatlas.data.Category
 import com.lusanstudios.survivalatlas.data.Entry
+import com.lusanstudios.survivalatlas.data.FieldNote
 import com.lusanstudios.survivalatlas.data.Settings
 import com.lusanstudios.survivalatlas.data.categories
 
@@ -84,12 +85,15 @@ fun Atlas(model: AtlasViewModel) {
     val entries by model.entries.collectAsStateWithLifecycle()
     val favorites by model.favorites.collectAsStateWithLifecycle()
     val visits by model.visits.collectAsStateWithLifecycle()
+    val notes by model.notes.collectAsStateWithLifecycle()
+    val notesByEntry = notes.orEmpty().associateBy { it.entryId }
     val settings by model.settings.collectAsStateWithLifecycle()
     val loading by model.loading.collectAsStateWithLifecycle()
     val error by model.error.collectAsStateWithLifecycle()
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
     val route = current?.destination?.route ?: "home"
+    val editNote: (String) -> Unit = { nav.navigate("note/$it") }
     val openEntry: (String) -> Unit = { nav.navigate("entry/$it") { launchSingleTop = true } }
     val emergency = { nav.navigate("emergency") }
     val topLevel = tabs.any { it.route == route }
@@ -212,13 +216,15 @@ fun Atlas(model: AtlasViewModel) {
                             if (!loading) Page { Text("La ficha no está disponible en esta biblioteca.") }
                         } else {
                             LaunchedEffect(entry.id) { model.visit(entry.id) }
-                            EntryPage(entry, entries, entry.id in favorites, { model.favorite(entry.id) }, openEntry)
+                            EntryPage(entry, entries, entry.id in favorites, { model.favorite(entry.id) }, openEntry,
+                                notesByEntry[entry.id], { editNote(entry.id) })
                         }
                     }
                     composable("saved") {
                         var query by rememberSaveable { mutableStateOf("") }
                         Page {
                             Heading("Guardados")
+                            NotesShortcut(notes.orEmpty().size) { nav.navigate("field-notes") }
                             val saved = entries.filter { it.id in favorites }
                             if (saved.isEmpty()) EmptySaved { openTab("browse") }
                             else {
@@ -235,6 +241,21 @@ fun Atlas(model: AtlasViewModel) {
                                 if (visits.isEmpty()) Text("Tus últimas lecturas aparecerán aquí.")
                                 visits.mapNotNull { id -> entries.find { it.id == id } }.forEach { EntryCard(it, openEntry) }
                                 if (visits.isNotEmpty()) TextButton(onClick = model::clearHistory) { Text("Borrar historial") }
+                            }
+                        }
+                    }
+                    composable("field-notes") { FieldNotesPage(notes.orEmpty(), entries, editNote, openEntry) }
+                    composable("note/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
+                        val id = back.arguments?.getString("id").orEmpty()
+                        val note = notesByEntry[id]
+                        val title = entries.firstOrNull { it.id == id }?.title ?: note?.title
+                        if (notes == null || loading && title == null) {
+                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                        } else if (title == null) {
+                            Page { Text("Esta nota ya no está disponible.") }
+                        } else {
+                            FieldNoteEditor(id, title, note, model) {
+                                if (nav.currentBackStackEntry == back) nav.popBackStack()
                             }
                         }
                     }
@@ -407,7 +428,10 @@ private fun EntryCard(entry: Entry, open: (String) -> Unit) {
 }
 
 @Composable
-private fun EntryPage(entry: Entry, entries: List<Entry>, saved: Boolean, toggle: () -> Unit, open: (String) -> Unit) {
+private fun EntryPage(
+    entry: Entry, entries: List<Entry>, saved: Boolean, toggle: () -> Unit, open: (String) -> Unit,
+    note: FieldNote?, editNote: () -> Unit,
+) {
     val context = LocalContext.current
     var linkError by rememberSaveable { mutableStateOf(false) }
     Page {
@@ -426,6 +450,7 @@ private fun EntryPage(entry: Entry, entries: List<Entry>, saved: Boolean, toggle
             Spacer(Modifier.size(8.dp))
             Text(if (saved) "Quitar de guardados" else "Guardar ficha")
         }
+        PersonalNote(note, editNote)
         if (entry.materials.isNotEmpty()) {
             Plate {
                 FieldSection("Equipo")
@@ -524,7 +549,7 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("¿Borrar tus datos locales?") },
-        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo.") },
+        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo y tus notas personales.") },
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )

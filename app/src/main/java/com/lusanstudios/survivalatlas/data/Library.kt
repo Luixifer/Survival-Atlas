@@ -14,6 +14,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
 import androidx.room.withTransaction
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import java.text.Normalizer
 import java.util.Locale
 import java.util.UUID
@@ -101,6 +103,20 @@ data class Favorite(@PrimaryKey val id: String)
 @Entity
 data class Visit(@PrimaryKey val id: String, val timestamp: Long)
 
+@Entity
+data class FieldNote(@PrimaryKey val entryId: String, val title: String, val body: String, val updatedAt: Long)
+
+internal const val maxFieldNoteLength = 2000
+
+internal val migration1To2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `FieldNote` (`entryId` TEXT NOT NULL, `title` TEXT NOT NULL, " +
+                "`body` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`entryId`))",
+        )
+    }
+}
+
 @Dao
 interface LibraryDao {
     @Query("SELECT * FROM CatalogRow WHERE locale = 'es' ORDER BY id")
@@ -117,9 +133,13 @@ interface LibraryDao {
     @Query("SELECT id FROM Visit ORDER BY timestamp DESC") fun visits(): kotlinx.coroutines.flow.Flow<List<String>>
     @Upsert suspend fun visit(visit: Visit)
     @Query("DELETE FROM Visit") suspend fun clearVisits()
+    @Query("SELECT * FROM FieldNote ORDER BY updatedAt DESC, entryId") fun notes(): kotlinx.coroutines.flow.Flow<List<FieldNote>>
+    @Upsert suspend fun upsertNote(note: FieldNote)
+    @Query("DELETE FROM FieldNote WHERE entryId = :id") suspend fun deleteNote(id: String)
+    @Query("DELETE FROM FieldNote") suspend fun clearNotes()
 }
 
-@Database(entities = [CatalogRow::class, Favorite::class, Visit::class], version = 1)
+@Database(entities = [CatalogRow::class, Favorite::class, Visit::class, FieldNote::class], version = 2)
 abstract class AtlasDatabase : RoomDatabase() {
     abstract fun library(): LibraryDao
 }
@@ -142,6 +162,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     }
     val favorites = dao.favorites().map { it.toSet() }
     val visits = dao.visits()
+    val notes = dao.notes()
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
             preferences[historyKey] ?: false,
@@ -266,15 +287,25 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         list.copy(items = list.items.map { it.copy(packed = false) })
     }
 
+    suspend fun saveNote(entryId: String, title: String, body: String) {
+        val text = body.trim()
+        if (text.length in 1..maxFieldNoteLength) {
+            dao.upsertNote(FieldNote(entryId, title, text, System.currentTimeMillis()))
+        }
+    }
+
+    suspend fun deleteNote(entryId: String) = dao.deleteNote(entryId)
+
     suspend fun reset() {
         db.withTransaction {
             dao.clearFavorites()
             dao.clearVisits()
+            dao.clearNotes()
         }
         store.edit { it.clear() }
     }
 
     companion object {
-        fun open(context: Context) = Library(context, Room.databaseBuilder(context, AtlasDatabase::class.java, "atlas.db").build())
+        fun open(context: Context) = Library(context, Room.databaseBuilder(context, AtlasDatabase::class.java, "atlas.db").addMigrations(migration1To2).build())
     }
 }
