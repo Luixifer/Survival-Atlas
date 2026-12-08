@@ -81,5 +81,6 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun resetGearProgress(listId: String) = change { library.resetGearProgress(listId) }
     fun saveNote(id: String, title: String, body: String, onSaved: () -> Unit) = change(onSaved) { library.saveNote(id, title, body) }
     fun deleteNote(id: String, onDeleted: () -> Unit) = change(onDeleted) { library.deleteNote(id) }
+    fun recordAcademyCorrect(id: String) = change { library.recordAcademyCorrect(id) }
     fun reset() = change { library.reset() }
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Dao
 import androidx.room.Database
@@ -148,7 +149,7 @@ abstract class AtlasDatabase : RoomDatabase() {
 private val Context.settingsStore by preferencesDataStore("atlas")
 data class Settings(val theme: String = "Sistema", val textSize: String = "Sistema",
                     val history: Boolean = false, val gearLists: GearLists = readGearLists(androidx.datastore.preferences.core.emptyPreferences()),
-                    val searches: List<String> = emptyList())
+                    val searches: List<String> = emptyList(), val academyCorrect: Set<String> = emptySet())
 
 class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
@@ -157,6 +158,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val sizeKey = stringPreferencesKey("text_size")
     private val historyKey = booleanPreferencesKey("history")
     private val searchesKey = stringPreferencesKey("recent_searches")
+    private val academyCorrectKey = stringSetPreferencesKey("academy_correct_v1")
 
     val entries = dao.catalog().map { rows ->
         withContext(Dispatchers.Default) { rows.map { JSONObject(it.json).toEntry() } }
@@ -168,7 +170,8 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
             preferences[historyKey] ?: false,
             readGearLists(preferences),
-            recentSearches(preferences[searchesKey]))
+            recentSearches(preferences[searchesKey]),
+            preferences[academyCorrectKey].orEmpty().intersect(academyQuestionIds))
     }
 
     suspend fun importCatalog(allowDemo: Boolean) = withContext(Dispatchers.IO) {
@@ -300,6 +303,12 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     }
 
     suspend fun deleteNote(entryId: String) = dao.deleteNote(entryId)
+
+    suspend fun recordAcademyCorrect(questionId: String) {
+        store.edit { preferences ->
+            preferences[academyCorrectKey] = academyRecordCorrect(preferences[academyCorrectKey].orEmpty(), questionId)
+        }
+    }
 
     suspend fun reset() {
         db.withTransaction {

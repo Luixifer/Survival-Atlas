@@ -40,6 +40,7 @@ internal fun FieldHome(
     tools: () -> Unit,
     openCollection: (String) -> Unit,
     openEntry: (String) -> Unit,
+    academy: (() -> Unit)? = null,
 ) {
     Page {
         ExpeditionCover(Panorama, search)
@@ -78,6 +79,10 @@ internal fun FieldHome(
                     }
                 }
             }
+        }
+        if (academy != null) {
+            FieldSection("Aprende y practica")
+            ActionTile("book", "Academia de campo", "Ejercicios offline · Prototipo", Modifier.fillMaxWidth(), academy)
         }
         FieldSection("Tu equipo")
         GearShortcut(gear, checklist)

@@ -140,3 +140,7 @@ Propuesta sobre feature/field-command-center: imágenes de pasos ampliables en d
 ## Biblioteca editorial y recuperación de búsquedas
 
 Sobre el visor de ilustraciones: tarjetas con categoría, resumen, tiempo, estado editorial visible y miniatura de diagrama existente si está disponible; si no, portada decorativa de categoría. Con fuente grande se prioriza el texto. Búsquedas vacías en Explorar y guías ofrecen reinicio y hasta tres sugerencias ortográficas de una palabra, limitadas al ámbito filtrado, sin aplicar cambios automáticamente. La búsqueda de emergencia no cambia. Nueva prueba JVM; compilación, ejecución y revisión visual pendientes. Sin nuevos recursos ni permisos.
+
+## Academia de campo · prototipo
+
+Tres módulos con nueve preguntas originales de bajo riesgo (uso de la app, organización de equipo y descripción de observaciones), selección, corrección explicada, resultado de sesión y progreso local por ID versionado de pregunta acertada alguna vez. DataStore conserva el progreso; Borrar datos locales lo elimina. Interfaz solo accesible en debug, no se declara revisión ni certificación. No contiene protocolos de emergencia. Dos pruebas JVM nuevas; compilación, instrumentación y revisión visual/editorial pendientes.
