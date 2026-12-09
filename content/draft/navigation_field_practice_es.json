@@ -5,7 +5,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Interpreta la leyenda de un mapa",
-    "summary": "Aprende a relacionar símbolos y referencias con su significado en la leyenda del mapa concreto.",
+    "summary": "La leyenda es el diccionario de un mapa: explica las formas, líneas, colores y abreviaturas que representan elementos del territorio. Aprender a consultarla permite distinguir referencias, interpretar un mapa desconocido y reconocer qué información falta antes de preparar una salida. Practicarás con un esquema ficticio y después con un mapa de una zona conocida, sin necesidad de conexión.",
     "tags": [
       "leyenda",
       "símbolos",
@@ -16,39 +16,43 @@
       "mapa topográfico"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
-      "Mapa en papel con leyenda"
+      "Mapa en papel con leyenda",
+      "Lápiz y papel para las anotaciones"
     ],
     "warnings": [
-      "Un símbolo de camino, puente o refugio no confirma que esté abierto, accesible ni en buen estado."
+      "Un símbolo de camino, puente o refugio no confirma que esté abierto, accesible ni en buen estado.",
+      "No utilices el esquema ilustrado como mapa real. Los símbolos varían según la edición y el organismo cartográfico."
     ],
     "steps": [
       {
-        "text": "Busca la leyenda y la fecha de edición del mapa. Comprueba qué escala y sistema de símbolos utiliza.",
+        "text": "Antes de interpretar el mapa, localiza su leyenda (a menudo en el margen o reverso) y la información de edición. Lee la escala, las abreviaturas y las convenciones empleadas. Separa tres tipos de símbolos: elementos puntuales como edificios, líneas como cursos de agua y superficies como áreas de vegetación. La leyenda del mapa concreto tiene prioridad sobre lo que recuerdes de otros mapas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "En el ejemplo ficticio, compara el trazado discontinuo, la línea azul y el cuadrado con los símbolos de la leyenda inferior. En mapas reales utiliza siempre su propia leyenda.",
+        "text": "Observa el esquema ficticio. Compara los tres signos del dibujo con sus muestras inferiores: trazado marrón discontinuo, línea azul ondulada y cuadrado verde. El objetivo es reconocer la misma forma en el mapa y en la clave, no aprender una simbología universal. En un mapa real, busca la descripción escrita de cada signo antes de atribuirle significado.",
         "assetId": "diagram_navigation_legend",
         "alt": "Mapa ficticio: línea marrón discontinua, línea azul ondulada y cuadrado verde. Las tres figuras se repiten en una franja inferior como muestra de una leyenda; no corresponden a lugares reales."
       },
       {
-        "text": "Localiza dos referencias distinguibles en un mapa real de una zona conocida, anota lo que significan y contrasta su estado antes de planificar.",
+        "text": "Practica en casa con un mapa de una zona que conozcas. Elige dos referencias claramente identificables, localiza su símbolo en la leyenda y anota su significado. Comprueba si la información sobre acceso, restricciones y estado procede de fuentes actuales. Autoevaluación: ¿puedes explicar qué representa cada símbolo y qué información no te proporciona? Si tienes dudas, vuelve a la leyenda y no conviertas la suposición en una decisión de navegación.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Interpretar los símbolos de memoria sin leer la leyenda.",
-      "Confundir un elemento cartografiado con una garantía de acceso."
+      "Confundir un elemento cartografiado con una garantía de acceso.",
+      "Suponer que los colores tienen un significado idéntico en todos los mapas.",
+      "Usar una referencia de una edición antigua sin comprobar si ha cambiado."
     ],
-    "limitations": "Ejercicio de lectura, no cartografía operativa. No certifica rutas ni condiciones del terreno.",
+    "limitations": "Práctica de lectura e interpretación, no cartografía operativa. El esquema carece de escala y coordenadas reales. Un mapa no refleja necesariamente cierres recientes, obstáculos, permisos ni condiciones meteorológicas. Esta ficha no sustituye la formación práctica en orientación ni acredita la seguridad de una ruta.",
     "relatedIds": [
       "navigation_intro",
       "navigation_contours_practice"
