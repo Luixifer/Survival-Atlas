@@ -21,8 +21,13 @@ import kotlin.math.*
 internal fun ReturnBearingCard(point: Waypoint, position: Location?) {
     Plate {
         FieldSection("Destino seleccionado")
-        Text(point.name, style = MaterialTheme.typography.headlineSmall)
-        Text(point.kind)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            com.lusanstudios.survivalatlas.core.FieldIcon("pin", dimension = 30)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(point.name, style = MaterialTheme.typography.headlineSmall)
+                Text(point.kind)
+            }
+        }
         Text(String.format(Locale.US, "%.5f, %.5f", point.latitude, point.longitude))
         Text("Referencia geográfica · no es una ruta de vuelta", style = MaterialTheme.typography.labelLarge)
         if (position == null) {
@@ -32,20 +37,17 @@ internal fun ReturnBearingCard(point: Waypoint, position: Location?) {
             val result = returnEstimate(
                 waypointDirection(position.latitude, position.longitude, point.latitude, point.longitude),
                 position.accuracy.toDouble(), point.accuracy)
-            Text(if (result.meters < 1000)
-                String.format(Locale.getDefault(), "%.0f m", result.meters)
-                else String.format(Locale.getDefault(), "%.2f km", result.meters / 1000),
-                style = MaterialTheme.typography.displaySmall)
-            Text("Distancia aproximada en línea recta")
+            InstrumentReadout("Distancia aproximada en línea recta",
+                if (result.meters < 1000) String.format(Locale.getDefault(), "%.0f m", result.meters)
+                else String.format(Locale.getDefault(), "%.2f km", result.meters / 1000))
             ReturnOrientationDial(result.bearing, position)
             val bearing = result.bearing
             if (bearing == null) {
                 Text("Dirección no disponible: demasiado cerca o geometría imprecisa.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
-                Text("${bearingDisplayDegrees(bearing)}° · ${bearingLabel(bearing)}",
-                    style = MaterialTheme.typography.headlineMedium)
-                Text("Rumbo respecto al norte verdadero")
+                InstrumentReadout("Rumbo respecto al norte verdadero",
+                    "${bearingDisplayDegrees(bearing)}° · ${bearingLabel(bearing)}")
             }
             Text("Precisión estimada de la posición actual: ±${ceil(position.accuracy.toDouble()).toInt()} m")
             Text(result.accuracySum?.let { "Suma orientativa de precisiones: ${ceil(it).toInt()} m; no garantiza el error real." }
@@ -53,7 +55,14 @@ internal fun ReturnBearingCard(point: Waypoint, position: Location?) {
         }
         HorizontalDivider()
         Text("La vista fija señala el norte verdadero. La dinámica usa los sensores del teléfono; no es una ruta navegable.")
-        Text("No detecta obstáculos, precipicios, ríos ni caminos. No sigas una flecha sin verificar el mapa y el terreno.")
+        Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+            Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                com.lusanstudios.survivalatlas.core.FieldIcon("warning", MaterialTheme.colorScheme.onTertiaryContainer)
+                Text("No detecta obstáculos, precipicios, ríos ni caminos. No sigas una flecha sin verificar el mapa y el terreno.",
+                    Modifier.weight(1f))
+            }
+        }
         Text("Una distancia pequeña no confirma que hayas llegado.")
     }
 }
@@ -72,7 +81,10 @@ internal fun BearingDial(bearing: Double?, relativeMode: Boolean = false) {
                     val a = Math.toRadians(deg)
                     return c + Offset((sin(a)*r*scale).toFloat(), (-cos(a)*r*scale).toFloat())
                 }
-                drawCircle(scheme.surfaceContainerHigh, r, c)
+                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(
+                    listOf(scheme.surfaceContainerHigh, scheme.surfaceContainerLowest), center = c, radius = r), r, c)
+                drawCircle(scheme.outlineVariant, r * .70f, c, style = Stroke(1.dp.toPx()))
+                drawCircle(scheme.outlineVariant, r * .40f, c, style = Stroke(1.dp.toPx()))
                 drawCircle(muted, r, c, style = Stroke(width = 1.dp.toPx()))
                 for (i in 0 until 36) {
                     val major = i % 9 == 0
