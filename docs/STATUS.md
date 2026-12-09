@@ -248,3 +248,8 @@ Modo dedicado al destino seleccionado, con rosa de los vientos fija al norte ver
 ## Brújula dinámica de regreso
 
 Vista relativa al borde superior de la pantalla activada voluntariamente; corrección de declinación con GeomagneticField de Android y una lectura GPS reciente. Descarta sensor de baja precisión, inclinación mayor de 25 grados, pantalla hacia abajo y lecturas antiguas. Detiene el sensor al perder posición, cerrar vista o salir del primer plano; alternativa geográfica fija. Tres pruebas JVM y comprobación instrumentada de desactivación sin GPS. Pendiente CI, calibración y pruebas físicas. Modelo magnético del sistema aproximado. No calcula rutas seguras. Referencias: https://developer.android.com/reference/android/hardware/GeomagneticField y https://developer.android.com/reference/android/hardware/SensorManager . Rama `feature/dynamic-return-compass` basada en PR #36.
+
+
+## Orientación · ruta de regreso manual
+
+Primer registro local de hasta 200 puntos GPS voluntarios, con precisión estimada máxima de 30 m, filtro de separación, recorrido en orden inverso y selección manual de punto. Reutiliza brújula de regreso y DataStore, incluido borrado de datos locales. Sin permisos nuevos, mapa de terreno ni seguimiento automático. La suma de segmentos rectos no representa distancia caminada. Tres pruebas JVM propuestas; compilación, instrumentación y verificación física pendientes. No es una ruta navegable ni garantiza regreso seguro.
