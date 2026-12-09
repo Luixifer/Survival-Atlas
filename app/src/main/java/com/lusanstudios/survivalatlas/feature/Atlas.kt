@@ -307,7 +307,7 @@ fun Atlas(model: AtlasViewModel) {
                             }
                         }
                     }
-                    composable("tools") { ToolsPage(instrument, emergency) }
+                    composable("tools") { ToolsPage(instrument, emergency) { nav.navigate("waypoints") } }
                     composable("instrument/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                         val id = it.arguments?.getString("id")
                         if (id == "checklist") {
