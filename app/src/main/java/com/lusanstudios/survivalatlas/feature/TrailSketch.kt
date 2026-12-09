@@ -36,6 +36,7 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
         Text("Vista gráfica no disponible para este recorrido. Conserva el listado de puntos y sus coordenadas.")
         return
     }
+    val gaps = remember(points) { points.zipWithNext().mapIndexedNotNull { i, (a,b) -> (i+1).takeIf { trailSketchGap(a,b) } }.toSet() }
     var zoom by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
     val currentPlot by rememberUpdatedState(plot)
@@ -47,7 +48,8 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
     fun setZoom(value: Float) { zoom = value.coerceIn(1f,4f); pan = Offset.Zero }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FieldSection("Croquis del recorrido")
-        Text("Norte arriba · sin mapa de terreno")
+        Text("Norte arriba · sin mapa de terreno", style = MaterialTheme.typography.labelLarge)
+        if (gaps.isNotEmpty()) Text("${gaps.size} intervalos amplios sin conexión dibujada (más de 5 min, 500 m o fechas no crecientes). Pueden ser pausas; no indican el estado del terreno.", color = colors.tertiary, style = MaterialTheme.typography.bodyMedium)
         Box(Modifier.fillMaxWidth().height(270.dp).clip(RoundedCornerShape(16.dp))
             .background(colors.surfaceContainerHigh)) {
             Canvas(Modifier.fillMaxSize()
@@ -82,14 +84,22 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
                 val coords = plot.points.map { plotOffset(it,plot,center,side,zoom,pan) }
                 val dashed = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(),5.dp.toPx()))
                 for (i in 1 until coords.size) {
-                    drawLine(pathColor,coords[i-1],coords[i],strokeWidth=2.dp.toPx(),pathEffect=dashed)
+                    if (i !in gaps) drawLine(pathColor,coords[i-1],coords[i],strokeWidth=2.dp.toPx(),pathEffect=dashed)
                 }
-                coords.forEachIndexed { index, at ->
-                    val highlight = index == selected
-                    val radius = if (highlight || index==0 || index==coords.lastIndex) 6.dp.toPx() else 3.dp.toPx()
-                    val color = if(highlight) colors.tertiary else if(index==0) colors.secondary else pathColor
-                    drawCircle(color,radius,at)
-                    if(highlight) drawCircle(colors.onSurface, radius+3.dp.toPx(),at,style=Stroke(2.dp.toPx()))
+                coords.forEach { at -> drawCircle(pathColor, 2.dp.toPx(), at) }
+                // Draw endpoints and selection above all samples, including overlapping points.
+                drawCircle(colors.secondary, 7.dp.toPx(), coords.first())
+                drawCircle(colors.surfaceContainerHigh, 3.dp.toPx(), coords.first())
+                if (coords.size > 1) {
+                    val last = coords.last()
+                    val r = 6.dp.toPx()
+                    drawRect(pathColor, topLeft = last - Offset(r,r),
+                        size = androidx.compose.ui.geometry.Size(r*2,r*2))
+                }
+                selected?.takeIf { it in coords.indices }?.let { index ->
+                    val at = coords[index]
+                    drawCircle(colors.tertiary, 6.dp.toPx(), at)
+                    drawCircle(colors.onSurface, 10.dp.toPx(), at, style = Stroke(2.dp.toPx()))
                 }
                 // Scale bar: one quarter of plot span at zoom 1, proportionally smaller in meters when zooming.
                 val start = Offset(16.dp.toPx(),size.height-15.dp.toPx())
@@ -106,7 +116,8 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
             OutlinedButton(onClick={setZoom(zoom*1.5f)},enabled=zoom<4f,modifier=Modifier.weight(1f).heightIn(min=48.dp)) { Text("+") }
             OutlinedButton(onClick={setZoom(1f)},modifier=Modifier.weight(2f).heightIn(min=48.dp)) { Text("Restablecer") }
         }
-        Text("Inicio: color secundario · último punto: color principal · punto seleccionado: anillo. La línea discontinua une muestras, no demuestra un camino transitable.")
+        Text("○ Inicio · ■ Última muestra · ◎ Punto seleccionado", style = MaterialTheme.typography.labelLarge)
+        Text("La línea discontinua une muestras, no demuestra un camino transitable. Los intervalos amplios se dejan sin línea; tampoco los demás tramos están verificados.")
         if(onSelect != null) Text("Toca un punto para consultarlo o usa los botones de regreso.")
     }
 }
