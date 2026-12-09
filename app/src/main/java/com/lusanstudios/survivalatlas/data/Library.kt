@@ -154,6 +154,7 @@ data class Settings(val theme: String = "Sistema", val textSize: String = "Siste
 class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
     private val store = context.settingsStore
+    private val waypointKey = stringPreferencesKey("waypoints_v1")
     private val journalKey = stringPreferencesKey("expedition_journal_v1")
     private val themeKey = stringPreferencesKey("theme")
     private val previousThemeKey = stringPreferencesKey("theme_before_field_night")
@@ -168,6 +169,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val favorites = dao.favorites().map { it.toSet() }
     val visits = dao.visits()
     val notes = dao.notes()
+    val waypoints = store.data.map { readWaypoints(it[waypointKey]) }
     val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
@@ -357,6 +359,23 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     suspend fun deleteJournal(id: String) {
         store.edit { preferences ->
             preferences[journalKey] = readJournal(preferences[journalKey]).filterNot { it.id == id }.encodeJournal()
+        }
+    }
+
+    suspend fun saveWaypoint(name: String, kind: String, lat: Double, lon: Double, accuracy: Double?) {
+        require(name.trim().length in 1..80 && kind in waypointKinds && validPoint(lat,lon))
+        require(accuracy == null || (accuracy.isFinite() && accuracy in 0.0..100.0))
+        store.edit { preferences ->
+            val previous = readWaypoints(preferences[waypointKey])
+            require(previous.size < maxWaypoints)
+            val point = Waypoint(UUID.randomUUID().toString(),name.trim(),kind,lat,lon,accuracy,System.currentTimeMillis())
+            preferences[waypointKey] = (previous + point).encodeWaypoints()
+        }
+    }
+
+    suspend fun deleteWaypoint(id: String) {
+        store.edit { preferences ->
+            preferences[waypointKey] = readWaypoints(preferences[waypointKey]).filterNot { it.id == id }.encodeWaypoints()
         }
     }
 
