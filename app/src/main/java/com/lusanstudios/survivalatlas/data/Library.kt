@@ -466,6 +466,7 @@ internal object TrailStore {
     val key = stringPreferencesKey("return_trail_v1")
     val sessionKey = stringPreferencesKey("return_trail_session_v1")
     suspend fun snapshot(context: Context): List<TrailPoint> = readTrail(context.settingsStore.data.first()[key])
+    suspend fun isCurrent(context: Context, token: String): Boolean = context.settingsStore.data.first()[sessionKey]==token
     suspend fun begin(context: Context, token: String) {
         context.settingsStore.edit { it[sessionKey] = token }
     }
