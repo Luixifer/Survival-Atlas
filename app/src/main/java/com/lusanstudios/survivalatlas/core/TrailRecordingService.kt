@@ -22,7 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
 
-internal data class TrailRecordingState(val active: Boolean = false, val message: String = "")
+internal data class TrailRecordingState(val active: Boolean = false, val message: String = "", val economy: Boolean = false)
 
 internal object TrailRecorder {
     const val channelId = "trail_recording"
@@ -30,7 +30,9 @@ internal object TrailRecorder {
     const val stopAction = "com.lusanstudios.survivalatlas.STOP_TRAIL"
     private val mutable = MutableStateFlow(TrailRecordingState())
     val state = mutable.asStateFlow()
-    fun publish(active: Boolean, message: String) { mutable.value = TrailRecordingState(active,message) }
+    fun publish(active: Boolean, message: String, economy: Boolean = mutable.value.economy) {
+        mutable.value = TrailRecordingState(active,message,economy)
+    }
     fun notificationsAllowed(context: Context): Boolean {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return false
         return manager.areNotificationsEnabled() &&
@@ -42,7 +44,7 @@ internal object TrailRecorder {
         if(!notificationsAllowed(context)) {
             publish(false,"Activa las notificaciones para poder controlar el registro.");return
         }
-        publish(true,"Iniciando registro…")
+        publish(true,"Iniciando registro…",economy)
         try {
             context.startForegroundService(Intent(context,TrailRecordingService::class.java)
                 .putExtra(economyExtra,economy))
@@ -82,6 +84,7 @@ class TrailRecordingService : Service() {
         }
         val economy = intent.getBooleanExtra(TrailRecorder.economyExtra,false)
         val interval = automaticTrailIntervalMillis(economy)
+        TrailRecorder.publish(true,"Iniciando registro…",economy)
         worker=scope.launch {
             val token=UUID.randomUUID().toString()
             try {
