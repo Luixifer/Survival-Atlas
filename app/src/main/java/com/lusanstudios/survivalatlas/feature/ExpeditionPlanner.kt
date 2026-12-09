@@ -47,7 +47,7 @@ internal fun ExpeditionPlanner(
     var activity by rememberSaveable { mutableStateOf(ExpeditionActivity.WALK) }
     val plan = expeditionPlan(terrain, duration, weather, activity)
     Page {
-        Heading("Planificar expedición")
+        FieldTitle("Planificar expedición", "equipment")
         Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
             contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
             Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

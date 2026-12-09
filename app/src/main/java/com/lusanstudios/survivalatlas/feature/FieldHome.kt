@@ -48,23 +48,23 @@ internal fun FieldHome(
     waypoints: (() -> Unit)? = null,
 ) {
     Page {
-        ExpeditionCover(Panorama, search)
         EmergencyLink(emergency)
         FieldSection("Acceso rápido en campo")
         if (waypoints != null) {
             FieldQuickAction("route", "Ruta de regreso y lugares", "Recorrido GPS y puntos de referencia",
                 modifier = Modifier.testTag("home-return-trail"), onClick = waypoints)
         }
-        FieldQuickAction("rescue", "Señalización local", "SOS visual y aviso sonoro · no solicita rescate",
+        FieldQuickAction("signals", "Señalización local", "SOS visual y aviso sonoro · no solicita rescate",
             modifier = Modifier.testTag("home-local-signals")) { openInstrument("signals") }
+        FieldSection("Tu equipo")
+        if (planner != null) FieldQuickAction("equipment", "Planificar expedición", onClick = planner)
+        GearShortcut(gear, checklist)
+        if (journal != null) FieldQuickAction("journal", "Diario de expedición", "Observaciones y notas privadas", onClick = journal)
+        ExpeditionCover(Panorama, search)
         if (entries.isNotEmpty()) {
             Text("${entries.size} fichas en tu biblioteca", Modifier.testTag("home-catalog-ready"),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        FieldSection("Tu equipo")
-        GearShortcut(gear, checklist)
-        if (planner != null) ActionTile("navigation", "Planificar expedición", "Equipo y guías según tu salida", Modifier.fillMaxWidth(), planner)
-        if (journal != null) ActionTile("book", "Diario de expedición", "Observaciones y notas privadas", Modifier.fillMaxWidth(), journal)
         FieldSection("Instrumentos de campo", "Ver todos", tools)
         QuickFieldTools(openInstrument)
         recent?.let {

@@ -2,7 +2,9 @@ package com.lusanstudios.survivalatlas
 
 import android.graphics.Bitmap
 import android.os.SystemClock
-import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -25,8 +27,8 @@ class PremiumCaptureTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
     @Test fun captureNavigation() {
-        val profile = InstrumentationRegistry.getArguments().getString("captureProfile")
-        assumeTrue(profile != null)
+        val profile = InstrumentationRegistry.getArguments().getString("captureProfile").orEmpty()
+        assumeTrue(profile.isNotEmpty())
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val path = File(checkNotNull(instrumentation.targetContext.getExternalFilesDir(null)), "m11/$profile")
         check(path.mkdirs() || path.isDirectory)
@@ -45,8 +47,15 @@ class PremiumCaptureTest {
         fun scrollTap(label: String) { app.onNodeWithText(label).performScrollTo().performClick() }
         fun back() { app.onNodeWithContentDescription("Atrás").performClick() }
 
+        tap("Ajustes")
+        val theme = if (profile.startsWith("claro")) "Claro" else if (profile.startsWith("nocturno")) "Campo nocturno" else "Oscuro"
+        app.onNodeWithTag("choice-Tema-$theme").performScrollTo().performClick()
+        back()
+        listOf("Inicio", "Explorar", "Herramientas", "Guardados").forEach { label ->
+            app.onNodeWithContentDescription(label).assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        }
         app.waitUntil(30_000) { app.onAllNodesWithTag("home-catalog-ready", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
-        capture("01-inicio", "Guía de campo")
+        capture("01-inicio", "Acceso rápido en campo")
         app.onNodeWithTag("home-tool-compass").performScrollTo()
         capture("21-accesos-instrumentos", "Brújula")
         app.onNodeWithText("Buscar fichas").performScrollTo()
@@ -55,6 +64,22 @@ class PremiumCaptureTest {
         back()
         scrollTap("Antes de salir")
         capture("19-coleccion", "Antes de salir")
+        back()
+        scrollTap("Planificar expedición")
+        capture("22-planificador", "Planificar expedición")
+        back()
+        scrollTap("Diario de expedición")
+        capture("23-diario", "Diario de expedición")
+        back()
+        scrollTap("Academia de campo")
+        capture("24-academia", "Academia de campo")
+        back()
+        app.onNodeWithTag("home-return-trail").performScrollTo().performClick()
+        capture("25-puntos", "Puntos de referencia")
+        app.onNodeWithText("Ruta de regreso").performScrollTo()
+        capture("26-regreso", "Ruta de regreso")
+        app.onNodeWithText("Historial de expediciones").performScrollTo()
+        capture("27-historial", "Historial de expediciones")
         back()
         tap("Explorar")
         capture("03-explorar", "16 categorías · 205 fichas")

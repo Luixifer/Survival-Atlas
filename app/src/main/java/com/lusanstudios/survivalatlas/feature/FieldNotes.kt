@@ -83,7 +83,7 @@ internal fun FieldNotesPage(
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Heading("Notas personales")
+                FieldTitle("Notas personales", "journal")
                 if (notes.isNotEmpty()) SearchField(query, { query = it }, "Buscar en notas")
             }
         }

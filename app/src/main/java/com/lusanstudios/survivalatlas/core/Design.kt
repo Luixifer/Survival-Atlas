@@ -36,23 +36,23 @@ private val paper = Color(0xFFF5F0E4)
 private val warmWhite = Color(0xFFF5F2E9)
 private val oliveLight = Color(0xFFC9D9AB)
 private val Night = darkColorScheme(
-    primary = oliveLight, onPrimary = Color(0xFF223019),
-    primaryContainer = Color(0xFF3B5032), onPrimaryContainer = Color(0xFFE1EDCB),
-    secondary = sand, onSecondary = ink,
-    secondaryContainer = Color(0xFF3A4B3F), onSecondaryContainer = warmWhite,
-    tertiary = Color(0xFFEAC79B), onTertiary = Color(0xFF392A1D),
-    tertiaryContainer = Color(0xFF4E3D2D), onTertiaryContainer = Color(0xFFF7E4C8),
-    background = Color(0xFF15231D), onBackground = warmWhite,
-    surface = Color(0xFF24362B), onSurface = warmWhite,
-    surfaceVariant = Color(0xFF34483C), onSurfaceVariant = Color(0xFFDEE8D9),
-    surfaceBright = Color(0xFF3D5144), surfaceDim = Color(0xFF15231D),
-    surfaceContainerLowest = Color(0xFF111E18), surfaceContainerLow = Color(0xFF1E2E25),
-    surfaceContainer = Color(0xFF24362B), surfaceContainerHigh = Color(0xFF2C4034),
-    surfaceContainerHighest = Color(0xFF35493D), surfaceTint = oliveLight,
-    outline = Color(0xFFA8B5A2), outlineVariant = Color(0xFF526657),
+    primary = Color(0xFFB8D2AF), onPrimary = Color(0xFF17281D),
+    primaryContainer = Color(0xFF314838), onPrimaryContainer = Color(0xFFE2EFDC),
+    secondary = Color(0xFFD4C8AB), onSecondary = ink,
+    secondaryContainer = Color(0xFF293C32), onSecondaryContainer = warmWhite,
+    tertiary = Color(0xFFE4BA72), onTertiary = Color(0xFF342614),
+    tertiaryContainer = Color(0xFF382E20), onTertiaryContainer = Color(0xFFF2DBB0),
+    background = Color(0xFF15221C), onBackground = warmWhite,
+    surface = Color(0xFF20342A), onSurface = warmWhite,
+    surfaceVariant = Color(0xFF31483B), onSurfaceVariant = Color(0xFFCAD7CD),
+    surfaceBright = Color(0xFF3A5143), surfaceDim = Color(0xFF15221C),
+    surfaceContainerLowest = Color(0xFF101B16), surfaceContainerLow = Color(0xFF1B2C23),
+    surfaceContainer = Color(0xFF20342A), surfaceContainerHigh = Color(0xFF243B2F),
+    surfaceContainerHighest = Color(0xFF2E4638), surfaceTint = Color(0xFFB8D2AF),
+    outline = Color(0xFFA3B6A8), outlineVariant = Color(0xFF496252),
     inverseSurface = paper, inverseOnSurface = ink, inversePrimary = Color(0xFF3B532B),
-    error = Color(0xFFFFB4AA), onError = Color(0xFF55120D),
-    errorContainer = Color(0xFF56251F), onErrorContainer = Color(0xFFFFDAD4),
+    error = Color(0xFFFFB8AB), onError = Color(0xFF501F1B),
+    errorContainer = Color(0xFF552F2C), onErrorContainer = Color(0xFFFFDCD4),
 )
 // Warm, low-luminance palette for optional night-time reading.
 private val FieldNight = darkColorScheme(
@@ -98,7 +98,7 @@ private val editorial = FontFamily.Serif
 private val typography = Typography(
     displaySmall = TextStyle(fontFamily = editorial, fontSize = 34.sp, lineHeight = 38.sp),
     headlineMedium = TextStyle(fontFamily = editorial, fontSize = 30.sp, lineHeight = 35.sp),
-    headlineSmall = TextStyle(fontFamily = editorial, fontSize = 24.sp, lineHeight = 29.sp),
+    headlineSmall = TextStyle(fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 25.sp),
     titleLarge = TextStyle(fontFamily = editorial, fontSize = 21.sp, lineHeight = 26.sp),
     titleMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 21.sp),
     bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
@@ -176,7 +176,9 @@ private val controls = mapOf(
     "clock" to "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 15",
     "book" to "M12 6C9 3 5 3 2 4V19C6 18 9 18 12 21C15 18 18 18 22 19V4C18 3 15 3 12 6V21",
     "shield" to "M12 2L21 5V11C21 16 17 20 12 22C7 20 3 16 3 11V5ZM8 12L11 15L16 9",
-    "brand" to "M12 1L14 4M23 12L20 14M12 23L10 20M1 12L4 10M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M6 15L11 8L14 13L16 10L19 15",
+    "brand" to "M2 21L8.4 4L13 11L17 6.5L22 21ZM6.6 9L8.4 4L13 11",
+    "journal" to "M14 4H5V21H11M8 3V6M12 3V6M8 10H13M8 14H11M14 17L19 12L22 15L17 20L13 21Z",
+    "signals" to "M5 5A10 10 0 0 0 5 19M19 5A10 10 0 0 1 19 19M8 8A6 6 0 0 0 8 16M16 8A6 6 0 0 1 16 16M14 12A2 2 0 1 1 10 12A2 2 0 1 1 14 12",
 ).mapValues { PathParser().parsePathString(it.value).toPath() }
 
 @Composable

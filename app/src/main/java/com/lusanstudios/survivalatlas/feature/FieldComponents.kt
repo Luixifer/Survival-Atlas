@@ -46,10 +46,41 @@ internal fun FieldSection(title: String, action: String? = null, onAction: () ->
 }
 
 @Composable
+internal fun FieldTitle(title: String, icon: String) {
+    val colors = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Heading(title, Modifier.weight(1f))
+            Box(
+                Modifier.size(42.dp).clip(RoundedCornerShape(12.dp))
+                    .background(colors.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                FieldIcon(icon, colors.onPrimaryContainer, 22)
+            }
+        }
+        Box(
+            Modifier.fillMaxWidth().height(1.dp).background(
+                Brush.horizontalGradient(listOf(colors.tertiary, colors.outlineVariant, Color.Transparent))
+            )
+        )
+    }
+}
+
+@Composable
 internal fun Plate(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Surface(modifier.fillMaxWidth(), shape = FieldShape, color = MaterialTheme.colorScheme.surface,
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+        val colors = MaterialTheme.colorScheme
+        Column(
+            Modifier.background(Brush.verticalGradient(listOf(colors.surfaceContainerHigh, colors.surface)))
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp), content = content,
+        )
     }
 }
 
@@ -58,7 +89,9 @@ internal fun ActionTile(icon: String, title: String, detail: String, modifier: M
     Card(onClick = onClick, modifier = modifier.heightIn(min = 112.dp), shape = FieldShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        val colors = MaterialTheme.colorScheme
+        Column(Modifier.background(Brush.verticalGradient(listOf(colors.surfaceContainerHigh, colors.surfaceContainerLow)))
+            .padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Box(Modifier.size(38.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center) { FieldIcon(icon, MaterialTheme.colorScheme.onPrimaryContainer) }
             Text(title, style = MaterialTheme.typography.titleMedium)
@@ -90,7 +123,9 @@ internal fun FieldQuickAction(
         border = androidx.compose.foundation.BorderStroke(1.dp, if (warning) accent else colors.outlineVariant),
     ) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 13.dp),
+            Modifier.fillMaxWidth().background(
+                Brush.horizontalGradient(listOf(background, if (warning) background else colors.surface))
+            ).padding(horizontal = 14.dp, vertical = 13.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -136,6 +171,11 @@ internal fun SearchField(value: String, setValue: (String) -> Unit, label: Strin
         value, setValue, Modifier.fillMaxWidth(), label = { Text(label) }, singleLine = true,
         leadingIcon = { FieldIcon("search") },
         trailingIcon = if (value.isNotEmpty()) ({ IconAction("close", "Limpiar búsqueda") { setValue("") } }) else null,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+        ),
         shape = FieldShape, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { submit(); focus.clearFocus() }),
     )
@@ -158,6 +198,16 @@ internal fun SearchShortcut(open: () -> Unit) {
 @Composable
 internal fun Cover(@DrawableRes art: Int, modifier: Modifier = Modifier, alt: String? = null) {
     Image(painterResource(art), alt, modifier.clip(FieldShape), contentScale = ContentScale.Crop)
+}
+
+@Composable
+internal fun CategoryCover(@DrawableRes art: Int) {
+    Box(Modifier.fillMaxWidth().aspectRatio(16f / 10f)) {
+        Image(painterResource(art), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+        Box(Modifier.matchParentSize().background(
+            Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Color(0x80121F18)))
+        ))
+    }
 }
 
 @Composable

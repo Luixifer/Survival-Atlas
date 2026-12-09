@@ -46,7 +46,7 @@ class AtlasTest {
 
     @Test fun searchAndSaveEntryThenOpenSaved() {
         val title = "Lee la hora de un pronóstico"
-        app.onNodeWithText("Buscar fichas").performClick()
+        app.onNodeWithText("Buscar fichas").performScrollTo().performClick()
         app.onNode(hasText("Buscar por tema")).performTextInput("PRONOSTICO")
         app.onNode(hasText("Buscar por tema")).performImeAction()
         app.waitUntil(10_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty() }
@@ -111,7 +111,7 @@ class AtlasTest {
 
     @Test fun illustrationViewerSupportsAccessibleZoomAndReset() {
         val title = "Lee la hora de un pronóstico"
-        app.onNodeWithText("Buscar fichas").performClick()
+        app.onNodeWithText("Buscar fichas").performScrollTo().performClick()
         app.onNode(hasText("Buscar por tema")).performTextInput("PRONOSTICO")
         app.onNode(hasText("Buscar por tema")).performImeAction()
         app.waitUntil(10_000) { app.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty() }

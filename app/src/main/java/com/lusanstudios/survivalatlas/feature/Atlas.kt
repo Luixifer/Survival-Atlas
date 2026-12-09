@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.CardDefaults
@@ -40,14 +39,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -122,39 +118,26 @@ fun Atlas(model: AtlasViewModel) {
     AtlasTheme(settings) {
         Scaffold(
             topBar = {
-                TopAppBar(
-                    title = {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            if (topLevel) FieldIcon("brand", dimension = 26)
-                            Text("Survival Atlas", style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    },
-                    navigationIcon = {
-                        if (!topLevel) IconAction("back", "Atrás") { nav.popBackStack() }
-                    },
-                    actions = {
-                        if (topLevel) IconAction("moon", if (settings.theme == "Campo nocturno")
-                            "Desactivar modo nocturno de campo" else "Activar modo nocturno de campo", model::toggleFieldNight)
-                        if (route != "emergency" && route != "emergency-topic/{id}") IconAction("phone", "Acceso rápido a emergencias", emergency)
-                        if (route != "settings") IconAction("settings", "Ajustes") { nav.navigate("settings") }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                )
+                AtlasMasthead(
+                    home = route == "home",
+                    root = topLevel,
+                    reader = route == "entry/{id}",
+                    back = { nav.popBackStack() },
+                ) {
+                    if (topLevel) IconAction("moon", if (settings.theme == "Campo nocturno")
+                        "Desactivar modo nocturno de campo" else "Activar modo nocturno de campo", model::toggleFieldNight)
+                    if (route != "emergency" && route != "emergency-topic/{id}") {
+                        IconAction("phone", "Acceso rápido a emergencias", emergency)
+                    }
+                    if (route != "settings") IconAction("settings", "Ajustes") { nav.navigate("settings") }
+                }
             },
             bottomBar = {
-                if (topLevel) NavigationBar(containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 0.dp) {
+                if (topLevel) AtlasTabBar {
                     val largeText = LocalDensity.current.fontScale > 1.35f
                     tabs.forEach { tab ->
-                        NavigationBarItem(
-                            selected = route == tab.route, icon = { FieldIcon(tab.icon) },
-                            modifier = Modifier.semantics { contentDescription = tab.label },
-                            label = {
-                                Text(if (largeText || tab.route == "tools") tab.compactLabel else tab.label,
-                                    softWrap = largeText && tab.route == "saved")
-                            },
-                            onClick = { openTab(tab.route) },
-                        )
+                        AtlasTab(tab.label, if (largeText || tab.route == "tools") tab.compactLabel else tab.label,
+                            tab.icon, route == tab.route, Modifier.weight(1f)) { openTab(tab.route) }
                     }
                 }
             },
@@ -211,7 +194,7 @@ fun Atlas(model: AtlasViewModel) {
                         LibraryList {
                             item(key = "header") {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Heading("Explorar")
+                                    FieldTitle("Explorar", "browse")
                                     Text("Biblioteca de supervivencia · sin conexión", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     SearchField(query, { query = it }, submit = { model.rememberSearch(query) })
                                     Filters(entries, difficulty, { difficulty = it }, environment, { environment = it },
@@ -272,7 +255,7 @@ fun Atlas(model: AtlasViewModel) {
                     composable("saved") {
                         var query by rememberSaveable { mutableStateOf("") }
                         Page {
-                            Heading("Guardados")
+                            FieldTitle("Guardados", "saved")
                             NotesShortcut(notes.orEmpty().size) { nav.navigate("field-notes") }
                             val saved = entries.filter { it.id in favorites }
                             if (saved.isEmpty()) EmptySaved { openTab("browse") }
@@ -351,13 +334,14 @@ fun Atlas(model: AtlasViewModel) {
 
 @Composable
 internal fun Page(content: @Composable () -> Unit) {
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { content() }
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        LazyColumn(
+            Modifier.widthIn(max = 720.dp).fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) { content() }
+            }
         }
     }
 }
@@ -371,10 +355,11 @@ internal fun Heading(text: String, modifier: Modifier = Modifier) {
 private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listMode: Boolean, open: (String) -> Unit) {
     val largeText = LocalDensity.current.fontScale > 1.35f
     val showList = listMode || largeText
+    val counts = remember(entries) { entries.groupBy(Entry::category) }
     categories.chunked(if (showList) 1 else 2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             row.forEach { category ->
-                val section = entries.filter { it.category == category.id }
+                val section = counts[category.id].orEmpty()
                 val count = section.size
                 val demos = section.count { it.demo }
                 Card(onClick = { open(category.id) }, modifier = Modifier.weight(1f), shape = FieldShape,
@@ -388,8 +373,8 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
                             if (!largeText) FieldIcon("chevron")
                         }
                     } else {
-                        Cover(categoryArt(category.id), Modifier.fillMaxWidth().aspectRatio(16f / 10f))
-                        CategoryLabel(category, count, demos, Modifier.padding(12.dp))
+                        CategoryCover(categoryArt(category.id))
+                        CategoryLabel(category, count, demos, Modifier.fillMaxWidth().padding(12.dp))
                     }
                 }
             }
@@ -444,7 +429,7 @@ private fun CatalogList(
         item(key = "header") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 cover?.let { Cover(it, Modifier.fillMaxWidth().aspectRatio(16f / 9f)) }
-                Heading(title)
+                FieldTitle(title, if (cover == null) "search" else "book")
                 summary?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 SearchField(query, { query = it }, if (cover == null) "Buscar por tema" else "Buscar en esta guía") {
                     rememberSearch(query)
@@ -607,8 +592,8 @@ private fun EntryPage(
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelLarge)
                 Text(entry.title, Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                    style = MaterialTheme.typography.headlineMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif),
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                 if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
                     Text("Demo / no revisada",
                         Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
@@ -628,7 +613,7 @@ private fun EntryPage(
                 Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
                 Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Heading("Resumen")
+                    Text("Resumen", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
                     Text(entry.summary, style = MaterialTheme.typography.bodyLarge)
                     Text((listOf(entry.type) + entry.environments).joinToString(" · "),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -678,15 +663,15 @@ private fun EntryPage(
                 }
             }
         }
-        HorizontalDivider()
-        Surface(color = MaterialTheme.colorScheme.surface) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Surface(color = MaterialTheme.colorScheme.background) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconAction("list", "Índice de la ficha") { indexOpen = true }
-                IconAction("book", "Nota personal", editNote)
+                IconAction("journal", "Nota personal", editNote)
                 TextButton(onClick = toggle, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         FieldIcon("saved", dimension = 20)
@@ -802,7 +787,7 @@ private fun EditorialImage(asset: String, alt: String?) {
 private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     Page {
-        Heading("Ajustes")
+        FieldTitle("Ajustes", "settings")
         Text("Personalización y datos de Survival Atlas", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Plate {
             SettingsTitle("settings", "Apariencia")

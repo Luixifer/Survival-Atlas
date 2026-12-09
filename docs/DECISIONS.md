@@ -101,3 +101,21 @@ Se amplían fundamentos cartográficos con esquemas originales ficticios y prepa
 ## Observación meteorológica
 
 Se diferencia observación educativa de predicción meteorológica. Los esquemas no son atlas de identificación definitiva ni datos instrumentales. Se mantienen los contenidos nuevos en debug, con referencia a avisos oficiales y sin inferir seguridad de una nube, viento o lectura de presión. No se modifica la herramienta barométrica ni se añaden permisos. Revisión humana cualificada y de derechos obligatoria.
+
+## 0.1.6 · dirección visual de los conceptos
+
+Las tres capturas de referencia de la versión anterior muestran un Inicio
+dominado por la imagen, un explorador de tarjetas claras y unas herramientas
+con contornos uniformes. Los dos conceptos priorizan una cabecera de marca
+compacta, superficies oscuras de bosque y accesos seguidos a emergencias,
+regreso, señalización y preparación. En lectura, proponen una entrada breve
+con título contundente, aviso ámbar e índice antes de la fotografía y una
+barra fija con nota y guardado.
+
+Se conserva la portada existente dentro de Inicio y se adelantan las acciones
+de campo. La cabecera, la navegación seleccionable, los títulos de destino y
+los paneles compartidos se implementan en Compose. El tema oscuro es el valor
+inicial cuando aún no hay preferencia. Se respetan las elecciones anteriores
+y siguen disponibles Claro, Sistema y Campo nocturno. Se conservan
+los textos de seguridad, las fuentes, los recursos, el almacenamiento y
+la lógica GPS.

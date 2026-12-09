@@ -95,7 +95,7 @@ internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Un
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Heading("Lista de equipo")
+                FieldTitle("Lista de equipo", "equipment")
                 TextButton(onClick = openLists) { Text("Mis listas") }
                 Plate {
                     Text(list.name, style = MaterialTheme.typography.titleMedium)

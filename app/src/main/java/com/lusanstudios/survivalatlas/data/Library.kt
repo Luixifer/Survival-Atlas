@@ -148,7 +148,7 @@ abstract class AtlasDatabase : RoomDatabase() {
 }
 
 private val Context.settingsStore by preferencesDataStore("atlas")
-data class Settings(val theme: String = "Sistema", val textSize: String = "Sistema",
+data class Settings(val theme: String = "Oscuro", val textSize: String = "Sistema",
                     val history: Boolean = false, val gearLists: GearLists = readGearLists(androidx.datastore.preferences.core.emptyPreferences()),
                     val searches: List<String> = emptyList(), val academyCorrect: Set<String> = emptySet())
 
@@ -178,7 +178,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val expeditions = store.data.map { it[expeditionsKey] }.distinctUntilChanged().map { readExpeditions(it) }
     val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
-        Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
+        Settings(preferences[themeKey] ?: "Oscuro", preferences[sizeKey] ?: "Sistema",
             preferences[historyKey] ?: false,
             readGearLists(preferences),
             recentSearches(preferences[searchesKey]),
@@ -236,7 +236,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     }
     suspend fun theme(value: String) {
         store.edit { preferences ->
-            val current = preferences[themeKey] ?: "Sistema"
+            val current = preferences[themeKey] ?: "Oscuro"
             if (value == "Campo nocturno" && current != value) {
                 preferences[previousThemeKey] = current
             }
@@ -246,10 +246,10 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
 
     suspend fun toggleFieldNight() {
         store.edit { preferences ->
-            val current = preferences[themeKey] ?: "Sistema"
+            val current = preferences[themeKey] ?: "Oscuro"
             if (current == "Campo nocturno") {
                 preferences[themeKey] = preferences[previousThemeKey]
-                    ?.takeIf { it in listOf("Sistema", "Claro", "Oscuro") } ?: "Sistema"
+                    ?.takeIf { it in listOf("Sistema", "Claro", "Oscuro") } ?: "Oscuro"
                 preferences.remove(previousThemeKey)
             } else {
                 preferences[previousThemeKey] = current

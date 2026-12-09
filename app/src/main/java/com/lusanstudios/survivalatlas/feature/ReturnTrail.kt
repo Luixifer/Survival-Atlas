@@ -58,7 +58,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
         else TrailRecorder.start(context,economy)
     }
     Plate {
-        FieldSection("Ruta de regreso")
+        FieldTitle("Ruta de regreso", "route")
         Text("Registro local · sin conexión")
         Text("Guarda puntos manualmente o inicia un registro con notificación. Puede continuar al bloquear la pantalla o cambiar de app. Detén el registro al finalizar.")
         if (points == null) {
