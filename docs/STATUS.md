@@ -258,3 +258,8 @@ Primer registro local de hasta 200 puntos GPS voluntarios, con precisión estima
 ## Orientación · captura automática visible
 
 Ampliación del registro manual: activación voluntaria, permiso preciso, consultas secuenciales separadas al menos 15 s, persistencia inmediata de muestras válidas, cancelación al abandonar la pantalla activa, parada ante errores y límite. No funciona en segundo plano ni con pantalla bloqueada; pueden faltar tramos incluso durante el registro. Sin nuevos permisos. Se añade prueba JVM de antigüedad monotónica y se habilita instrumentación de la rama. CI y prueba física de ciclo de vida, GPS y batería pendientes.
+
+
+## Orientación · croquis offline del recorrido
+
+Representación vectorial de puntos registrados, norte arriba, escala orientativa, tramos discontinuos, selección táctil y alternativa mediante controles de regreso, zoom 100–400 % y desplazamiento. Proyección local a partir del primer punto; se omite el croquis si supera 20 km de radio o latitud absoluta de 80 grados. No contiene mapas, obstáculos ni información de transitabilidad. Tres pruebas JVM nuevas de proyección, antimeridiano y límites; compilación, accesibilidad, gestos y validación física pendientes.
