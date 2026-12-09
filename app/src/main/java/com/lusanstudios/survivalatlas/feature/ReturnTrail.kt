@@ -29,6 +29,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
     val owner = LocalLifecycleOwner.current
     val recordingState by TrailRecorder.state.collectAsState()
     val recording = recordingState.active
+    val unfinishedSession by model.unfinishedTrailSession.collectAsState()
     var permissionMessage by remember { mutableStateOf("") }
     val fine = Manifest.permission.ACCESS_FINE_LOCATION
     val coarse = Manifest.permission.ACCESS_COARSE_LOCATION
@@ -64,6 +65,13 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
             Text("${points.size} de $maxTrailPoints puntos", style = MaterialTheme.typography.headlineSmall)
             Text(String.format(Locale.getDefault(), "%.0f m entre puntos registrados", trailSegmentMeters(points)))
             Text("La suma de tramos rectos no equivale a la distancia real caminada.")
+            if (!recording && unfinishedSession) {
+                Text(
+                    "El registro anterior no tiene un cierre confirmado. Hay ${points.size} puntos disponibles; pueden faltar tramos. Comprueba tu ubicación antes de continuar.",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
             if (recording) {
                 Button(onClick = { TrailRecorder.stop(context) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Detener registro automático") }
             } else {
