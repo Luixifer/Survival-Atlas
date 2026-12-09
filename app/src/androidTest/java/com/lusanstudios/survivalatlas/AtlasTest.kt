@@ -124,6 +124,8 @@ class AtlasTest {
         app.onNodeWithText("Nudo llano: práctica con dos colores").performClick()
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
         app.onNodeWithText("Paso 1 de 4").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("No uses este ejercicio para asegurar personas ni objetos.").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("01").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Siguiente").performScrollTo().performClick()
         app.onNodeWithText("Paso 2 de 4").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Anterior").performScrollTo().performClick()
