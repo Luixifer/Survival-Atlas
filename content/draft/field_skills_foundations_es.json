@@ -70,7 +70,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Lee las curvas de nivel",
-    "summary": "Compara cómo cambia la separación de las líneas en un relieve esquemático.",
+    "summary": "Un mapa topográfico representa el relieve mediante líneas que conectan lugares de la misma altitud. Comprender la equidistancia y la separación de estas curvas ayuda a interpretar colinas y pendientes, incluso antes de visitar el lugar. En esta práctica compararás dos esquemas originales y un mapa real.",
     "tags": [
       "relieve",
       "cartografía",
@@ -82,50 +82,54 @@
       "equidistancia"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa",
       "sendero"
     ],
     "materials": [
-      "Mapa topográfico con leyenda"
+      "Mapa topográfico con leyenda",
+      "Lápiz y papel para las anotaciones"
     ],
     "warnings": [
-      "No determines si un paso es transitable solo por la separación de curvas."
+      "No determines si un paso es transitable solo por la separación de curvas.",
+      "Los esquemas son ficticios y no sirven para orientarse sobre el terreno."
     ],
     "steps": [
       {
-        "text": "Localiza en la leyenda el intervalo de altura entre curvas sucesivas.",
-        "assetId": null,
-        "alt": null
+        "text": "Localiza la equidistancia indicada en la leyenda: es el desnivel vertical entre curvas consecutivas. Imagina una colina con cinco curvas cerradas, de 200, 220, 240, 260 y 280 metros desde el exterior hacia el centro. En este ejemplo ficticio la equidistancia es de 20 metros. El rombo central es solo una referencia del dibujo, no una cota medida. En mapas reales comprueba las cifras de altitud y las convenciones del propio mapa.",
+        "assetId": "diagram_contour_hill",
+        "alt": "Colina ficticia con cinco curvas cerradas, de separación desigual, y un rombo central. Las alturas de ejemplo se indican en el texto; no corresponde a un terreno real."
       },
       {
-        "text": "En un mismo mapa, compara dos grupos de curvas: una separación menor señala una pendiente más pronunciada si la equidistancia es la misma.",
+        "text": "Compara los dos grupos de curvas del esquema. Si ambos tienen la misma escala y equidistancia, atravesar curvas más próximas supone recorrer menos distancia horizontal para alcanzar el mismo desnivel: la pendiente es mayor. No confundas esa separación horizontal con la equidistancia vertical. En un mapa real, busca también las curvas maestras y sus cotas.",
         "assetId": "diagram_contour_spacing",
         "alt": "Dos grupos de cinco curvas marrones con igual intervalo vertical: a la izquierda aparecen separadas y a la derecha juntas. Es un esquema, no un mapa real."
       },
       {
-        "text": "Busca las cotas y contrasta el relieve con otras fuentes antes de planificar.",
+        "text": "Practica con un mapa conocido: señala dos sectores con distinta separación entre curvas y explica cuál parece más inclinado. Identifica la escala, la equidistancia y las cotas antes de comparar. Autoevaluación: en el ejemplo de 20 metros entre curvas, pasar de 200 a 280 metros supone 80 metros de desnivel. Eso no indica cuántos metros se caminan ni garantiza que exista un paso seguro. Contrasta accesos, terreno y condiciones actuales antes de planificar.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Confundir distancia vertical entre curvas con distancia sobre el papel.",
-      "Comparar mapas con escalas distintas sin comprobar sus leyendas."
+      "Comparar mapas con escalas distintas sin comprobar sus leyendas.",
+      "Suponer que toda curva cerrada representa una cumbre sin comprobar sus cotas y símbolos."
     ],
-    "limitations": "Ejercicio de lectura de cartografía. No indica accesibilidad, dificultad técnica ni ausencia de riesgos.",
+    "limitations": "Ejercicio de interpretación de cartografía. La pendiente deducida del mapa es una aproximación: la escala, la resolución y la representación pueden ocultar detalles locales. No determina accesibilidad, dificultad técnica ni ausencia de riesgos.",
     "relatedIds": [
       "navigation_intro",
-      "navigation_field_log"
+      "navigation_field_log",
+      "navigation_legend_practice"
     ],
     "sources": [
       {
         "organization": "Instituto Geográfico Nacional",
         "title": "Representación del relieve",
         "url": "https://educativo.ign.es/atlas-didactico/cartografia-bach/representacin_del_relieve.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
