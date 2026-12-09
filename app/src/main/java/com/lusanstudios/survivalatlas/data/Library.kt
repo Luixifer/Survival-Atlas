@@ -155,6 +155,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
     private val store = context.settingsStore
     private val waypointKey = stringPreferencesKey("waypoints_v1")
+    private val trailKey = stringPreferencesKey("return_trail_v1")
     private val journalKey = stringPreferencesKey("expedition_journal_v1")
     private val themeKey = stringPreferencesKey("theme")
     private val previousThemeKey = stringPreferencesKey("theme_before_field_night")
@@ -170,6 +171,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val visits = dao.visits()
     val notes = dao.notes()
     val waypoints = store.data.map { readWaypoints(it[waypointKey]) }
+    val trail = store.data.map { readTrail(it[trailKey]) }
     val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
@@ -378,6 +380,16 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
             preferences[waypointKey] = readWaypoints(preferences[waypointKey]).filterNot { it.id == id }.encodeWaypoints()
         }
     }
+
+    suspend fun appendTrail(point: TrailPoint) {
+        store.edit { preferences ->
+            val previous = readTrail(preferences[trailKey])
+            require(canAppendTrail(previous,point))
+            preferences[trailKey] = (previous + point).encodeTrail()
+        }
+    }
+
+    suspend fun clearTrail() { store.edit { it.remove(trailKey) } }
 
     suspend fun recordAcademyCorrect(questionId: String) {
         store.edit { preferences ->
