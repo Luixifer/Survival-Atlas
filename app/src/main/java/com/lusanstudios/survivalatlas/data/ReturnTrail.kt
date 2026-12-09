@@ -7,6 +7,9 @@ data class TrailPoint(val latitude: Double, val longitude: Double, val accuracy:
 internal const val maxTrailPoints = 200
 internal const val trailSampleIntervalMillis = 15_000L
 internal const val screenOffTrailIntervalMillis = 30_000L
+internal const val economyTrailIntervalMillis = 60_000L
+internal fun automaticTrailIntervalMillis(economy: Boolean): Long =
+    if (economy) economyTrailIntervalMillis else screenOffTrailIntervalMillis
 internal enum class TrailWriteResult { SAVED, SKIPPED, ENDED }
 internal fun recordingWriteDecision(activeToken: String?, token: String, points: List<TrailPoint>, point: TrailPoint): TrailWriteResult =
     if (activeToken != token) TrailWriteResult.ENDED
