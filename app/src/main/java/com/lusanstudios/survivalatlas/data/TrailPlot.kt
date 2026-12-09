@@ -5,6 +5,13 @@ import kotlin.math.*
 internal data class TrailXY(val east: Double, val north: Double)
 internal data class TrailPlot(val points: List<TrailXY>, val center: TrailXY, val spanMeters: Double)
 
+// Visual discontinuity only: a long pause may also mean the user was stationary.
+// Even short intervals do not establish that the connecting ground is safe.
+internal fun trailSketchGap(a: TrailPoint, b: TrailPoint): Boolean =
+    b.recordedAt <= a.recordedAt ||
+        b.recordedAt - a.recordedAt > 300_000L ||
+        waypointDirection(a.latitude,a.longitude,b.latitude,b.longitude).meters > 500.0
+
 // Local azimuthal-equidistant sketch, centered at the first saved point.
 // Reject wide-area tracks and high latitudes rather than imply map accuracy.
 internal fun trailPlot(points: List<TrailPoint>): TrailPlot? {
