@@ -6,6 +6,11 @@ import org.json.JSONObject
 data class TrailPoint(val latitude: Double, val longitude: Double, val accuracy: Double, val recordedAt: Long)
 internal const val maxTrailPoints = 200
 internal const val trailSampleIntervalMillis = 15_000L
+internal const val screenOffTrailIntervalMillis = 30_000L
+internal enum class TrailWriteResult { SAVED, SKIPPED, ENDED }
+internal fun recordingWriteDecision(activeToken: String?, token: String, points: List<TrailPoint>, point: TrailPoint): TrailWriteResult =
+    if (activeToken != token) TrailWriteResult.ENDED
+    else if (canAppendTrail(points,point)) TrailWriteResult.SAVED else TrailWriteResult.SKIPPED
 internal fun trailSampleFresh(ageNanos: Long): Boolean = ageNanos in 0L..30_000_000_000L
 internal fun validTrailPoint(point: TrailPoint): Boolean =
     validPoint(point.latitude, point.longitude) && point.accuracy.isFinite() &&
