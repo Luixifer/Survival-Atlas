@@ -70,7 +70,14 @@ class AtlasTest {
     @Test fun categoryAndEmergencyNavigation() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Fuego").performScrollTo().performClick()
-        app.onNodeWithTag("library-list").performScrollToKey("fire_intro")
+        // The catalog is populated asynchronously after activity creation.
+        app.waitUntil(10_000) {
+            try {
+                app.onNodeWithTag("library-list").performScrollToKey("fire_intro")
+                true
+            } catch (_: IllegalArgumentException) { false }
+            catch (_: AssertionError) { false }
+        }
         app.onNodeWithText("Revisa las restricciones antes de salir").assertIsDisplayed()
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithContentDescription("Herramientas").performClick()
