@@ -206,3 +206,7 @@ Seis borradores originales inspirados temáticamente en páginas 115–122: háb
 ## Academia · aprendizaje por repaso
 
 Seis módulos y 18 preguntas originales de bajo riesgo (antes tres y nueve). Se preservan IDs y progreso anterior. El resultado permite repetir solo los errores de la sesión o reiniciar el módulo completo. Índices de preguntas estables y estado de sesión guardable; no se añade persistencia de errores entre sesiones, permisos ni dependencias. Indicador de módulos completados y estado individual. Pruebas JVM ampliadas y recorrido Compose offline añadido al emulador. Compilación y verificación física/visual pendientes; academia sigue siendo debug no revisado, no certificación.
+
+## Inicio · panel de acceso directo
+
+Inicio prioriza la preparación de material y cuatro accesos directos a brújula, coordenadas, linterna y barómetro, con adaptación a texto grande y enlace al resto de herramientas. El contador visible de fichas depende del catálogo real. Sin nuevas solicitudes de permiso ni activación automática de sensores. Pruebas de navegación añadidas, captura adaptada a indicador no fusionado y espera de listas tras navegación. PR #28: validación, lint, JVM y compilación correctos; academia offline y prueba de equipo pasaron. Persisten cuatro fallos de captura y dos de listas, además de cuota de artefactos. Las correcciones propuestas aún requieren ejecución.

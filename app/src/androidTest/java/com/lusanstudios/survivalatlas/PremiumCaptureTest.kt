@@ -43,8 +43,11 @@ class PremiumCaptureTest {
         fun scrollTap(label: String) { app.onNodeWithText(label).performScrollTo().performClick() }
         fun back() { app.onNodeWithContentDescription("Atrás").performClick() }
 
-        app.waitUntil(30_000) { app.onAllNodesWithTag("collection-count-plan").fetchSemanticsNodes().isNotEmpty() }
+        app.waitUntil(30_000) { app.onAllNodesWithTag("home-catalog-ready", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         capture("01-inicio", "Guía de campo")
+        app.onNodeWithTag("home-tool-compass").performScrollTo()
+        capture("21-accesos-instrumentos", "Brújula")
+        app.onNodeWithText("Buscar fichas").performScrollTo()
         scrollTap("Buscar fichas")
         capture("02-busqueda", "Buscar por tema")
         back()

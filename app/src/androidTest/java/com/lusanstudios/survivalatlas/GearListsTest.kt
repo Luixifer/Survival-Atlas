@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -74,7 +75,13 @@ class GearListsTest {
     }
 
     private fun tap(text: String) {
+        if (text == "Preparar mi equipo") {
+            app.onNodeWithText(text).performScrollTo().performClick()
+            app.waitUntil(10_000) { app.onAllNodesWithTag("gear-list").fetchSemanticsNodes().isNotEmpty() }
+            return
+        }
         if (text in setOf("Agua", "Mis listas")) {
+            app.waitUntil(10_000) { app.onAllNodesWithTag("gear-list").fetchSemanticsNodes().isNotEmpty() }
             app.onNodeWithTag("gear-list").performScrollToNode(hasText(text))
         }
         app.onNodeWithText(text).performClick()

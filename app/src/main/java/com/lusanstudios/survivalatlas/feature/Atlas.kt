@@ -171,7 +171,7 @@ fun Atlas(model: AtlasViewModel) {
                         FieldHome(entries, recent, settings.gearLists.active,
                             search = { nav.navigate("search") }, emergency = emergency,
                             checklist = { instrument("checklist") }, browse = { openTab("browse") },
-                            tools = { openTab("tools") },
+                            tools = { openTab("tools") }, openInstrument = instrument,
                             openCollection = { nav.navigate("collection/$it") }, openEntry = openEntry,
                             academy = if (BuildConfig.DEBUG) ({ nav.navigate("academy") }) else null)
                     }
