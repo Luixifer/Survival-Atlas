@@ -22,6 +22,7 @@ import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -172,9 +173,9 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val visits = dao.visits()
     val notes = dao.notes()
     val waypoints = store.data.map { readWaypoints(it[waypointKey]) }
-    val trail = store.data.map { readTrail(it[trailKey]) }
+    val trail = store.data.map { it[trailKey] }.distinctUntilChanged().map { readTrail(it) }
     internal val unfinishedTrailSession = store.data.map { it[TrailStore.sessionKey] != null }
-    val expeditions = store.data.map { readExpeditions(it[expeditionsKey]) }
+    val expeditions = store.data.map { it[expeditionsKey] }.distinctUntilChanged().map { readExpeditions(it) }
     val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
