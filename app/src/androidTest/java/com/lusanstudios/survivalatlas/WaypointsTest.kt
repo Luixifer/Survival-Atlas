@@ -5,6 +5,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -21,7 +23,7 @@ class WaypointsTest {
         input("Nombre del lugar", "Campamento de prueba")
         input("Latitud", "42.26")
         input("Longitud", "2.96")
-        tap("Guardar punto")
+        app.onNode(hasText("Guardar punto") and hasClickAction()).performScrollTo().performClick()
         app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isNotEmpty() }
         app.activityRule.scenario.recreate()
         app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isNotEmpty() }
