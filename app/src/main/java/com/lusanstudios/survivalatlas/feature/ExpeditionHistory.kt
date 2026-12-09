@@ -3,6 +3,7 @@ package com.lusanstudios.survivalatlas.feature
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.lusanstudios.survivalatlas.data.*
@@ -13,7 +14,9 @@ import java.util.Locale
 @Composable
 internal fun ExpeditionHistory(model: AtlasViewModel, active: List<TrailPoint>, onActiveChanged: () -> Unit) {
     val history by model.expeditions.collectAsState()
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var source by rememberSaveable { mutableStateOf(ExpeditionSource.ALL) }
     var previewId by remember { mutableStateOf<String?>(null) }
     var archive by remember { mutableStateOf(false) }
     var renameId by remember { mutableStateOf<String?>(null) }
@@ -38,12 +41,40 @@ internal fun ExpeditionHistory(model: AtlasViewModel, active: List<TrailPoint>, 
     ExpeditionGpxControls(model,entries)
     if(expanded) {
         if(entries.isEmpty()) Text("Todavía no hay expediciones archivadas.")
-        entries.forEach { e ->
+        else {
+            OutlinedTextField(
+                value=query,
+                onValueChange={query=it.take(80);previewId=null},
+                label={Text("Buscar expedición")},
+                singleLine=true,
+                modifier=Modifier.fillMaxWidth()
+            )
+            Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                ExpeditionSource.values().forEach { option ->
+                    val label=when(option) {
+                        ExpeditionSource.ALL -> "Todas"
+                        ExpeditionSource.RECORDED -> "Registradas en Atlas"
+                        ExpeditionSource.IMPORTED -> "Importadas (GPX)"
+                    }
+                    FilterChip(selected=source==option,onClick={source=option;previewId=null},label={Text(label)})
+                }
+            }
+        }
+        val visible = remember(entries,query,source) { filterExpeditions(entries,query,source) }
+        if(entries.isNotEmpty()) {
+            Text("${visible.size} de ${entries.size} expediciones")
+            if(visible.isEmpty()) Text("No hay coincidencias. Cambia la búsqueda o el filtro.")
+            if(query.isNotBlank() || source!=ExpeditionSource.ALL) {
+                TextButton(onClick={query="";source=ExpeditionSource.ALL;previewId=null}) { Text("Limpiar filtros") }
+            }
+        }
+        visible.forEach { e ->
             HorizontalDivider()
             Text(e.name,style=MaterialTheme.typography.titleLarge)
             if(e.imported) Text("GPX importado · datos no verificados · solo consulta")
             Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT).format(Date(e.savedAt)))
-            Text(String.format(Locale.getDefault(),"%d puntos · %.0f m entre muestras",e.points.size,trailSegmentMeters(e.points)))
+            val distance = remember(e.points) { trailSegmentMeters(e.points) }
+            Text(String.format(Locale.getDefault(),"%d puntos · %.0f m entre muestras",e.points.size,distance))
             Text("Entre primera y última muestra: ${(e.points.last().recordedAt-e.points.first().recordedAt).coerceAtLeast(0L)/60_000L} min aprox.")
             OutlinedButton(onClick={previewId=if(previewId==e.id)null else e.id},modifier=Modifier.fillMaxWidth()) {
                 Text(if(previewId==e.id) "Cerrar croquis" else "Ver croquis")
