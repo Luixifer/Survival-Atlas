@@ -16,6 +16,18 @@ class ExpeditionGpxTest {
         assertEquals(saved.name,parsed.name)
         assertEquals(saved.points,parsed.points)
     }
+    @Test fun preservesUnicodeAndInternalCarriageReturn() {
+        val item = saved.copy(name = "Montaña 🏔 & río\rNorte")
+        assertEquals(item.name, read(exportExpeditionGpx(item)).name)
+    }
+    @Test fun rejectsInvalidXmlCharactersInsteadOfLosingData() {
+        for (name in listOf("Ruta\u0001norte", "Ruta\uFFFE", "Ruta\uD800")) {
+            try {
+                exportExpeditionGpx(saved.copy(name = name))
+                fail("Invalid XML name should be rejected")
+            } catch (_: IllegalArgumentException) {}
+        }
+    }
     @Test fun exportsSmallCoordinatesAsXmlDecimals() {
         val item=saved.copy(points=listOf(point.copy(latitude=0.0000001,longitude=-0.0000002)))
         val xml=exportExpeditionGpx(item)
