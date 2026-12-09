@@ -707,11 +707,17 @@ private fun EntryPage(
 @Composable
 private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step) {
     Plate {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text((index + 1).toString().padStart(2, '0'), color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.titleMedium)
-            Text(step.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                Text((index + 1).toString().padStart(2, '0'),
+                    Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    style = MaterialTheme.typography.titleLarge)
+            }
+            Text("PASO", style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary)
         }
+        Text(step.text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
         step.asset?.let { EditorialImage(it, step.alt) }
     }
 }
@@ -721,9 +727,8 @@ private fun GuidedPractice(entry: Entry) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
     var index by rememberSaveable(entry.id) { mutableStateOf(0) }
     if (!guided) {
-        Button(onClick = { index = 0; guided = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Iniciar práctica guiada")
-        }
+        FieldQuickAction("book", "Iniciar práctica guiada",
+            "Consulta los ${entry.steps.size} pasos de uno en uno") { index = 0; guided = true }
         entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
@@ -733,12 +738,22 @@ private fun GuidedPractice(entry: Entry) {
                 "navigation" -> "Práctica de orientación"
                 else -> "Consulta guiada de refugio"
             }, style = MaterialTheme.typography.titleMedium)
-            Text("Paso ${current + 1} de ${entry.steps.size}")
+            Text("Paso ${current + 1} de ${entry.steps.size}",
+                style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
                 modifier = Modifier.fillMaxWidth())
-            if (entry.category == "knots") Text("No uses este ejercicio para asegurar personas ni objetos.")
-            else if (entry.category == "navigation") Text("Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno.")
-            else Text("Consulta las precauciones y límites de la ficha y las instrucciones del fabricante.")
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+                Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.Top) {
+                    FieldIcon("warning", MaterialTheme.colorScheme.onTertiaryContainer)
+                    Text(when (entry.category) {
+                        "knots" -> "No uses este ejercicio para asegurar personas ni objetos."
+                        "navigation" -> "Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno."
+                        else -> "Consulta las precauciones y límites de la ficha y las instrucciones del fabricante."
+                    }, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
         }
         androidx.compose.runtime.key(current) { GuideStep(current, entry.steps[current]) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
