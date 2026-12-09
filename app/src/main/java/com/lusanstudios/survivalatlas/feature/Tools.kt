@@ -38,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -109,38 +108,33 @@ internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Ent
             }
         }
         Text("La llamada se inicia desde el marcador. Puedes leer tus coordenadas al operador. La app no realiza envíos ni confirma el rescate.")
-        ActionTile("rescue", "Señalización", "SOS fijo y aviso sonoro manual", Modifier.fillMaxWidth(), openSignals)
+        FieldQuickAction("rescue", "Señalización", "SOS fijo y aviso sonoro manual · no solicita rescate", onClick = openSignals)
         FieldSection("Tu posición")
         LocationPanel()
         EmergencySituationSection(entries, openTopic)
     }
 }
 
-private data class InstrumentTile(val route: String, val icon: String, val title: String, val detail: String)
-
 @Composable
-internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit) {
+internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit, waypoints: () -> Unit) {
     Page {
         Heading("Herramientas")
-        val tiles = listOf(
-            InstrumentTile("compass", "tools", "Brújula", "Rumbo magnético"),
-            InstrumentTile("location", "pin", "Coordenadas", "Ubicación y precisión"),
-            InstrumentTile("torch", "torch", "Linterna", "Flash del dispositivo"),
-            InstrumentTile("checklist", "equipment", "Lista de equipo", "Material de expedición"),
-            InstrumentTile("pressure", "weather", "Barómetro y altímetro", "Presión y desnivel estimado"),
-            InstrumentTile("signals", "rescue", "Señalización", "SOS visual y aviso sonoro"),
-            InstrumentTile("time", "tools", "Tiempo de campo", "Cronómetro y temporizador"),
-            InstrumentTile("calculators", "equipment", "Calculadoras de expedición", "Ruta, velocidad y provisiones"),
-        )
-        val columns = if (LocalDensity.current.fontScale > 1.35f) 1 else 2
-        tiles.chunked(columns).forEach { group ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                group.forEach { tile ->
-                    ActionTile(tile.icon, tile.title, tile.detail, Modifier.weight(1f)) { open(tile.route) }
-                }
-            }
-        }
+        Text("Instrumentos de campo · consulta sin conexión",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         EmergencyLink(emergency)
+        FieldSection("Orientación y regreso")
+        FieldQuickAction("route", "Ruta de regreso y lugares", "Recorrido GPS y puntos de referencia",
+            onClick = waypoints)
+        FieldQuickAction("tools", "Brújula", "Rumbo magnético") { open("compass") }
+        FieldQuickAction("pin", "Coordenadas", "Ubicación y precisión") { open("location") }
+        FieldSection("Señales y visibilidad")
+        FieldQuickAction("rescue", "Señalización", "SOS visual y aviso sonoro · no solicita rescate") { open("signals") }
+        FieldQuickAction("torch", "Linterna", "Flash del dispositivo") { open("torch") }
+        FieldSection("Preparación y medición")
+        FieldQuickAction("equipment", "Lista de equipo", "Material de expedición") { open("checklist") }
+        FieldQuickAction("weather", "Barómetro y altímetro", "Presión y desnivel estimado") { open("pressure") }
+        FieldQuickAction("clock", "Tiempo de campo", "Cronómetro y temporizador") { open("time") }
+        FieldQuickAction("equipment", "Calculadoras de expedición", "Ruta, velocidad y provisiones") { open("calculators") }
     }
 }
 
