@@ -4,6 +4,7 @@ import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.io.StringReader
 import java.nio.ByteBuffer
+import java.math.BigDecimal
 import java.nio.charset.CodingErrorAction
 import java.time.Instant
 import javax.xml.parsers.DocumentBuilderFactory
@@ -29,6 +30,8 @@ private fun xmlText(value: String): String = buildString {
     }
 }
 
+private fun gpxDecimal(value: Double): String = BigDecimal.valueOf(value).toPlainString()
+
 internal fun exportExpeditionGpx(expedition: SavedExpedition): String {
     require(validExpeditionName(expedition.name) && expedition.points.size in 1..maxTrailPoints &&
         expedition.points.all(::validTrailPoint))
@@ -37,8 +40,8 @@ internal fun exportExpeditionGpx(expedition: SavedExpedition): String {
         append("<gpx version=\"1.1\" creator=\"Survival Atlas\" xmlns=\"$gpxNamespace\" xmlns:atlas=\"$atlasGpxNamespace\">\n")
         append("<trk><name>${xmlText(expedition.name)}</name><desc>Recorded samples; straight connections may contain gaps and do not establish safe passage.</desc><trkseg>\n")
         expedition.points.forEach { p ->
-            append("<trkpt lat=\"${p.latitude}\" lon=\"${p.longitude}\"><time>${Instant.ofEpochMilli(p.recordedAt)}</time>")
-            append("<extensions><atlas:accuracyMeters>${p.accuracy}</atlas:accuracyMeters></extensions></trkpt>\n")
+            append("<trkpt lat=\"${gpxDecimal(p.latitude)}\" lon=\"${gpxDecimal(p.longitude)}\"><time>${Instant.ofEpochMilli(p.recordedAt)}</time>")
+            append("<extensions><atlas:accuracyMeters>${gpxDecimal(p.accuracy)}</atlas:accuracyMeters></extensions></trkpt>\n")
         }
         append("</trkseg></trk></gpx>\n")
     }
