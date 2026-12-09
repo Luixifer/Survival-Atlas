@@ -156,6 +156,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val store = context.settingsStore
     private val waypointKey = stringPreferencesKey("waypoints_v1")
     private val trailKey = TrailStore.key
+    private val expeditionsKey = stringPreferencesKey("saved_expeditions_v1")
     private val journalKey = stringPreferencesKey("expedition_journal_v1")
     private val themeKey = stringPreferencesKey("theme")
     private val previousThemeKey = stringPreferencesKey("theme_before_field_night")
@@ -172,6 +173,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val notes = dao.notes()
     val waypoints = store.data.map { readWaypoints(it[waypointKey]) }
     val trail = store.data.map { readTrail(it[trailKey]) }
+    val expeditions = store.data.map { readExpeditions(it[expeditionsKey]) }
     val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
@@ -394,6 +396,42 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     }
 
     suspend fun clearTrail() { store.edit { it.remove(trailKey); it.remove(TrailStore.sessionKey) } }
+
+    suspend fun archiveExpedition(name: String) {
+        store.edit { prefs ->
+            val active = readTrail(prefs[trailKey])
+            val history = readExpeditions(prefs[expeditionsKey])
+            require(canArchiveExpedition(history,active,name))
+            val saved = SavedExpedition(UUID.randomUUID().toString(),name.trim(),System.currentTimeMillis(),active)
+            prefs[expeditionsKey] = (history + saved).encodeExpeditions()
+            prefs.remove(trailKey)
+            prefs.remove(TrailStore.sessionKey)
+        }
+    }
+
+    suspend fun restoreExpedition(id: String) {
+        store.edit { prefs ->
+            val saved = readExpeditions(prefs[expeditionsKey]).first { it.id == id }
+            require(canRestoreExpedition(readTrail(prefs[trailKey]),saved))
+            prefs[trailKey] = saved.points.encodeTrail()
+            prefs.remove(TrailStore.sessionKey)
+        }
+    }
+
+    suspend fun renameExpedition(id: String, name: String) {
+        require(validExpeditionName(name))
+        store.edit { prefs ->
+            val history = readExpeditions(prefs[expeditionsKey])
+            require(history.any { it.id == id })
+            prefs[expeditionsKey] = history.map { if(it.id==id) it.copy(name=name.trim()) else it }.encodeExpeditions()
+        }
+    }
+
+    suspend fun deleteExpedition(id: String) {
+        store.edit { prefs ->
+            prefs[expeditionsKey] = readExpeditions(prefs[expeditionsKey]).filterNot { it.id==id }.encodeExpeditions()
+        }
+    }
 
     suspend fun recordAcademyCorrect(questionId: String) {
         store.edit { preferences ->
