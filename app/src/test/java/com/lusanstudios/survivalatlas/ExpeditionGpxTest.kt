@@ -16,6 +16,20 @@ class ExpeditionGpxTest {
         assertEquals(saved.name,parsed.name)
         assertEquals(saved.points,parsed.points)
     }
+    @Test fun fullLengthExpeditionRoundTripsWithoutDroppingPoints() {
+        assertEquals(1000, maxTrailPoints)
+        val points = List(maxTrailPoints) { index ->
+            point.copy(latitude = 42.0 + index * 0.00001,
+                longitude = 3.0 + index * 0.00001, recordedAt = (index + 1) * 30_000L)
+        }
+        val xml = exportExpeditionGpx(saved.copy(points = points))
+        assertTrue(xml.toByteArray(Charsets.UTF_8).size <= maxGpxBytes)
+        assertEquals(points, read(xml).points)
+        try {
+            exportExpeditionGpx(saved.copy(points = points + point.copy(recordedAt = 31_000_000L)))
+            fail("Over-capacity export should be rejected")
+        } catch (_: IllegalArgumentException) {}
+    }
     @Test fun preservesUnicodeAndInternalCarriageReturn() {
         val item = saved.copy(name = "Montaña 🏔 & río\rNorte")
         assertEquals(item.name, read(exportExpeditionGpx(item)).name)
