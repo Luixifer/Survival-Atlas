@@ -58,6 +58,7 @@ done
 device shell wm size 720x1600
 device shell settings put system font_scale 1.0
 run_test offline-navigation -e class "$app.AtlasTest,$app.LibraryTest" || failed=1
+run_test offline-academy -e class "$app.AcademyPracticeTest" || failed=1
 run_test offline-gear -e class "$app.GearTest" || failed=1
 run_test offline-gear-lists -e class "$app.GearListsTest,$app.GearStorageTest" || failed=1
 run_test offline-notes -e class "$app.FieldNotesTest,$app.NotesMigrationTest" || failed=1

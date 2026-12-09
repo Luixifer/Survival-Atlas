@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -18,7 +19,8 @@ class GearTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
     @Test fun editPackFilterAndRemoveMaterial() {
-        app.onNodeWithText("Preparar mi equipo").performClick()
+        app.onNodeWithText("Preparar mi equipo").performScrollTo().performClick()
+        scrollTo("Añadir material")
         app.onNodeWithText("Añadir material").performClick()
         app.onNodeWithText("Nombre del material").performTextInput("Linterna frontal")
         app.onNodeWithText("Guardar").performClick()

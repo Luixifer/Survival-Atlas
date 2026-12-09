@@ -202,3 +202,7 @@ Cinco borradores originales, inspirados temáticamente en páginas 105–114 apo
 ## Biblioteca · pesca de campo
 
 Seis borradores originales inspirados temáticamente en páginas 115–122: hábitat de ribera, montaje convencional con flotador, familias de señuelos comerciales, contaminación del agua, prevención en hielo y conservación/cocción del pescado. Total previsto 205 demos ES y 33 diagramas debug. Fuentes consultadas el 9-12-2026: Generalitat (artes autorizadas), Take Me Fishing, NWS, EPA, Minnesota DNR, FDA, USDA FSIS y AESAN. Dos vectores originales conceptuales. No se incluyen métodos destructivos, sustancias tóxicas, trampas indiscriminadas, armas ni instrucciones para cruzar o perforar hielo. Pruebas de importación y captura actualizadas. Revisión humana, de derechos y CI pendientes. Solo debug.
+
+## Academia · aprendizaje por repaso
+
+Seis módulos y 18 preguntas originales de bajo riesgo (antes tres y nueve). Se preservan IDs y progreso anterior. El resultado permite repetir solo los errores de la sesión o reiniciar el módulo completo. Índices de preguntas estables y estado de sesión guardable; no se añade persistencia de errores entre sesiones, permisos ni dependencias. Indicador de módulos completados y estado individual. Pruebas JVM ampliadas y recorrido Compose offline añadido al emulador. Compilación y verificación física/visual pendientes; academia sigue siendo debug no revisado, no certificación.

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToKey
@@ -42,7 +43,7 @@ class PremiumCaptureTest {
         fun scrollTap(label: String) { app.onNodeWithText(label).performScrollTo().performClick() }
         fun back() { app.onNodeWithContentDescription("Atrás").performClick() }
 
-        app.waitUntil(30_000) { app.onAllNodesWithText("38 fichas").fetchSemanticsNodes().isNotEmpty() }
+        app.waitUntil(30_000) { app.onAllNodesWithTag("collection-count-plan").fetchSemanticsNodes().isNotEmpty() }
         capture("01-inicio", "Guía de campo")
         scrollTap("Buscar fichas")
         capture("02-busqueda", "Buscar por tema")

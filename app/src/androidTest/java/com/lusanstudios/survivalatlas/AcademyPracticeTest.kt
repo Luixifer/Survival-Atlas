@@ -1,0 +1,37 @@
+package com.lusanstudios.survivalatlas
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import org.junit.Rule
+import org.junit.Test
+
+class AcademyPracticeTest {
+    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+
+    @Test fun missedQuestionCanBeRetriedWithoutRepeatingCorrectAnswers() {
+        fun tap(text: String) = app.onNodeWithText(text).performScrollTo().performClick()
+        tap("Academia de campo")
+        tap("Organiza tu salida")
+        tap("Son lo mismo")
+        tap("Comprobar respuesta")
+        tap("Siguiente pregunta")
+        tap("Duplicar la lista")
+        tap("Comprobar respuesta")
+        tap("Siguiente pregunta")
+        tap("Añadir los materiales pertinentes a tu lista y comprobarlos")
+        tap("Comprobar respuesta")
+        tap("Ver resultado")
+        app.onNodeWithText("2 de 3 respuestas correctas en esta sesión").performScrollTo().assertIsDisplayed()
+        tap("Repasar errores")
+        app.onNodeWithText("Pregunta 1 de 1").performScrollTo().assertIsDisplayed()
+        tap("La lista reúne elementos; la marca registra los que ya has preparado")
+        tap("Comprobar respuesta")
+        tap("Ver resultado")
+        app.onNodeWithText("1 de 1 respuestas correctas en esta sesión").performScrollTo().assertIsDisplayed()
+        tap("Repetir práctica")
+        app.onNodeWithText("Pregunta 1 de 3").performScrollTo().assertIsDisplayed()
+    }
+}
