@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   emulator:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui' || github.head_ref == 'feature/field-kit' || github.head_ref == 'feature/gear-lists' || github.head_ref == 'feature/field-notes' || github.head_ref == 'feature/field-library' || github.head_ref == 'feature/integration-validation' || github.head_ref == 'feature/food-wildlife-hygiene'
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui' || github.head_ref == 'feature/field-kit' || github.head_ref == 'feature/gear-lists' || github.head_ref == 'feature/field-notes' || github.head_ref == 'feature/field-library' || github.head_ref == 'feature/integration-validation' || github.head_ref == 'feature/food-wildlife-hygiene' || github.head_ref == 'feature/fishing-field-practice'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
