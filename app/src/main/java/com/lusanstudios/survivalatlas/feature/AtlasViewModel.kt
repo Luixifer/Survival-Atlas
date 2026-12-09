@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.lusanstudios.survivalatlas.BuildConfig
 import com.lusanstudios.survivalatlas.data.FieldNote
+import com.lusanstudios.survivalatlas.data.JournalEntry
 import com.lusanstudios.survivalatlas.data.Library
 import com.lusanstudios.survivalatlas.data.Settings
 import kotlinx.coroutines.CancellationException
@@ -28,6 +29,8 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     val notes = library.notes
         .catch { error.value = "No se pudieron leer tus notas." }
         .stateIn<List<FieldNote>?>(viewModelScope, SharingStarted.Eagerly, null)
+    val journal = library.journal.catch { error.value = "No se pudo leer el diario." }
+        .stateIn<List<JournalEntry>?>(viewModelScope, SharingStarted.Eagerly, null)
     val settings = library.settings.catch { error.value = "No se pudieron leer los ajustes." }
         .stateIn(viewModelScope, SharingStarted.Eagerly, Settings())
 
@@ -86,6 +89,9 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun resetGearProgress(listId: String) = change { library.resetGearProgress(listId) }
     fun saveNote(id: String, title: String, body: String, onSaved: () -> Unit) = change(onSaved) { library.saveNote(id, title, body) }
     fun deleteNote(id: String, onDeleted: () -> Unit) = change(onDeleted) { library.deleteNote(id) }
+    fun saveJournal(id: String?, title: String, kind: String, body: String, lat: String, lon: String, onSaved: () -> Unit) =
+        change(onSaved) { library.saveJournal(id, title, kind, body, lat, lon) }
+    fun deleteJournal(id: String, onDeleted: () -> Unit) = change(onDeleted) { library.deleteJournal(id) }
     fun recordAcademyCorrect(id: String) = change { library.recordAcademyCorrect(id) }
     fun reset() = change { library.reset() }
 }
