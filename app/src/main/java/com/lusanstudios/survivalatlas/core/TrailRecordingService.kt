@@ -61,7 +61,7 @@ class TrailRecordingService : Service() {
     private val notifications by lazy { checkNotNull(getSystemService(NotificationManager::class.java)) }
     override fun onBind(intent: Intent?): IBinder? = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if(intent?.action==TrailRecorder.stopAction){stopSelf();return START_NOT_STICKY}
+        if(intent?.action==TrailRecorder.stopAction){worker?.cancel();stopSelf();return START_NOT_STICKY}
         if(worker != null) return START_NOT_STICKY
         if(intent==null){stopSelf();return START_NOT_STICKY}
         if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED ||
@@ -88,6 +88,9 @@ class TrailRecordingService : Service() {
                         !TrailRecorder.notificationsAllowed(applicationContext)){
                         finalMessage="Registro detenido: permiso o notificación no disponible.";break
                     }
+                    if(!TrailStore.isCurrent(applicationContext,token)) {
+                        finalMessage="Registro detenido: sesión finalizada.";break
+                    }
                     val current=TrailStore.snapshot(applicationContext)
                     if(current.size>=maxTrailPoints){finalMessage="Límite de puntos alcanzado.";break}
                     val gps=getSystemService(LocationManager::class.java)
@@ -98,6 +101,11 @@ class TrailRecordingService : Service() {
                     val result=source.read(true)
                     if(result is Position.Disabled || result is Position.Missing || result is Position.Denied || result is Position.Error){
                         finalMessage="Registro detenido: GPS no disponible.";break
+                    }
+                    ensureActive()
+                    if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED ||
+                        !TrailRecorder.notificationsAllowed(applicationContext)) {
+                        finalMessage="Registro detenido: permiso o notificación no disponible.";break
                     }
                     val loc=(result as? Position.Fixed)?.location
                     val point=loc?.takeIf{it.provider==LocationManager.GPS_PROVIDER && it.hasAccuracy() &&
