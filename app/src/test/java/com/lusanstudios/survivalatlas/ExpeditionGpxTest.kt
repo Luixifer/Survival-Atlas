@@ -28,6 +28,17 @@ class ExpeditionGpxTest {
             } catch (_: IllegalArgumentException) {}
         }
     }
+    @Test fun rejectsDuplicateAndReversedTimestampsOnExport() {
+        for (invalidPoints in listOf(
+            listOf(point, point.copy(latitude = 42.001)),
+            listOf(point.copy(recordedAt = 2000L), point)
+        )) {
+            try {
+                exportExpeditionGpx(saved.copy(points = invalidPoints))
+                fail("Non-increasing timestamps should be rejected before export")
+            } catch (_: IllegalArgumentException) {}
+        }
+    }
     @Test fun exportsSmallCoordinatesAsXmlDecimals() {
         val item=saved.copy(points=listOf(point.copy(latitude=0.0000001,longitude=-0.0000002)))
         val xml=exportExpeditionGpx(item)
