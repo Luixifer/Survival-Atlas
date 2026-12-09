@@ -26,6 +26,7 @@ internal data class TrailRecordingState(val active: Boolean = false, val message
 
 internal object TrailRecorder {
     const val channelId = "trail_recording"
+    const val economyExtra = "trail_economy"
     const val stopAction = "com.lusanstudios.survivalatlas.STOP_TRAIL"
     private val mutable = MutableStateFlow(TrailRecordingState())
     val state = mutable.asStateFlow()
@@ -36,14 +37,15 @@ internal object TrailRecorder {
             manager.getNotificationChannel(channelId)?.importance != NotificationManager.IMPORTANCE_NONE &&
             (Build.VERSION.SDK_INT < 33 || context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED)
     }
-    fun start(context: Context) {
+    fun start(context: Context, economy: Boolean = false) {
         if(state.value.active) return
         if(!notificationsAllowed(context)) {
             publish(false,"Activa las notificaciones para poder controlar el registro.");return
         }
         publish(true,"Iniciando registro…")
         try {
-            context.startForegroundService(Intent(context,TrailRecordingService::class.java))
+            context.startForegroundService(Intent(context,TrailRecordingService::class.java)
+                .putExtra(economyExtra,economy))
         } catch (_: RuntimeException) {
             publish(false,"No se pudo iniciar el registro. Abre la pantalla e inténtalo de nuevo.")
         }
@@ -78,6 +80,8 @@ class TrailRecordingService : Service() {
             finalMessage="Android no permitió iniciar el registro GPS."
             stopSelf();return START_NOT_STICKY
         }
+        val economy = intent.getBooleanExtra(TrailRecorder.economyExtra,false)
+        val interval = automaticTrailIntervalMillis(economy)
         worker=scope.launch {
             val token=UUID.randomUUID().toString()
             try {
@@ -119,7 +123,7 @@ class TrailRecordingService : Service() {
                             TrailWriteResult.ENDED -> {finalMessage="Registro detenido: recorrido borrado o sesión finalizada.";break}
                         }
                     } else update("Sin posición GPS reciente y precisa")
-                    delay(screenOffTrailIntervalMillis)
+                    delay(interval)
                 }
             } catch (cancelled: CancellationException){throw cancelled}
             catch (_: Exception){finalMessage="Registro detenido: error al consultar o guardar datos."}
