@@ -30,7 +30,7 @@ class ExpeditionPlannerTest {
         app.onNodeWithText("Añadir material").assertIsDisplayed()
         app.onNodeWithText("Mis listas").performClick()
         app.onNodeWithContentDescription("Editar lista Costa · Con pernoctación").performScrollTo().performClick()
-        tap("Borrar lista")
+        app.onNodeWithText("Borrar lista").performClick()
         app.onNodeWithText("Borrar").performClick()
         app.waitUntil(10_000) { app.onAllNodesWithContentDescription("Abrir Costa · Con pernoctación").fetchSemanticsNodes().isEmpty() }
         app.onNodeWithContentDescription("Abrir Salida de día").performScrollTo().performClick()
