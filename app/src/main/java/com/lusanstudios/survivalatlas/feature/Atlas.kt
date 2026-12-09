@@ -624,7 +624,7 @@ private fun EntryPage(
                     }
                 }
                 Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                if ((entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet")) && entry.steps.size > 1) {
+                if ((entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet", "navigation_contours_practice")) && entry.steps.size > 1) {
                     GuidedPractice(entry)
                 } else {
                     entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
