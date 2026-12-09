@@ -161,7 +161,7 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Revisa el refugio antes de viajar",
-    "summary": "Familiarízate con el contenido de la bolsa de tu tienda.",
+    "summary": "La preparación de un refugio comienza en casa, no cuando empieza a llover. Comprobar los componentes, practicar el montaje siguiendo el manual y revisar el estado de los materiales permite detectar olvidos y daños con tiempo para resolverlos. Esta ficha organiza una comprobación básica antes de una salida.",
     "tags": [
       "tienda"
     ],
@@ -173,26 +173,59 @@
       "campamento"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Refugio o tienda",
+      "Manual y lista de componentes del fabricante",
+      "Espacio autorizado para practicar"
     ],
     "warnings": [
-      "La revisión del material no evalúa la seguridad de un emplazamiento."
+      "La revisión del material no evalúa la seguridad de un emplazamiento.",
+      "No fuerces piezas dañadas ni improvises reparaciones estructurales. Realiza la práctica en condiciones controladas, lejos de tormentas o vientos intensos."
     ],
     "steps": [
       {
-        "text": "Compara las piezas con la lista del fabricante en casa.",
+        "text": "Extiende las piezas en una superficie limpia y compara el inventario con el manual del modelo. En el esquema se muestran tejidos, varillas, piquetas y cordones como ejemplos; tu equipo puede utilizar otros componentes. Comprueba que cada pieza pertenece al modelo y que dispones de los accesorios necesarios para instalarlo correctamente.",
+        "assetId": "diagram_shelter_inventory",
+        "alt": "Cuatro ejemplos separados de componentes de tienda: tejido plegado, varillas curvas, piquetas y cordón enrollado. No representa una secuencia de montaje."
+      },
+      {
+        "text": "Inspecciona el tejido, las costuras, las cremalleras y las uniones. Busca daños evidentes, piezas deformadas o elementos que falten. Practica el montaje y desmontaje siguiendo el manual, en un espacio seguro y permitido. Identifica las aberturas de ventilación y salida sin modificar su diseño.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba que el refugio es adecuado para las condiciones previstas y que puedes transportarlo y utilizarlo. Guarda las piezas secas y registra las sustituciones pendientes. Autoevaluación: explica qué harías si falta una varilla o el pronóstico supera los límites del equipo. No salgas confiando en una reparación improvisada sin comprobar su idoneidad.",
         "assetId": null,
         "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "La revisión del material no evalúa la seguridad de un emplazamiento.",
-    "relatedIds": [
-      "navigation_intro"
+    "mistakes": [
+      "Comprobar el peso de la bolsa en lugar de su contenido.",
+      "Descubrir cómo se monta la tienda por primera vez bajo condiciones adversas.",
+      "Confundir una inspección visual con una certificación de resistencia."
     ],
-    "sources": [],
+    "limitations": "Lista de preparación general. No sustituye las instrucciones del fabricante ni confirma la seguridad del montaje, la impermeabilidad o la idoneidad del lugar.",
+    "relatedIds": [
+      "navigation_intro",
+      "shelter_site_observation",
+      "shelter_drying_storage",
+      "shelter_cold_backup"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Camping Safely Step 1 – Before the Trip",
+        "url": "https://www.nps.gov/articles/camp-safety-before-the-trip.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Finding and Setting Up a Campsite",
+        "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
