@@ -6,6 +6,12 @@ import org.junit.Test
 
 class ReturnTrailTest {
     private val first = TrailPoint(42.0,3.0,5.0,1000L)
+    @Test fun economyModeDoublesPauseWithoutChangingDefault() {
+        assertEquals(30_000L, automaticTrailIntervalMillis(false))
+        assertEquals(60_000L, automaticTrailIntervalMillis(true))
+        assertTrue(trailSampleFresh(30_000_000_000L))
+        assertFalse(trailSampleFresh(60_000_000_000L))
+    }
     @Test fun rejectsPoorAccuracyAndRepeatedFixes() {
         assertTrue(canAppendTrail(emptyList(),first))
         assertFalse(canAppendTrail(emptyList(),first.copy(accuracy=31.0)))
