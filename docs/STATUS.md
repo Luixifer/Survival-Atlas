@@ -253,3 +253,8 @@ Vista relativa al borde superior de la pantalla activada voluntariamente; correc
 ## Orientación · ruta de regreso manual
 
 Primer registro local de hasta 200 puntos GPS voluntarios, con precisión estimada máxima de 30 m, filtro de separación, recorrido en orden inverso y selección manual de punto. Reutiliza brújula de regreso y DataStore, incluido borrado de datos locales. Sin permisos nuevos, mapa de terreno ni seguimiento automático. La suma de segmentos rectos no representa distancia caminada. Tres pruebas JVM propuestas; compilación, instrumentación y verificación física pendientes. No es una ruta navegable ni garantiza regreso seguro.
+
+
+## Orientación · captura automática visible
+
+Ampliación del registro manual: activación voluntaria, permiso preciso, consultas secuenciales separadas al menos 15 s, persistencia inmediata de muestras válidas, cancelación al abandonar la pantalla activa, parada ante errores y límite. No funciona en segundo plano ni con pantalla bloqueada; pueden faltar tramos incluso durante el registro. Sin nuevos permisos. Se añade prueba JVM de antigüedad monotónica y se habilita instrumentación de la rama. CI y prueba física de ciclo de vida, GPS y batería pendientes.
