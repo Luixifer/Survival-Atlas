@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.lusanstudios.survivalatlas.BuildConfig
 import com.lusanstudios.survivalatlas.data.FieldNote
 import com.lusanstudios.survivalatlas.data.TrailPoint
+import com.lusanstudios.survivalatlas.data.SavedExpedition
+import com.lusanstudios.survivalatlas.core.TrailRecorder
 import com.lusanstudios.survivalatlas.data.Waypoint
 import com.lusanstudios.survivalatlas.data.JournalEntry
 import com.lusanstudios.survivalatlas.data.Library
@@ -35,6 +37,8 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn<List<Waypoint>?>(viewModelScope, SharingStarted.Eagerly, null)
     val trail = library.trail.catch { error.value = "No se pudo leer el recorrido." }
         .stateIn<List<TrailPoint>?>(viewModelScope, SharingStarted.Eagerly, null)
+    val expeditions = library.expeditions.catch { error.value = "No se pudo leer el historial de expediciones." }
+        .stateIn<List<SavedExpedition>?>(viewModelScope, SharingStarted.Eagerly, null)
     val journal = library.journal.catch { error.value = "No se pudo leer el diario." }
         .stateIn<List<JournalEntry>?>(viewModelScope, SharingStarted.Eagerly, null)
     val settings = library.settings.catch { error.value = "No se pudieron leer los ajustes." }
@@ -104,6 +108,16 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun appendTrail(point: TrailPoint) = change { library.appendTrail(point) }
     internal suspend fun recordTrailSample(point: TrailPoint): Boolean = writes.withLock { library.appendTrail(point) }
     fun clearTrail() = change { library.clearTrail() }
+    fun archiveExpedition(name: String, onSaved: () -> Unit) = change(onSaved) {
+        require(!TrailRecorder.state.value.active)
+        library.archiveExpedition(name)
+    }
+    fun restoreExpedition(id: String, onSaved: () -> Unit) = change(onSaved) {
+        require(!TrailRecorder.state.value.active)
+        library.restoreExpedition(id)
+    }
+    fun renameExpedition(id: String, name: String, onSaved: () -> Unit) = change(onSaved) { library.renameExpedition(id,name) }
+    fun deleteExpedition(id: String, onSaved: () -> Unit) = change(onSaved) { library.deleteExpedition(id) }
     fun recordAcademyCorrect(id: String) = change { library.recordAcademyCorrect(id) }
     fun reset() {
         com.lusanstudios.survivalatlas.core.TrailRecorder.stop(getApplication<Application>())
