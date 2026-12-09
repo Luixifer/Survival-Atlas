@@ -5,7 +5,7 @@
     "categoryId": "fire",
     "locale": "es",
     "title": "Apagado completo de una hoguera autorizada",
-    "summary": "Reconoce por qué las brasas deben quedar completamente apagadas antes de abandonar un fuego permitido.",
+    "summary": "Una hoguera de leña autorizada puede conservar calor después de que desaparezcan las llamas. Las brasas ocultas y las cenizas calientes pueden iniciar un incendio si el lugar se abandona antes de la extinción completa. Esta ficha explica el procedimiento preventivo para una hoguera pequeña que permanece controlada, no para combatir un incendio que se propaga.",
     "tags": [
       "brasas",
       "extinción",
@@ -16,7 +16,7 @@
       "apagar fuego"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Consulta",
     "environments": [
       "campamento"
@@ -30,26 +30,28 @@
     ],
     "steps": [
       {
-        "text": "Antes de cualquier uso autorizado del fuego, asegúrate de contar con medios suficientes para apagarlo y no lo dejes desatendido.",
+        "text": "Antes de cualquier uso permitido, comprueba los avisos locales y asegúrate de contar con medios suficientes para apagar la hoguera. Debe permanecer atendida hasta su extinción completa. Si no puedes garantizar estas condiciones, no la enciendas. No realices una hoguera exclusivamente para practicar esta ficha.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Para apagar brasas de leña controladas, humedécelas abundantemente desde una posición segura, remueve con una herramienta adecuada y vuelve a humedecer las partes que conservan calor.",
+        "text": "Para una hoguera pequeña de leña que sigue controlada, las recomendaciones del servicio forestal estadounidense indican empapar las brasas con abundante agua, remover las cenizas con una herramienta apropiada y volver a humedecer las partes calientes. Mantén una posición segura, evita el vapor y las salpicaduras. El esquema recuerda que bajo una capa gris pueden permanecer brasas activas. No apliques este procedimiento a aceite, combustibles líquidos ni equipos eléctricos.",
         "assetId": "diagram_ember_check",
         "alt": "Sección esquemática de brasas: superficie gris y puntos cálidos ocultos en el interior; ilustra que la apariencia superficial no confirma la extinción."
       },
       {
-        "text": "No abandones el lugar hasta comprobar que no queda calor, humo ni combustión. No toques brasas ni metas la mano en ellas; si no puedes verificar su extinción con seguridad, solicita ayuda.",
+        "text": "No abandones el emplazamiento mientras quede calor, humo o combustión. No introduzcas las manos en las cenizas ni toques las brasas. Si no puedes comprobar la extinción sin exponerte, pide ayuda. Si el fuego se escapa de control, aléjate por una vía segura y avisa al servicio de emergencias. Autoevaluación: explica por qué la ausencia de llamas y una cubierta de tierra no garantizan la extinción.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Cubrir brasas solo con tierra.",
-      "Dar por apagado el fuego porque ya no hay llamas."
+      "Dar por apagado el fuego porque ya no hay llamas.",
+      "Abandonar el fuego mientras aún se aprecia calor.",
+      "Aplicar agua a un fuego de tipo distinto sin conocer sus riesgos."
     ],
-    "limitations": "No es un procedimiento de extinción de incendios forestales ni de fuegos de combustibles líquidos. Sigue la normativa y las instrucciones locales.",
+    "limitations": "Prevención de incendios tras el uso de una hoguera pequeña, autorizada y controlada de leña. No enseña extinción de incendios forestales ni intervención sobre combustibles líquidos, electricidad o aceite. Ante propagación, prioriza la seguridad y las instrucciones de emergencias.",
     "relatedIds": [
       "fire_intro",
       "fire_cold_co"
@@ -65,6 +67,12 @@
         "organization": "National Park Service",
         "title": "Outdoor Fire Safety",
         "url": "https://www.nps.gov/glac/learn/nature/fire-safety.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Campfires",
+        "url": "https://www.nps.gov/articles/campfires.htm",
         "accessDate": "2026-12-09"
       }
     ],
