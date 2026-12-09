@@ -210,3 +210,7 @@ Seis módulos y 18 preguntas originales de bajo riesgo (antes tres y nueve). Se 
 ## Inicio · panel de acceso directo
 
 Inicio prioriza la preparación de material y cuatro accesos directos a brújula, coordenadas, linterna y barómetro, con adaptación a texto grande y enlace al resto de herramientas. El contador visible de fichas depende del catálogo real. Sin nuevas solicitudes de permiso ni activación automática de sensores. Pruebas de navegación añadidas, captura adaptada a indicador no fusionado y espera de listas tras navegación. PR #28: validación, lint, JVM y compilación correctos; academia offline y prueba de equipo pasaron. Persisten cuatro fallos de captura y dos de listas, además de cuota de artefactos. Las correcciones propuestas aún requieren ejecución.
+
+## Instrumentos · tiempo de campo
+
+Cronómetro y cuenta atrás con seis duraciones predefinidas (1, 5, 10, 15, 30 y 60 min), pausa, continuación, reinicio y estado de finalización. Reloj monotónico Android, actualización visual solo en RESUMED, sin alarmas ni notificaciones de fondo, permisos o persistencia. Al salir o recrear la pantalla se pierde la sesión. Uso no crítico. Pruebas JVM y Compose añadidas; compilación, ejecución y revisión visual pendientes.
