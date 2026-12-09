@@ -810,9 +810,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Evitar infecciones por contacto con agua dulce tropical",
-    "summary": "Los ríos, charcas y suelos húmedos pueden transmitir enfermedades aunque el agua parezca limpia.",
+    "summary": "En determinadas regiones, el contacto con agua dulce o barro contaminados puede transmitir infecciones, incluso sin beberlos. La leptospirosis es un ejemplo de enfermedad relacionada con la exposición a agua o suelo contaminados por animales. Esta ficha ayuda a prevenir exposiciones y a comunicar información útil al personal sanitario.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "agua dulce",
@@ -839,31 +839,33 @@
     ],
     "mistakes": [
       "Confundir agua corriente con agua libre de patógenos.",
-      "Dar por seguro un río por la presencia de peces."
+      "Dar por seguro un río por la presencia de peces.",
+      "Suponer que no beber el agua elimina todos los riesgos de contacto.",
+      "Omitir al médico el antecedente de exposición."
     ],
     "steps": [
       {
-        "text": "Consulta las recomendaciones sanitarias del destino sobre contacto con agua dulce.",
+        "text": "Antes del viaje, consulta las recomendaciones sanitarias del destino y los avisos sobre actividades en ríos, lagos o zonas inundadas. Las enfermedades y los riesgos varían según la región. No utilices el aspecto del paisaje ni la presencia de bañistas como sustitutos de esa información.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Prioriza fuentes potables y evita baños en aguas desconocidas o restringidas.",
+        "text": "Utiliza agua potable y evita nadar, vadear o bañarte en masas de agua potencialmente contaminadas, en especial después de lluvias intensas o inundaciones. El esquema recuerda que encontrar un curso de agua no significa haber confirmado su seguridad. Respeta las restricciones de acceso y evita el contacto innecesario con barro o aguas de crecida.",
+        "assetId": "diagram_water_source_uncertainty",
+        "alt": "Paisaje esquemático con un curso de agua, una señal de incertidumbre y un punto de abastecimiento confirmado de ejemplo."
+      },
+      {
+        "text": "Cuando el contacto accidental sea posible, utiliza calzado protector y cubre las heridas con apósitos impermeables, según las recomendaciones sanitarias. Estas medidas reducen algunos riesgos, pero no convierten una actividad desaconsejada en segura. No consideres la desinfección de una pequeña reserva de agua como protección frente al contacto con un río.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege las lesiones cutáneas y evita contacto innecesario con agua o barro posiblemente contaminados.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si enfermas después de una exposición, informa al profesional sanitario de dónde y cuándo ocurrió.",
+        "text": "Si aparecen síntomas después de una exposición, consulta con un profesional sanitario e informa del lugar, fecha y tipo de contacto. Si el estado es grave, solicita asistencia urgente. Autoevaluación: explica por qué beber agua tratada y evitar el contacto con aguas contaminadas son medidas distintas. No utilices esta ficha para diagnosticarte ni iniciar medicación por tu cuenta.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Prevención general, no diagnóstico, tratamiento ni mapa actualizado de enfermedades.",
+    "limitations": "Prevención general basada en recomendaciones sanitarias. No establece el riesgo de un destino concreto, ni diagnostica o trata enfermedades.",
     "relatedIds": [
       "water_treatment_basics",
       "environments_wetland_risks",
@@ -881,6 +883,12 @@
         "title": "Food and Water Precautions for Travelers",
         "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Acerca de la leptospirosis",
+        "url": "https://www.cdc.gov/leptospirosis/es/about/index.html",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
