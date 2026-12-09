@@ -53,7 +53,11 @@ internal fun TrailAssist(points: List<TrailPoint>, index: Int, manualPosition: L
                 }
                 live=(result as? Position.Fixed)?.takeIf{it.precisePermission}?.location?.takeIf{it.assistSample()!=null}
                 status=if(live==null) "Sin posición suficientemente precisa y reciente." else "Posición de referencia actualizada."
-                delay(10_000L)
+                val age = live?.let { SystemClock.elapsedRealtimeNanos()-it.elapsedRealtimeNanos }
+                val visibleFor = age?.let { ((30_000_000_000L-it)/1_000_000L).coerceIn(0L,10_000L) } ?: 0L
+                delay(visibleFor)
+                live=null
+                delay(10_000L-visibleFor)
             }
         }
     }
