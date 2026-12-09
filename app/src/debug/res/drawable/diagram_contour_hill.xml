@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="200dp"
+    android:viewportWidth="320" android:viewportHeight="200">
+    <!-- Original teaching schematic, not real cartography. Five nested equal-height contours. -->
+    <path android:fillColor="#F4EDD9" android:pathData="M0,0H320V200H0Z"/>
+    <path android:fillColor="#E1DEC1" android:pathData="M12,12H308V188H12Z"/>
+    <path android:strokeColor="#C5C6A8" android:strokeWidth="0.7" android:pathData="M12,44H308M12,76H308M12,108H308M12,140H308M12,172H308M44,12V188M76,12V188M108,12V188M140,12V188M172,12V188M204,12V188M236,12V188M268,12V188"/>
+    <path android:fillColor="#D7C8A1" android:strokeColor="#896745" android:strokeWidth="2" android:pathData="M46,113C31,83 63,41 111,31C155,19 214,38 251,67C290,97 277,135 244,151C214,168 175,173 132,167C92,162 58,145 46,113Z"/>
+    <path android:fillColor="#D0B98A" android:strokeColor="#896745" android:strokeWidth="1.7" android:pathData="M77,109C64,82 89,55 122,49C155,40 204,52 236,76C260,95 256,121 228,137C199,151 165,156 132,151C105,146 86,132 77,109Z"/>
+    <path android:fillColor="#C6A978" android:strokeColor="#896745" android:strokeWidth="1.7" android:pathData="M109,105C98,85 113,68 139,64C169,58 199,68 219,85C238,100 229,120 206,131C186,141 157,142 136,135C123,130 115,118 109,105Z"/>
+    <path android:fillColor="#BC9563" android:strokeColor="#896745" android:strokeWidth="1.7" android:pathData="M140,103C133,90 147,78 164,78C181,76 201,86 207,99C216,114 198,125 182,127C165,130 147,117 140,103Z"/>
+    <path android:fillColor="#B48251" android:strokeColor="#68482B" android:strokeWidth="1.7" android:pathData="M163,102C160,95 167,90 177,91C188,92 195,98 191,108C185,116 170,114 163,102Z"/>
+    <path android:fillColor="#36483A" android:pathData="M177,96L183,102L177,108L171,102Z"/>
+    <path android:strokeColor="#5E634F" android:strokeWidth="1.5" android:pathData="M12,12H308V188H12Z"/>
+</vector>
