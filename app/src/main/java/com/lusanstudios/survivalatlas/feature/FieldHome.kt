@@ -44,6 +44,7 @@ internal fun FieldHome(
     openEntry: (String) -> Unit,
     academy: (() -> Unit)? = null,
     planner: (() -> Unit)? = null,
+    journal: (() -> Unit)? = null,
 ) {
     Page {
         ExpeditionCover(Panorama, search)
@@ -55,6 +56,7 @@ internal fun FieldHome(
         FieldSection("Tu equipo")
         GearShortcut(gear, checklist)
         if (planner != null) ActionTile("navigation", "Planificar expedición", "Equipo y guías según tu salida", Modifier.fillMaxWidth(), planner)
+        if (journal != null) ActionTile("book", "Diario de expedición", "Observaciones y notas privadas", Modifier.fillMaxWidth(), journal)
         FieldSection("Instrumentos de campo", "Ver todos", tools)
         QuickFieldTools(openInstrument)
         recent?.let {
