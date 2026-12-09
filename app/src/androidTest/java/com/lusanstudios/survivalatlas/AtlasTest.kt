@@ -70,7 +70,7 @@ class AtlasTest {
         app.onNodeWithText("Buscar en esta guía").performImeAction()
         app.onNodeWithTag("library-list").performScrollToKey("weather_intro")
         app.onNodeWithText("Lee la hora de un pronóstico").performClick()
-        app.onNodeWithContentDescription("Índice de la ficha").performClick()
+        app.onNodeWithTag("entry-open-index").performScrollTo().assertIsDisplayed().performClick()
         app.onNode(hasText("Fuentes y revisión") and hasClickAction()).performScrollTo().performClick()
         app.onNodeWithText("Fuentes y revisión").assertIsDisplayed()
         app.onNodeWithText("Guardar ficha").assertIsDisplayed()
