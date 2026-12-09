@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.lusanstudios.survivalatlas.core.FieldIcon
+import com.lusanstudios.survivalatlas.core.LocalFieldNight
 
 internal val FieldShape = RoundedCornerShape(16.dp)
 
@@ -211,12 +212,15 @@ internal fun CategoryCover(@DrawableRes art: Int, icon: String) {
 internal fun ExpeditionCover(@DrawableRes art: Int, search: () -> Unit) {
     val largeText = LocalDensity.current.fontScale > 1.35f
     val colors = MaterialTheme.colorScheme
+    val isNight = LocalFieldNight.current
+    val shade = if (isNight) Color(0xFF160D09) else Color(0xFF101C16)
     val heroShape = RoundedCornerShape(24.dp)
     Box(Modifier.fillMaxWidth().clip(heroShape).background(Color(0xFF15231D))) {
         Image(painterResource(art), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-            0f to Color(0x14101C16), .40f to Color(0x14101C16),
-            .67f to Color(0xD7101C16), 1f to Color(0xFF101C16),
+            0f to shade.copy(alpha = if (isNight) .54f else .08f),
+            .40f to shade.copy(alpha = if (isNight) .60f else .08f),
+            .67f to shade.copy(alpha = .85f), 1f to shade,
         )))
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 17.dp),
@@ -224,8 +228,8 @@ internal fun ExpeditionCover(@DrawableRes art: Int, search: () -> Unit) {
         ) {
             Spacer(Modifier.height(if (largeText) 115.dp else 144.dp))
             Text("Guía de campo", Modifier.semantics { heading() },
-                color = Color(0xFFFFF8E8), style = MaterialTheme.typography.displaySmall)
-            Text("Consulta sin conexión", color = Color(0xFFE0E7D7), style = MaterialTheme.typography.bodyMedium)
+                color = if (isNight) colors.onBackground else Color(0xFFFFF8E8), style = MaterialTheme.typography.displaySmall)
+            Text("Consulta sin conexión", color = if (isNight) colors.onSurfaceVariant else Color(0xFFE0E7D7), style = MaterialTheme.typography.bodyMedium)
             Surface(onClick = search, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 shape = RoundedCornerShape(14.dp), color = colors.primaryContainer,
                 contentColor = colors.onPrimaryContainer) {

@@ -11,7 +11,10 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.platform.app.InstrumentationRegistry
 import com.lusanstudios.survivalatlas.core.TrailRecorder
@@ -36,9 +39,12 @@ class StudioCaptureTest {
         val output = File(checkNotNull(context.getExternalFilesDir(null)), "studio")
         check(output.isDirectory || output.mkdirs())
 
-        fun capture(file: String, label: String, scroll: Boolean = true) {
+        fun capture(file: String, label: String, scroll: Boolean = true, revealBelow: Boolean = false) {
             val node = app.onNodeWithText(label)
             if (scroll) node.performScrollTo()
+            if (revealBelow) app.onRoot().performTouchInput {
+                swipeUp(startY = height * .84f, endY = height * .53f, durationMillis = 600)
+            }
             node.assertIsDisplayed()
             app.waitForIdle()
             instrumentation.waitForIdleSync()
@@ -88,7 +94,7 @@ class StudioCaptureTest {
                     "La senda de vuelta estaba húmeda. Volvimos con margen de luz.", "", "")
             }
             await("Mirador del bosque · ejemplo")
-            capture("05-diario-con-anotaciones", "Mirador del bosque · ejemplo")
+            capture("05-diario-con-anotaciones", "Mirador del bosque · ejemplo", revealBelow = true)
             back()
 
             runBlocking {
@@ -108,12 +114,15 @@ class StudioCaptureTest {
             }
             app.onNodeWithTag("home-return-trail").performScrollTo().performClick()
             tap("Ver expediciones guardadas")
-            capture("07-historial-con-expedicion", "Vuelta al refugio · ejemplo")
-            tap("Iniciar regreso desde el último punto")
-            await("Regreso asistido")
-            capture("08-regreso-asistido", "Regreso asistido")
+            capture("07-historial-con-expedicion", "Vuelta al refugio · ejemplo", revealBelow = true)
             instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.ACCESS_COARSE_LOCATION)
             instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.ACCESS_FINE_LOCATION)
+            tap("Iniciar regreso desde el último punto")
+            await("Regreso asistido")
+            tap("Actualizar GPS automáticamente")
+            await("Posición de referencia actualizada.")
+            capture("08-regreso-asistido", "Regreso asistido")
+            tap("Detener actualización GPS")
             tap("Iniciar registro automático")
             await("Registro GPS activo")
             capture("09-registro-gps-activo", "Registro GPS activo")
