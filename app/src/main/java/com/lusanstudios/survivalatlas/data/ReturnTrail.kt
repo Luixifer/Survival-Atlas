@@ -5,6 +5,8 @@ import org.json.JSONObject
 
 data class TrailPoint(val latitude: Double, val longitude: Double, val accuracy: Double, val recordedAt: Long)
 internal const val maxTrailPoints = 200
+internal const val trailSampleIntervalMillis = 15_000L
+internal fun trailSampleFresh(ageNanos: Long): Boolean = ageNanos in 0L..30_000_000_000L
 internal fun validTrailPoint(point: TrailPoint): Boolean =
     validPoint(point.latitude, point.longitude) && point.accuracy.isFinite() &&
         point.accuracy in 0.0..30.0 && point.recordedAt > 0
