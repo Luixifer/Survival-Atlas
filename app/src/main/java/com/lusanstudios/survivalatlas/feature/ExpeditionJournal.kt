@@ -1,6 +1,15 @@
 package com.lusanstudios.survivalatlas.feature
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.material3.FilterChip
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import com.lusanstudios.survivalatlas.core.FieldIcon
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
@@ -32,6 +41,7 @@ internal fun ExpeditionJournalPage(entries: List<JournalEntry>?, model: AtlasVie
     var latitude by rememberSaveable { mutableStateOf("") }
     var longitude by rememberSaveable { mutableStateOf("") }
     var search by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf<String?>(null) }
     var removing by rememberSaveable { mutableStateOf<String?>(null) }
     fun edit(entry: JournalEntry?) {
         id = entry?.id
@@ -53,8 +63,8 @@ internal fun ExpeditionJournalPage(entries: List<JournalEntry>?, model: AtlasVie
                 OutlinedTextField(title, { title = it.take(80) }, label = { Text("Nombre de la salida") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Text("Tipo de registro", style = MaterialTheme.typography.titleMedium)
                 journalKinds.forEach { option ->
-                    if (kind == option) Button(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text(option + " · Seleccionado") }
-                    else OutlinedButton(onClick = { kind = option }, modifier = Modifier.fillMaxWidth()) { Text(option) }
+                    FilterChip(selected = kind == option, onClick = { kind = option },
+                        label = { Text(option) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp))
                 }
                 OutlinedTextField(body, { body = it.take(2000) }, label = { Text("Anotación") }, minLines = 4, modifier = Modifier.fillMaxWidth())
                 Text("${body.length}/2000", style = MaterialTheme.typography.bodySmall)
@@ -64,7 +74,7 @@ internal fun ExpeditionJournalPage(entries: List<JournalEntry>?, model: AtlasVie
                 val validCoordinates = journalCoordinatesValid(latitude, longitude)
                 if (!validCoordinates) Text("Introduce ambas coordenadas válidas o deja ambos campos vacíos.", color = MaterialTheme.colorScheme.error)
                 Button(enabled = title.isNotBlank() && body.isNotBlank() && validCoordinates,
-                    onClick = { model.saveJournal(id, title, kind, body, latitude, longitude) { editing = false } },
+                    onClick = { model.saveJournal(id, title, kind, body, latitude, longitude) { editing = false; search = ""; filter = null } },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Guardar registro") }
                 OutlinedButton(onClick = { editing = false }, modifier = Modifier.fillMaxWidth()) { Text("Cancelar") }
             }
@@ -74,21 +84,46 @@ internal fun ExpeditionJournalPage(entries: List<JournalEntry>?, model: AtlasVie
             if (entries.size >= maxJournalEntries) Text("Has alcanzado el límite. Borra un registro para añadir otro.")
             if (entries.isEmpty()) Text("Todavía no tienes anotaciones.")
             else {
-                OutlinedTextField(search, { search = it }, label = { Text("Buscar registros") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                val query = normalized(search.trim())
-                val shown = entries.filter { normalized(it.title + " " + it.kind + " " + it.body).contains(query) }
+                SearchField(search, { search = it.take(200) }, label = "Buscar registros")
+                FieldSection("Tipo de anotación")
+                FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text("Todos los registros") })
+                journalKinds.forEach { option ->
+                    FilterChip(selected = filter == option, onClick = { filter = option },
+                        label = { Text(option) }, modifier = Modifier.heightIn(min = 48.dp))
+                }
+                val shown = remember(entries, search, filter) { filterJournalEntries(entries, search, filter) }
+                Text("${shown.size} de ${entries.size} registros", style = MaterialTheme.typography.labelLarge)
                 if (shown.isEmpty()) Text("No hay registros que coincidan.")
-                shown.forEach { entry ->
+                if (search.isNotBlank() || filter != null) TextButton(onClick = { search = ""; filter = null }) { Text("Limpiar filtros") }
+                shown.forEach { entry -> key(entry.id) {
                     Plate {
-                        Text(entry.title, style = MaterialTheme.typography.titleLarge)
-                        Text(entry.kind + " · " + DateFormat.getDateTimeInstance().format(Date(entry.updatedAt)),
-                            style = MaterialTheme.typography.bodySmall)
-                        Text(entry.body)
-                        if (entry.latitude.isNotBlank()) Text("Latitud: ${entry.latitude} · Longitud: ${entry.longitude}")
-                        OutlinedButton(onClick = { edit(entry) }) { Text("Editar registro") }
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            FieldIcon(when (entry.kind) {
+                                "Incidencia" -> "warning"
+                                "Nota de ruta" -> "route"
+                                else -> "book"
+                            }, if (entry.kind == "Incidencia") MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary, 30)
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(entry.title, style = MaterialTheme.typography.titleLarge)
+                                Text(entry.kind, style = MaterialTheme.typography.labelLarge,
+                                    color = if (entry.kind == "Incidencia") MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary)
+                                Text("Editado: " + DateFormat.getDateTimeInstance().format(Date(entry.updatedAt)),
+                                    style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                        Text(entry.body, style = MaterialTheme.typography.bodyLarge)
+                        if (entry.latitude.isNotBlank()) {
+                            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("Coordenadas manuales", style = MaterialTheme.typography.labelLarge)
+                                    Text("Latitud: ${entry.latitude} · Longitud: ${entry.longitude}")
+                                }
+                            }
+                        }
+                        OutlinedButton(onClick = { edit(entry) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Editar registro") }
                         TextButton(onClick = { removing = entry.id }) { Text("Eliminar registro") }
                     }
-                }
+                } }
             }
         }
     }
