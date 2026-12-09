@@ -35,11 +35,13 @@ internal fun ExpeditionHistory(model: AtlasViewModel, active: List<TrailPoint>, 
     OutlinedButton(onClick={expanded=!expanded;previewId=null},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) {
         Text(if(expanded) "Ocultar expediciones" else "Ver expediciones guardadas")
     }
+    ExpeditionGpxControls(model,entries)
     if(expanded) {
         if(entries.isEmpty()) Text("Todavía no hay expediciones archivadas.")
         entries.forEach { e ->
             HorizontalDivider()
             Text(e.name,style=MaterialTheme.typography.titleLarge)
+            if(e.imported) Text("GPX importado · datos no verificados · solo consulta")
             Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT).format(Date(e.savedAt)))
             Text(String.format(Locale.getDefault(),"%d puntos · %.0f m entre muestras",e.points.size,trailSegmentMeters(e.points)))
             Text("Entre primera y última muestra: ${(e.points.last().recordedAt-e.points.first().recordedAt).coerceAtLeast(0L)/60_000L} min aprox.")
@@ -47,10 +49,11 @@ internal fun ExpeditionHistory(model: AtlasViewModel, active: List<TrailPoint>, 
                 Text(if(previewId==e.id) "Cerrar croquis" else "Ver croquis")
             }
             if(previewId==e.id) key(e.id) { TrailSketch(e.points,null,null) }
-            Button(onClick={restoreId=e.id},enabled=active.isEmpty(),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
+            Button(onClick={restoreId=e.id},enabled=active.isEmpty() && !e.imported,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
                 Text("Recuperar copia como recorrido activo")
             }
-            if(active.isNotEmpty()) Text("Archiva o borra el recorrido activo antes de recuperar otro.")
+            if(e.imported) Text("Las rutas importadas no se activan como recorridos de regreso en esta versión.")
+            else if(active.isNotEmpty()) Text("Archiva o borra el recorrido activo antes de recuperar otro.")
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                 TextButton(onClick={renameId=e.id;name=e.name}){Text("Renombrar")}
                 TextButton(onClick={deleteId=e.id}){Text("Eliminar")}
