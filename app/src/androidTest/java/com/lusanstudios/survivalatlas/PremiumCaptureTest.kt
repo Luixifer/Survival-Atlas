@@ -3,6 +3,7 @@ package com.lusanstudios.survivalatlas
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -30,7 +31,8 @@ class PremiumCaptureTest {
         val path = File(checkNotNull(instrumentation.targetContext.getExternalFilesDir(null)), "m11/$profile")
         check(path.mkdirs() || path.isDirectory)
         fun capture(name: String, visible: String) {
-            app.onNodeWithText(visible).assertIsDisplayed()
+            val candidates = app.onAllNodesWithText(visible)
+            check(candidates.fetchSemanticsNodes().indices.any { candidates[it].isDisplayed() }) { "No visible node for $visible" }
             app.waitForIdle()
             instrumentation.waitForIdleSync()
             // UiAutomation reads SurfaceFlinger after Compose semantics have settled.
@@ -63,7 +65,7 @@ class PremiumCaptureTest {
         val entry = "Guarda el punto de inicio"
         app.onNodeWithTag("library-list").performScrollToKey("navigation_intro")
         scrollTap(entry)
-        capture("06-ficha", "Orientación")
+        capture("06-ficha", entry)
         tap("Índice de la ficha")
         capture("20-indice", "Índice de la ficha")
         app.onNode(hasText("Guía") and hasClickAction()).performClick()
