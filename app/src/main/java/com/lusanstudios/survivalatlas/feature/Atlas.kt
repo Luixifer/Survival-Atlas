@@ -587,19 +587,7 @@ private fun EntryPage(
         androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Page {
                 val category = categories.first { it.id == entry.category }
-                Text(category.title.uppercase(java.util.Locale.forLanguageTag("es-ES")),
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.labelLarge)
-                Text(entry.title, Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif),
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
-                    Text("Demo / no revisada",
-                        Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
-                        color = MaterialTheme.colorScheme.onTertiaryContainer)
-                }
-                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                EditorialEntryHeader(entry, category.title)
                 if (entry.warnings.isNotEmpty()) {
                     FieldQuickAction("warning", "Consultar precauciones (${entry.warnings.size})",
                         "Acceso directo a las advertencias",
@@ -609,7 +597,11 @@ private fun EntryPage(
                 }
                 FieldQuickAction("list", "Ver apartados de esta ficha",
                     modifier = Modifier.testTag("entry-open-index")) { indexOpen = true }
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                if (entry.materials.isNotEmpty()) {
+                    FieldQuickAction("equipment", "Material necesario", "${entry.materials.size} elementos para revisar") {
+                        scope.launch { sections.getValue("Equipo").bringIntoView() }
+                    }
+                }
                 Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Resumen", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
@@ -697,6 +689,51 @@ private fun EntryPage(
         },
         confirmButton = { TextButton(onClick = { indexOpen = false }) { Text("Cerrar") } },
     )
+}
+
+/** Editorial chapter cover. Use the actual technique diagram when available, never crop a diagram. */
+@Suppress("DiscouragedApi")
+@Composable
+private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
+    val context = LocalContext.current
+    val illustrated = remember(entry, context) {
+        entry.steps.firstNotNullOfOrNull { step ->
+            step.asset?.let { asset ->
+                context.resources.getIdentifier(asset, "drawable", context.packageName)
+                    .takeIf { it != 0 }?.let { it to step.alt }
+            }
+        }
+    }
+    val colors = MaterialTheme.colorScheme
+    Surface(shape = FieldShape, color = colors.surfaceContainerHigh,
+        border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
+        modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+            if (illustrated != null) {
+                Image(painterResource(illustrated.first), illustrated.second,
+                    Modifier.fillMaxWidth().aspectRatio(16f / 10f),
+                    contentScale = ContentScale.Fit)
+            } else {
+                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+            }
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (illustrated != null) Text("Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant)
+                Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
+                    color = colors.primary, style = MaterialTheme.typography.labelLarge)
+                Text(entry.title, Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                if (entry.demo) Surface(shape = FieldShape, color = colors.tertiaryContainer,
+                    contentColor = colors.onTertiaryContainer) {
+                    Text("Demo / no revisada", Modifier.testTag("entry-review-status")
+                        .padding(horizontal = 12.dp, vertical = 6.dp))
+                }
+                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            }
+        }
+    }
 }
 
 @Composable
