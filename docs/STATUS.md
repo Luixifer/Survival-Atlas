@@ -218,3 +218,8 @@ Cronómetro y cuenta atrás con seis duraciones predefinidas (1, 5, 10, 15, 30 y
 ## Instrumentos · calculadoras de expedición
 
 Tres cálculos offline: duración de trayecto (distancia, velocidad y pausas), velocidad media y total de provisiones según cantidad diaria introducida por el usuario, personas, días y margen. Validación de rangos y coma/punto decimal, sin sugerir cantidades mínimas, autonomía ni seguridad de ruta. Sin permisos ni dependencias. Se añaden pruebas JVM y Compose y se ajusta captura para etiquetas repetidas. PR #30: compilación, lint, validación y pruebas JVM correctos; 22 pruebas funcionales de Android pasaron (incluidos cronómetro, academia y listas). Fallaron cuatro perfiles de captura por etiqueta ambigua y la subida de artefactos. Nuevos cambios pendientes de CI.
+
+
+## Campo nocturno de lectura
+
+Rama `feature/night-field-mode`, basada en PR #31. Tema cálido independiente del oscuro convencional, acceso rápido por icono lunar en pestañas principales, persistencia local y recuperación del tema anterior. Disponible en Ajustes. Sin permisos nuevos ni control del brillo del sistema. Las fotos y señales luminosas no se atenúan; no garantiza adaptación visual a la oscuridad. Prueba instrumentada añadida para recreación de actividad y restauración de tema. Pendientes CI y revisión visual en dispositivo real. No fusionado ni publicado.

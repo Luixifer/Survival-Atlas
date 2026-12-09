@@ -54,6 +54,27 @@ private val Night = darkColorScheme(
     error = Color(0xFFFFB4AA), onError = Color(0xFF55120D),
     errorContainer = Color(0xFF56251F), onErrorContainer = Color(0xFFFFDAD4),
 )
+// Warm, low-luminance palette for optional night-time reading.
+private val FieldNight = darkColorScheme(
+    primary = Color(0xFFE1A17D), onPrimary = Color(0xFF27140E),
+    primaryContainer = Color(0xFF502A20), onPrimaryContainer = Color(0xFFF2C4A5),
+    secondary = Color(0xFFCEA58D), onSecondary = Color(0xFF2C1A13),
+    secondaryContainer = Color(0xFF412B22), onSecondaryContainer = Color(0xFFE8BFA5),
+    tertiary = Color(0xFFD8B279), onTertiary = Color(0xFF2E210F),
+    tertiaryContainer = Color(0xFF49351C), onTertiaryContainer = Color(0xFFF1D1A0),
+    background = Color(0xFF100B0A), onBackground = Color(0xFFE1B59B),
+    surface = Color(0xFF1B1110), onSurface = Color(0xFFE1B59B),
+    surfaceVariant = Color(0xFF34231D), onSurfaceVariant = Color(0xFFD2AA93),
+    surfaceBright = Color(0xFF38251F), surfaceDim = Color(0xFF100B0A),
+    surfaceContainerLowest = Color(0xFF0C0807), surfaceContainerLow = Color(0xFF170E0C),
+    surfaceContainer = Color(0xFF211512), surfaceContainerHigh = Color(0xFF2B1C17),
+    surfaceContainerHighest = Color(0xFF35241D), surfaceTint = Color(0xFFE1A17D),
+    outline = Color(0xFFA5806D), outlineVariant = Color(0xFF65473B),
+    inverseSurface = Color(0xFFE1B59B), inverseOnSurface = Color(0xFF211512),
+    inversePrimary = Color(0xFF713B29),
+    error = Color(0xFFFF9E91), onError = Color(0xFF410D08),
+    errorContainer = Color(0xFF58221B), onErrorContainer = Color(0xFFFFC1B5),
+)
 private val Day = lightColorScheme(
     primary = Color(0xFF3B532B), onPrimary = Color.White,
     primaryContainer = Color(0xFFDCE8CB), onPrimaryContainer = Color(0xFF243A1B),
@@ -87,8 +108,9 @@ val InstrumentText = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 27.
 
 @Composable
 fun AtlasTheme(settings: Settings, content: @Composable () -> Unit) {
+    val fieldNight = settings.theme == "Campo nocturno"
     val dark = when (settings.theme) {
-        "Oscuro" -> true
+        "Oscuro", "Campo nocturno" -> true
         "Claro" -> false
         else -> isSystemInDarkTheme()
     }
@@ -104,7 +126,7 @@ fun AtlasTheme(settings: Settings, content: @Composable () -> Unit) {
     val density = LocalDensity.current
     val scale = if (settings.textSize == "Grande") 1.2f else 1f
     CompositionLocalProvider(LocalDensity provides Density(density.density, (density.fontScale * scale).coerceAtMost(2f))) {
-        MaterialTheme(colorScheme = if (dark) Night else Day, typography = typography, content = content)
+        MaterialTheme(colorScheme = when { fieldNight -> FieldNight; dark -> Night; else -> Day }, typography = typography, content = content)
     }
 }
 
@@ -138,6 +160,7 @@ private val outlines = mapOf(
 }
 
 private val controls = mapOf(
+    "moon" to "M20.5 15.5A9 9 0 0 1 8.5 3.5A9 9 0 1 0 20.5 15.5Z",
     "search" to "M15.5 15.5L21 21M17 10.5A6.5 6.5 0 1 1 4 10.5A6.5 6.5 0 1 1 17 10.5",
     "settings" to "M4 6H20M4 12H20M4 18H20M8 3V9M16 9V15M10 15V21",
     "back" to "M20 12H4M10 6L4 12L10 18",

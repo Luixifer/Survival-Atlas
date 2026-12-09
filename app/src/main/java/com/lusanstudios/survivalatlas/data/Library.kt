@@ -155,6 +155,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
     private val store = context.settingsStore
     private val themeKey = stringPreferencesKey("theme")
+    private val previousThemeKey = stringPreferencesKey("theme_before_field_night")
     private val sizeKey = stringPreferencesKey("text_size")
     private val historyKey = booleanPreferencesKey("history")
     private val searchesKey = stringPreferencesKey("recent_searches")
@@ -223,7 +224,29 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
             }
         }
     }
-    suspend fun theme(value: String) { store.edit { it[themeKey] = value } }
+    suspend fun theme(value: String) {
+        store.edit { preferences ->
+            val current = preferences[themeKey] ?: "Sistema"
+            if (value == "Campo nocturno" && current != value) {
+                preferences[previousThemeKey] = current
+            }
+            preferences[themeKey] = value
+        }
+    }
+
+    suspend fun toggleFieldNight() {
+        store.edit { preferences ->
+            val current = preferences[themeKey] ?: "Sistema"
+            if (current == "Campo nocturno") {
+                preferences[themeKey] = preferences[previousThemeKey]
+                    ?.takeIf { it in listOf("Sistema", "Claro", "Oscuro") } ?: "Sistema"
+                preferences.remove(previousThemeKey)
+            } else {
+                preferences[previousThemeKey] = current
+                preferences[themeKey] = "Campo nocturno"
+            }
+        }
+    }
     suspend fun textSize(value: String) { store.edit { it[sizeKey] = value } }
     suspend fun history(value: Boolean) {
         store.edit {

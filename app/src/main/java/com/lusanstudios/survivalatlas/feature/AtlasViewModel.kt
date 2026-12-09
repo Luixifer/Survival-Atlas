@@ -68,6 +68,7 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun clearHistory() = change { library.clearHistory() }
     fun rememberSearch(query: String) = change { library.rememberSearch(query) }
     fun theme(value: String) = change { library.theme(value) }
+    fun toggleFieldNight() = change { library.toggleFieldNight() }
     fun textSize(value: String) = change { library.textSize(value) }
     fun history(value: Boolean) = change { library.history(value) }
     fun selectGearList(id: String) = change { library.selectGearList(id) }
