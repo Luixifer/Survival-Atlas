@@ -495,7 +495,7 @@ private fun Choices(label: String, options: List<String>, current: String, selec
     androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { value ->
             FilterChip(selected = value == current, onClick = { select(if (value == current) "" else value) },
-                label = { Text(value) }, modifier = Modifier.heightIn(min = 48.dp))
+                label = { Text(value) }, modifier = Modifier.heightIn(min = 48.dp).testTag("choice-$label-$value"))
         }
     }
 }
