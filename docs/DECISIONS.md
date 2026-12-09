@@ -85,3 +85,7 @@ Se añade navegación manual por pasos a fichas de nudos sin ocultar las precauc
 ## Refugio y aislamiento
 
 Se amplía el lector guiado de nudos a refugio sin trasladar el aviso de carga a una categoría diferente. Se evita duplicar la ficha de capas de ropa; el contenido nuevo cubre aislamiento bajo el cuerpo, condensación, evaluación del emplazamiento y mantenimiento. No se proponen estructuras improvisadas peligrosas ni temperaturas de uso garantizadas. Diagramas abstractos propios, sin material del libro ni de fuentes. Revisión humana y de PI obligatorias antes de publicación.
+
+## Fuego y habilidades de campo
+
+Se priorizan prevención, extinción de hoguera de leña autorizada y controlada, comprobaciones sin encender equipos y reparación no estructural de material de práctica. No se añaden procedimientos de ignición improvisada ni se confunde el apagado de brasas con lucha contra incendios propagados. Diagramas propios, sin copiar libro o fuentes; solo debug hasta revisión. Las fuentes extranjeras son referencias técnicas, no normativa española.

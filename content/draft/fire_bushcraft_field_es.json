@@ -1,0 +1,351 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "fire_extinguish_authorized",
+    "categoryId": "fire",
+    "locale": "es",
+    "title": "Apagado completo de una hoguera autorizada",
+    "summary": "Reconoce por qué las brasas deben quedar completamente apagadas antes de abandonar un fuego permitido.",
+    "tags": [
+      "brasas",
+      "extinción",
+      "prevención"
+    ],
+    "aliases": [
+      "apagar hoguera",
+      "apagar fuego"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "campamento"
+    ],
+    "materials": [
+      "Agua suficiente",
+      "Herramienta apropiada para remover brasas"
+    ],
+    "warnings": [
+      "No enciendas fuego para practicar. Solo se refiere a una hoguera pequeña de leña autorizada y controlada. Si se propaga o no puedes controlarla sin riesgo, aléjate por una vía segura y avisa a emergencias. No uses agua sobre aparatos eléctricos, combustibles líquidos o aceite ardiendo."
+    ],
+    "steps": [
+      {
+        "text": "Antes de cualquier uso autorizado del fuego, asegúrate de contar con medios suficientes para apagarlo y no lo dejes desatendido.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para apagar brasas de leña controladas, humedécelas abundantemente desde una posición segura, remueve con una herramienta adecuada y vuelve a humedecer las partes que conservan calor.",
+        "assetId": "diagram_ember_check",
+        "alt": "Sección esquemática de brasas: superficie gris y puntos cálidos ocultos en el interior; ilustra que la apariencia superficial no confirma la extinción."
+      },
+      {
+        "text": "No abandones el lugar hasta comprobar que no queda calor, humo ni combustión. No toques brasas ni metas la mano en ellas; si no puedes verificar su extinción con seguridad, solicita ayuda.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Cubrir brasas solo con tierra.",
+      "Dar por apagado el fuego porque ya no hay llamas."
+    ],
+    "limitations": "No es un procedimiento de extinción de incendios forestales ni de fuegos de combustibles líquidos. Sigue la normativa y las instrucciones locales.",
+    "relatedIds": [
+      "fire_intro",
+      "fire_cold_co"
+    ],
+    "sources": [
+      {
+        "organization": "Smokey Bear / USDA Forest Service",
+        "title": "Campfire Safety",
+        "url": "https://smokeybear.com/campfire-safety",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Fire Safety",
+        "url": "https://www.nps.gov/glac/learn/nature/fire-safety.htm",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fire_stove_precheck",
+    "categoryId": "fire",
+    "locale": "es",
+    "title": "Revisión previa de un hornillo de camping",
+    "summary": "Comprueba el equipo y las condiciones antes de considerar el uso de un hornillo.",
+    "tags": [
+      "hornillo",
+      "combustible",
+      "prevención"
+    ],
+    "aliases": [
+      "cocina portátil",
+      "camping gas"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "casa",
+      "campamento"
+    ],
+    "materials": [
+      "Manual del hornillo"
+    ],
+    "warnings": [
+      "No lo enciendas en interiores, tiendas ni zonas prohibidas. No compruebes fugas con una llama ni improvises conexiones."
+    ],
+    "steps": [
+      {
+        "text": "Consulta las restricciones aplicables a tu destino, incluidas las específicas de aparatos portátiles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Con el equipo apagado y frío, comprueba el estado exterior y la compatibilidad del combustible conforme al manual. Si detectas daños o sospechas una fuga, no lo utilices.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Planifica un espacio exterior autorizado, estable y sin vegetación combustible cercana. Lleva una alternativa de comida que no necesite cocción si el uso está prohibido o las condiciones son inseguras.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Asumir que la prohibición de hogueras permite cualquier hornillo.",
+      "Usar combustible incompatible."
+    ],
+    "limitations": "No sustituye el manual, las restricciones vigentes ni una revisión profesional de equipos dañados.",
+    "relatedIds": [
+      "fire_intro",
+      "fire_cold_co"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Fire Safety",
+        "url": "https://www.nps.gov/glac/learn/nature/fire-safety.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Camping Safely Step 1 - Before the Trip",
+        "url": "https://www.nps.gov/articles/camp-safety-before-the-trip.htm",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bushcraft_fabric_patch",
+    "categoryId": "bushcraft",
+    "locale": "es",
+    "title": "Practica un parche adhesivo en tejido",
+    "summary": "Ensaya en casa una reparación pequeña sobre un retal compatible y sin función estructural.",
+    "tags": [
+      "parche",
+      "reparación",
+      "tejido"
+    ],
+    "aliases": [
+      "cinta reparadora",
+      "reparar tela"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Retal de tejido",
+      "Parche compatible",
+      "Manual del adhesivo"
+    ],
+    "warnings": [
+      "No repares material de escalada, protección personal o elementos estructurales mediante este ejercicio. Usa productos compatibles y sigue las instrucciones de seguridad del adhesivo."
+    ],
+    "steps": [
+      {
+        "text": "Elige un retal de práctica y localiza una pequeña zona deteriorada. Limpia y seca según el producto.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prepara un parche que cubra completamente la zona y deje margen alrededor; redondea sus esquinas si así lo permite el fabricante.",
+        "assetId": "diagram_fabric_patch",
+        "alt": "Retal con rasgadura corta y parche redondeado contiguo, de tamaño mayor que la rasgadura."
+      },
+      {
+        "text": "Con el retal extendido, aplica el parche según su manual y respeta el tiempo de curado. Comprueba después si los bordes se levantan.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Pegar sobre suciedad o humedad.",
+      "Confundir una reparación doméstica con una recuperación certificada de resistencia."
+    ],
+    "limitations": "Ejercicio no estructural. No garantiza estanqueidad ni resistencia de equipos de protección.",
+    "relatedIds": [
+      "bushcraft_repair_kit",
+      "shelter_drying_storage"
+    ],
+    "sources": [
+      {
+        "organization": "REI Expert Advice",
+        "title": "Tent Repair: Leaks, Rips & Broken Poles",
+        "url": "https://www.rei.com/learn/expert-advice/tent-repair-how-to.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bushcraft_pad_leak",
+    "categoryId": "bushcraft",
+    "locale": "es",
+    "title": "Localiza una pérdida de aire en una esterilla",
+    "summary": "Aprende a detectar una pequeña fuga antes de decidir si el equipo admite reparación.",
+    "tags": [
+      "esterilla",
+      "fuga",
+      "mantenimiento"
+    ],
+    "aliases": [
+      "pinchazo colchoneta",
+      "pérdida aire"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Esterilla hinchable",
+      "Solución jabonosa compatible",
+      "Manual"
+    ],
+    "warnings": [
+      "Consulta el manual antes de mojar el tejido o aplicar productos. No uses una esterilla defectuosa como aislamiento fiable en condiciones exigentes."
+    ],
+    "steps": [
+      {
+        "text": "Revisa visualmente la superficie y la válvula siguiendo las instrucciones del fabricante.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el fabricante lo admite, aplica un poco de solución jabonosa compatible sobre la zona sospechosa. La aparición repetida de burbujas puede indicar una fuga.",
+        "assetId": "diagram_pad_bubbles",
+        "alt": "Esquema de superficie de esterilla con pequeñas burbujas sobre un punto sospechoso, sin indicar presión ni tamaño real."
+      },
+      {
+        "text": "Marca la zona, limpia y seca según el manual. Usa el kit recomendado y realiza una comprobación antes de viajar; si falla una costura o válvula, consulta al fabricante.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Perforar más el tejido al buscar la fuga.",
+      "Dar por recuperado el aislamiento sin comprobar el equipo."
+    ],
+    "limitations": "No repara todos los daños ni acredita la resistencia térmica posterior.",
+    "relatedIds": [
+      "shelter_ground_insulation",
+      "bushcraft_repair_kit"
+    ],
+    "sources": [
+      {
+        "organization": "REI Expert Advice",
+        "title": "How to Repair a Sleeping Pad",
+        "url": "https://www.rei.com/learn/expert-advice/how-to-repair-a-sleeping-pad.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bushcraft_pack_out",
+    "categoryId": "bushcraft",
+    "locale": "es",
+    "title": "Recoge y organiza tus residuos de campo",
+    "summary": "Integra una revisión de residuos y restos de comida al finalizar una salida.",
+    "tags": [
+      "residuos",
+      "entorno",
+      "campamento"
+    ],
+    "aliases": [
+      "no dejar rastro",
+      "recoger basura"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "sendero",
+      "campamento"
+    ],
+    "materials": [
+      "Bolsa resistente para residuos propios"
+    ],
+    "warnings": [
+      "No manipules objetos peligrosos, agujas, sustancias desconocidas ni residuos biológicos ajenos; comunica su presencia al responsable del lugar."
+    ],
+    "steps": [
+      {
+        "text": "Prepara un recipiente para llevar de vuelta los residuos que generes, incluidos envoltorios pequeños.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Antes de abandonar el lugar, revisa visualmente la zona que has utilizado, recoge tus restos de comida y residuos propios y conserva separado lo que pueda derramarse.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Llévalos a un punto de gestión adecuado y sigue la normativa del destino. No quemes residuos ni los abandones en el entorno.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Dejar restos de comida por considerarlos naturales.",
+      "Quemar envases o abandonar pequeñas piezas de material."
+    ],
+    "limitations": "No es una guía de manipulación de residuos peligrosos ni sustituye las normas locales.",
+    "relatedIds": [
+      "bushcraft_intro",
+      "fishing_line_waste_prevention"
+    ],
+    "sources": [
+      {
+        "organization": "Leave No Trace",
+        "title": "7 Principles",
+        "url": "https://lnt.org/7-principles/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
