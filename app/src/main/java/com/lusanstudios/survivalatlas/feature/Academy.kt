@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.lusanstudios.survivalatlas.data.AcademyModule
 import com.lusanstudios.survivalatlas.data.academyModules
+import com.lusanstudios.survivalatlas.data.academyReviewIndexes
 
 @Composable
 internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
@@ -21,6 +22,7 @@ internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
         Plate {
             Text("Mi progreso", style = MaterialTheme.typography.titleLarge)
             Text("$complete de $total preguntas acertadas al menos una vez")
+            Text("${academyModules.count { it.completed(correctIds) == it.questions.size }} de ${academyModules.size} módulos completados", style = MaterialTheme.typography.titleMedium)
             LinearProgressIndicator(progress = { complete.toFloat() / total }, modifier = Modifier.fillMaxWidth())
             Text("No es una certificación ni una guía de emergencia.", style = MaterialTheme.typography.bodyMedium)
         }
@@ -32,7 +34,7 @@ internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
                     Text(module.summary)
                     val done = module.completed(correctIds)
                     LinearProgressIndicator(progress = { done.toFloat() / module.questions.size }, modifier = Modifier.fillMaxWidth())
-                    Text("$done / ${module.questions.size} acertadas · Practicar", style = MaterialTheme.typography.labelLarge)
+                    Text(if (done == module.questions.size) "Completado · Repasar" else "$done / ${module.questions.size} acertadas · Practicar", style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
@@ -41,27 +43,39 @@ internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
 
 @Composable
 internal fun AcademyLesson(module: AcademyModule, recordCorrect: (String) -> Unit) {
-    var index by rememberSaveable(module.id) { mutableIntStateOf(0) }
-    var selected by rememberSaveable(module.id, index) { mutableIntStateOf(-1) }
-    var submitted by rememberSaveable(module.id, index) { mutableStateOf(false) }
-    var score by rememberSaveable(module.id) { mutableIntStateOf(0) }
+    var round by rememberSaveable(module.id) { mutableIntStateOf(0) }
+    var indexes by rememberSaveable(module.id) { mutableStateOf(IntArray(module.questions.size) { it }) }
+    var missed by rememberSaveable(module.id, round) { mutableStateOf(intArrayOf()) }
+    var index by rememberSaveable(module.id, round) { mutableIntStateOf(0) }
+    var selected by rememberSaveable(module.id, round, index) { mutableIntStateOf(-1) }
+    var submitted by rememberSaveable(module.id, round, index) { mutableStateOf(false) }
+    var score by rememberSaveable(module.id, round) { mutableIntStateOf(0) }
     Page {
         Heading(module.title)
-        Text("Práctica · Prototipo no revisado", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        LinearProgressIndicator(progress = { index.toFloat() / module.questions.size }, modifier = Modifier.fillMaxWidth())
-        if (index >= module.questions.size) {
+        Text(if (indexes.size == module.questions.size) "Práctica · Prototipo no revisado" else "Repaso de errores · Prototipo no revisado", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        LinearProgressIndicator(progress = { index.toFloat() / indexes.size }, modifier = Modifier.fillMaxWidth())
+        if (index >= indexes.size) {
             Plate {
                 Text("Práctica completada", style = MaterialTheme.typography.headlineSmall)
-                Text("$score de ${module.questions.size} respuestas correctas en esta sesión",
+                Text("$score de ${indexes.size} respuestas correctas en esta sesión",
                     style = MaterialTheme.typography.titleLarge)
                 Text("Repite el módulo para practicar de nuevo. El progreso no acredita competencias de supervivencia.")
-                Button(onClick = { index = 0; score = 0 }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                if (missed.isNotEmpty()) {
+                    Text("${missed.size} preguntas para repasar")
+                    Button(onClick = {
+                        val next = academyReviewIndexes(module.questions.size, missed)
+                        if (next.isNotEmpty()) { indexes = next; round++ }
+                    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Text("Repasar errores")
+                    }
+                }
+                OutlinedButton(onClick = { indexes = IntArray(module.questions.size) { it }; round++ }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text("Repetir práctica")
                 }
             }
         } else {
-            val question = module.questions[index]
-            Text("Pregunta ${index + 1} de ${module.questions.size}", style = MaterialTheme.typography.labelLarge)
+            val question = module.questions[indexes[index]]
+            Text("Pregunta ${index + 1} de ${indexes.size}", style = MaterialTheme.typography.labelLarge)
             Heading(question.prompt)
             question.options.forEachIndexed { answer, text ->
                 OutlinedButton(
@@ -76,8 +90,11 @@ internal fun AcademyLesson(module: AcademyModule, recordCorrect: (String) -> Uni
             }
             if (!submitted) {
                 Button(onClick = {
-                    submitted = true
-                    if (question.isCorrect(selected)) { score++; recordCorrect(question.id) }
+                    if (!submitted && selected in question.options.indices) {
+                        submitted = true
+                        if (question.isCorrect(selected)) { score++; recordCorrect(question.id) }
+                        else missed = missed + indexes[index]
+                    }
                 }, enabled = selected in question.options.indices, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text("Comprobar respuesta")
                 }
@@ -89,7 +106,7 @@ internal fun AcademyLesson(module: AcademyModule, recordCorrect: (String) -> Uni
                     Text(question.explanation)
                 }
                 Button(onClick = { index++ }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    Text(if (index + 1 == module.questions.size) "Ver resultado" else "Siguiente pregunta")
+                    Text(if (index + 1 == indexes.size) "Ver resultado" else "Siguiente pregunta")
                 }
             }
         }
