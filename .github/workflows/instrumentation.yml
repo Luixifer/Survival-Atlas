@@ -7,6 +7,9 @@ on:
       - 'app/**'
       - 'content/**'
       - 'tools/evaluate_emulator.sh'
+      - 'tools/validate_content.py'
+      - 'app/build.gradle.kts'
+      - 'gradle/**'
       - '.github/workflows/instrumentation.yml'
 
 permissions:
@@ -14,7 +17,7 @@ permissions:
 
 jobs:
   emulator:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui' || github.head_ref == 'feature/field-kit' || github.head_ref == 'feature/gear-lists' || github.head_ref == 'feature/field-notes' || github.head_ref == 'feature/field-library'
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui' || github.head_ref == 'feature/field-kit' || github.head_ref == 'feature/gear-lists' || github.head_ref == 'feature/field-notes' || github.head_ref == 'feature/field-library' || github.head_ref == 'feature/integration-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -48,6 +51,7 @@ jobs:
           name: survival-atlas-m11-evidence
           path: app/build/outputs/premium-evidence/
           if-no-files-found: warn
+          retention-days: 3
       - name: Keep a compact copy if artifact storage is unavailable
         if: always() && steps.evidence.outcome == 'failure'
         run: |

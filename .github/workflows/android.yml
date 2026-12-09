@@ -43,3 +43,4 @@ jobs:
             app/build/outputs/apk/debug/survival-atlas-*-debug.apk
             app/build/outputs/apk/debug/SHA256SUMS
           if-no-files-found: error
+          retention-days: 3

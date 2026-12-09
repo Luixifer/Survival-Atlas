@@ -25,7 +25,7 @@ trap restore EXIT
 run_test() {
     local label="$1"
     shift
-    device shell am instrument -w "$@" "$runner" | tee "$results/$label.txt"
+    device shell am instrument -w "$@" "$runner" | tee "$results/$label.txt" || return 1
     grep -Eq '^OK \([1-9][0-9]* tests?\)' "$results/$label.txt"
 }
 
