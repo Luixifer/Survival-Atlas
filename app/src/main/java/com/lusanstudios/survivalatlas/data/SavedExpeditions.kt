@@ -5,6 +5,22 @@ import org.json.JSONObject
 
 data class SavedExpedition(val id: String, val name: String, val savedAt: Long, val points: List<TrailPoint>, val imported: Boolean = false)
 internal const val maxSavedExpeditions = 30
+
+internal enum class ExpeditionSource { ALL, RECORDED, IMPORTED }
+
+private fun expeditionSearchKey(text: String): String =
+    java.text.Normalizer.normalize(text.trim().lowercase(java.util.Locale.ROOT), java.text.Normalizer.Form.NFD)
+        .replace(Regex("\\p{M}+"), "")
+
+internal fun filterExpeditions(history: List<SavedExpedition>, query: String, source: ExpeditionSource): List<SavedExpedition> {
+    val term = expeditionSearchKey(query)
+    return history.filter { entry ->
+        (source == ExpeditionSource.ALL || (source == ExpeditionSource.IMPORTED && entry.imported) ||
+            (source == ExpeditionSource.RECORDED && !entry.imported)) &&
+            expeditionSearchKey(entry.name).contains(term)
+    }
+}
+
 internal fun validExpeditionName(name: String): Boolean = name.trim().length in 1..80
 internal fun canArchiveExpedition(history: List<SavedExpedition>, points: List<TrailPoint>, name: String): Boolean =
     history.size < maxSavedExpeditions && validExpeditionName(name) &&
