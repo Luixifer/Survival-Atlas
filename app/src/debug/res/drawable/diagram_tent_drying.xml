@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="200dp" android:viewportWidth="320" android:viewportHeight="200">
+    <!-- Conceptual dry, ventilated storage area; not a mounting guide. -->
+    <path android:fillColor="#F4EDD9" android:pathData="M0,0H320V200H0Z"/>
+    <path android:fillColor="#D8DFC8" android:pathData="M14,14H306V186H14Z"/>
+    <path android:strokeColor="#73866B" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M28,39H192M35,39V172M185,39V172"/>
+    <path android:fillColor="#B3C4A0" android:strokeColor="#4A664D" android:strokeWidth="2" android:pathData="M48,48L172,48L159,132Q112,149 61,132Z"/>
+    <path android:strokeColor="#718C67" android:strokeWidth="1.5" android:pathData="M82,48L88,136M137,48L133,137"/>
+    <path android:strokeColor="#5E8B95" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M24,86H50M166,86H198M27,107H54M163,107H193"/>
+    <path android:fillColor="#5E8B95" android:pathData="M44,81L53,86L44,91Z M192,81L201,86L192,91Z M48,102L57,107L48,112Z M187,102L196,107L187,112Z"/>
+    <path android:strokeColor="#846A46" android:strokeWidth="2" android:pathData="M208,22V178"/>
+    <path android:fillColor="#A0AF87" android:strokeColor="#4A664D" android:strokeWidth="2" android:pathData="M223,108Q223,83 256,83Q289,83 289,108V153Q256,166 223,153Z"/>
+    <path android:strokeColor="#4A664D" android:strokeWidth="2" android:pathData="M225,108Q256,118 287,108M238,89Q256,98 274,89"/>
+    <path android:strokeColor="#596D54" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M244,54L253,63L270,44"/>
+</vector>
