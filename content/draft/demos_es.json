@@ -172,7 +172,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Guarda el punto de inicio",
-    "summary": "Prepara una referencia de partida accesible sin conexión.",
+    "summary": "El punto de inicio es la referencia desde la que comienza una salida. Guardarlo antes de ponerse en marcha ayuda a relacionar el acceso con el mapa, el itinerario previsto y las alternativas de regreso. Es una ayuda de preparación: no convierte una línea recta hacia el inicio en un camino seguro.",
     "tags": [
       "mapa"
     ],
@@ -184,26 +184,58 @@
       "sendero"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Mapa de la zona",
+      "Cuaderno y lápiz"
     ],
     "warnings": [
-      "El punto marcado no permite determinar si un camino es transitable."
+      "El punto marcado no permite determinar si un camino es transitable.",
+      "Una lectura GPS puede ser imprecisa, antigua o inexistente. No sustituyas el mapa y las referencias independientes por una flecha de regreso."
     ],
     "steps": [
       {
-        "text": "Anota el nombre del acceso y márcalo en tu mapa antes de salir.",
+        "text": "Anota el nombre del acceso y márcalo en tu mapa antes de salir. Comprueba que corresponde al lugar donde realmente empiezas: un aparcamiento autorizado, una entrada señalizada o un punto reconocible. El esquema muestra una referencia de partida y un trazado ficticio; no representa terreno real.",
         "assetId": "diagram_map_origin",
         "alt": "Un punto de inicio señalado en un mapa esquemático. La ruta aparece como una línea discontinua."
+      },
+      {
+        "text": "En Survival Atlas, puedes consultar las coordenadas del dispositivo y guardar voluntariamente un punto de referencia con un nombre identificable. Comprueba la antigüedad y la precisión estimada de la lectura; si no es suficientemente fiable, conserva una referencia cartográfica independiente. No introduzcas valores inventados para completar los campos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Verifica que puedes recuperar las anotaciones sin conexión. Revisa el itinerario de regreso sobre un mapa y comparte tu plan y horario previsto con una persona de confianza. Autoevaluación: explica dónde empieza la salida, cómo reconocerás ese lugar y qué alternativas has previsto. Si no puedes comprobar un regreso seguro, reevalúa la actividad.",
+        "assetId": null,
+        "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "El punto marcado no permite determinar si un camino es transitable.",
+    "mistakes": [
+      "Guardar una posición sin comprobar a qué lugar corresponde.",
+      "Confundir un punto GPS con un itinerario transitable.",
+      "Depender exclusivamente de un dispositivo sin una alternativa independiente."
+    ],
+    "limitations": "La referencia de partida no indica el estado de los caminos ni garantiza el acceso. Survival Atlas ofrece distancias y rumbos aproximados y un croquis de muestras, no mapas topográficos descargables ni navegación giro a giro.",
     "relatedIds": [
+      "navigation_offline_route_sheet",
+      "navigation_field_log",
+      "navigation_map_scale_practice",
       "plants_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Emergency Plan",
+        "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Mapa, brújula y GPS",
+        "url": "https://montanasegura.com/mapa-brujula-y-gps/",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
