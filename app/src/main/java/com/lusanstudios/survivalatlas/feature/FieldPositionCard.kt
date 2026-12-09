@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.lusanstudios.survivalatlas.core.*
 import kotlinx.coroutines.delay
 
@@ -53,15 +52,25 @@ internal fun FieldPositionCard(fix: Position.Fixed, clear: () -> Unit) {
                 FieldIcon("pin")
                 Text("POSICIÓN CONSULTADA", style = MaterialTheme.typography.labelLarge, color = scheme.primary)
             }
-            Text(if (stale) "Lectura anterior · actualiza antes de usarla" else "Última lectura recibida",
-                color = if (stale) scheme.error else scheme.onSurface, style = MaterialTheme.typography.titleMedium)
+            Surface(shape = FieldShape,
+                color = if (stale) scheme.tertiaryContainer else scheme.surfaceContainerHigh,
+                contentColor = if (stale) scheme.onTertiaryContainer else scheme.onSurface) {
+                Row(Modifier.fillMaxWidth().padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    FieldIcon(if (stale) "warning" else "clock",
+                        if (stale) scheme.onTertiaryContainer else scheme.primary)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(if (stale) "Lectura anterior · actualiza antes de usarla" else "Última lectura recibida",
+                            style = MaterialTheme.typography.titleMedium)
+                        Text("Antigüedad de lectura: $age s", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
             if (!fix.precisePermission) Text("Permiso aproximado: la posición puede estar desplazada considerablemente.")
             PositionMetric("Latitud · grados decimales", latitude)
-            HorizontalDivider()
             PositionMetric("Longitud · grados decimales", longitude)
             HorizontalDivider()
             PositionMetric("Precisión horizontal estimada", accuracy)
-            Text("Antigüedad de lectura: $age s", style = MaterialTheme.typography.bodyMedium)
             Text("Origen: " + when (location.provider) {
                 "gps" -> "GPS"
                 "network" -> "Red"
@@ -103,8 +112,5 @@ internal fun FieldPositionCard(fix: Position.Fixed, clear: () -> Unit) {
 
 @Composable
 private fun PositionMetric(label: String, value: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
-        Text(value, style = InstrumentText.copy(fontSize = 25.sp, lineHeight = 32.sp))
-    }
+    InstrumentReadout(label, value)
 }
