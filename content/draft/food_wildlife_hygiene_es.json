@@ -1,0 +1,408 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "tracking_sick_dead_birds",
+    "categoryId": "tracking",
+    "locale": "es",
+    "title": "Aves enfermas o muertas: observar y avisar",
+    "summary": "Evita el contacto directo con aves silvestres enfermas o halladas muertas.",
+    "tags": [
+      "aves",
+      "bioseguridad",
+      "fauna"
+    ],
+    "aliases": [
+      "gaviota muerta",
+      "gripe aviar",
+      "pájaro enfermo"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Teléfono o cuaderno para anotar el lugar"
+    ],
+    "warnings": [
+      "No toques ni recojas aves enfermas o muertas. Mantén alejados a niños y animales domésticos."
+    ],
+    "steps": [
+      {
+        "text": "Desde una distancia segura, anota la ubicación y el número aproximado de animales afectados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comunica el hallazgo a los servicios locales de fauna o sanidad animal siguiendo sus indicaciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si ha habido contacto directo, lávate las manos con agua y jabón y solicita orientación sanitaria si procede.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Trasladar el animal al campamento.",
+      "Suponer que un ave sin lesiones visibles está libre de infecciones."
+    ],
+    "limitations": "No identifica enfermedades ni sustituye las indicaciones de la autoridad local.",
+    "relatedIds": [
+      "tracking_bird_capture_protection",
+      "first_aid_wildlife_exposure"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Wildlife",
+        "url": "https://www.cdc.gov/healthy-pets/about/wildlife.html",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Bird Flu Infections",
+        "url": "https://www.cdc.gov/bird-flu/prevention/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_field_food_separation",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Organiza una cocina de campo sin contaminación cruzada",
+    "summary": "Separa alimentos crudos y listos para comer en cada fase de preparación.",
+    "tags": [
+      "higiene",
+      "cocina",
+      "contaminación cruzada"
+    ],
+    "aliases": [
+      "tablas de cortar",
+      "utensilios",
+      "carne cruda"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Agua potable",
+      "Jabón",
+      "Recipientes cerrados",
+      "Utensilios limpios"
+    ],
+    "warnings": [
+      "Si no puedes mantener la higiene y conservación necesarias, utiliza provisiones estables listas para consumir."
+    ],
+    "steps": [
+      {
+        "text": "Antes de preparar alimentos, lávate las manos y prepara una superficie limpia.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén los productos crudos y sus líquidos en recipientes separados de los alimentos listos para comer.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Utiliza utensilios diferentes o lávalos adecuadamente antes de volver a utilizarlos. No devuelvas comida cocinada a un recipiente que contenía carne cruda sin limpiarlo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Recoge residuos y limpia las superficies al terminar.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Usar el mismo cuchillo sucio para carne cruda y pan.",
+      "Reutilizar un recipiente contaminado."
+    ],
+    "limitations": "Aplicable a alimentos de procedencia segura; no convierte carne de origen desconocido en alimento apto.",
+    "relatedIds": [
+      "equipment_wild_game_safety",
+      "equipment_food_hot_storage"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Five keys to safer food",
+        "url": "https://www.who.int/activities/promoting-safe-food-handling/five-key-to-safer-food/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "AESAN",
+        "title": "Prevenir intoxicaciones alimentarias en verano",
+        "url": "https://www.aesan.gob.es/eu/actualidad/campanyas-seguridad-alimentaria/campania_verano",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_offal_food_safety",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Menudillos y vísceras: requisitos de seguridad",
+    "summary": "Distingue productos comestibles de procedencia controlada de tejidos que no deben consumirse sin control sanitario.",
+    "tags": [
+      "vísceras",
+      "menudillos",
+      "seguridad alimentaria"
+    ],
+    "aliases": [
+      "hígado",
+      "riñones",
+      "corazón",
+      "casquería",
+      "sangre cruda"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Alimento etiquetado de procedencia autorizada",
+      "Refrigeración",
+      "Termómetro alimentario"
+    ],
+    "warnings": [
+      "No bebas sangre cruda ni consumas vísceras de animales encontrados muertos o sin los controles aplicables. No elimines una lesión visible suponiendo que el resto es seguro."
+    ],
+    "steps": [
+      {
+        "text": "Compra únicamente productos de procedencia controlada y aptos para consumo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Respeta las instrucciones de conservación y caducidad; los menudillos frescos son perecederos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Cocina completamente conforme a la recomendación específica del producto y evita contaminaciones cruzadas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no dispones de medios higiénicos, refrigeración y cocción adecuados, elige otro alimento.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Confiar solo en el color o el olor.",
+      "Comer vísceras crudas para conservar nutrientes."
+    ],
+    "limitations": "No evalúa órganos de animales silvestres ni proporciona instrucciones de sacrificio o despiece.",
+    "relatedIds": [
+      "equipment_wild_game_safety",
+      "equipment_field_food_separation"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Five keys to safer food",
+        "url": "https://www.who.int/activities/promoting-safe-food-handling/five-key-to-safer-food/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "AESAN",
+        "title": "Carne y productos cárnicos",
+        "url": "https://aesan.gob.es/seguridad-alimentaria/higiene-alimentos/carne-carnicos",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "USDA FSIS",
+        "title": "¿Por cuánto tiempo puedo conservar las carnes en el refrigerador?",
+        "url": "https://ask.fsis.usda.gov/article/Por-cuanto-tiempo-puedo-conservar-las-carnes-en-el-refrigerador",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "equipment_field_cold_chain_loss",
+    "categoryId": "equipment",
+    "locale": "es",
+    "title": "Qué hacer cuando falla la refrigeración de las provisiones",
+    "summary": "Decide cuándo dejar de utilizar perecederos cuya conservación segura no puedes comprobar.",
+    "tags": [
+      "cadena de frío",
+      "provisiones",
+      "conservación"
+    ],
+    "aliases": [
+      "nevera portátil",
+      "carne al sol",
+      "alimento deteriorado"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Etiquetas de los alimentos",
+      "Termómetro de nevera",
+      "Reserva de alimentos estables"
+    ],
+    "warnings": [
+      "Cocinar después no garantiza la seguridad de un alimento mal conservado. No pruebes un alimento dudoso para evaluarlo."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba qué productos requieren frío según sus etiquetas y qué temperatura ha mantenido la nevera.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no puedes establecer que un alimento perecedero se ha conservado de forma segura, descártalo según las normas de residuos locales.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Evita que líquidos de alimentos descartados contacten con el resto de las provisiones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Recurre a las reservas estables que no necesiten refrigeración.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Guiarse únicamente por el olor.",
+      "Suponer que colgar carne al aire libre sustituye la refrigeración."
+    ],
+    "limitations": "No establece caducidades ni tiempos universales; la temperatura y el tipo de alimento importan.",
+    "relatedIds": [
+      "equipment_food_hot_storage",
+      "equipment_field_food_separation"
+    ],
+    "sources": [
+      {
+        "organization": "OMS",
+        "title": "Five keys to safer food",
+        "url": "https://www.who.int/activities/promoting-safe-food-handling/five-key-to-safer-food/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "AESAN",
+        "title": "Alimentos refrigerados después de un apagón eléctrico",
+        "url": "https://aesan.gob.es/actualidad/actualidad-noticias/alimentos_refrigerados",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shelter_camp_food_wildlife",
+    "categoryId": "shelter",
+    "locale": "es",
+    "title": "Protege las provisiones y evita atraer fauna al refugio",
+    "summary": "Organiza comida, restos y productos olorosos según las reglas del lugar.",
+    "tags": [
+      "campamento",
+      "fauna",
+      "residuos"
+    ],
+    "aliases": [
+      "osos",
+      "comida en tienda",
+      "almacenamiento de provisiones"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "campamento",
+      "campo"
+    ],
+    "materials": [
+      "Recipiente de almacenamiento autorizado en la zona",
+      "Bolsas para residuos"
+    ],
+    "warnings": [
+      "Las medidas dependen de la fauna y las normas locales. No improvises sistemas que puedan atraer animales al refugio."
+    ],
+    "steps": [
+      {
+        "text": "Consulta antes de salir si la zona exige contenedores resistentes a animales o taquillas específicas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Al llegar, guarda alimentos y productos olorosos según las instrucciones del lugar, y evita dejar restos accesibles.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Recoge envases, residuos y utensilios; retira los residuos por los medios autorizados.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si aparece fauna, no intentes recuperar comida acercándote al animal.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Dejar restos de comida junto a la tienda.",
+      "Creer que una bolsa normal impide siempre el acceso de animales."
+    ],
+    "limitations": "Prevención de encuentros, no protocolo de respuesta ante un ataque.",
+    "relatedIds": [
+      "environments_wildlife_encounters",
+      "equipment_field_food_separation"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Bear Safety: Storing Food",
+        "url": "https://www.nps.gov/articles/bearsafetyfood.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "CDC",
+        "title": "Wildlife",
+        "url": "https://www.cdc.gov/healthy-pets/about/wildlife.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
