@@ -8,6 +8,31 @@ results="${1:-app/build/outputs/premium-evidence}"
 mkdir -p "$results"
 
 device() { "$adb_bin" "$@"; }
+# The dedicated CI emulator can briefly report offline during startup.
+# Recover only before a test starts; never retry a failed assertion or
+# an interrupted instrumentation run (which may already have written data).
+ensure_device() {
+    local state boot attempt
+    for attempt in {1..8}; do
+        state="$(timeout 5s "$adb_bin" get-state 2>/dev/null || true)"
+        if [[ "$state" == device ]]; then
+            boot="$(timeout 5s "$adb_bin" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+            if [[ "$boot" == 1 ]]; then
+                return 0
+            fi
+        fi
+        echo "ADB not ready (attempt $attempt/8, state: ${state:-unavailable})" >&2
+        if [[ "$state" != device ]]; then
+            timeout 5s "$adb_bin" reconnect offline >/dev/null 2>&1 || true
+        fi
+        sleep 2
+    done
+    echo "ADB transport unavailable before instrumentation; not an app assertion." >&2
+    timeout 5s "$adb_bin" devices -l >&2 || true
+    return 1
+}
+
+ensure_device
 if [[ "$(device shell getprop ro.kernel.qemu | tr -d '\r')" != 1 ]]; then
     echo "La evaluación modifica la configuración de un emulador Android dedicado." >&2
     exit 1
@@ -25,7 +50,15 @@ trap restore EXIT
 run_test() {
     local label="$1"
     shift
-    device shell am instrument -w "$@" "$runner" | tee "$results/$label.txt" || return 1
+    if ! ensure_device; then
+        printf '%s\n' 'INFRASTRUCTURE: ADB unavailable before test' > "$results/$label.txt"
+        return 1
+    fi
+    if ! device shell am instrument -w "$@" "$runner" 2>&1 | tee "$results/$label.txt"; then
+        echo "Instrumentation command interrupted or failed: $label" >&2
+        timeout 5s "$adb_bin" devices -l >&2 || true
+        return 1
+    fi
     grep -Eq '^OK \([1-9][0-9]* tests?\)' "$results/$label.txt"
 }
 
