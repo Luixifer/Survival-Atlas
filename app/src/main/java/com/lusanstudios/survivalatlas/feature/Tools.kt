@@ -74,13 +74,13 @@ internal fun EmergencyLink(open: () -> Unit) {
         color = scheme.errorContainer, contentColor = scheme.onErrorContainer) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            FieldIcon("phone", scheme.onErrorContainer)
+            FieldIcon("shield", scheme.error, 26)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("Emergencias", style = MaterialTheme.typography.titleMedium)
-                Text("Ayuda y acceso por situación", style = MaterialTheme.typography.bodySmall)
+                Text("Ayuda y acceso por situación", style = MaterialTheme.typography.bodyMedium)
             }
             Text("112")
-            FieldIcon("next", scheme.onErrorContainer)
+            FieldIcon("chevron", scheme.onErrorContainer, 20)
         }
     }
 }
@@ -91,7 +91,7 @@ internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Ent
     val scheme = MaterialTheme.colorScheme
     var error by remember { mutableStateOf(false) }
     Page {
-        Heading("Emergencias")
+        FieldTitle("Emergencias", "shield")
         Surface(shape = FieldShape, color = scheme.errorContainer, contentColor = scheme.onErrorContainer) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -118,7 +118,7 @@ internal fun EmergencyPage(entries: List<com.lusanstudios.survivalatlas.data.Ent
 @Composable
 internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit, waypoints: () -> Unit) {
     Page {
-        Heading("Herramientas")
+        FieldTitle("Herramientas", "tools")
         Text("Instrumentos de campo · consulta sin conexión",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         EmergencyLink(emergency)
@@ -164,7 +164,7 @@ private fun CompassPanel() {
     var failed by remember { mutableStateOf(false) }
     val scheme = MaterialTheme.colorScheme
     val value = reading?.takeIf { it.reliable }
-    Heading("Brújula")
+    FieldTitle("Brújula", "navigation")
     Surface(
         modifier = Modifier.fillMaxWidth(), shape = FieldShape,
         color = scheme.surfaceContainerLow,
@@ -269,7 +269,7 @@ private fun LocationPanel() {
             else -> result = Position.Denied
         }
     }
-    Heading("Coordenadas")
+    FieldTitle("Coordenadas", "pin")
     Text("Consulta puntual del dispositivo. Puede tardar o fallar sin señal. No se guarda ni envía tu posición.")
     Button(enabled = !pending, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), onClick = {
         when {
@@ -335,7 +335,7 @@ private fun TorchPanel() {
         }
     }
     DisposableEffect(id) { onDispose { turnOff() } }
-    Heading("Linterna")
+    FieldTitle("Linterna", "torch")
     val scheme = MaterialTheme.colorScheme
     Plate {
         Box(Modifier.fillMaxWidth().height(100.dp), contentAlignment = Alignment.Center) {

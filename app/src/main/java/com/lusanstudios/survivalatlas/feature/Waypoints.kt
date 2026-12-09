@@ -88,7 +88,7 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
         SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos in 0L..30_000_000_000L
     }
     key(target?.id) { Page {
-        Heading(if (target != null) "Regreso al punto" else "Puntos de referencia")
+        FieldTitle(if (target != null) "Regreso al punto" else "Puntos de referencia", "pin")
         if (target != null) OutlinedButton(onClick = { targetId = null }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Volver a mis puntos") }
         Text("Guarda lugares y puntos del recorrido voluntariamente en este dispositivo. Sin seguimiento automático ni conexión obligatoria.")
         Plate {

@@ -50,7 +50,7 @@ internal fun GearListsPage(state: GearLists, model: AtlasViewModel, openTemplate
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Heading("Mis listas de equipo")
+                FieldTitle("Mis listas de equipo", "equipment")
                 Button(onClick = { selected = null; draft = ""; edit = ListEdit.New }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Nueva lista") }
                 if (openTemplates != null) FieldQuickAction("equipment", "Plantillas de expedición", "Empieza con material sugerido", onClick = openTemplates)
             }

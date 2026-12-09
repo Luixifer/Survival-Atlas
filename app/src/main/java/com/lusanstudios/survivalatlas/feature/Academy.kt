@@ -18,7 +18,7 @@ internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
     val complete = academyModules.sumOf { it.completed(correctIds) }
     Page {
         Cover(categoryArt("navigation"), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
-        Heading("Academia de campo")
+        FieldTitle("Academia de campo", "book")
         Text("Práctica offline · Prototipo no revisado", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Plate {
             Text("Mi progreso", style = MaterialTheme.typography.titleLarge)

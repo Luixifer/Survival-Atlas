@@ -25,7 +25,7 @@ internal fun ExpeditionHistory(model: AtlasViewModel, active: List<TrailPoint>, 
     var name by remember { mutableStateOf("") }
     val entries = history
     HorizontalDivider()
-    FieldSection("Historial de expediciones")
+    FieldTitle("Historial de expediciones", "clock")
     Text("Recorridos privados en este dispositivo. No se sincronizan con Internet.")
     if (entries == null) {
         Text("Historial aún no disponible.")

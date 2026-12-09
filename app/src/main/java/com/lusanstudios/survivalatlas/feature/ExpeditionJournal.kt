@@ -53,7 +53,7 @@ internal fun ExpeditionJournalPage(entries: List<JournalEntry>?, model: AtlasVie
         editing = true
     }
     Page {
-        Heading("Diario de expedición")
+        FieldTitle("Diario de expedición", "journal")
         Text("Registro personal sin conexión. No envía avisos ni comparte tu posición.")
         if (entries == null) {
             LinearProgressIndicator(Modifier.fillMaxWidth())

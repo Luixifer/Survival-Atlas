@@ -1,0 +1,131 @@
+package com.lusanstudios.survivalatlas.feature
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.lusanstudios.survivalatlas.core.FieldIcon
+
+@Composable
+internal fun AtlasMasthead(
+    home: Boolean,
+    root: Boolean,
+    reader: Boolean,
+    back: () -> Unit,
+    actions: @Composable RowScope.() -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(colors.surfaceContainerLow, colors.background)))
+            .drawWithCache {
+                val ink = colors.primary.copy(alpha = 0.075f)
+                onDrawBehind {
+                    repeat(5) { line ->
+                        val inset = line * 10.dp.toPx()
+                        drawArc(
+                            ink, startAngle = 76f, sweepAngle = 167f, useCenter = false,
+                            topLeft = Offset(size.width * .46f + inset, -size.height * .68f + inset / 2),
+                            size = Size(size.width * .77f, size.height * 1.53f),
+                            style = Stroke(1.dp.toPx()),
+                        )
+                    }
+                }
+            }.statusBarsPadding(),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = if (root) 16.dp else 4.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (!root) IconAction("back", "Atrás", back)
+            if (root) {
+                FieldIcon("brand", dimension = 26)
+                Spacer(Modifier.width(10.dp))
+            }
+            Text(
+                if (root) "SURVIVAL ATLAS" else if (reader) "Ficha de campo" else "Survival Atlas",
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontFamily = if (root) FontFamily.SansSerif else FontFamily.Serif,
+                    fontWeight = if (root) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = if (root) 19.sp else 21.sp,
+                ),
+                color = colors.onBackground,
+                maxLines = if (root) 2 else 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            actions()
+        }
+        if (home) Text(
+            "Tu compañero de expedición",
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+            color = colors.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+@Composable
+internal fun AtlasTabBar(tabs: @Composable RowScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().background(colors.surfaceContainerLowest).navigationBarsPadding()) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.outlineVariant))
+        Row(
+            Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 8.dp, vertical = 4.dp),
+            content = tabs,
+        )
+    }
+}
+
+@Composable
+internal fun AtlasTab(
+    label: String,
+    visibleLabel: String,
+    icon: String,
+    selected: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val accent by animateColorAsState(if (selected) colors.primary else colors.onSurfaceVariant, label = "tab")
+    Column(
+        modifier.heightIn(min = 60.dp).clip(FieldShape)
+            .selectable(selected, role = Role.Tab, onClick = onClick)
+            .padding(vertical = 5.dp).semantics { contentDescription = label },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Box(
+            Modifier.width(46.dp).height(28.dp).clip(FieldShape)
+                .background(if (selected) colors.primaryContainer else colors.surfaceContainerLowest),
+            contentAlignment = Alignment.Center,
+        ) {
+            FieldIcon(icon, accent, 20)
+        }
+        Text(visibleLabel, Modifier.clearAndSetSemantics {}, color = accent,
+            style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+    }
+}
+
