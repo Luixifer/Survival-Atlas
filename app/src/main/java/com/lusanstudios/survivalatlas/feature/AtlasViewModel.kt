@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.lusanstudios.survivalatlas.BuildConfig
 import com.lusanstudios.survivalatlas.data.FieldNote
+import com.lusanstudios.survivalatlas.data.Waypoint
 import com.lusanstudios.survivalatlas.data.JournalEntry
 import com.lusanstudios.survivalatlas.data.Library
 import com.lusanstudios.survivalatlas.data.Settings
@@ -29,6 +30,8 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     val notes = library.notes
         .catch { error.value = "No se pudieron leer tus notas." }
         .stateIn<List<FieldNote>?>(viewModelScope, SharingStarted.Eagerly, null)
+    val waypoints = library.waypoints.catch { error.value = "No se pudieron leer los puntos." }
+        .stateIn<List<Waypoint>?>(viewModelScope, SharingStarted.Eagerly, null)
     val journal = library.journal.catch { error.value = "No se pudo leer el diario." }
         .stateIn<List<JournalEntry>?>(viewModelScope, SharingStarted.Eagerly, null)
     val settings = library.settings.catch { error.value = "No se pudieron leer los ajustes." }
@@ -92,6 +95,9 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun saveJournal(id: String?, title: String, kind: String, body: String, lat: String, lon: String, onSaved: () -> Unit) =
         change(onSaved) { library.saveJournal(id, title, kind, body, lat, lon) }
     fun deleteJournal(id: String, onDeleted: () -> Unit) = change(onDeleted) { library.deleteJournal(id) }
+    fun saveWaypoint(name: String, kind: String, lat: Double, lon: Double, accuracy: Double?, onSaved: () -> Unit) =
+        change(onSaved) { library.saveWaypoint(name,kind,lat,lon,accuracy) }
+    fun deleteWaypoint(id: String, onDeleted: () -> Unit) = change(onDeleted) { library.deleteWaypoint(id) }
     fun recordAcademyCorrect(id: String) = change { library.recordAcademyCorrect(id) }
     fun reset() = change { library.reset() }
 }
