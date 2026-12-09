@@ -55,7 +55,7 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
                 .pointerInput(Unit) {
                     detectTransformGestures { _, delta, factor, _ ->
                         val next = (zoom * factor).coerceIn(1f,4f)
-                        val limit = size.minDimension * (next-1f) / 2f
+                        val limit = minOf(size.width,size.height) * (next-1f) / 2f
                         zoom = next
                         pan = Offset((pan.x+delta.x).coerceIn(-limit,limit), (pan.y+delta.y).coerceIn(-limit,limit))
                     }
@@ -65,16 +65,16 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
                         val p = currentPlot
                         val center = Offset(size.width/2f,size.height/2f)
                         val nearest = p.points.indices.minByOrNull {
-                            (plotOffset(p.points[it],p,center,size.minDimension.toFloat(),zoom,pan)-tap).getDistance()
+                            (plotOffset(p.points[it],p,center,minOf(size.width,size.height).toFloat(),zoom,pan)-tap).getDistance()
                         }
-                        if (nearest != null && (plotOffset(p.points[nearest],p,center,size.minDimension.toFloat(),zoom,pan)-tap).getDistance() <= hitRadius)
+                        if (nearest != null && (plotOffset(p.points[nearest],p,center,minOf(size.width,size.height).toFloat(),zoom,pan)-tap).getDistance() <= hitRadius)
                             choose?.invoke(nearest)
                     }
                 }) {
                 val side = size.minDimension
                 val pathColor = colors.primary
                 val muted = colors.onSurfaceVariant.copy(alpha=.20f)
-                val grid = side/6
+                val grid = size.height/6
                 for (i in 1..5) {
                     drawLine(muted,Offset(size.width*i/6,0f),Offset(size.width*i/6,size.height))
                     drawLine(muted,Offset(0f,grid*i),Offset(size.width,grid*i))
