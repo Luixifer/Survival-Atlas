@@ -381,12 +381,16 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         }
     }
 
-    suspend fun appendTrail(point: TrailPoint) {
+    suspend fun appendTrail(point: TrailPoint): Boolean {
+        var saved = false
         store.edit { preferences ->
             val previous = readTrail(preferences[trailKey])
-            require(canAppendTrail(previous,point))
-            preferences[trailKey] = (previous + point).encodeTrail()
+            if (canAppendTrail(previous,point)) {
+                preferences[trailKey] = (previous + point).encodeTrail()
+                saved = true
+            }
         }
+        return saved
     }
 
     suspend fun clearTrail() { store.edit { it.remove(trailKey) } }
