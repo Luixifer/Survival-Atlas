@@ -173,6 +173,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val notes = dao.notes()
     val waypoints = store.data.map { readWaypoints(it[waypointKey]) }
     val trail = store.data.map { readTrail(it[trailKey]) }
+    internal val unfinishedTrailSession = store.data.map { it[TrailStore.sessionKey] != null }
     val expeditions = store.data.map { readExpeditions(it[expeditionsKey]) }
     val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
@@ -470,6 +471,13 @@ internal object TrailStore {
     suspend fun begin(context: Context, token: String) {
         context.settingsStore.edit { it[sessionKey] = token }
     }
+    // A stopped worker must never invalidate a newer recording session.
+    suspend fun end(context: Context, token: String) {
+        context.settingsStore.edit { prefs ->
+            if (prefs[sessionKey] == token) prefs.remove(sessionKey)
+        }
+    }
+
     suspend fun appendRecording(context: Context, token: String, point: TrailPoint): TrailWriteResult {
         var result = TrailWriteResult.ENDED
         context.settingsStore.edit { prefs ->
