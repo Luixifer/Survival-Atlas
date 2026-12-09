@@ -1,6 +1,8 @@
 package com.lusanstudios.survivalatlas
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -26,5 +28,11 @@ class ExpeditionPlannerTest {
         }
         app.onNodeWithText("Costa · Con pernoctación").assertIsDisplayed()
         app.onNodeWithText("Añadir material").assertIsDisplayed()
+        app.onNodeWithText("Mis listas").performClick()
+        app.onNodeWithContentDescription("Editar lista Costa · Con pernoctación").performScrollTo().performClick()
+        tap("Borrar lista")
+        app.onNodeWithText("Borrar").performClick()
+        app.waitUntil(10_000) { app.onAllNodesWithContentDescription("Abrir Costa · Con pernoctación").fetchSemanticsNodes().isEmpty() }
+        app.onNodeWithContentDescription("Abrir Salida de día").performScrollTo().performClick()
     }
 }
