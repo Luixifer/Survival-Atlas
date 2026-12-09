@@ -18,15 +18,23 @@ internal const val maxGpxBytes = 512 * 1024
 internal data class ImportedGpx(val name: String, val points: List<TrailPoint>)
 
 private fun xmlText(value: String): String = buildString {
-    value.forEach { ch ->
-        when(ch) {
-            '&' -> append("&amp;")
-            '<' -> append("&lt;")
-            '>' -> append("&gt;")
-            '"' -> append("&quot;")
-            '\'' -> append("&apos;")
-            else -> if(ch >= ' ' || ch == '\n' || ch == '\t' || ch == '\r') append(ch)
+    var index = 0
+    while (index < value.length) {
+        val cp = Character.codePointAt(value, index)
+        require(cp == 0x9 || cp == 0xA || cp == 0xD ||
+            cp in 0x20..0xD7FF || cp in 0xE000..0xFFFD || cp in 0x10000..0x10FFFF) {
+            "El nombre contiene caracteres no admitidos por XML"
         }
+        when (cp) {
+            '&'.code -> append("&amp;")
+            '<'.code -> append("&lt;")
+            '>'.code -> append("&gt;")
+            '"'.code -> append("&quot;")
+            '\''.code -> append("&apos;")
+            '\r'.code -> append("&#13;")
+            else -> appendCodePoint(cp)
+        }
+        index += Character.charCount(cp)
     }
 }
 
