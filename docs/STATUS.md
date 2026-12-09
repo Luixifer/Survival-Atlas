@@ -238,3 +238,8 @@ Registro local de hasta 100 anotaciones con nombre de salida, categoría, texto,
 ## Puntos de referencia offline
 
 Hasta 50 lugares privados, guardados voluntariamente desde coordenadas manuales o una lectura precisa reciente del dispositivo. Reutiliza el lector y los permisos existentes, sin rastreo de fondo. Distancia esférica en línea recta y rumbo verdadero inicial aproximado, no navegación ni evaluación de terreno; oculta rumbo cuando la geometría o precisión no lo permite. Borrado individual confirmado y borrado global integrado. Tres pruebas JVM y una instrumentada añadidas; compilación, ejecución de pruebas y revisión visual pendientes. Rama `feature/offline-waypoints`, basada en PR #34. No publicado.
+
+
+## Orientación de regreso a un punto
+
+Modo dedicado al destino seleccionado, con rosa de los vientos fija al norte verdadero, flecha geográfica, distancia recta y datos de precisión. Sin navegación, brújula dinámica ni garantía de llegada. Lectura GPS puntual y caducidad ajustada a la antigüedad real; la flecha se oculta cerca del destino o cuando no hay lectura. Tres pruebas unitarias nuevas y recorrido instrumentado ampliado. Pendientes CI y revisión visual y física. Rama `feature/return-bearing`, basada en PR #35.
