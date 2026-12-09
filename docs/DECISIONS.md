@@ -89,3 +89,7 @@ Se amplía el lector guiado de nudos a refugio sin trasladar el aviso de carga a
 ## Fuego y habilidades de campo
 
 Se priorizan prevención, extinción de hoguera de leña autorizada y controlada, comprobaciones sin encender equipos y reparación no estructural de material de práctica. No se añaden procedimientos de ignición improvisada ni se confunde el apagado de brasas con lucha contra incendios propagados. Diagramas propios, sin copiar libro o fuentes; solo debug hasta revisión. Las fuentes extranjeras son referencias técnicas, no normativa española.
+
+## Pesca responsable
+
+Se amplía el catálogo con bioseguridad y gestión de material y documentación. Las fuentes oficiales regionales se identifican explícitamente y no se extrapolan a otros territorios. No se congelan límites legales variables ni se suministran protocolos químicos. Dos esquemas originales, no documentación oficial ni imágenes del libro. Solo debug, revisión humana antes de aprobar.
