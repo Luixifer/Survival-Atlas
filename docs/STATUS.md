@@ -223,3 +223,8 @@ Tres cálculos offline: duración de trayecto (distancia, velocidad y pausas), v
 ## Campo nocturno de lectura
 
 Rama `feature/night-field-mode`, basada en PR #31. Tema cálido independiente del oscuro convencional, acceso rápido por icono lunar en pestañas principales, persistencia local y recuperación del tema anterior. Disponible en Ajustes. Sin permisos nuevos ni control del brillo del sistema. Las fotos y señales luminosas no se atenúan; no garantiza adaptación visual a la oscuridad. Prueba instrumentada añadida para recreación de actividad y restauración de tema. Pendientes CI y revisión visual en dispositivo real. No fusionado ni publicado.
+
+
+## Asistente de preparación de expediciones
+
+Rama `feature/expedition-planner`, base PR #32. Cuatro criterios de selección: entorno, pernoctación, condiciones previstas y actividad. Combina plantillas existentes, elimina duplicados y crea una nueva lista editable sin modificar las anteriores. Enlaza categorías de la biblioteca y recordatorios de planificación. No consulta pronósticos ni valida rutas; las sugerencias son orientativas. Dos pruebas JVM y una prueba instrumentada añadidas; CI y revisión visual pendientes. Sin nuevos permisos ni dependencias. No publicado.
