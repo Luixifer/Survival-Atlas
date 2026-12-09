@@ -283,3 +283,8 @@ Archivo privado de hasta 30 expediciones, cada una de hasta 200 puntos; nombre e
 ## Orientación · intercambio GPX
 
 Exportación GPX 1.1 de expediciones mediante selector de documentos Android, sin nuevos permisos de almacenamiento; contiene nombre, coordenadas, horas y extensión de precisión Atlas. Importación inicial acotada a UTF-8, pista y segmento únicos, 200 puntos, 512 KiB, fechas crecientes y metadatos de precisión Atlas válidos; sin DTD ni entidades externas. Confirmación previa, nueva copia marcada como importada y solo de consulta, no se activa para regreso asistido ni reemplaza ruta activa. No admite GPX genéricos sin precisión ni múltiples segmentos. Aviso de privacidad de coordenadas y proveedor elegido. Tres pruebas JVM añadidas; CI, interoperabilidad y pruebas de archivos físicos pendientes.
+
+
+## Orientación · estabilización y validación
+
+Se verifica la vigencia del token de sesión incluso sin muestra GPS y se vuelve a comprobar permiso/notificación antes de guardar. Exportación GPX usa decimales sin notación científica. Nueva prueba JVM para coordenadas pequeñas y prueba Android real de persistencia, archivo, restauración, intercambio GPX y bloqueo de rutas importadas, incluida en evaluación offline. CI separa fallos de subida de artefactos de compilación/pruebas, conserva advertencias y estado de entrega explícitos; no libera cuota ni recupera el APK. Pendiente ejecución de la revisión completa, validación física y almacenamiento.
