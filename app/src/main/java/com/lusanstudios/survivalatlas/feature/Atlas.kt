@@ -123,13 +123,15 @@ fun Atlas(model: AtlasViewModel) {
                     title = {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (topLevel) FieldIcon("brand", dimension = 26)
-                            Text("Survival Atlas", style = MaterialTheme.typography.titleLarge)
+                            Text("Survival Atlas", style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     },
                     navigationIcon = {
                         if (!topLevel) IconAction("back", "Atrás") { nav.popBackStack() }
                     },
                     actions = {
+                        if (topLevel) IconAction("moon", if (settings.theme == "Campo nocturno")
+                            "Desactivar modo nocturno de campo" else "Activar modo nocturno de campo", model::toggleFieldNight)
                         if (route != "emergency" && route != "emergency-topic/{id}") IconAction("phone", "Acceso rápido a emergencias", emergency)
                         if (route != "settings") IconAction("settings", "Ajustes") { nav.navigate("settings") }
                     },
@@ -744,9 +746,11 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
         Heading("Ajustes")
         Plate {
             SettingsTitle("settings", "Apariencia")
-            Choices("Tema", listOf("Sistema", "Claro", "Oscuro"), settings.theme) {
+            Choices("Tema", listOf("Sistema", "Claro", "Oscuro", "Campo nocturno"), settings.theme) {
                 model.theme(it.ifEmpty { "Sistema" })
             }
+            Text("Campo nocturno: colores cálidos y superficies oscuras. Ajusta también el brillo del teléfono; las fotos, las señales y los diálogos de Android pueden seguir siendo luminosos.",
+                style = MaterialTheme.typography.bodySmall)
             HorizontalDivider()
             Choices("Tamaño del texto", listOf("Sistema", "Grande"), settings.textSize) {
                 model.textSize(it.ifEmpty { "Sistema" })
