@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
@@ -50,8 +51,8 @@ internal fun GearListsPage(state: GearLists, model: AtlasViewModel, openTemplate
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Heading("Mis listas de equipo")
-                Button(onClick = { selected = null; draft = ""; edit = ListEdit.New }) { Text("Nueva lista") }
-                if (openTemplates != null) TextButton(onClick = openTemplates) { Text("Plantillas de expedición") }
+                Button(onClick = { selected = null; draft = ""; edit = ListEdit.New }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Nueva lista") }
+                if (openTemplates != null) FieldQuickAction("equipment", "Plantillas de expedición", "Empieza con material sugerido", onClick = openTemplates)
             }
         }
         items(state.lists, key = { it.id }) { list ->
@@ -59,7 +60,6 @@ internal fun GearListsPage(state: GearLists, model: AtlasViewModel, openTemplate
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(list.name, style = MaterialTheme.typography.titleLarge)
-                        Text(gearProgress(list.items))
                         if (list.id == state.active.id) Text("Lista activa", color = MaterialTheme.colorScheme.primary)
                     }
                     IconAction("settings", "Editar lista ${list.name}") {
@@ -68,8 +68,9 @@ internal fun GearListsPage(state: GearLists, model: AtlasViewModel, openTemplate
                         edit = ListEdit.Rename
                     }
                 }
-                TextButton(onClick = { requested = list.id; model.selectGearList(list.id) },
-                    modifier = Modifier.semantics { contentDescription = "Abrir ${list.name}" }) {
+                GearProgressPanel(list.items)
+                Button(onClick = { requested = list.id; model.selectGearList(list.id) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { contentDescription = "Abrir ${list.name}" }) {
                     Text("Abrir lista")
                 }
                 TextButton(onClick = { selected = list.id; draft = ""; edit = ListEdit.Duplicate },
