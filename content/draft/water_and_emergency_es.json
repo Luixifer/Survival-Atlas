@@ -258,9 +258,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Localizar fuentes de agua sin confundirlas con agua potable",
-    "summary": "Usa mapas, información local y señales del terreno para planificar posibles puntos de abastecimiento sin asumir que su agua sea segura.",
+    "summary": "Encontrar agua en el terreno y disponer de agua apta para beber son objetivos diferentes. Una fuente señalada en un mapa puede estar seca, cerrada o contaminada. Esta ficha propone clasificar los posibles puntos de abastecimiento antes de una salida y decidir cuándo conviene descartar una fuente en lugar de depender de ella.",
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "fuentes",
@@ -282,7 +282,8 @@
     "materials": [
       "Mapa de la ruta",
       "Agua potable de reserva",
-      "Recipiente identificado"
+      "Recipiente identificado",
+      "Información actualizada de abastecimientos"
     ],
     "warnings": [
       "No sigas animales, ni entres en barrancos, pozos o cauces peligrosos buscando agua.",
@@ -292,31 +293,33 @@
     "mistakes": [
       "Confiar en huellas o insectos como prueba de agua cercana.",
       "Beber de una fuente no señalizada por parecer limpia.",
-      "Cruzar terreno peligroso por un punto de agua incierto."
+      "Cruzar terreno peligroso por un punto de agua incierto.",
+      "Tomar una indicación cartográfica antigua como confirmación actual.",
+      "Interpretar el sabor o la ausencia de olor como análisis sanitario."
     ],
     "steps": [
       {
-        "text": "Antes de partir, marca puntos de abastecimiento cuya disponibilidad y potabilidad hayan sido confirmadas.",
+        "text": "Antes de salir, identifica abastecimientos autorizados y comprueba su funcionamiento y condición sanitaria mediante información local. Anota la fecha y procedencia de la confirmación. Lleva una reserva suficiente para no depender exclusivamente de una fuente natural o de un punto indicado en una edición antigua del mapa.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Distingue los puntos verificados de los posibles: arroyos, manantiales, charcas y pozos pueden estar secos o contaminados.",
+        "text": "Compara las referencias del esquema. El símbolo de confirmación representa un abastecimiento que se ha comprobado para el ejercicio; el curso de agua y la señal de incertidumbre representan lugares que necesitan evaluación. La vegetación, las huellas y el agua en movimiento no permiten conocer la disponibilidad ni la calidad sanitaria. No interpretes esos indicios como una autorización para beber.",
+        "assetId": "diagram_water_source_uncertainty",
+        "alt": "Paisaje esquemático con un punto de abastecimiento identificado mediante una marca de comprobación, un curso de agua azul y una señal de incertidumbre. No contiene ubicaciones reales."
+      },
+      {
+        "text": "Si encuentras agua natural, observa primero si el acceso es seguro y si existen avisos sanitarios o posibles focos de contaminación. Si sospechas presencia de combustibles, residuos químicos o toxinas, descarta esa fuente para consumo. No pruebes el agua para valorar su calidad. Mantente fuera de pozos, barrancos y cauces peligrosos.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si localizas agua natural, valora el acceso y el entorno sin ponerte en peligro. No pruebes el agua para evaluar su calidad.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Mantén separado cualquier recipiente con agua sin tratar y utiliza únicamente fuentes seguras o un tratamiento adecuado al riesgo.",
+        "text": "Conserva las reservas potables separadas de cualquier agua pendiente de evaluación. Si falla el abastecimiento previsto, reconsidera la actividad antes de agotar la reserva. Autoevaluación: distingue un punto confirmado, uno posible y otro descartado, y explica qué información necesitas para clasificarlos. Si no puedes disponer de agua segura o regresar sin exponerte, solicita ayuda.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Las pistas ambientales no predicen distancia, disponibilidad ni calidad del agua. No incluye excavación de pozos ni acceso a propiedad ajena.",
+    "limitations": "Práctica de planificación y clasificación de fuentes. No determina potabilidad, cantidad disponible ni distancia al agua. No enseña excavaciones, acceso a pozos ni desplazamientos por cauces. Sigue los avisos sanitarios locales.",
     "relatedIds": [
       "water_treatment_basics",
       "water_rain_collection",
@@ -327,13 +330,13 @@
         "organization": "CDC",
         "title": "Tratamiento del agua al hacer senderismo, acampar o viajar",
         "url": "https://www.cdc.gov/drinking-water/es/prevention/water-treatment-hiking-camping-traveling.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "CDC",
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -346,9 +349,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Tratamiento del agua: microbios y contaminantes",
-    "summary": "Distingue qué problemas puede resolver un tratamiento doméstico o de campo y cuándo debes descartar una fuente.",
+    "summary": "El tratamiento de agua depende del tipo de contaminación. Una operación que reduce partículas visibles no necesariamente elimina microorganismos, y desinfectar no resuelve todos los contaminantes químicos. Aprende a distinguir los métodos, sus límites y la importancia de conservar el agua tratada sin volver a contaminarla.",
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 10,
     "type": "Preparación",
     "tags": [
       "potabilización",
@@ -373,40 +376,43 @@
     ],
     "warnings": [
       "El calor y los desinfectantes no eliminan de forma fiable combustibles, toxinas ni contaminantes químicos; descarta esas fuentes.",
-      "Usa fuego o equipos de cocción únicamente donde esté permitido y sea seguro. No los uses en espacios cerrados."
+      "Usa fuego o equipos de cocción únicamente donde esté permitido y sea seguro. No los uses en espacios cerrados.",
+      "Si sospechas contaminación química, toxinas, combustible o material radiactivo, utiliza otro suministro. No intentes comprobar el resultado bebiendo."
     ],
     "mistakes": [
       "Confundir filtración de sedimentos con desinfección.",
-      "Hervir agua sospechosa de contaminación química esperando hacerla potable."
+      "Hervir agua sospechosa de contaminación química esperando hacerla potable.",
+      "Suponer que todos los filtros tienen la misma capacidad.",
+      "Mezclar el agua tratada con una reserva sin tratar."
     ],
     "steps": [
       {
-        "text": "Da prioridad al agua de abastecimiento seguro. Consulta los avisos sanitarios locales.",
+        "text": "Prioriza un suministro potable confirmado y consulta los avisos de las autoridades. El esquema compara dos grupos de problemas: microorganismos y contaminantes químicos. Un agua transparente puede contener cualquiera de ellos. Si el origen presenta un riesgo químico o toxinas, descártalo para beber; hervir y desinfectar no garantizan su eliminación.",
+        "assetId": "diagram_water_risk_types",
+        "alt": "Dos recipientes esquemáticos: el primero representa microorganismos mediante figuras pequeñas; el segundo muestra sustancias químicas y una cruz de advertencia. No es un análisis del agua."
+      },
+      {
+        "text": "Cuando el riesgo identificado es microbiológico y el agua presenta partículas, una separación previa de sedimentos ayuda a preparar el tratamiento posterior. No confundas claridad con desinfección: aunque desaparezcan las partículas visibles, pueden quedar organismos capaces de provocar enfermedades.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si el problema es microbiológico y el agua es turbia, separa primero las partículas visibles con un filtro adecuado o por sedimentación; esto no la desinfecta.",
+        "text": "Para combatir microorganismos, la guía de los CDC recomienda mantener el agua clara en ebullición durante un minuto, o tres minutos por encima de 6500 pies (aproximadamente 1980 metros). Deja enfriar el agua antes de manipularla y consérvala en un recipiente limpio y desinfectado con tapa. Utiliza el equipo de cocción únicamente en condiciones seguras y permitidas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Según los CDC, mantén el agua clara en ebullición durante un minuto; por encima de unos 1980 metros, durante tres minutos. Deja que enfríe y guárdala en un recipiente limpio y cerrado.",
+        "text": "Cuando hervir no sea posible, los CDC recomiendan filtrar y después desinfectar. Comprueba qué organismos cubre el filtro y qué desinfectante está autorizado para agua de consumo. Los filtros portátiles no suelen cubrir todos los virus y algunos desinfectantes son menos eficaces frente a ciertos parásitos. Respeta las instrucciones específicas, incluidos los tiempos de contacto. No improvises mezclas ni dosis.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si no puedes hervir, utiliza un sistema apropiado de filtración y desinfección siguiendo las instrucciones del fabricante. No todos los filtros eliminan los mismos organismos.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "No mezcles agua tratada con agua sin tratar.",
+        "text": "Evita reintroducir contaminación al guardar el agua. Identifica los recipientes y mantenlos cerrados, sin mezclar el contenido con agua sin tratar. Autoevaluación: explica por qué un filtro de sedimentos no sustituye a la desinfección y por qué hervir agua con combustible no la hace apta para beber. Si no puedes evaluar el riesgo, busca otra fuente segura.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Orientación microbiológica de los CDC, pendiente de adaptación y revisión sanitaria para España. No certifica potabilidad ni describe dosificaciones químicas improvisadas.",
+    "limitations": "Orientación sobre riesgos microbiológicos basada en los CDC. No certifica potabilidad ni establece dosificaciones químicas. Las recomendaciones sanitarias locales y las instrucciones de productos autorizados prevalecen. Pendiente de revisión sanitaria para España.",
     "relatedIds": [
       "water_source_assessment",
       "water_rain_collection",
@@ -417,13 +423,13 @@
         "organization": "CDC",
         "title": "Tratamiento del agua al hacer senderismo, acampar o viajar",
         "url": "https://www.cdc.gov/drinking-water/es/prevention/water-treatment-hiking-camping-traveling.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "CDC",
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -436,9 +442,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Recoger lluvia y reconocer sus limitaciones",
-    "summary": "El agua de lluvia puede servir para distintos usos, pero su origen atmosférico no garantiza que sea apta para beber.",
+    "summary": "Recoger lluvia puede aportar agua para determinados usos, pero no garantiza una reserva potable. La calidad depende del aire, de las superficies de recogida, de los recipientes y de su mantenimiento. Aprende a mantenerla separada del agua de consumo y a reconocer situaciones en las que no debe utilizarse.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "lluvia",
@@ -464,31 +470,33 @@
     ],
     "mistakes": [
       "Considerar potable cualquier lluvia recién caída.",
-      "Usar envases que han contenido combustibles o productos de limpieza."
+      "Usar envases que han contenido combustibles o productos de limpieza.",
+      "Confundir una recogida ordenada con un tratamiento sanitario.",
+      "Mezclar agua de lluvia con una reserva de consumo."
     ],
     "steps": [
       {
-        "text": "Comprueba que la recogida es segura y está permitida. No te expongas a una tormenta para conseguir agua.",
+        "text": "Antes de recoger agua de lluvia, comprueba los avisos meteorológicos y las normas del lugar. No te expongas a rayos, crecidas o superficies peligrosas para conseguir agua. Planifica una reserva potable independiente; la lluvia es variable y puede no llegar cuando se necesita.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mantén los recipientes limpios, identificados y protegidos de insectos y suciedad.",
+        "text": "Comprueba el estado de las superficies y de los recipientes. Polvo, residuos, microorganismos y sustancias de los materiales pueden contaminar la lluvia. Evita superficies de composición desconocida y envases que hayan contenido sustancias peligrosas. Mantén limpios y cerrados los recipientes cuando no estés recogiendo agua.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Separa el agua recogida de las reservas potables; evita introducirla en una botella que contenga agua segura.",
-        "assetId": null,
-        "alt": null
+        "text": "Observa la separación entre el recipiente de lluvia y la botella identificada como agua potable. No viertas la lluvia directamente en la reserva segura. Evita que tapas, utensilios o manos sucias transfieran contaminantes. Identifica el agua recogida como no apta para beber hasta que exista una evaluación sanitaria adecuada.",
+        "assetId": "diagram_rainwater_separation",
+        "alt": "Recipiente que recibe lluvia y botella cerrada con marca de comprobación, separados por una línea y una cruz que advierte de no mezclar sus contenidos."
       },
       {
-        "text": "Antes de destinarla al consumo, evalúa los riesgos microbiológicos y químicos y aplica las indicaciones sanitarias pertinentes.",
+        "text": "Reserva preferentemente el agua de lluvia sin evaluar para usos que no impliquen ingerirla, si son compatibles con las indicaciones sanitarias. Para consumo, cocina o higiene oral, utiliza agua segura. Autoevaluación: explica por qué la lluvia recién caída no es necesariamente potable y por qué mezclarla con una reserva limpia puede estropear ambas.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No es una garantía de abastecimiento ni una técnica para eliminar sustancias químicas. El rocío no constituye una fuente fiable de agua potable.",
+    "limitations": "Ficha sobre recogida y separación de usos. No garantiza abastecimiento, calidad ni eliminación de sustancias químicas. El agua de lluvia requiere evaluación y tratamiento apropiados a su uso.",
     "relatedIds": [
       "water_treatment_basics",
       "water_condensation_demo",
@@ -499,13 +507,13 @@
         "organization": "CDC",
         "title": "La recolección del agua de lluvias y su salud",
         "url": "https://www.cdc.gov/drinking-water/es/about/collecting-rainwater-and-your-health-an-overview.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "CDC",
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
