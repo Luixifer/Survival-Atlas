@@ -34,6 +34,16 @@ class AtlasTest {
         }
     }
 
+    @Test fun priorityFieldShortcutsOpenExistingScreens() {
+        app.onNodeWithTag("home-return-trail").performScrollTo().performClick()
+        app.waitUntil(10_000) { app.onAllNodesWithText("Ruta de regreso").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Ruta de regreso").performScrollTo().assertIsDisplayed()
+        app.onNodeWithContentDescription("Atrás").performClick()
+        app.onNodeWithTag("home-local-signals").performScrollTo().performClick()
+        app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().assertIsDisplayed()
+        app.onNodeWithContentDescription("Atrás").performClick()
+    }
+
     @Test fun searchAndSaveEntryThenOpenSaved() {
         val title = "Lee la hora de un pronóstico"
         app.onNodeWithText("Buscar fichas").performClick()
