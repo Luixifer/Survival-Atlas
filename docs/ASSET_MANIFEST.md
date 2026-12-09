@@ -110,3 +110,10 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_weather_storm_cycle | Vector original de tres fases conceptuales de célula aislada | weather_thunderstorm_development | Demo, revisión pendiente |
 | diagram_weather_wind_gust | Flecha de procedencia y curva ficticia sin mediciones | weather_wind_gusts | Demo, revisión pendiente |
 | diagram_weather_pressure_altitude | Perfil ficticio y puntos de observación; no medición | weather_pressure_interpretation | Demo, revisión pendiente |
+
+### Pesca de campo
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_fishing_bank_profile | Vector original de perfil conceptual de ribera | fishing_bank_habitat | Demo, revisión pendiente |
+| diagram_fishing_float_basics | Vector original de montaje convencional conceptual | fishing_float_basics | Demo, revisión pendiente |

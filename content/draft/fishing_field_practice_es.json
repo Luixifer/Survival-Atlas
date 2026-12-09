@@ -1,0 +1,476 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "fishing_bank_habitat",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Lee la orilla antes de pescar",
+    "summary": "Reconoce refugios, vegetación y cambios de profundidad sin entrar en el agua.",
+    "tags": [
+      "hábitat",
+      "orilla",
+      "observación"
+    ],
+    "aliases": [
+      "dónde pescar",
+      "lago",
+      "ribera",
+      "corriente"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Consulta",
+    "environments": [
+      "campo",
+      "ribera"
+    ],
+    "materials": [
+      "Mapa del tramo",
+      "Calzado apropiado"
+    ],
+    "warnings": [
+      "Evita orillas inestables, corrientes fuertes y zonas de acceso prohibido. No pesques durante tormentas."
+    ],
+    "steps": [
+      {
+        "text": "Desde terreno firme, observa la transición entre aguas someras y profundas y la vegetación sumergida; pueden ofrecer refugio y alimento a los peces.",
+        "assetId": "diagram_fishing_bank_profile",
+        "alt": "Corte esquemático de una orilla con vegetación, plataforma somera y descenso hacia agua profunda; no representa un lugar real."
+      },
+      {
+        "text": "Comprueba el acceso, las restricciones y la previsión antes de preparar el equipo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si el lugar exige vadear, escalar o aproximarse a una corriente peligrosa, elige otro sitio.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Confundir una superficie tranquila con poca profundidad.",
+      "Perseguir peces hacia zonas de riesgo."
+    ],
+    "limitations": "El hábitat no garantiza presencia de peces ni seguridad del terreno.",
+    "relatedIds": [
+      "fishing_intro",
+      "fishing_license_permit"
+    ],
+    "sources": [
+      {
+        "organization": "Take Me Fishing",
+        "title": "Fishing Lakes and Ponds",
+        "url": "https://www.takemefishing.org/freshwater-fishing/types-of-freshwater-fishing/lakes-and-ponds/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Arts, esquers i hams autoritzats",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/dar_arts_esquers_hams_autoritzats/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "NWS",
+        "title": "When a Safe Building or Vehicle is Nearby",
+        "url": "https://www.weather.gov/safety/lightning-outdoors",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_float_basics",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Pesca con flotador: material y montaje básico",
+    "summary": "Aprende la función del sedal, el flotador, el lastre y el anzuelo comercial.",
+    "tags": [
+      "flotador",
+      "sedal",
+      "lastre"
+    ],
+    "aliases": [
+      "boya",
+      "pesca con caña",
+      "plomada"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Consulta",
+    "environments": [
+      "campo",
+      "ribera"
+    ],
+    "materials": [
+      "Caña y sedal comerciales",
+      "Flotador de pinza",
+      "Lastre adecuado sin plomo",
+      "Anzuelo autorizado"
+    ],
+    "warnings": [
+      "Usa únicamente artes permitidas. Protege las puntas de los anzuelos durante el transporte y practica sin anzuelo antes de lanzar."
+    ],
+    "steps": [
+      {
+        "text": "Consulta el tipo de anzuelo, lastre y cebo admitidos en el tramo. Comprueba el estado del sedal.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Con el sedal sin tensión, identifica el orden habitual: flotador, lastre y anzuelo. Fija cada componente según las instrucciones de su fabricante.",
+        "assetId": "diagram_fishing_float_basics",
+        "alt": "Esquema de sedal vertical con flotador en la superficie, lastre por debajo y anzuelo comercial en el extremo."
+      },
+      {
+        "text": "Ajusta el flotador a la profundidad prevista respetando el equipo y las reglas locales. Mantén control directo de la caña.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Recoge todos los componentes y cualquier sedal roto al finalizar.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Dejar la línea abandonada.",
+      "Utilizar lastres o anzuelos incompatibles con el tramo."
+    ],
+    "limitations": "Introducción a un montaje convencional, no garantiza capturas ni sustituye formación práctica.",
+    "relatedIds": [
+      "fishing_license_permit",
+      "fishing_line_waste_prevention"
+    ],
+    "sources": [
+      {
+        "organization": "Take Me Fishing",
+        "title": "Fishing Rigs",
+        "url": "https://www.takemefishing.org/how-to-fish/how-tie-fishing-knots/fishing-rigs/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Arts, esquers i hams autoritzats",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/dar_arts_esquers_hams_autoritzats/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_artificial_lures",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Reconoce los tipos de señuelo artificial",
+    "summary": "Distingue cucharillas, moscas y señuelos blandos y comprueba su autorización.",
+    "tags": [
+      "señuelos",
+      "cebo artificial",
+      "equipo"
+    ],
+    "aliases": [
+      "cucharilla",
+      "mosca",
+      "vinilo"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Consulta",
+    "environments": [
+      "campo",
+      "ribera"
+    ],
+    "materials": [
+      "Señuelos comerciales autorizados",
+      "Caja protectora"
+    ],
+    "warnings": [
+      "No todos los señuelos o anzuelos están permitidos en todos los tramos. No utilices animales vivos si la normativa no lo permite."
+    ],
+    "steps": [
+      {
+        "text": "Las cucharillas y señuelos giratorios generan destellos o vibraciones; las moscas imitan pequeños organismos; los señuelos blandos pueden simular presas acuáticas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Compara los modelos comerciales con el tipo de agua y las restricciones del tramo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba que no haya piezas rotas, guarda las puntas protegidas y recupera todo el material usado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Creer que cualquier señuelo es legal.",
+      "Abandonar señuelos deteriorados."
+    ],
+    "limitations": "Descripción general de familias de señuelos; no recomienda capturar especies protegidas.",
+    "relatedIds": [
+      "fishing_bait_disposal",
+      "fishing_license_permit"
+    ],
+    "sources": [
+      {
+        "organization": "Take Me Fishing",
+        "title": "How to Choose Fishing Tackle",
+        "url": "https://www.takemefishing.org/how-to-fish/fishing-gear-and-tackle/how-to-choose-the-best-fishing-tackle/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Arts, esquers i hams autoritzats",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/dar_arts_esquers_hams_autoritzats/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_water_pollution",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Peces muertos y contaminación del agua",
+    "summary": "Identifica cuándo abstenerse de pescar o consumir pescado por posibles riesgos ambientales.",
+    "tags": [
+      "contaminación",
+      "peces muertos",
+      "agua"
+    ],
+    "aliases": [
+      "mortandad",
+      "vertido",
+      "pesca tóxica"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Consulta",
+    "environments": [
+      "campo",
+      "ribera"
+    ],
+    "materials": [
+      "Teléfono o cuaderno"
+    ],
+    "warnings": [
+      "No viertas sustancias ni uses métodos destructivos para capturar peces. No consumas ejemplares hallados muertos."
+    ],
+    "steps": [
+      {
+        "text": "Consulta avisos de contaminación, restricciones de captura y recomendaciones de consumo de la masa de agua.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si observas una mortandad, espuma anómala o un posible vertido, evita el contacto y anota desde un lugar seguro la ubicación.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comunica la observación a las autoridades ambientales competentes y sigue sus indicaciones.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Creer que la cocción elimina todos los contaminantes químicos.",
+      "Suponer que el agua transparente es segura."
+    ],
+    "limitations": "La observación no diagnostica contaminación ni determina si un pescado es apto.",
+    "relatedIds": [
+      "fishing_marine_food_safety",
+      "fishing_intro"
+    ],
+    "sources": [
+      {
+        "organization": "EPA",
+        "title": "How Do I Know if a Fish I Caught is Contaminated?",
+        "url": "https://www.epa.gov/choose-fish-and-shellfish-wisely/how-do-i-know-if-fish-i-caught-contaminated",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Arts, esquers i hams autoritzats",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/dar_arts_esquers_hams_autoritzats/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_ice_safety",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Pesca en hielo: límites y prevención",
+    "summary": "Comprende por qué una superficie helada no garantiza que soporte el peso de una persona.",
+    "tags": [
+      "hielo",
+      "invierno",
+      "agua fría"
+    ],
+    "aliases": [
+      "pesca bajo hielo",
+      "lago congelado"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Consulta",
+    "environments": [
+      "campo",
+      "ribera"
+    ],
+    "materials": [
+      "Avisos oficiales y guía local"
+    ],
+    "warnings": [
+      "No entres en lagos helados sin autorización y evaluación especializada. No existe hielo totalmente seguro."
+    ],
+    "steps": [
+      {
+        "text": "Consulta las restricciones y avisos locales antes de acercarte a una masa helada.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "La resistencia cambia con corrientes, temperatura, grietas y zonas de espesor desigual; las huellas ajenas no demuestran seguridad.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Si no dispones de evaluación especializada y medios adecuados, permanece en tierra firme y prescinde de la actividad.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Usar el color o un único espesor como garantía.",
+      "Cruzar hielo para recuperar equipo."
+    ],
+    "limitations": "No enseña perforación ni autoriza el tránsito sobre hielo.",
+    "relatedIds": [
+      "fishing_bank_habitat",
+      "environments_ice_hazards"
+    ],
+    "sources": [
+      {
+        "organization": "Minnesota DNR",
+        "title": "Ice safety",
+        "url": "https://www.dnr.state.mn.us/safety/ice/index.html",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Minnesota DNR",
+        "title": "Ice formations and conditions",
+        "url": "https://www.dnr.state.mn.us/safety/ice/ice-formations-conditions.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_catch_food_handling",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Conserva y cocina pescado de origen autorizado",
+    "summary": "Mantén frío, higiene y cocción segura desde la obtención hasta el consumo.",
+    "tags": [
+      "pescado",
+      "higiene",
+      "cocción"
+    ],
+    "aliases": [
+      "preparar pescado",
+      "anisakis",
+      "conservación"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 6,
+    "type": "Consulta",
+    "environments": [
+      "campo",
+      "ribera"
+    ],
+    "materials": [
+      "Nevera con hielo",
+      "Agua potable",
+      "Utensilios limpios",
+      "Termómetro alimentario"
+    ],
+    "warnings": [
+      "No comas peces desconocidos, encontrados muertos o procedentes de aguas con restricciones sanitarias. No comas pescado crudo en condiciones de campo."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba que la especie, procedencia y retención de la captura son legales y que no existen advertencias de consumo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mantén refrigerado el pescado y separado de los alimentos listos para comer. Si se pierde la cadena de frío, no lo consumas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Para pescado apto, utiliza utensilios limpios y cocina completamente; como referencia USDA, alcanza 63 °C en el centro con termómetro alimentario.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa las recomendaciones AESAN sobre anisakis en pescado marino y cefalópodos; la cocción no elimina todos los contaminantes químicos.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Confiar únicamente en el olor o el aspecto.",
+      "Comer pescado crudo por falta de combustible."
+    ],
+    "limitations": "No enseña identificación de especies, sacrificio ni certifica aptitud sanitaria.",
+    "relatedIds": [
+      "fishing_marine_food_safety",
+      "equipment_field_cold_chain_loss"
+    ],
+    "sources": [
+      {
+        "organization": "FDA",
+        "title": "Selecting and Serving Fresh and Frozen Seafood Safely",
+        "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "USDA FSIS",
+        "title": "When fishing, how do I keep my catch safe to eat?",
+        "url": "https://ask.fsis.usda.gov/article/When-fishing-how-do-I-keep-my-catch-safe-to-eat",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "AESAN",
+        "title": "La anisakiasis es fácil de evitar",
+        "url": "https://aesan.gob.es/eu/actualidad/campanyas-seguridad-alimentaria/anisakis",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
