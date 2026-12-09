@@ -243,3 +243,8 @@ Hasta 50 lugares privados, guardados voluntariamente desde coordenadas manuales 
 ## Orientación de regreso a un punto
 
 Modo dedicado al destino seleccionado, con rosa de los vientos fija al norte verdadero, flecha geográfica, distancia recta y datos de precisión. Sin navegación, brújula dinámica ni garantía de llegada. Lectura GPS puntual y caducidad ajustada a la antigüedad real; la flecha se oculta cerca del destino o cuando no hay lectura. Tres pruebas unitarias nuevas y recorrido instrumentado ampliado. Pendientes CI y revisión visual y física. Rama `feature/return-bearing`, basada en PR #35.
+
+
+## Brújula dinámica de regreso
+
+Vista relativa al borde superior de la pantalla activada voluntariamente; corrección de declinación con GeomagneticField de Android y una lectura GPS reciente. Descarta sensor de baja precisión, inclinación mayor de 25 grados, pantalla hacia abajo y lecturas antiguas. Detiene el sensor al perder posición, cerrar vista o salir del primer plano; alternativa geográfica fija. Tres pruebas JVM y comprobación instrumentada de desactivación sin GPS. Pendiente CI, calibración y pruebas físicas. Modelo magnético del sistema aproximado. No calcula rutas seguras. Referencias: https://developer.android.com/reference/android/hardware/GeomagneticField y https://developer.android.com/reference/android/hardware/SensorManager . Rama `feature/dynamic-return-compass` basada en PR #36.
