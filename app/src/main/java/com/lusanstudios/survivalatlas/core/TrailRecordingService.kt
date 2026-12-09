@@ -123,7 +123,19 @@ class TrailRecordingService : Service() {
                 }
             } catch (cancelled: CancellationException){throw cancelled}
             catch (_: Exception){finalMessage="Registro detenido: error al consultar o guardar datos."}
-            finally { stopSelf() }
+            finally {
+                // Commit the session close even when the worker is cancelled.
+                // A hard process kill leaves the token as an interruption marker.
+                withContext(NonCancellable) {
+                    try {
+                        TrailStore.end(applicationContext,token)
+                    } catch (_: Exception) {
+                        finalMessage="Registro detenido. No se pudo confirmar el cierre de la sesión."
+                    } finally {
+                        stopSelf()
+                    }
+                }
+            }
         }
         return START_NOT_STICKY
     }
