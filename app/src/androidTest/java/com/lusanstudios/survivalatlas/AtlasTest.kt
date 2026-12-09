@@ -77,6 +77,16 @@ class AtlasTest {
         app.onNodeWithContentDescription("Nota personal").assertIsDisplayed()
     }
 
+    @Test fun toolsDashboardOpensReturnTrailAndSignals() {
+        app.onNodeWithContentDescription("Herramientas").performClick()
+        app.onNodeWithText("Ruta de regreso y lugares").performScrollTo().performClick()
+        app.waitUntil(10_000) { app.onAllNodesWithText("Ruta de regreso").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Ruta de regreso").performScrollTo().assertIsDisplayed()
+        app.onNodeWithContentDescription("Atrás").performClick()
+        app.onNodeWithText("Señalización").performScrollTo().performClick()
+        app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun categoryAndEmergencyNavigation() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Fuego").performScrollTo().performClick()
