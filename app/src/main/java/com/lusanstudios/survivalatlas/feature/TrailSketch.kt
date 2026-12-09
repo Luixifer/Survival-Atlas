@@ -80,9 +80,9 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
                     drawLine(muted,Offset(0f,grid*i),Offset(size.width,grid*i))
                 }
                 val coords = plot.points.map { plotOffset(it,plot,center,side,zoom,pan) }
-                coords.zipWithNext().forEach { (a,b) ->
-                    drawLine(pathColor,a,b,strokeWidth=2.dp.toPx(),
-                        pathEffect=PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(),5.dp.toPx())))
+                val dashed = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(),5.dp.toPx()))
+                for (i in 1 until coords.size) {
+                    drawLine(pathColor,coords[i-1],coords[i],strokeWidth=2.dp.toPx(),pathEffect=dashed)
                 }
                 coords.forEachIndexed { index, at ->
                     val highlight = index == selected
