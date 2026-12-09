@@ -19,6 +19,14 @@ class TrailPlotTest {
         assertTrue(p.points[1].east in 221.0..224.0)
         assertEquals(40.0,trailPlot(listOf(a))!!.spanMeters,0.01)
     }
+    @Test fun longIntervalsAreNotDrawnAsConnectedSegments() {
+        assertFalse(trailSketchGap(a,a.copy(latitude=42.001,recordedAt=31_000L)))
+        assertFalse(trailSketchGap(a,a.copy(latitude=42.001,recordedAt=301_000L)))
+        assertTrue(trailSketchGap(a,a.copy(latitude=42.001,recordedAt=301_001L)))
+        assertTrue(trailSketchGap(a,a.copy(latitude=42.006,recordedAt=31_000L)))
+        assertTrue(trailSketchGap(a,a.copy(latitude=42.001)))
+        assertTrue(trailSketchGap(a,a.copy(latitude=42.001,recordedAt=999L)))
+    }
     @Test fun rejectsUnsupportedExtents() {
         assertNull(trailPlot(emptyList()))
         assertNull(trailPlot(listOf(a,a.copy(latitude=43.0))))
