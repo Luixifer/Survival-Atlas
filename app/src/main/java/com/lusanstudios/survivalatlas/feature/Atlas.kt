@@ -801,7 +801,7 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
                 }
             }
             Choices("Tema", listOf("Sistema", "Claro", "Oscuro", "Campo nocturno"), settings.theme) {
-                model.theme(it.ifEmpty { "Sistema" })
+                if (it.isNotEmpty()) model.theme(it)
             }
             Text("Campo nocturno: colores cálidos y superficies oscuras. Ajusta también el brillo del teléfono; las fotos, las señales y los diálogos de Android pueden seguir siendo luminosos.",
                 style = MaterialTheme.typography.bodySmall)
