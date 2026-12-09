@@ -2,6 +2,7 @@ package com.lusanstudios.survivalatlas.feature
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.tween
@@ -591,33 +592,36 @@ private fun EntryPage(
         androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Page {
                 val category = categories.first { it.id == entry.category }
-                Text(category.title, color = MaterialTheme.colorScheme.primary,
+                Text(category.title.uppercase(java.util.Locale.forLanguageTag("es-ES")),
+                    color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelLarge)
-                Heading(entry.title)
+                Text(entry.title, Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
                 if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
                     Text("Demo / no revisada",
                         Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
                         color = MaterialTheme.colorScheme.onTertiaryContainer)
                 }
-                Text(listOf(entry.difficulty, "${entry.minutes} min", entry.type)
-                    .plus(entry.environments).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (entry.warnings.isNotEmpty()) {
-                    OutlinedButton(
-                        onClick = { scope.launch { sections.getValue("Precauciones").bringIntoView() } },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("entry-jump-warnings")
-                    ) {
-                        Text("Consultar precauciones (${entry.warnings.size})")
+                    FieldQuickAction("warning", "Consultar precauciones (${entry.warnings.size})",
+                        "Acceso directo a las advertencias",
+                        modifier = Modifier.testTag("entry-jump-warnings"), warning = true) {
+                        scope.launch { sections.getValue("Precauciones").bringIntoView() }
                     }
                 }
-                OutlinedButton(
-                    onClick = { indexOpen = true },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("entry-open-index")
-                ) {
-                    Text("Ver apartados de esta ficha")
+                FieldQuickAction("list", "Ver apartados de esta ficha",
+                    modifier = Modifier.testTag("entry-open-index")) { indexOpen = true }
+                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Heading("Resumen")
+                    Text(entry.summary, style = MaterialTheme.typography.bodyLarge)
+                    Text((listOf(entry.type) + entry.environments).joinToString(" · "),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().height(156.dp))
-                Text(entry.summary, Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
-                    style = MaterialTheme.typography.bodyLarge)
                 PersonalNote(note, editNote)
                 if (entry.warnings.isNotEmpty()) {
                     Plate(Modifier.bringIntoViewRequester(sections.getValue("Precauciones"))) {
@@ -673,7 +677,10 @@ private fun EntryPage(
                 IconAction("list", "Índice de la ficha") { indexOpen = true }
                 IconAction("book", "Nota personal", editNote)
                 TextButton(onClick = toggle, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                    Text(if (saved) "Quitar de guardados" else "Guardar ficha")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        FieldIcon("saved", dimension = 20)
+                        Text(if (saved) "Quitar de guardados" else "Guardar ficha")
+                    }
                 }
             }
         }
