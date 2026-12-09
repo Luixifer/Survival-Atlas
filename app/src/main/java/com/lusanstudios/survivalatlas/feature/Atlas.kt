@@ -475,16 +475,20 @@ private fun Filters(entries: List<Entry>, difficulty: String, setDifficulty: (St
     var expanded by rememberSaveable { mutableStateOf(false) }
     val selected = listOf(difficulty, environment, type).filter(String::isNotEmpty)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        OutlinedButton(onClick = { expanded = !expanded }) {
+        OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.heightIn(min = 48.dp)) {
             FieldIcon("settings")
             Spacer(Modifier.size(8.dp))
-            Text(if (expanded) "Ocultar filtros" else "Filtros")
+            Text(if (expanded) "Ocultar filtros" else if (selected.isEmpty()) "Filtros" else "Filtros (${selected.size})")
         }
         if (selected.isNotEmpty()) TextButton(onClick = {
             setDifficulty(""); setEnvironment(""); setType("")
         }) { Text("Limpiar") }
     }
-    if (selected.isNotEmpty()) Text(selected.joinToString(" · "), color = MaterialTheme.colorScheme.primary)
+    if (selected.isNotEmpty()) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+        Text("Filtros activos: " + selected.joinToString(" · "), Modifier.fillMaxWidth().padding(12.dp),
+            style = MaterialTheme.typography.bodyMedium)
+    }
     if (!expanded) return
     Choices("Dificultad", entries.map { it.difficulty }.distinct(), difficulty, setDifficulty)
     Choices("Entorno", entries.flatMap { it.environments }.distinct().sorted(), environment, setEnvironment)
