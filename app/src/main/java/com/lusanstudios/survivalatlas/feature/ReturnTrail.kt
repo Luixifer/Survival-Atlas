@@ -121,6 +121,9 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
             }
             Text(if (points.size >= maxTrailPoints) "Límite alcanzado. Conserva los puntos existentes."
                 else "Consulta el GPS antes de guardar. Se requiere precisión estimada de 30 m o mejor y separación superior a la incertidumbre de ambos puntos.")
+            if (points.isNotEmpty()) {
+                TrailSketch(points, selected, if (recording) null else { index -> selected = index })
+            }
             if (points.isNotEmpty() && !recording) {
                 HorizontalDivider()
                 FieldSection("Regreso por puntos")
