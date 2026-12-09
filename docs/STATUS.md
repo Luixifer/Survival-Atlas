@@ -263,3 +263,8 @@ Ampliación del registro manual: activación voluntaria, permiso preciso, consul
 ## Orientación · croquis offline del recorrido
 
 Representación vectorial de puntos registrados, norte arriba, escala orientativa, tramos discontinuos, selección táctil y alternativa mediante controles de regreso, zoom 100–400 % y desplazamiento. Proyección local a partir del primer punto; se omite el croquis si supera 20 km de radio o latitud absoluta de 80 grados. No contiene mapas, obstáculos ni información de transitabilidad. Tres pruebas JVM nuevas de proyección, antimeridiano y límites; compilación, accesibilidad, gestos y validación física pendientes.
+
+
+## Orientación · regreso asistido
+
+Consulta GPS automática voluntaria en pantalla activa, con espera mínima de 10 s entre consultas, caducidad de lecturas, precisión máxima estimada de 30 m y parada al salir o perder permiso. Distancia y rumbo al punto seleccionado mediante la brújula existente; suma de tramos restantes registrados desde ese punto, no distancia caminada. Aviso de posible separación del segmento recto seleccionado si excede el umbral orientativo de precisión (mínimo 30 m); no compara segmentos superiores a 500 m ni declara ruta segura. Proximidad orientativa sin avance automático; confirmación manual para consultar punto anterior. Tres pruebas JVM nuevas; CI, GPS, gestos y validación física pendientes.
