@@ -68,28 +68,42 @@ internal fun ExpeditionHistory(model: AtlasViewModel, active: List<TrailPoint>, 
                 TextButton(onClick={query="";source=ExpeditionSource.ALL;previewId=null}) { Text("Limpiar filtros") }
             }
         }
-        visible.forEach { e ->
-            HorizontalDivider()
-            Text(e.name,style=MaterialTheme.typography.titleLarge)
-            if(e.imported) Text("GPX importado · datos no verificados · solo consulta")
-            Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT).format(Date(e.savedAt)))
-            val distance = remember(e.points) { trailSegmentMeters(e.points) }
-            Text(String.format(Locale.getDefault(),"%d puntos · %.0f m entre muestras",e.points.size,distance))
-            Text("Entre primera y última muestra: ${(e.points.last().recordedAt-e.points.first().recordedAt).coerceAtLeast(0L)/60_000L} min aprox.")
-            OutlinedButton(onClick={previewId=if(previewId==e.id)null else e.id},modifier=Modifier.fillMaxWidth()) {
-                Text(if(previewId==e.id) "Cerrar croquis" else "Ver croquis")
+        visible.forEach { e -> key(e.id) {
+            Plate {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    com.lusanstudios.survivalatlas.core.FieldIcon(if (e.imported) "book" else "route", dimension = 30)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(e.name, style = MaterialTheme.typography.titleLarge)
+                        Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT).format(Date(e.savedAt)),
+                            style = MaterialTheme.typography.bodyMedium)
+                        Text(if (e.imported) "GPX importado · datos no verificados · solo consulta" else "Registrada en Atlas",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (e.imported) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary)
+                    }
+                }
+                val distance = remember(e.points) { trailSegmentMeters(e.points) }
+                InstrumentReadout("Distancia entre muestras (no distancia real caminada)",
+                    if (distance < 1000) String.format(Locale.getDefault(),"%.0f m",distance)
+                    else String.format(Locale.getDefault(),"%.2f km",distance/1000))
+                Text("${e.points.size} puntos · ${(e.points.last().recordedAt-e.points.first().recordedAt).coerceAtLeast(0L)/60_000L} min entre primera y última muestra",
+                    style = MaterialTheme.typography.bodyMedium)
+                FieldQuickAction("route", if(previewId==e.id) "Cerrar croquis" else "Ver croquis",
+                    "Representación de las muestras GPS") {
+                    previewId=if(previewId==e.id)null else e.id
+                }
+                if(previewId==e.id) TrailSketch(e.points,null,null)
+                Button(onClick={restoreId=e.id},enabled=active.isEmpty() && !e.imported,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
+                    Text("Recuperar copia como recorrido activo")
+                }
+                if(e.imported) Text("Las rutas importadas no se activan como recorridos de regreso en esta versión.")
+                else if(active.isNotEmpty()) Text("Archiva o borra el recorrido activo antes de recuperar otro.")
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    TextButton(onClick={renameId=e.id;name=e.name}){Text("Renombrar")}
+                    TextButton(onClick={deleteId=e.id}){Text("Eliminar")}
+                }
             }
-            if(previewId==e.id) key(e.id) { TrailSketch(e.points,null,null) }
-            Button(onClick={restoreId=e.id},enabled=active.isEmpty() && !e.imported,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
-                Text("Recuperar copia como recorrido activo")
-            }
-            if(e.imported) Text("Las rutas importadas no se activan como recorridos de regreso en esta versión.")
-            else if(active.isNotEmpty()) Text("Archiva o borra el recorrido activo antes de recuperar otro.")
-            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                TextButton(onClick={renameId=e.id;name=e.name}){Text("Renombrar")}
-                TextButton(onClick={deleteId=e.id}){Text("Eliminar")}
-            }
-        }
+        } }
     }
     if(archive || renameId!=null) AlertDialog(
         onDismissRequest={archive=false;renameId=null},
