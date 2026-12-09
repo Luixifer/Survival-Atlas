@@ -1,6 +1,7 @@
 package com.lusanstudios.survivalatlas.core
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -57,7 +58,7 @@ class TrailRecordingService : Service() {
     private val scope = CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
     private var worker: Job? = null
     private var finalMessage = "Registro detenido. Se conservan los puntos."
-    private val notifications by lazy { getSystemService(NotificationManager::class.java) }
+    private val notifications by lazy { checkNotNull(getSystemService(NotificationManager::class.java)) }
     override fun onBind(intent: Intent?): IBinder? = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if(intent?.action==TrailRecorder.stopAction){stopSelf();return START_NOT_STICKY}
@@ -118,6 +119,7 @@ class TrailRecordingService : Service() {
         }
         return START_NOT_STICKY
     }
+    @SuppressLint("MissingPermission") // Checked before starting and on each sampling iteration.
     private fun update(message:String){
         TrailRecorder.publish(true,message)
         notifications.notify(702,notification(message))
@@ -133,7 +135,7 @@ class TrailRecordingService : Service() {
             .setContentTitle("Survival Atlas · Registro GPS")
             .setContentText(message).setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
-            .addAction(Notification.Action.Builder(null,"Detener",stop).build())
+            .addAction(Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this,android.R.drawable.ic_menu_close_clear_cancel),"Detener",stop).build())
             .build()
     }
     override fun onDestroy(){
