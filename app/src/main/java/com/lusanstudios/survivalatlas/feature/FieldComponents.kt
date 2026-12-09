@@ -105,6 +105,30 @@ internal fun FieldQuickAction(
     }
 }
 
+/** Shared instrument readout; text remains available to accessibility services. */
+@Composable
+internal fun InstrumentReadout(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    warning: Boolean = false,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = FieldShape,
+        color = if (warning) colors.tertiaryContainer else colors.surfaceContainerLowest,
+        contentColor = if (warning) colors.onTertiaryContainer else colors.onSurface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (warning) colors.tertiary else colors.outlineVariant),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelLarge,
+                color = if (warning) colors.onTertiaryContainer else colors.primary)
+            Text(value, style = com.lusanstudios.survivalatlas.core.InstrumentText)
+        }
+    }
+}
+
 @Composable
 internal fun SearchField(value: String, setValue: (String) -> Unit, label: String = "Buscar fichas", submit: () -> Unit = {}) {
     val focus = LocalFocusManager.current
