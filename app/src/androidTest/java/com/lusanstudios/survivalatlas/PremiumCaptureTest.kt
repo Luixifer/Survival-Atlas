@@ -46,7 +46,7 @@ class PremiumCaptureTest {
         app.waitUntil(30_000) { app.onAllNodesWithTag("home-catalog-ready", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         capture("01-inicio", "Guía de campo")
         app.onNodeWithTag("home-tool-compass").performScrollTo()
-        capture("21-accesos-instrumentos", "Instrumentos de campo")
+        capture("21-accesos-instrumentos", "Brújula")
         app.onNodeWithText("Buscar fichas").performScrollTo()
         scrollTap("Buscar fichas")
         capture("02-busqueda", "Buscar por tema")
