@@ -7,6 +7,7 @@ import com.lusanstudios.survivalatlas.BuildConfig
 import com.lusanstudios.survivalatlas.data.FieldNote
 import com.lusanstudios.survivalatlas.data.TrailPoint
 import com.lusanstudios.survivalatlas.data.SavedExpedition
+import com.lusanstudios.survivalatlas.data.ImportedGpx
 import com.lusanstudios.survivalatlas.core.TrailRecorder
 import com.lusanstudios.survivalatlas.data.Waypoint
 import com.lusanstudios.survivalatlas.data.JournalEntry
@@ -111,6 +112,9 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun archiveExpedition(name: String, onSaved: () -> Unit) = change(onSaved) {
         require(!TrailRecorder.state.value.active)
         library.archiveExpedition(name)
+    }
+    internal fun importExpedition(imported: ImportedGpx, onSaved: () -> Unit) = change(onSaved) {
+        library.importExpedition(imported)
     }
     fun restoreExpedition(id: String, onSaved: () -> Unit) = change(onSaved) {
         require(!TrailRecorder.state.value.active)
