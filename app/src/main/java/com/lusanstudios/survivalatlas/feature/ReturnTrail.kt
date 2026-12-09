@@ -65,7 +65,12 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
         } else {
             Text("${points.size} de $maxTrailPoints puntos", style = MaterialTheme.typography.headlineSmall)
-            Text(String.format(Locale.getDefault(), "%.0f m entre puntos registrados", trailSegmentMeters(points)))
+            val distance = remember(points) { trailSegmentMeters(points) }
+            Text(String.format(Locale.getDefault(), "%.0f m entre puntos registrados", distance))
+            val remainingPoints = maxTrailPoints - points.size
+            if (remainingPoints in 1..trailCapacityWarningPoints) {
+                Text("Quedan $remainingPoints puntos disponibles. Prepara el cierre y guardado de la expedición antes de alcanzar el límite.", color = MaterialTheme.colorScheme.error)
+            }
             Text("La suma de tramos rectos no equivale a la distancia real caminada.")
             if (!recording && unfinishedSession) {
                 Text(
