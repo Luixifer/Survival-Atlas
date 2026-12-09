@@ -86,7 +86,7 @@
     "categoryId": "fire",
     "locale": "es",
     "title": "Revisión previa de un hornillo de camping",
-    "summary": "Comprueba el equipo y las condiciones antes de considerar el uso de un hornillo.",
+    "summary": "Un hornillo portátil requiere una revisión previa aunque sea pequeño y fácil de transportar. El combustible compatible, el estado del aparato, las restricciones vigentes y la elección de un espacio exterior adecuado son elementos de seguridad. Esta ficha propone una inspección en frío y una alternativa de alimentación que no dependa de la cocción.",
     "tags": [
       "hornillo",
       "combustible",
@@ -97,40 +97,45 @@
       "camping gas"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Preparación",
     "environments": [
       "casa",
       "campamento"
     ],
     "materials": [
-      "Manual del hornillo"
+      "Manual del hornillo",
+      "Hornillo apagado y frío",
+      "Alternativa de comida sin cocción"
     ],
     "warnings": [
-      "No lo enciendas en interiores, tiendas ni zonas prohibidas. No compruebes fugas con una llama ni improvises conexiones."
+      "No lo enciendas en interiores, tiendas ni zonas prohibidas. No compruebes fugas con una llama ni improvises conexiones.",
+      "No manipules conexiones dañadas ni utilices aparatos con sospecha de fuga."
     ],
     "steps": [
       {
-        "text": "Consulta las restricciones aplicables a tu destino, incluidas las específicas de aparatos portátiles.",
+        "text": "Antes de viajar, consulta las restricciones específicas para aparatos portátiles y combustibles del lugar. Comprueba los avisos actuales y las condiciones del camping o espacio natural. No presupongas que una zona de acampada autoriza el uso de cualquier aparato. Prepara una comida que no necesite cocción si el uso está prohibido.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Con el equipo apagado y frío, comprueba el estado exterior y la compatibilidad del combustible conforme al manual. Si detectas daños o sospechas una fuga, no lo utilices.",
-        "assetId": null,
-        "alt": null
+        "text": "Con el equipo apagado y frío, revisa visualmente su estado y consulta el manual para comprobar qué combustible y componentes admite. El dibujo representa una revisión del aparato y sus instrucciones, no un plano de conexión. Si observas daños, corrosión importante o sospechas una fuga, no utilices el equipo. No compruebes fugas con fuego ni improvises adaptadores.",
+        "assetId": "diagram_stove_cold_inspection",
+        "alt": "Representación de un hornillo sin llama junto a una hoja de comprobación. No muestra instrucciones de montaje ni conexión de combustible."
       },
       {
-        "text": "Planifica un espacio exterior autorizado, estable y sin vegetación combustible cercana. Lleva una alternativa de comida que no necesite cocción si el uso está prohibido o las condiciones son inseguras.",
+        "text": "Si el uso está permitido, comprueba que existe un espacio exterior estable y adecuado, lejos de materiales inflamables y conforme al manual. No emplees el aparato en una tienda, vehículo o refugio cerrado. Autoevaluación: explica qué harías si el combustible no es compatible, falta el manual o aumentan las restricciones. En cualquiera de esas situaciones, no improvises el funcionamiento.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Asumir que la prohibición de hogueras permite cualquier hornillo.",
-      "Usar combustible incompatible."
+      "Usar combustible incompatible.",
+      "Encender el aparato para comprobar si una conexión pierde combustible.",
+      "Utilizarlo dentro de una tienda por lluvia o frío."
     ],
-    "limitations": "No sustituye el manual, las restricciones vigentes ni una revisión profesional de equipos dañados.",
+    "limitations": "Inspección preventiva general en frío. No es un manual de conexión, reparación, encendido ni instalación. Respeta las instrucciones específicas del fabricante y las restricciones locales.",
     "relatedIds": [
       "fire_intro",
       "fire_cold_co"
@@ -146,6 +151,12 @@
         "organization": "National Park Service",
         "title": "Camping Safely Step 1 - Before the Trip",
         "url": "https://www.nps.gov/articles/camp-safety-before-the-trip.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Actividades cerca de una zona forestal",
+        "url": "https://web.gencat.cat/es/entitats/serveis-tramits/boscos-caca-pesca/fer-activitat-foc-risc-incendi",
         "accessDate": "2026-12-09"
       }
     ],
