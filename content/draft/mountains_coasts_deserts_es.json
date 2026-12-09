@@ -1106,9 +1106,9 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Buscar sombra y protección en zonas áridas",
-    "summary": "Reduce la exposición solar sin instalarte en lugares expuestos a inundaciones, derrumbes o acumulación de calor.",
+    "summary": "La sombra y la reducción de la exposición solar son elementos importantes de la preparación en zonas áridas. El calor intenso puede coexistir con crecidas repentinas, escasez de agua y enfriamiento nocturno. Esta ficha explica cómo valorar un lugar de descanso y reconocer las funciones de una protección solar ventilada, sin convertir un esquema en un diseño de refugio.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "sombra",
@@ -1125,45 +1125,51 @@
       "entorno extremo"
     ],
     "materials": [
-      "Toldo adecuado",
+      "Toldo adecuado a las condiciones",
       "Ropa protectora",
-      "Agua potable"
+      "Agua potable suficiente para la actividad",
+      "Previsión y avisos locales"
     ],
     "warnings": [
       "No excaves túneles en arena ni descanses en cauces secos.",
-      "No uses combustibles de vehículos o residuos como calefacción improvisada."
+      "No uses combustibles de vehículos o residuos como calefacción improvisada.",
+      "Una cubierta de sombra no elimina el riesgo de enfermedad por calor. Si aparecen signos de enfermedad grave, solicita ayuda urgente."
     ],
     "mistakes": [
       "Elegir el fondo de un cauce por tener sombra.",
-      "Cerrar una cubierta hasta impedir la ventilación."
+      "Cerrar una cubierta hasta impedir la ventilación.",
+      "Suponer que la sombra permite prolongar sin límites una actividad con calor.",
+      "Ignorar la previsión nocturna porque la temperatura diurna es elevada."
     ],
     "steps": [
       {
-        "text": "Busca un lugar estable y seguro fuera de cauces, taludes inestables y zonas de tránsito.",
+        "text": "Planifica la actividad teniendo en cuenta la temperatura, las horas de exposición, el agua disponible y los avisos de crecida. Elige lugares autorizados fuera de cauces, taludes inestables y zonas de tránsito. No des por seguro un cauce seco: una tormenta en otra parte de la cuenca puede provocar una inundación. Cambia de actividad si no puedes mantener una protección suficiente.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Utiliza sombra existente o un toldo ventilado instalado según sus instrucciones; evita encerrar el calor.",
+        "text": "Observa el esquema de una cubierta elevada: proporciona una zona de sombra sin cerrar los laterales, donde las flechas representan el intercambio de aire. Es una representación conceptual, no un plano ni una garantía de enfriamiento. Si utilizas un toldo comercial, respeta sus instrucciones, sus límites de viento y las condiciones del emplazamiento. Evita espacios que acumulen calor.",
+        "assetId": "diagram_desert_shade",
+        "alt": "Paisaje árido ficticio con una cubierta de sombra abierta por los lados y flechas de ventilación; no indica dimensiones, anclajes ni instrucciones de montaje."
+      },
+      {
+        "text": "Reduce el esfuerzo durante la exposición intensa y organiza descansos y acceso a agua potable conforme a las necesidades del grupo y las recomendaciones locales. La sombra complementa la ropa protectora y la planificación; no compensa una falta de agua ni una actividad incompatible con el calor. Si alguien se encuentra mal, interrumpe la actividad y solicita ayuda ante síntomas graves.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Reduce el esfuerzo durante la exposición intensa y ajusta ropa y protección al viento, sol y temperatura.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Reevalúa el lugar si cambia el tiempo y prepara protección frente al enfriamiento nocturno.",
+        "text": "Reevalúa el lugar si cambia el tiempo y prepara protección adecuada frente al descenso de temperatura después del anochecer. Autoevaluación: explica por qué un cauce sombreado puede seguir siendo peligroso y qué información necesitarías antes de elegir una cubierta. No continúes con el plan si las condiciones superan el equipo disponible.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No contiene diseños estructurales de refugios ni instrucciones de fuego.",
+    "limitations": "Ficha de prevención y selección de protección solar. No establece cantidades universales de agua, temperaturas seguras, tratamientos médicos ni diseños estructurales de refugios. Las condiciones y avisos locales tienen prioridad.",
     "relatedIds": [
       "equipment_hot_weather",
       "environments_desert_planning",
-      "weather_desert_flood"
+      "weather_desert_flood",
+      "shelter_site_observation",
+      "shelter_cold_backup"
     ],
     "sources": [
       {
@@ -1183,6 +1189,12 @@
         "title": "Glen Canyon: Safety",
         "url": "https://www.nps.gov/glca/planyourvisit/safety.htm",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Day Hikes – Glen Canyon",
+        "url": "https://www.nps.gov/glca/planyourvisit/day-hikes.htm",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
