@@ -164,9 +164,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Planificar la hidratación y las sales minerales",
-    "summary": "Prepara agua suficiente para la actividad y ajusta el esfuerzo a las condiciones ambientales y a tus necesidades personales.",
+    "summary": "Preparar la hidratación implica prever agua potable, oportunidades de descanso y alternativas si el abastecimiento falla. El esfuerzo, la temperatura, la duración de la actividad y las condiciones individuales modifican las necesidades. Esta ficha ayuda a organizar la salida sin convertir una cantidad fija de agua o sales en una recomendación universal.",
     "difficulty": "Inicial",
-    "minutes": 7,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "hidratación",
@@ -187,7 +187,8 @@
     "materials": [
       "Agua potable",
       "Botella apta para alimentos",
-      "Protección solar"
+      "Protección solar",
+      "Información meteorológica"
     ],
     "warnings": [
       "No bebas agua de mar ni prepares mezclas salinas improvisadas como tratamiento.",
@@ -197,31 +198,33 @@
     "mistakes": [
       "Esperar a agotar el agua para pensar en reponerla.",
       "Tomar pastillas de sal por iniciativa propia.",
-      "Interpretar cualquier calambre como falta de sal."
+      "Interpretar cualquier calambre como falta de sal.",
+      "Aplicar la misma pauta de líquidos a todas las personas.",
+      "Confiar en las sales como sustituto de la protección frente al calor."
     ],
     "steps": [
       {
-        "text": "Consulta el pronóstico y calcula las necesidades de agua antes de salir teniendo en cuenta la duración y el esfuerzo.",
+        "text": "Consulta la previsión y valora la duración, el esfuerzo y la disponibilidad de abastecimientos confirmados. Anota en tu plan las reservas iniciales, las pausas y las alternativas si no puedes reponer agua. El esquema recuerda que la botella y la planificación forman parte de un mismo conjunto, no indica una cantidad concreta de líquido.",
+        "assetId": "diagram_water_hydration_plan",
+        "alt": "Botella cerrada con agua y una hoja de planificación con tres comprobaciones; no indica cantidades recomendadas."
+      },
+      {
+        "text": "Organiza las pausas en zonas frescas y reduce la exposición y el esfuerzo si aumenta la temperatura. Evita las horas de calor intenso cuando sea posible. Considera especialmente las necesidades de las personas más vulnerables y respeta las indicaciones médicas sobre restricciones de líquidos.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Planifica pausas en zonas frescas y reduce la actividad cuando aumente la temperatura.",
+        "text": "El Ministerio de Sanidad recomienda beber agua con frecuencia durante el calor, salvo contraindicación médica. No fuerces grandes cantidades de líquido en poco tiempo: el exceso también puede ser perjudicial. Si necesitas productos de rehidratación, sigue sus instrucciones y la orientación sanitaria. No interpretes automáticamente el cansancio o los calambres como falta de sal, ni tomes pastillas de sal por iniciativa propia.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Bebe agua potable con regularidad, sin obligarte a consumir grandes volúmenes de golpe. Si necesitas productos de rehidratación, sigue sus instrucciones y el consejo sanitario.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Comprueba las reservas durante la ruta. Si no puedes mantener una hidratación segura, modifica el itinerario o pide ayuda.",
+        "text": "Comprueba las reservas durante las pausas y modifica el plan antes de agotarlas. Ante confusión, desmayo o deterioro importante, solicita ayuda urgente y sigue las indicaciones del servicio de emergencias; no fuerces líquidos a quien no pueda tragar con seguridad. Autoevaluación: explica cómo adaptarías una salida si desaparece un abastecimiento previsto o aumenta el calor.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No establece dosis de líquidos o electrolitos ni trata deshidratación grave. La orientación de la OMS sobre sal se refiere a alimentación habitual, no a una pauta de reposición durante emergencias.",
+    "limitations": "Preparación general, no pauta clínica de hidratación ni tratamiento de deshidratación, golpe de calor o alteraciones de electrolitos. No fija dosis de agua o sales. Las restricciones médicas y el consejo sanitario prevalecen.",
     "relatedIds": [
       "water_source_assessment",
       "water_treatment_basics",
@@ -246,6 +249,12 @@
         "title": "Can humans drink seawater?",
         "url": "https://oceanservice.noaa.gov/facts/drinksw.html?dom=prime&src=syn",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Recomendaciones ante temperaturas excesivas",
+        "url": "https://www.sanidad.gob.es/campannas/campanas10/calorRecomendaciones.htm",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -526,9 +535,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Condensación y destilación: cómo funcionan",
-    "summary": "Experimento de observación para comprender el paso del agua de vapor a líquido y sus diferencias con la potabilización.",
+    "summary": "La evaporación transforma agua líquida en vapor; la condensación transforma vapor en líquido. Comprender estos cambios de estado ayuda a interpretar fenómenos cotidianos como el rocío y la humedad sobre un vaso frío, y a distinguirlos de un tratamiento que produzca agua segura. El ejercicio utiliza únicamente materiales domésticos y no requiere calor ni equipos improvisados.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Preparación",
     "tags": [
       "condensación",
@@ -555,31 +564,32 @@
     ],
     "mistakes": [
       "Confundir un experimento con un sistema de suministro fiable.",
-      "Gastar tiempo y energía cavando para obtener una cantidad de agua incierta."
+      "Gastar tiempo y energía cavando para obtener una cantidad de agua incierta.",
+      "Confundir un cambio de estado con una garantía de ausencia de contaminantes."
     ],
     "steps": [
       {
-        "text": "En casa, llena un vaso limpio con agua potable fría y hielo. Observa el exterior durante unos minutos.",
+        "text": "En casa, utiliza un vaso limpio, agua potable fría y hielo. Apóyalo sobre una superficie estable y observa su exterior durante unos minutos. Compara la superficie fría con otro vaso a temperatura ambiente, si lo tienes. La aparición de gotas depende, entre otros factores, de la humedad ambiental y de la temperatura de la superficie.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Las gotas de la pared exterior proceden del vapor del aire que se enfría. El dibujo representa ese cambio de estado, no un equipo de purificación.",
+        "text": "Examina el esquema del vaso. Las gotas exteriores se forman cuando el vapor de agua del aire se enfría y se condensa sobre la superficie. No proceden de una filtración a través del vidrio. Observa el fenómeno sin beber el líquido acumulado por fuera del recipiente.",
         "assetId": "diagram_condensation_glass",
         "alt": "Un vaso con cubos de hielo y gotas exteriores, junto a flechas que señalan el paso del vapor a gotas."
       },
       {
-        "text": "Relaciona el fenómeno con la evaporación y la posterior condensación que intervienen en una destilación.",
+        "text": "La destilación utiliza cambios de estado y la recogida separada de condensado. El principio no demuestra que un sistema concreto elimine todos los contaminantes: algunas sustancias pueden acompañar al vapor y el equipo puede introducir contaminación. El ensayo del vaso solo permite observar la condensación; no constituye un destilador ni un método de potabilización.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Recuerda que la cantidad recuperada depende de las condiciones y que la destilación improvisada no garantiza la eliminación de todos los contaminantes.",
+        "text": "Autoevaluación: explica por qué las gotas exteriores no implican que haya aparecido agua de la nada y por qué observar condensación no permite garantizar un suministro potable. La cantidad obtenida depende de las condiciones. No dependas de sistemas improvisados ni dediques recursos a un rendimiento que no has podido comprobar.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Experimento educativo, no receta para producir agua potable ni alternativa suficiente a reservas y sistemas comprobados.",
+    "limitations": "Experimento doméstico de observación de cambios de estado. No proporciona instrucciones de construcción de destiladores, no permite certificar calidad sanitaria y no sustituye reservas seguras.",
     "relatedIds": [
       "water_rain_collection",
       "water_treatment_basics"
@@ -596,6 +606,12 @@
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "USGS",
+        "title": "Condensation and the Water Cycle",
+        "url": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -608,9 +624,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Nieve, hielo y agua de mar: riesgos",
-    "summary": "Distingue las reservas congeladas de agua dulce de las fuentes salinas y evita confiar en su aspecto para valorar su seguridad.",
+    "summary": "La nieve y el hielo son formas sólidas del agua, pero fundirlos no garantiza que el líquido resultante sea potable. El agua marina presenta además un problema de salinidad que no se resuelve con la ebullición habitual. Aprende a distinguir el cambio de estado, el tratamiento microbiológico y la desalinización antes de planificar una salida.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "nieve",
@@ -640,31 +656,32 @@
     "mistakes": [
       "Comer nieve como sustituto fiable de una reserva líquida.",
       "Juzgar la salinidad por el color del hielo.",
-      "Depender de un destilador improvisado."
+      "Depender de un destilador improvisado.",
+      "Interpretar la fusión como un tratamiento microbiológico."
     ],
     "steps": [
       {
-        "text": "Planifica reservas potables antes de una salida a zonas nevadas o costeras.",
+        "text": "Prepara reservas potables y puntos de abastecimiento confirmados antes de viajar a lugares nevados o costeros. Ten en cuenta las dificultades de reposición y transporte, así como las restricciones del itinerario. No cuentes con el hielo o la nieve como reserva segura sin una evaluación apropiada.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si se considera nieve o hielo de agua dulce como posible fuente, ten en cuenta el gasto de energía para fundirlos y los riesgos del emplazamiento.",
+        "text": "Compara el esquema: la nieve de agua dulce y el agua marina representan fuentes de distinta naturaleza. Fundir nieve requiere energía y produce una cantidad de líquido que no puede deducirse solo de su volumen aparente. No salgas a superficies heladas, ni entres en el agua para conseguir hielo. La ilustración no permite identificar la salinidad de una muestra real.",
+        "assetId": "diagram_water_fresh_salt",
+        "alt": "Dos escenas conceptuales: montaña nevada y agua líquida a la izquierda; mar con símbolos de sal y señal de advertencia a la derecha."
+      },
+      {
+        "text": "El agua obtenida al fundir nieve o hielo puede contener microorganismos, partículas y sustancias químicas. Evalúa el origen y sigue las recomendaciones sanitarias aplicables. No presupongas que el frío ha desinfectado el agua ni que su transparencia certifica la potabilidad. Descarta fuentes con sospecha de contaminación química o toxinas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Una vez fundida, el agua puede seguir contaminada y requiere la misma evaluación que otras fuentes naturales.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "La desalinización necesita un sistema apto para ese propósito; no la confundas con hervir el agua para eliminar microbios.",
+        "text": "No bebas agua marina: su concentración de sales supera lo que el organismo puede eliminar sin perder agua adicional. Hervirla normalmente no retira esas sales del líquido restante. Autoevaluación: explica qué diferencia existe entre fundir hielo, desinfectar agua y retirar sales disueltas. No dependas de un sistema de desalinización improvisado para abastecerte.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No ofrece un procedimiento de desalinización ni una guía de desplazamiento sobre hielo. La disponibilidad de agua segura requiere planificación específica.",
+    "limitations": "Comparación de fuentes y procesos. No enseña desplazamiento sobre hielo, desalinización improvisada ni preparación de agua cuya contaminación se desconoce.",
     "relatedIds": [
       "water_treatment_basics",
       "water_condensation_demo",
