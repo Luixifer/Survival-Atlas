@@ -1,0 +1,90 @@
+package com.lusanstudios.survivalatlas.data
+
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
+import java.io.StringReader
+import java.nio.ByteBuffer
+import java.nio.charset.CodingErrorAction
+import java.time.Instant
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
+import org.xml.sax.InputSource
+import org.xml.sax.SAXException
+
+internal const val gpxNamespace = "http://www.topografix.com/GPX/1/1"
+internal const val atlasGpxNamespace = "https://lusanstudios.com/survival-atlas/gpx/1"
+internal const val maxGpxBytes = 512 * 1024
+internal data class ImportedGpx(val name: String, val points: List<TrailPoint>)
+
+private fun xmlText(value: String): String = buildString {
+    value.forEach { ch ->
+        when(ch) {
+            '&' -> append("&amp;")
+            '<' -> append("&lt;")
+            '>' -> append("&gt;")
+            '"' -> append("&quot;")
+            '\'' -> append("&apos;")
+            else -> if(ch >= ' ' || ch == '\n' || ch == '\t' || ch == '\r') append(ch)
+        }
+    }
+}
+
+internal fun exportExpeditionGpx(expedition: SavedExpedition): String {
+    require(validExpeditionName(expedition.name) && expedition.points.size in 1..maxTrailPoints &&
+        expedition.points.all(::validTrailPoint))
+    return buildString {
+        append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
+        append("<gpx version=\"1.1\" creator=\"Survival Atlas\" xmlns=\"$gpxNamespace\" xmlns:atlas=\"$atlasGpxNamespace\">\n")
+        append("<trk><name>${xmlText(expedition.name)}</name><desc>Recorded samples; straight connections may contain gaps and do not establish safe passage.</desc><trkseg>\n")
+        expedition.points.forEach { p ->
+            append("<trkpt lat=\"${p.latitude}\" lon=\"${p.longitude}\"><time>${Instant.ofEpochMilli(p.recordedAt)}</time>")
+            append("<extensions><atlas:accuracyMeters>${p.accuracy}</atlas:accuracyMeters></extensions></trkpt>\n")
+        }
+        append("</trkseg></trk></gpx>\n")
+    }
+}
+
+private fun Element.children(ns: String, local: String): List<Element> =
+    (0 until childNodes.length).mapNotNull { childNodes.item(it) as? Element }
+        .filter { it.namespaceURI == ns && it.localName == local }
+
+internal fun importExpeditionGpx(input: InputStream): ImportedGpx {
+    val bytes=ByteArrayOutputStream()
+    val buffer=ByteArray(8192)
+    while(true) {
+        val n=input.read(buffer)
+        if(n<0) break
+        require(n>0 && bytes.size()+n<=maxGpxBytes) { "GPX demasiado grande" }
+        bytes.write(buffer,0,n)
+    }
+    val xml=Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+        .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes.toByteArray())).toString()
+        .removePrefix("\uFEFF")
+    // This first version accepts plain UTF-8 XML only, without declarations such as DTD or CDATA.
+    require(!xml.contains("<!") && !xml.contains('\u0000')) { "Declaraciones XML no admitidas" }
+    val factory=DocumentBuilderFactory.newInstance().apply {
+        isNamespaceAware=true
+        isValidating=false
+    }
+    val builder=factory.newDocumentBuilder()
+    builder.setEntityResolver { _,_ -> throw SAXException("External entities disabled") }
+    val root=builder.parse(InputSource(StringReader(xml))).documentElement
+    require(root.namespaceURI==gpxNamespace && root.localName=="gpx" && root.getAttribute("version")=="1.1")
+    require(root.children(gpxNamespace,"rte").isEmpty() && root.children(gpxNamespace,"wpt").isEmpty())
+    val track=root.children(gpxNamespace,"trk").single()
+    val name=track.children(gpxNamespace,"name").singleOrNull()?.textContent?.trim().orEmpty()
+    require(validExpeditionName(name))
+    val segment=track.children(gpxNamespace,"trkseg").single()
+    val nodes=segment.children(gpxNamespace,"trkpt")
+    require(nodes.size in 1..maxTrailPoints)
+    val points=nodes.map { node ->
+        val lat=node.getAttribute("lat").toDouble()
+        val lon=node.getAttribute("lon").toDouble()
+        val time=Instant.parse(node.children(gpxNamespace,"time").single().textContent.trim()).toEpochMilli()
+        val accuracy=node.children(gpxNamespace,"extensions").single()
+            .children(atlasGpxNamespace,"accuracyMeters").single().textContent.trim().toDouble()
+        TrailPoint(lat,lon,accuracy,time).also { require(validTrailPoint(it)) }
+    }
+    require(points.zipWithNext().all { (a,b) -> b.recordedAt>a.recordedAt })
+    return ImportedGpx(name,points)
+}
