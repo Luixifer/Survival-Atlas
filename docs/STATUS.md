@@ -278,3 +278,8 @@ Servicio Android en primer plano de tipo location, no exportado, inicio voluntar
 ## Orientación · historial de expediciones
 
 Archivo privado de hasta 30 expediciones, cada una de hasta 200 puntos; nombre editable, fecha, cantidad de muestras, distancia aproximada entre puntos, intervalo temporal entre primera y última muestra y croquis offline. Archivar guarda y vacía el recorrido activo en una sola transacción DataStore, invalida token de sesión, no sobrescribe al alcanzar el límite. Recuperar copia únicamente sobre recorrido activo vacío, preserva original y no inicia GPS. Borrado individual confirmado y reset general integrado; gestión del historial oculta durante registro activo. Tres pruebas JVM adicionales. Pendientes compilación, pruebas de persistencia/gestos, verificación física y cuota de artefactos.
+
+
+## Orientación · intercambio GPX
+
+Exportación GPX 1.1 de expediciones mediante selector de documentos Android, sin nuevos permisos de almacenamiento; contiene nombre, coordenadas, horas y extensión de precisión Atlas. Importación inicial acotada a UTF-8, pista y segmento únicos, 200 puntos, 512 KiB, fechas crecientes y metadatos de precisión Atlas válidos; sin DTD ni entidades externas. Confirmación previa, nueva copia marcada como importada y solo de consulta, no se activa para regreso asistido ni reemplaza ruta activa. No admite GPX genéricos sin precisión ni múltiples segmentos. Aviso de privacidad de coordenadas y proveedor elegido. Tres pruebas JVM añadidas; CI, interoperabilidad y pruebas de archivos físicos pendientes.
