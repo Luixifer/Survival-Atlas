@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -72,6 +73,7 @@ internal fun FieldHome(
                             Text(collection.summary, style = MaterialTheme.typography.bodyMedium)
                             if (entries.isNotEmpty()) {
                                 Text(if (count == 1) "1 ficha" else "$count fichas",
+                                    modifier = Modifier.testTag("collection-count-${collection.id}"),
                                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                             }
                         }
