@@ -78,3 +78,11 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_campsite_terrain | Vector original de perfil conceptual; no certifica emplazamientos | shelter_site_observation | Demo, revisión pendiente |
 | diagram_tent_condensation | Vector original de sección conceptual de tienda de doble pared | shelter_condensation | Demo, revisión pendiente |
 | diagram_sleep_insulation | Vector original de corte de saco, esterilla y suelo; no cuantifica flujo de calor | shelter_ground_insulation | Demo, revisión pendiente |
+
+### Fuego y habilidades de campo
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_ember_check | Vector original de sección conceptual de brasas, no indica temperatura real | fire_extinguish_authorized | Demo, revisión pendiente |
+| diagram_fabric_patch | Vector original de retal y parche conceptual | bushcraft_fabric_patch | Demo, revisión pendiente |
+| diagram_pad_bubbles | Vector original de esterilla con burbujas esquemáticas | bushcraft_pad_leak | Demo, revisión pendiente |

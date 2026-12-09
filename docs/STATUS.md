@@ -176,3 +176,9 @@ Tres fichas originales (ocho simple de práctica, llano decorativo y disposició
 ## Biblioteca · refugios y protección térmica
 
 Cuatro nuevas fichas originales de emplazamiento, condensación, resistencia térmica de esterilla y cuidados de tienda; 178 demos ES previstas, 19 diagramas debug. Fuentes públicas consultadas: National Park Service y REI Expert Advice (9-12-2026). Tres vectores conceptuales originales con texto alternativo. Se generaliza el modo guiado a refugios con precaución específica; no es una certificación ni un cálculo de temperatura segura. Se actualizan pruebas de catálogo, captura y navegación. CI y revisión técnica/visual/editorial/PI pendientes. Solo debug para las fichas y diagramas nuevos.
+
+## Biblioteca · fuego y habilidades de campo
+
+Cinco fichas originales: extinción de hoguera autorizada, revisión previa de hornillo, parche de tejido de práctica, detección de fuga de esterilla y recogida de residuos propios. Total previsto 183 demos ES y 22 diagramas debug. Fuentes consultadas el 9-12-2026: Smokey Bear, National Park Service, REI Expert Advice y Leave No Trace. Tres vectores originales conceptuales, alt y manifiesto. Actualizadas pruebas de importación y captura. No se enciende fuego para practicar, no se propone extinción de incendio propagado ni se certifican reparaciones. CI y revisión humana técnica/visual/editorial/PI pendientes.
+
+CI anterior: nudos (48183055107) y refugios (48183823833) superaron Validate content, Lint, test and build y APK metadata; falló la subida de artefacto. Instrumentación no ejecutada en esas ramas.
