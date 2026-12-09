@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="200dp" android:viewportWidth="320" android:viewportHeight="200">
+<path android:fillColor="#F4EDD9" android:pathData="M0,0H320V200H0Z"/>
+<!-- Prepared equipment, not treatment or wrapping directions. -->
+<path android:fillColor="#DEE5D4" android:pathData="M18,18H302V182H18Z"/>
+<path android:fillColor="#567459" android:pathData="M39,43L70,28L95,43L116,30L146,59L129,88L112,78V151H72V78L55,89L30,59Z"/>
+<path android:pathData="M92,45V150M76,115H87M98,115H109" android:strokeColor="#BCC8A7" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+<path android:fillColor="#D6B87B" android:pathData="M170,33H276V91H170Z"/>
+<path android:pathData="M170,33L276,91M170,91L276,33" android:strokeColor="#A88A55" android:strokeWidth="1" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+<path android:fillColor="#7898A3" android:pathData="M181,110H269V165H181Z"/>
+<path android:pathData="M181,118H269M194,110V165" android:strokeColor="#41616A" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+<path android:fillColor="#F3EFDD" android:pathData="M207,128H243V147H207Z"/>
+</vector>
