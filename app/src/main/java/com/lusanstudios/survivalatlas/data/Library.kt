@@ -155,7 +155,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
     private val store = context.settingsStore
     private val waypointKey = stringPreferencesKey("waypoints_v1")
-    private val trailKey = stringPreferencesKey("return_trail_v1")
+    private val trailKey = TrailStore.key
     private val journalKey = stringPreferencesKey("expedition_journal_v1")
     private val themeKey = stringPreferencesKey("theme")
     private val previousThemeKey = stringPreferencesKey("theme_before_field_night")
@@ -393,7 +393,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         return saved
     }
 
-    suspend fun clearTrail() { store.edit { it.remove(trailKey) } }
+    suspend fun clearTrail() { store.edit { it.remove(trailKey); it.remove(TrailStore.sessionKey) } }
 
     suspend fun recordAcademyCorrect(questionId: String) {
         store.edit { preferences ->
@@ -412,5 +412,23 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
 
     companion object {
         fun open(context: Context) = Library(context, Room.databaseBuilder(context, AtlasDatabase::class.java, "atlas.db").addMigrations(migration1To2).build())
+    }
+}
+
+internal object TrailStore {
+    val key = stringPreferencesKey("return_trail_v1")
+    val sessionKey = stringPreferencesKey("return_trail_session_v1")
+    suspend fun snapshot(context: Context): List<TrailPoint> = readTrail(context.settingsStore.data.first()[key])
+    suspend fun begin(context: Context, token: String) {
+        context.settingsStore.edit { it[sessionKey] = token }
+    }
+    suspend fun appendRecording(context: Context, token: String, point: TrailPoint): TrailWriteResult {
+        var result = TrailWriteResult.ENDED
+        context.settingsStore.edit { prefs ->
+            val previous = readTrail(prefs[key])
+            result = recordingWriteDecision(prefs[sessionKey], token, previous, point)
+            if (result == TrailWriteResult.SAVED) prefs[key] = (previous+point).encodeTrail()
+        }
+        return result
     }
 }
