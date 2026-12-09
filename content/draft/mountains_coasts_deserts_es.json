@@ -623,9 +623,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Agua potable en costas e islas",
-    "summary": "La cercanía al mar no implica disponer de agua dulce segura; prepara reservas y puntos confirmados.",
+    "summary": "Una costa o isla puede estar rodeada de agua sin disponer de un abastecimiento potable accesible. Las fuentes costeras pueden contener sales, microorganismos o sustancias químicas. Aprende a planificar reservas y alternativas antes de salir, en lugar de depender de una fuente de calidad desconocida.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Preparación",
     "tags": [
       "agua dulce",
@@ -652,31 +652,32 @@
     ],
     "mistakes": [
       "Cavar junto al mar esperando obtener agua potable.",
-      "Usar agua de escorrentía sin valorar contaminación."
+      "Usar agua de escorrentía sin valorar contaminación.",
+      "Confundir agua dulce con agua potable."
     ],
     "steps": [
       {
-        "text": "Identifica abastecimientos autorizados y confirma su funcionamiento antes de salir.",
+        "text": "Consulta con antelación los abastecimientos autorizados y confirma su disponibilidad. Considera los horarios, restricciones, distancia y condiciones del regreso. Lleva una reserva independiente y una alternativa realista si el punto previsto falla. No supongas que una playa, una duna o una población pequeña dispone de agua potable.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mantén la reserva potable protegida y separada de agua natural o marina.",
+        "text": "Compara las fuentes representadas en el esquema. La presencia de agua dulce, nieve o agua marina no determina su potabilidad; el agua marina añade un problema de salinidad. Mantén la reserva potable cerrada e identificada, separada de agua natural o marina. Hervir agua salada de forma ordinaria no retira la sal.",
+        "assetId": "diagram_water_fresh_salt",
+        "alt": "Comparación conceptual entre una fuente de agua dulce congelada y el mar con símbolos de sal; no representa ubicaciones reales."
+      },
+      {
+        "text": "Si encuentras agua de origen desconocido, no pruebes su sabor para decidir si puedes beberla. La salinidad puede variar y existen contaminantes que no se detectan visualmente. No caves en dunas ni entres en pozos o zonas de oleaje para buscar agua. Prioriza un abastecimiento confirmado; no dependas de una desalinizadora improvisada.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si el agua de una fuente costera tiene salinidad o contaminación desconocida, busca una alternativa segura en vez de probarla.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si el abastecimiento falla y no puedes regresar con seguridad, comunica tu posición y necesidad al rescate.",
+        "text": "Si el abastecimiento previsto falla, modifica el itinerario antes de consumir la última reserva. Si no puedes regresar con seguridad, solicita ayuda e informa de tu posición y necesidad. Autoevaluación: explica por qué una fuente cercana al mar puede no ser adecuada para beber, aunque parezca transparente.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No enseña excavación ni desalinización improvisada; enlaza con las fichas de tratamiento y reservas.",
+    "limitations": "Planificación preventiva de abastecimiento costero. No incluye excavación, análisis de muestras ni instrucciones de desalinización.",
     "relatedIds": [
       "water_snow_sea",
       "water_treatment_basics",
@@ -688,6 +689,12 @@
         "title": "Tratamiento del agua al hacer senderismo, acampar o viajar",
         "url": "https://www.cdc.gov/drinking-water/es/prevention/water-treatment-hiking-camping-traveling.html",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "NOAA",
+        "title": "Can humans drink seawater?",
+        "url": "https://oceanservice.noaa.gov/facts/drinksw.html",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
