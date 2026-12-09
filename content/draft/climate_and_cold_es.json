@@ -270,9 +270,9 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Orientación cuando desaparecen las referencias visuales",
-    "summary": "La nieve, niebla y luz difusa pueden ocultar relieve, horizonte y caminos incluso en terreno conocido.",
+    "summary": "La niebla, la nieve y la luz difusa pueden borrar las referencias del paisaje. En una situación de blanco total (whiteout) cuesta distinguir el horizonte, la pendiente y los obstáculos, incluso en un lugar conocido. El objetivo de esta ficha es aprender a reconocer esa pérdida de información, preparar alternativas y evitar que una lectura de posición se confunda con un recorrido seguro.",
     "difficulty": "Inicial",
-    "minutes": 7,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "orientación",
@@ -292,57 +292,69 @@
     "materials": [
       "Mapa de la ruta",
       "Brújula",
-      "Dispositivo de navegación con mapa offline",
-      "Batería externa"
+      "Dispositivo con cartografía offline comprobada",
+      "Batería externa",
+      "Ropa y protección adecuadas al frío"
     ],
     "warnings": [
       "No avances hacia terreno desconocido si no puedes confirmar que la ruta es segura.",
-      "Una posición GPS no revela grietas, cornisas ni pendientes peligrosas."
+      "Una posición GPS no revela grietas, cornisas ni pendientes peligrosas.",
+      "Si la visibilidad o el terreno no permiten desplazarse con seguridad, no continúes por una dirección desconocida.",
+      "No practiques deliberadamente en condiciones de niebla intensa, ventisca o terreno invernal peligroso."
     ],
     "mistakes": [
       "Seguir caminando sin saber dónde conduce el terreno.",
-      "Depender solo de la batería del móvil."
+      "Depender solo de la batería del móvil.",
+      "Confundir una posición localizada con una ruta comprobada.",
+      "Continuar para alcanzar un horario previsto pese al deterioro de las condiciones."
     ],
     "steps": [
       {
-        "text": "Prepara alternativas, referencias y puntos de retorno antes de salir. Practica navegación en terreno conocido con formación adecuada.",
+        "text": "Antes de salir, consulta la previsión y los avisos locales, revisa el itinerario y prepara alternativas apropiadas al grupo. Comprueba en casa el mapa, los instrumentos y sus baterías. Si las condiciones previstas superan tu preparación o la del grupo, aplaza la salida o elige una actividad menos expuesta. La orientación invernal requiere formación específica.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si pierdes referencias, detente en un punto seguro y compara la última posición confirmada con tus instrumentos.",
+        "text": "Compara las dos mitades del esquema. A la izquierda se distinguen el relieve, una referencia señalizada y un trazado; a la derecha, el mismo tipo de información queda parcialmente oculto. Si pierdes las referencias durante una salida, detén el avance en cuanto puedas hacerlo en un lugar seguro. Identifica la última posición confirmada y comprueba la antigüedad y precisión de los datos disponibles. Una coordenada no muestra los peligros que hay entre dos puntos.",
+        "assetId": "diagram_whiteout_visibility",
+        "alt": "Comparación esquemática de dos paisajes: a la izquierda se distinguen montañas, un sendero y una señal; a la derecha la niebla oculta gran parte del relieve y el trazado. No representa una ruta real."
+      },
+      {
+        "text": "No interpretes huellas, animales o reflejos del cielo como pruebas de un paso seguro. Tampoco sigas una flecha de regreso a través de terreno desconocido. Solo considera desplazarte por un itinerario cuya seguridad puedas confirmar; si no puedes hacerlo, prioriza la protección frente al frío y evita aumentar tu exposición. Mantén al grupo unido cuando sea seguro.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "No confíes en huellas, aves, reflejos de nubes o una lectura aislada de brújula para determinar una ruta segura.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si no puedes recuperar la orientación con seguridad, protégete de la exposición y comunica tu posición o última ubicación conocida.",
+        "text": "Si necesitas ayuda, comunica tu posición o última referencia fiable, las condiciones, el número de personas y cualquier necesidad urgente a los servicios de emergencia por los medios disponibles. No retrases una solicitud de auxilio por completar el registro. Autoevaluación en casa: ¿qué referencias han desaparecido en el esquema y qué información no aporta el GPS? Explica cuándo renunciarías a continuar. El ejercicio no es una simulación de navegación invernal.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No enseña navegación polar avanzada ni sustituye formación práctica; las brújulas magnéticas tienen limitaciones regionales.",
+    "limitations": "Introducción a la prevención de la desorientación con visibilidad reducida. No enseña navegación polar, técnicas de montaña invernal ni evaluación de avalanchas. La brújula magnética tiene limitaciones regionales. Survival Atlas no detecta obstáculos, cornisas ni grietas y no sustituye la formación práctica.",
     "relatedIds": [
       "rescue_report_location",
       "environments_ice_hazards",
-      "navigation_field_log"
+      "navigation_field_log",
+      "navigation_offline_route_sheet"
     ],
     "sources": [
       {
         "organization": "Parks Canada",
         "title": "Navigation – Auyuittuq National Park",
         "url": "https://parks.canada.ca/pn-np/nu/auyuittuq/securite-safety/navigation",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "National Park Service",
         "title": "Winter Hiking Tips",
         "url": "https://www.nps.gov/articles/000/winterhikingtips.htm",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Hiking Safety – Mount Rainier",
+        "url": "https://www.nps.gov/mora/planyourvisit/hiking-safety.htm",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
