@@ -130,6 +130,7 @@ internal fun ToolsPage(open: (String) -> Unit, emergency: () -> Unit) {
             InstrumentTile("pressure", "weather", "Barómetro y altímetro", "Presión y desnivel estimado"),
             InstrumentTile("signals", "rescue", "Señalización", "SOS visual y aviso sonoro"),
             InstrumentTile("time", "tools", "Tiempo de campo", "Cronómetro y temporizador"),
+            InstrumentTile("calculators", "equipment", "Calculadoras de expedición", "Ruta, velocidad y provisiones"),
         )
         val columns = if (LocalDensity.current.fontScale > 1.35f) 1 else 2
         tiles.chunked(columns).forEach { group ->
@@ -153,6 +154,7 @@ internal fun InstrumentPage(id: String?) {
             "pressure" -> PressurePanel()
             "signals" -> SignalPanel()
             "time" -> FieldTimePanel()
+            "calculators" -> ExpeditionCalculatorPanel()
             else -> Text("Instrumento no disponible.")
         }
     }
