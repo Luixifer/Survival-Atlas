@@ -237,7 +237,7 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Secado y almacenamiento de la tienda",
-    "summary": "Organiza una revisión después de la salida para mantener el refugio en buen estado.",
+    "summary": "El cuidado del refugio continúa después de desmontarlo. Guardar una tienda con humedad o suciedad puede favorecer el moho y el deterioro de los materiales. Una revisión ordenada permite descubrir daños y piezas ausentes antes de preparar otra salida. Esta ficha propone una rutina de mantenimiento doméstico adaptada a las instrucciones de cada fabricante.",
     "tags": [
       "secado",
       "mantenimiento",
@@ -248,40 +248,44 @@
       "limpieza refugio"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
       "Manual de la tienda",
-      "Zona de secado"
+      "Zona de secado ventilada",
+      "Paño suave"
     ],
     "warnings": [
-      "Evita productos químicos, calor directo o métodos de limpieza no autorizados por el fabricante."
+      "Evita productos químicos, calor directo o métodos de limpieza no autorizados por el fabricante.",
+      "No utilices llamas, calefactores ni calor intenso para acelerar el secado. No guardes materiales húmedos junto a equipos eléctricos."
     ],
     "steps": [
       {
-        "text": "Consulta los cuidados específicos del tejido, varillas y cremalleras en el manual.",
+        "text": "Antes de limpiar o desmontar componentes, consulta las instrucciones de cuidado de tu modelo. Separa las piezas que el fabricante permite retirar e identifica las zonas con barro, humedad o residuos. Utiliza únicamente métodos y productos compatibles con el tejido y sus recubrimientos. No fuerces cremalleras, uniones o varillas dañadas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Retira residuos sin dañar los materiales y deja que las piezas húmedas se sequen completamente antes de guardarlas durante un periodo prolongado.",
-        "assetId": null,
-        "alt": null
+        "text": "Si recogiste el refugio mojado durante la salida, abre y seca sus piezas en cuanto dispongas de un lugar adecuado. El esquema compara una cubierta extendida en un área ventilada y un saco de almacenamiento para material ya seco. Evita fuentes de calor intenso y exposición prolongada al sol si el fabricante no la recomienda. Comprueba pliegues, costuras y suelo antes de guardar. Sigue las instrucciones específicas de almacenamiento.",
+        "assetId": "diagram_tent_drying",
+        "alt": "Cubierta de tienda extendida en una zona ventilada, con flechas de intercambio de aire, y una bolsa separada con una marca de comprobación que representa el material completamente seco."
       },
       {
-        "text": "Revisa costuras, cremalleras y piezas faltantes; anota las reparaciones necesarias antes de la siguiente salida.",
+        "text": "Una vez seco, revisa costuras, tejidos, cremalleras, varillas y piezas de montaje. Registra las reparaciones o sustituciones necesarias en tu lista de equipo. Guarda el material en un lugar fresco y seco según el manual. Autoevaluación: explica qué harías si una pieza sigue húmeda o si descubres una costura deteriorada. No consideres el refugio reparado ni apto para condiciones exigentes sin verificarlo.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Guardar una tienda húmeda durante semanas.",
-      "Usar productos de limpieza incompatibles."
+      "Usar productos de limpieza incompatibles.",
+      "Dar por seca toda la tienda después de comprobar únicamente la cubierta.",
+      "Confundir limpieza y revisión con una recuperación demostrada de la impermeabilidad."
     ],
-    "limitations": "El mantenimiento no recupera necesariamente la resistencia o impermeabilidad de un equipo deteriorado. Sigue las instrucciones específicas.",
+    "limitations": "Rutina de mantenimiento doméstico. No certifica la resistencia de los componentes ni la impermeabilidad del refugio. Los métodos de reparación y almacenamiento dependen del fabricante y del estado real del equipo.",
     "relatedIds": [
       "shelter_intro",
       "bushcraft_repair_kit"
@@ -291,6 +295,12 @@
         "organization": "REI Expert Advice",
         "title": "How to Clean, Waterproof & Care for a Tent",
         "url": "https://www.rei.com/learn/expert-advice/caring-tent.html",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "REI Expert Advice",
+        "title": "How to Store a Tent",
+        "url": "https://www.rei.com/learn/expert-advice/how-to-store-a-tent.html",
         "accessDate": "2026-12-09"
       }
     ],
