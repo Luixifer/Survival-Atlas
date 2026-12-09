@@ -114,6 +114,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
                 }
                 TextButton(onClick = { confirmClear = true }) { Text("Borrar recorrido") }
             }
+            if (!recording) ExpeditionHistory(model, points, onActiveChanged={selected=null;confirmClear=false})
             Text("Los puntos no demuestran que un tramo sea transitable. Verifica el terreno, mapa y referencias; no sigas una flecha hacia un peligro.")
         }
     }
