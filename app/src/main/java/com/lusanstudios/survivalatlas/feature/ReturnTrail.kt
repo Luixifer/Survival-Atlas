@@ -14,6 +14,7 @@ import android.os.SystemClock
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.lusanstudios.survivalatlas.data.*
@@ -31,6 +32,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
     val recording = recordingState.active
     val unfinishedSession by model.unfinishedTrailSession.collectAsState()
     var permissionMessage by remember { mutableStateOf("") }
+    var economy by rememberSaveable { mutableStateOf(false) }
     val fine = Manifest.permission.ACCESS_FINE_LOCATION
     val coarse = Manifest.permission.ACCESS_COARSE_LOCATION
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -38,7 +40,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
             TrailRecorder.notificationsAllowed(context) &&
             owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             permissionMessage = ""
-            TrailRecorder.start(context)
+            TrailRecorder.start(context,economy)
         } else permissionMessage = "Se requieren ubicación precisa y notificaciones. Si ya las concediste, pulsa iniciar de nuevo."
     }
     fun startRecording() {
@@ -53,7 +55,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             missing.add(Manifest.permission.POST_NOTIFICATIONS)
         if (missing.isNotEmpty()) permission.launch(missing.toTypedArray())
-        else TrailRecorder.start(context)
+        else TrailRecorder.start(context,economy)
     }
     Plate {
         FieldSection("Ruta de regreso")
@@ -75,11 +77,21 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
             if (recording) {
                 Button(onClick = { TrailRecorder.stop(context) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Detener registro automático") }
             } else {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Modo ahorro GPS", style = MaterialTheme.typography.titleSmall)
+                        Text("Menos consultas; pueden perderse más curvas y cambios de dirección.", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Switch(checked = economy, onCheckedChange = { economy = it })
+                }
                 OutlinedButton(onClick = { startRecording() }, enabled = points.size < maxTrailPoints, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Iniciar registro automático") }
             }
             if (permissionMessage.isNotBlank()) Text(permissionMessage)
             if (recordingState.message.isNotBlank()) Text(recordingState.message)
-            Text("Una consulta cada 30 s como mínimo, más el tiempo de obtención del GPS. Android puede suspender el registro. Si se interrumpe, los puntos guardados se conservan; no se reanuda automáticamente y pueden faltar tramos.")
+            val effectiveEconomy = if (recording) recordingState.economy else economy
+            val intervalSeconds = automaticTrailIntervalMillis(effectiveEconomy) / 1000
+            Text("${if (effectiveEconomy) "Ahorro" else "Estándar"} · pausa de $intervalSeconds s entre consultas, más el tiempo de obtención del GPS.")
+            Text("Android puede suspender el registro. Si se interrumpe, los puntos guardados se conservan; no se reanuda automáticamente y pueden faltar tramos.")
             val candidate = position?.takeIf {
                 it.hasAccuracy() && SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos in 0L..30_000_000_000L
             }?.let { TrailPoint(it.latitude,it.longitude,it.accuracy.toDouble(),it.time) }
