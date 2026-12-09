@@ -409,10 +409,19 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         }
     }
 
+    internal suspend fun importExpedition(imported: ImportedGpx) {
+        store.edit { prefs ->
+            val history = readExpeditions(prefs[expeditionsKey])
+            require(canArchiveExpedition(history, imported.points, imported.name))
+            val saved=SavedExpedition(UUID.randomUUID().toString(),imported.name.trim(),System.currentTimeMillis(),imported.points,true)
+            prefs[expeditionsKey]=(history+saved).encodeExpeditions()
+        }
+    }
+
     suspend fun restoreExpedition(id: String) {
         store.edit { prefs ->
             val saved = readExpeditions(prefs[expeditionsKey]).first { it.id == id }
-            require(canRestoreExpedition(readTrail(prefs[trailKey]),saved))
+            require(!saved.imported && canRestoreExpedition(readTrail(prefs[trailKey]),saved))
             prefs[trailKey] = saved.points.encodeTrail()
             prefs.remove(TrailStore.sessionKey)
         }
