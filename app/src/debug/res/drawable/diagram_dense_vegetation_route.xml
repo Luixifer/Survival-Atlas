@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="200dp" android:viewportWidth="320" android:viewportHeight="200">
+    <!-- Fictional landscape: signed trail, dense vegetation, river and unverified side track. -->
+    <path android:fillColor="#DDE2C5" android:pathData="M0,0H320V200H0Z"/>
+    <path android:fillColor="#4F7456" android:pathData="M0,0H320V75L268,93L219,58L171,70L113,50L60,83L0,62Z"/>
+    <path android:fillColor="#91AA78" android:pathData="M0,0H320V23L284,40L252,17L201,35L166,15L120,44L60,25L0,40Z"/>
+    <path android:fillColor="#365642" android:pathData="M0,54L47,64L65,117L44,165L0,183Z M320,58L267,66L248,117L278,173L320,186Z"/>
+    <path android:strokeColor="#689BAC" android:strokeWidth="18" android:strokeLineCap="round" android:pathData="M257,0Q214,45 250,86T247,152Q235,170 244,200"/>
+    <path android:strokeColor="#C4AB77" android:strokeWidth="17" android:strokeLineCap="round" android:pathData="M94,200Q137,152 119,119T157,46"/>
+    <path android:strokeColor="#F4ECD1" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M94,200Q137,152 119,119T157,46"/>
+    <path android:strokeColor="#96764C" android:strokeWidth="3" android:pathData="M121,121L144,115M152,112L174,105M182,102L204,96"/>
+    <path android:strokeColor="#6D4934" android:strokeWidth="3" android:pathData="M202,88L214,100M214,88L202,100"/>
+    <path android:fillColor="#6D5134" android:pathData="M103,102H108V142H103Z"/>
+    <path android:fillColor="#E6D0A1" android:strokeColor="#6D5134" android:strokeWidth="1" android:pathData="M83,101H119L127,109L119,117H83Z"/>
+    <path android:fillColor="#254434" android:pathData="M18,44L36,78H0Z M38,72L60,112H16Z M20,118L43,164H0Z M292,58L315,108H269Z M282,107L306,154H258Z M300,140L320,190H280Z"/>
+</vector>
