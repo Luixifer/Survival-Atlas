@@ -4,7 +4,7 @@
     "categoryId": "fire",
     "locale": "es",
     "title": "Revisa las restricciones antes de salir",
-    "summary": "Incorpora los avisos de incendios a la preparación de la ruta.",
+    "summary": "La decisión de utilizar fuego debe comenzar por comprobar si está permitido y si las condiciones son adecuadas. Las restricciones pueden afectar también a hornillos y barbacoas, y cambiar durante la jornada. Esta ficha organiza una comprobación previa que evita depender del fuego para comer o protegerse del frío.",
     "tags": [
       "incendios"
     ],
@@ -16,26 +16,66 @@
       "bosque"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Información oficial del destino",
+      "Avisos de peligro de incendio",
+      "Alternativa de alimentación sin cocción"
     ],
     "warnings": [
-      "Los avisos pueden cambiar durante la jornada."
+      "Los avisos pueden cambiar durante la jornada.",
+      "Una autorización no garantiza que las condiciones sean seguras. Si no puedes comprobar las restricciones actuales, no enciendas fuego.",
+      "No utilices una ficha offline como confirmación de permisos vigentes."
     ],
     "steps": [
       {
-        "text": "Consulta el aviso vigente de la autoridad del lugar de destino.",
+        "text": "Consulta las normas de la autoridad del lugar de destino y las restricciones del espacio natural o camping. En Cataluña, por ejemplo, la Generalitat publica información sobre actividades con riesgo de incendio y mapas diarios de peligro. Comprueba el tipo de aparato, ubicación y condiciones aplicables sin presuponer que una excepción para un equipo se extiende a otros.",
+        "assetId": "diagram_fire_restriction_check",
+        "alt": "Paisaje forestal ficticio y hoja de comprobación con una señal de advertencia. Representa la necesidad de consultar los avisos antes de utilizar fuego."
+      },
+      {
+        "text": "Revisa los avisos meteorológicos, cierres y peligro de incendio antes de salir y al llegar al destino. Una zona habilitada puede quedar temporalmente cerrada. Si el viento, la vegetación seca o los avisos hacen insegura la actividad, prescinde del fuego aunque estuviera permitido inicialmente.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prepara alimentos que no requieran cocción y equipo de abrigo adecuado. Autoevaluación: explica cómo completarías la salida si se prohíben tanto las hogueras como los hornillos. Si no puedes realizarla sin depender de un fuego, modifica el plan o aplázalo. No enciendas fuego para practicar.",
         "assetId": null,
         "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "Los avisos pueden cambiar durante la jornada.",
-    "relatedIds": [
-      "water_intro"
+    "mistakes": [
+      "Confiar en un aviso guardado sin comprobar su vigencia.",
+      "Interpretar una autorización antigua como permiso actual.",
+      "Suponer que una prohibición de hogueras permite cualquier hornillo."
     ],
-    "sources": [],
+    "limitations": "Guía de planificación, no asesoramiento jurídico ni información de peligro en tiempo real. Las normas, permisos y avisos oficiales vigentes en el lugar tienen prioridad.",
+    "relatedIds": [
+      "water_intro",
+      "fire_stove_precheck",
+      "fire_extinguish_authorized",
+      "fire_cold_co"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "¿Se puede hacer una hoguera u otra actividad cerca de una zona forestal?",
+        "url": "https://web.gencat.cat/es/entitats/serveis-tramits/boscos-caca-pesca/fer-activitat-foc-risc-incendi",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Mapes diaris de perill d'incendis forestals",
+        "url": "https://gencat.cat/medinatural/incendis/mapaperill/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Fire Safety",
+        "url": "https://www.nps.gov/glac/learn/nature/fire-safety.htm",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
