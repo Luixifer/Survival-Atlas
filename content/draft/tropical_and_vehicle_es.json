@@ -345,9 +345,9 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Mantener la orientación bajo vegetación densa",
-    "summary": "La visibilidad limitada dificulta reconocer referencias y puede ocultar pendientes o cauces.",
+    "summary": "La vegetación densa reduce la distancia desde la que pueden verse las referencias, oculta cruces y dificulta apreciar pendientes o cauces. En entornos tropicales y bosques cerrados, la preparación y la permanencia en itinerarios señalizados ayudan a reducir la desorientación. Esta ficha explica cómo reconocer la incertidumbre sin convertir un atajo aparente en una ruta de salida.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "orientación",
@@ -367,57 +367,68 @@
     "materials": [
       "Mapa de la ruta",
       "Brújula",
-      "Mapa offline",
+      "Cartografía offline comprobada",
       "Linterna frontal"
     ],
     "warnings": [
       "No sigas un río o una línea recta suponiendo que conduce a una salida segura.",
-      "No cruces barrancos o cauces crecidos para recuperar un camino."
+      "No cruces barrancos o cauces crecidos para recuperar un camino.",
+      "Respeta los cierres y las restricciones del itinerario. Las lluvias pueden cambiar rápidamente las condiciones de un cauce.",
+      "No interpretes un rumbo GPS como indicación de un camino seguro."
     ],
     "mistakes": [
       "Usar solo una aplicación con conexión.",
-      "Abandonar el sendero por un atajo no verificado."
+      "Abandonar el sendero por un atajo no verificado.",
+      "Confundir una señal de posición con el estado del terreno.",
+      "Ignorar avisos de lluvia o cierres por confiar en un atajo."
     ],
     "steps": [
       {
-        "text": "Confirma el trazado antes de partir y marca puntos de retorno reconocibles.",
+        "text": "Antes de salir, consulta el trazado, la dificultad, los accesos y la previsión meteorológica mediante fuentes locales. Identifica referencias confirmables y puntos de retorno. Comprueba el mapa sin conexión, lleva medios independientes de orientación y comunica la previsión de regreso. Si el itinerario está cerrado o existe un aviso incompatible con la actividad, elige otra salida.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mantén el contacto con el grupo y verifica la posición en cruces o descansos seguros.",
+        "text": "Observa el esquema ficticio: el sendero principal se distingue junto a una señal, mientras que una línea secundaria se acerca a un cauce entre la vegetación. Un trazado que parece más corto no es una alternativa comprobada. Permanece en los senderos autorizados y contrasta las referencias en los cruces durante pausas seguras. Mantén el contacto con el grupo y evita separarte para explorar un paso desconocido.",
+        "assetId": "diagram_dense_vegetation_route",
+        "alt": "Esquema de vegetación densa, sendero principal señalizado y cauce azul. Una línea secundaria discontinua acaba en una cruz antes del agua para señalar un recorrido no verificado."
+      },
+      {
+        "text": "Si dejas de reconocer el itinerario, detén el avance en un lugar seguro y revisa la última referencia confirmada. La posición que ofrece un receptor puede tener incertidumbre o estar desactualizada; comprueba la lectura antes de utilizarla. No des por hecho que seguir un río, una pendiente descendente o una línea recta conduce a una salida. Regresa únicamente por un recorrido que puedas confirmar como seguro; no cruces cauces crecidos ni barrancos para recuperar un camino.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si pierdes la ruta, detente y revisa la última posición confirmada. Regresa solo si conoces un camino seguro.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si no puedes orientarte sin exponerte, comunica la posición o referencias disponibles y organiza la espera.",
+        "text": "Si no puedes recuperar la orientación con seguridad, solicita ayuda por los medios disponibles, comunica las referencias fiables y busca protección en un lugar seguro evitando zonas de inundación. Autoevaluación: ¿qué referencias del dibujo están confirmadas y cuáles necesitan comprobarse? Explica por qué la presencia de un cauce no identifica una salida. Practica esta lectura en casa, no perdiéndote deliberadamente en el bosque.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No describe navegación técnica en selva ni promete precisión de instrumentos bajo cobertura vegetal.",
+    "limitations": "Ficha introductoria de preparación en entornos de visibilidad limitada. No enseña navegación técnica en selva, cruce de ríos ni rescate. Survival Atlas no proporciona mapas descargables, no detecta obstáculos y no garantiza la precisión del GPS bajo vegetación.",
     "relatedIds": [
       "navigation_whiteout",
       "navigation_field_log",
-      "rescue_report_location"
+      "rescue_report_location",
+      "navigation_offline_route_sheet"
     ],
     "sources": [
       {
         "organization": "Hawaii Division of State Parks",
         "title": "Hiking in Hawaii",
         "url": "https://dlnr.hawaii.gov/dsp/hiking/hiking-in-hawaii/",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "Hawaii Division of State Parks",
         "title": "Health and Safety",
         "url": "https://dlnr.hawaii.gov/dsp/health-safety/",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Hawaii Division of Forestry and Wildlife",
+        "title": "Hiking Safely in Hawai’i: Stay on Trail",
+        "url": "https://dlnr.hawaii.gov/dofaw/fw-announcements/hiking-safely-in-hawaii-tip-stay-on-trail/",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
