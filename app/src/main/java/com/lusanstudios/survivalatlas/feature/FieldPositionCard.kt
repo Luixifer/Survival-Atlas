@@ -67,10 +67,11 @@ internal fun FieldPositionCard(fix: Position.Fixed, clear: () -> Unit) {
                 }
             }
             if (!fix.precisePermission) Text("Permiso aproximado: la posición puede estar desplazada considerablemente.")
-            PositionMetric("Latitud · grados decimales", latitude)
-            PositionMetric("Longitud · grados decimales", longitude)
-            HorizontalDivider()
-            PositionMetric("Precisión horizontal estimada", accuracy)
+            NavigationPanel("Coordenadas y precisión", "pin", !stale) {
+                PositionMetric("Latitud · grados decimales", latitude)
+                PositionMetric("Longitud · grados decimales", longitude)
+                PositionMetric("Precisión horizontal estimada", accuracy)
+            }
             Text("Origen: " + when (location.provider) {
                 "gps" -> "GPS"
                 "network" -> "Red"

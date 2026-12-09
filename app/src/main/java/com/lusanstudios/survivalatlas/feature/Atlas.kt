@@ -119,7 +119,6 @@ fun Atlas(model: AtlasViewModel) {
         Scaffold(
             topBar = {
                 AtlasMasthead(
-                    home = route == "home",
                     root = topLevel,
                     reader = route == "entry/{id}",
                     back = { nav.popBackStack() },
@@ -373,7 +372,7 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
                             if (!largeText) FieldIcon("chevron")
                         }
                     } else {
-                        CategoryCover(categoryArt(category.id))
+                        CategoryCover(categoryArt(category.id), category.id)
                         CategoryLabel(category, count, demos, Modifier.fillMaxWidth().padding(12.dp))
                     }
                 }
@@ -386,7 +385,7 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
 @Composable
 private fun CategoryLabel(category: Category, count: Int, demos: Int, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(category.title, style = MaterialTheme.typography.titleMedium)
+        Text(category.title, style = MaterialTheme.typography.titleLarge)
         Text(fichaCount(count), style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary)
         if (demos > 0) Text(if (demos == count) "Pendientes de revisión" else "$demos pendientes de revisión",

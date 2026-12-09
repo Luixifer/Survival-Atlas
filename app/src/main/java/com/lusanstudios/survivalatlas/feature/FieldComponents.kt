@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.lusanstudios.survivalatlas.core.FieldIcon
+import com.lusanstudios.survivalatlas.core.LocalFieldNight
 
 internal val FieldShape = RoundedCornerShape(16.dp)
 
@@ -114,10 +115,11 @@ internal fun FieldQuickAction(
     val accent = if (warning) colors.tertiary else colors.primary
     val background = if (warning) colors.tertiaryContainer else colors.surfaceContainerHigh
     val foreground = if (warning) colors.onTertiaryContainer else colors.onSurface
+    val isRoute = icon == "route" && !warning
     Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 60.dp),
-        shape = FieldShape,
+        shape = if (isRoute) RoundedCornerShape(8.dp, 22.dp, 22.dp, 22.dp) else FieldShape,
         color = background,
         contentColor = foreground,
         border = androidx.compose.foundation.BorderStroke(1.dp, if (warning) accent else colors.outlineVariant),
@@ -129,7 +131,12 @@ internal fun FieldQuickAction(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            FieldIcon(icon, accent, 26)
+            if (isRoute) {
+                Box(Modifier.size(42.dp).clip(RoundedCornerShape(13.dp)).background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center) {
+                    FieldIcon(icon, colors.onPrimaryContainer, 23)
+                }
+            } else FieldIcon(icon, accent, 26)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, color = foreground)
                 if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium,
@@ -182,69 +189,65 @@ internal fun SearchField(value: String, setValue: (String) -> Unit, label: Strin
 }
 
 @Composable
-internal fun SearchShortcut(open: () -> Unit) {
-    Surface(onClick = open, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = FieldShape,
-        color = MaterialTheme.colorScheme.surface,
-        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Row(Modifier.padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            FieldIcon("search")
-            Text("Buscar fichas", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            FieldIcon("next")
-        }
-    }
-}
-
-@Composable
 internal fun Cover(@DrawableRes art: Int, modifier: Modifier = Modifier, alt: String? = null) {
     Image(painterResource(art), alt, modifier.clip(FieldShape), contentScale = ContentScale.Crop)
 }
 
 @Composable
-internal fun CategoryCover(@DrawableRes art: Int) {
+internal fun CategoryCover(@DrawableRes art: Int, icon: String) {
     Box(Modifier.fillMaxWidth().aspectRatio(16f / 10f)) {
         Image(painterResource(art), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
         Box(Modifier.matchParentSize().background(
             Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Color(0x80121F18)))
         ))
+        Box(Modifier.align(Alignment.BottomStart).padding(8.dp).size(28.dp)
+            .clip(RoundedCornerShape(8.dp)).background(Color(0xE4182A20)),
+            contentAlignment = Alignment.Center) {
+            FieldIcon(icon, Color(0xFFF2F0DD), 17)
+        }
     }
 }
 
 @Composable
 internal fun ExpeditionCover(@DrawableRes art: Int, search: () -> Unit) {
     val largeText = LocalDensity.current.fontScale > 1.35f
-    Box(Modifier.fillMaxWidth().clip(FieldShape).background(Color(0xFF15231D))) {
+    val colors = MaterialTheme.colorScheme
+    val isNight = LocalFieldNight.current
+    val shade = if (isNight) Color(0xFF160D09) else Color(0xFF101C16)
+    val heroShape = RoundedCornerShape(24.dp)
+    Box(Modifier.fillMaxWidth().clip(heroShape).background(Color(0xFF15231D))) {
         Image(painterResource(art), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-            0f to if (largeText) Color(0xC9101C16) else Color.Transparent,
-            0.30f to if (largeText) Color(0xDB101C16) else Color(0x24101C16),
-            0.55f to Color(0xDD101C16), 1f to Color(0xFF101C16),
+            0f to shade.copy(alpha = if (isNight) .54f else .08f),
+            .40f to shade.copy(alpha = if (isNight) .60f else .08f),
+            .67f to shade.copy(alpha = .85f), 1f to shade,
         )))
         Column(
-            Modifier.fillMaxWidth().padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 17.dp),
+            verticalArrangement = Arrangement.spacedBy(9.dp),
         ) {
-            Spacer(Modifier.height(if (largeText) 32.dp else 82.dp))
+            Spacer(Modifier.height(if (largeText) 115.dp else 144.dp))
             Text("Guía de campo", Modifier.semantics { heading() },
-                color = Color(0xFFF5F2E9), style = MaterialTheme.typography.displaySmall)
-            Text("Consulta sin conexión", color = Color(0xFFF5F2E9), style = MaterialTheme.typography.bodyLarge)
-            SearchShortcut(search)
+                color = if (isNight) colors.onBackground else Color(0xFFFFF8E8), style = MaterialTheme.typography.displaySmall)
+            Text("Consulta sin conexión", color = if (isNight) colors.onSurfaceVariant else Color(0xFFE0E7D7), style = MaterialTheme.typography.bodyMedium)
+            Surface(onClick = search, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                shape = RoundedCornerShape(14.dp), color = colors.primaryContainer,
+                contentColor = colors.onPrimaryContainer) {
+                Row(Modifier.padding(13.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    FieldIcon("search", colors.onPrimaryContainer, 21)
+                    Text("Buscar fichas", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    FieldIcon("next", colors.onPrimaryContainer, 19)
+                }
+            }
         }
     }
 }
 
 @Composable
 internal fun EmptySaved(explore: () -> Unit) {
-    Plate {
-        Box(Modifier.fillMaxWidth().padding(top = 12.dp), contentAlignment = Alignment.Center) {
-            Box(Modifier.size(78.dp).border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(50))
-                .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(50)),
-                contentAlignment = Alignment.Center) {
-                FieldIcon("saved", MaterialTheme.colorScheme.onPrimaryContainer, 34)
-            }
-        }
-        Text("Tu biblioteca de campo", style = MaterialTheme.typography.headlineSmall)
-        Text("Guarda las fichas que quieras consultar durante la próxima salida.")
+    PersonalEmpty(PersonalSpace.SAVED, "Tu biblioteca de campo",
+        "Guarda las fichas que quieras consultar durante la próxima salida.") {
         Button(onClick = explore) { Text("Explorar fichas") }
     }
 }
