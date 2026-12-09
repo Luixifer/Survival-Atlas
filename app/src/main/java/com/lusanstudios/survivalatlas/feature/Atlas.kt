@@ -103,7 +103,7 @@ fun Atlas(model: AtlasViewModel) {
     val route = current?.destination?.route ?: "home"
     val editNote: (String) -> Unit = { nav.navigate("note/$it") }
     val openEntry: (String) -> Unit = { nav.navigate("entry/$it") { launchSingleTop = true } }
-    val emergency = { nav.navigate("emergency") }
+    val emergency = { nav.navigate("emergency") { launchSingleTop = true } }
     val topLevel = tabs.any { it.route == route }
     fun openTab(destination: String) {
         nav.navigate(destination) {
@@ -127,6 +127,7 @@ fun Atlas(model: AtlasViewModel) {
                         if (!topLevel) IconAction("back", "Atrás") { nav.popBackStack() }
                     },
                     actions = {
+                        if (route != "emergency" && route != "emergency-topic/{id}") IconAction("phone", "Acceso rápido a emergencias", emergency)
                         if (route != "settings") IconAction("settings", "Ajustes") { nav.navigate("settings") }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -292,7 +293,14 @@ fun Atlas(model: AtlasViewModel) {
                         else InstrumentPage(id)
                     }
                     composable("gear-lists") { GearListsPage(settings.gearLists, model) { nav.popBackStack() } }
-                    composable("emergency") { EmergencyPage() }
+                    composable("emergency") {
+                        EmergencyPage(entries) { id -> nav.navigate("emergency-topic/$id") }
+                    }
+                    composable("emergency-topic/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) { back ->
+                        val topic = emergencyTopics.firstOrNull { it.id == back.arguments?.getString("id") }
+                        if (topic == null) Page { Text("Situación no disponible.") }
+                        else EmergencyTopicPage(topic, entries, openEntry)
+                    }
                     composable("settings") { SettingsPage(settings, model) }
                 }
             }

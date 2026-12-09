@@ -5,7 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -48,6 +49,7 @@ internal fun FieldHome(
             EntryCard(it, openEntry)
         }
         FieldSection("Guías para tu salida", "Explorar", browse)
+        val largeText = LocalDensity.current.fontScale > 1.35f
         fieldCollections.forEach { collection ->
             val count = collection.entriesIn(entries).size
             Surface(
@@ -55,21 +57,25 @@ internal fun FieldHome(
                 shape = FieldShape,
                 color = MaterialTheme.colorScheme.surfaceContainerLow,
             ) {
-                Row(
-                    Modifier.fillMaxWidth().padding(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Cover(categoryArt(collection.categories.first()), Modifier.size(72.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(collection.title, style = MaterialTheme.typography.titleLarge)
-                        Text(collection.summary, style = MaterialTheme.typography.bodyMedium)
-                        if (entries.isNotEmpty()) {
-                            Text(if (count == 1) "1 ficha" else "$count fichas",
-                                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                        }
+                Column(Modifier.fillMaxWidth()) {
+                    if (!largeText) {
+                        Cover(categoryArt(collection.categories.first()),
+                            Modifier.fillMaxWidth().height(116.dp).padding(6.dp))
                     }
-                    FieldIcon("next")
+                    Row(Modifier.fillMaxWidth().padding(14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        if (largeText) FieldIcon(collection.categories.first(), dimension = 30)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(collection.title, style = MaterialTheme.typography.titleLarge)
+                            Text(collection.summary, style = MaterialTheme.typography.bodyMedium)
+                            if (entries.isNotEmpty()) {
+                                Text(if (count == 1) "1 ficha" else "$count fichas",
+                                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            }
+                        }
+                        FieldIcon("next")
+                    }
                 }
             }
         }

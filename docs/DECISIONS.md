@@ -37,3 +37,7 @@ acotada. Las fichas incorporan un índice y acciones de nota y guardado visibles
 durante la lectura. Se mantiene la identificación editorial de las demos y se
 sitúan las precauciones antes del equipo y de los pasos. La actualización aumenta
 versionCode a 6 y conserva el esquema y el identificador de la aplicación.
+
+## Centro de consulta de campo
+
+La prioridad de dirección es acceso inmediato y diseño editorial visual. Se añade una selección explícita de ocho situaciones que solo ofrece fichas aprobadas con metadatos de revisión y fuentes; si no existen, informa del estado sin mostrar borradores. La llamada sigue siendo manual mediante marcador, sin envío automático de ubicación. Las tarjetas de Inicio reutilizan arte ya registrado, adaptan su presentación al tamaño de fuente y no cambian datos ni permisos. Sin nuevas instrucciones clínicas ni publicación automática.

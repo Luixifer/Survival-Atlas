@@ -62,5 +62,9 @@ class AtlasTest {
         app.onNodeWithContentDescription("Herramientas").performClick()
         app.onNodeWithText("Emergencias").performScrollTo().performClick()
         app.onNodeWithText("Abrir marcador con 112").assertIsDisplayed()
+        app.onNodeWithText("Me he perdido").performScrollTo().performClick()
+        app.onNodeWithText("Todavía no hay fichas revisadas para esta situación. No utilices borradores como instrucciones de emergencia.").assertIsDisplayed()
+        app.onNodeWithContentDescription("Atrás").performClick()
+        app.onNodeWithText("Abrir marcador con 112").performScrollTo().assertIsDisplayed()
     }
 }
