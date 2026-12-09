@@ -179,15 +179,25 @@ private fun CompassPanel() {
             Text(value?.let { headingSector(it.degrees) } ?: "Sin rumbo disponible",
                 style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
             PrecisionCompassDial(value?.degrees, Modifier.align(Alignment.CenterHorizontally))
-            Surface(shape = FieldShape, color = scheme.surfaceContainerHigh) {
-                Text(when {
-                    !compass.available -> "Sensor no disponible"
-                    failed -> "No se pudo iniciar el sensor"
-                    reading != null -> reading?.accuracy.orEmpty()
-                    active -> "Esperando lectura del sensor"
-                    else -> "Sensor en pausa"
-                }, Modifier.fillMaxWidth().padding(12.dp), textAlign = TextAlign.Center,
-                    color = if (reading?.reliable == false || failed) scheme.error else scheme.onSurface)
+            val warning = !compass.available || failed || reading?.reliable == false
+            Surface(shape = FieldShape,
+                color = if (warning) scheme.tertiaryContainer else scheme.surfaceContainerHigh,
+                contentColor = if (warning) scheme.onTertiaryContainer else scheme.onSurface) {
+                Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    FieldIcon(if (warning) "warning" else "tools",
+                        if (warning) scheme.onTertiaryContainer else scheme.primary)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("ESTADO DEL SENSOR", style = MaterialTheme.typography.labelLarge)
+                        Text(when {
+                            !compass.available -> "Sensor no disponible"
+                            failed -> "No se pudo iniciar el sensor"
+                            reading != null -> reading?.accuracy.orEmpty()
+                            active -> "Esperando lectura del sensor"
+                            else -> "Sensor en pausa"
+                        }, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
             }
         }
     }
