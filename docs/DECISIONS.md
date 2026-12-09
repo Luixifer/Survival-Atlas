@@ -97,3 +97,7 @@ Se amplía el catálogo con bioseguridad y gestión de material y documentación
 ## Orientación terrestre
 
 Se amplían fundamentos cartográficos con esquemas originales ficticios y preparación manual de itinerario. No se implanta cartografía offline, cálculo de declinación, seguimiento ni tiempos de ruta. Se aclara la diferencia entre brújula magnética y referencias geográficas. El lector guiado se limita a ejercicios de preparación nuevos; no cambia instrucciones de situaciones de pérdida de orientación. Revisión humana y de derechos obligatoria antes de aprobación.
+
+## Observación meteorológica
+
+Se diferencia observación educativa de predicción meteorológica. Los esquemas no son atlas de identificación definitiva ni datos instrumentales. Se mantienen los contenidos nuevos en debug, con referencia a avisos oficiales y sin inferir seguridad de una nube, viento o lectura de presión. No se modifica la herramienta barométrica ni se añaden permisos. Revisión humana cualificada y de derechos obligatoria.

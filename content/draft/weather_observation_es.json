@@ -1,0 +1,294 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "weather_cloud_shapes",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Observa las formas de las nubes",
+    "summary": "Distingue cuatro formas habituales y compara tus observaciones con el atlas oficial de nubes.",
+    "tags": [
+      "nubes",
+      "observación",
+      "cielo"
+    ],
+    "aliases": [
+      "cirrus",
+      "cumulus",
+      "stratus",
+      "cumulonimbus",
+      "cirros",
+      "cúmulos",
+      "estratos"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "casa",
+      "sendero"
+    ],
+    "materials": [
+      "Atlas de nubes de la OMM para consulta previa"
+    ],
+    "warnings": [
+      "La forma de una nube no permite asegurar que el tiempo sea estable ni descartar tormentas."
+    ],
+    "steps": [
+      {
+        "text": "Observa desde un lugar seguro. Los cirros suelen tener aspecto fibroso; los estratos forman capas; los cúmulos muestran abultamientos y los cumulonimbos pueden presentar gran desarrollo vertical y una cima extendida.",
+        "assetId": "diagram_weather_cloud_forms",
+        "alt": "Cuatro siluetas conceptuales: cirro fibroso arriba a la izquierda, estrato en capa arriba a la derecha, cúmulo abultado abajo a la izquierda y cumulonimbo con desarrollo vertical abajo a la derecha."
+      },
+      {
+        "text": "Compara la forma y estructura con el Atlas Internacional de Nubes. Anota si observas una capa, una formación aislada o crecimiento vertical.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta el pronóstico y los avisos oficiales antes de decidir una actividad. Si aparecen señales de tormenta, prioriza la protección sobre la observación.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Asignar un nombre solo por la altura aparente.",
+      "Confundir una ilustración simplificada con una identificación fiable."
+    ],
+    "limitations": "Solo presenta cuatro de los diez géneros reconocidos por la OMM. Las siluetas no son fotografías, no permiten identificación definitiva ni pronóstico.",
+    "relatedIds": [
+      "weather_intro",
+      "weather_thunderstorm_development"
+    ],
+    "sources": [
+      {
+        "organization": "Organización Meteorológica Mundial",
+        "title": "Guía de identificación de nubes",
+        "url": "https://cloudatlas.wmo.int/es/cloud-identification-guide.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_thunderstorm_development",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Cómo se desarrolla una tormenta",
+    "summary": "Comprende el crecimiento de una nube convectiva y por qué las distintas fases no sirven como reloj de seguridad.",
+    "tags": [
+      "tormenta",
+      "convección",
+      "rayos"
+    ],
+    "aliases": [
+      "cumulonimbo",
+      "corrientes ascendentes"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "casa",
+      "sendero"
+    ],
+    "materials": [
+      "Pronóstico y avisos oficiales consultados antes de salir"
+    ],
+    "warnings": [
+      "Si oyes truenos, busca inmediatamente un edificio cerrado y sólido o un vehículo cerrado con techo rígido, si puedes llegar con seguridad. No permanezcas observando la tormenta."
+    ],
+    "steps": [
+      {
+        "text": "En un ambiente favorable, el aire húmedo que asciende puede enfriarse y formar nubes con desarrollo vertical.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En el modelo de tormenta de una sola célula, aparecen una fase de crecimiento, una fase con corrientes ascendentes y descendentes y una fase de debilitamiento. Las tormentas reales pueden tener varias células.",
+        "assetId": "diagram_weather_storm_cycle",
+        "alt": "Tres siluetas esquemáticas de una célula convectiva, con flecha ascendente durante crecimiento, flechas de ambos sentidos y lluvia en madurez, y flecha descendente en debilitamiento."
+      },
+      {
+        "text": "No intentes calcular el tiempo restante hasta un rayo a partir de la forma de la nube. Sigue los avisos y pospón las actividades cuando se prevean tormentas.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Esperar a que empiece a llover para buscar protección.",
+      "Creer que una nube aparentemente debilitada ya no produce rayos."
+    ],
+    "limitations": "Modelo educativo simplificado de una célula. No permite estimar llegada, distancia, duración ni intensidad de una tormenta.",
+    "relatedIds": [
+      "weather_cloud_shapes",
+      "weather_intro"
+    ],
+    "sources": [
+      {
+        "organization": "National Weather Service",
+        "title": "Thunderstorm Life Cycle",
+        "url": "https://www.weather.gov/spotterguide/life",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Weather Service",
+        "title": "Lightning Safety Overview",
+        "url": "https://www.weather.gov/safety/lightning-safety-overview",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_wind_gusts",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Dirección del viento y rachas",
+    "summary": "Aprende a distinguir la procedencia del viento, su velocidad media y las rachas de un pronóstico.",
+    "tags": [
+      "viento",
+      "rachas",
+      "dirección"
+    ],
+    "aliases": [
+      "viento norte",
+      "velocidad media",
+      "ráfaga"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "casa",
+      "sendero"
+    ],
+    "materials": [
+      "Pronóstico con viento medio y rachas"
+    ],
+    "warnings": [
+      "El viento puede variar por relieve y obstáculos. No uses un valor aislado para decidir si una cresta o paso es seguro."
+    ],
+    "steps": [
+      {
+        "text": "La dirección meteorológica expresa de dónde viene el viento. Un viento del norte se desplaza hacia el sur.",
+        "assetId": "diagram_weather_wind_gust",
+        "alt": "Flecha vertical descendente desde el norte en el panel izquierdo. En el derecho, línea horizontal de referencia y curva irregular con picos conceptuales de rachas, sin escala ni datos reales."
+      },
+      {
+        "text": "Distingue el viento medio, calculado durante un intervalo, de una racha breve de velocidad elevada. Comprueba las unidades y el periodo del pronóstico.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa los avisos y condiciones específicas de la ruta, especialmente en zonas expuestas. Cambia el plan si las condiciones superan tu experiencia o equipamiento.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Leer el viento como dirección hacia la que sopla.",
+      "Confundir velocidad media con máxima racha prevista."
+    ],
+    "limitations": "No mide el viento con el teléfono ni establece límites de seguridad para actividades.",
+    "relatedIds": [
+      "weather_wind_chill",
+      "weather_intro"
+    ],
+    "sources": [
+      {
+        "organization": "Met Office",
+        "title": "What does this forecast mean?",
+        "url": "https://weather.metoffice.gov.uk/guides/what-does-this-forecast-mean",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Met Office",
+        "title": "How we measure wind",
+        "url": "https://weather.metoffice.gov.uk/guides/observations/how-we-measure-wind",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weather_pressure_interpretation",
+    "categoryId": "weather",
+    "locale": "es",
+    "title": "Interpreta la presión del barómetro",
+    "summary": "Comprende la diferencia entre presión ambiente y presión reducida al nivel del mar, y cómo influye la altitud.",
+    "tags": [
+      "presión",
+      "barómetro",
+      "altitud"
+    ],
+    "aliases": [
+      "hPa",
+      "hectopascales",
+      "presión atmosférica"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Consulta",
+    "environments": [
+      "casa",
+      "sendero"
+    ],
+    "materials": [
+      "Barómetro del dispositivo si está disponible"
+    ],
+    "warnings": [
+      "No interpretes una bajada de presión como alerta automática de tormenta. No uses el altímetro relativo como instrumento de seguridad."
+    ],
+    "steps": [
+      {
+        "text": "El barómetro de Survival Atlas presenta presión ambiente en hectopascales, si el teléfono dispone de sensor. Comprueba el estado y la antigüedad de lectura.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "La presión generalmente disminuye al ascender. Las estaciones meteorológicas pueden publicar una presión ajustada al nivel del mar para comparar lugares a distinta altura.",
+        "assetId": "diagram_weather_pressure_altitude",
+        "alt": "Perfil de montaña con dos puntos de observación a distinta altura. Las flechas muestran que en el ejemplo la presión ambiente es menor en el punto alto; no hay valores numéricos."
+      },
+      {
+        "text": "Si observas cambios de presión, registra mentalmente si también has cambiado de altitud. A igual altura pueden existir variaciones meteorológicas, pero una lectura aislada no permite pronosticar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta previsiones oficiales y evita corregir la lectura manualmente sin conocer el método utilizado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Comparar directamente presión local de montaña y presión reducida al nivel del mar.",
+      "Confundir un cambio de altura con una señal meteorológica."
+    ],
+    "limitations": "No ofrece previsiones meteorológicas ni calcula presión reducida. No modifica el sensor ni añade alertas o seguimiento.",
+    "relatedIds": [
+      "weather_intro",
+      "navigation_north_reference"
+    ],
+    "sources": [
+      {
+        "organization": "National Weather Service",
+        "title": "Pressure Definitions",
+        "url": "https://www.weather.gov/bou/pressure_definitions",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

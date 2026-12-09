@@ -42,7 +42,7 @@ class PremiumCaptureTest {
         fun scrollTap(label: String) { app.onNodeWithText(label).performScrollTo().performClick() }
         fun back() { app.onNodeWithContentDescription("Atrás").performClick() }
 
-        app.waitUntil(30_000) { app.onAllNodesWithText("34 fichas").fetchSemanticsNodes().isNotEmpty() }
+        app.waitUntil(30_000) { app.onAllNodesWithText("38 fichas").fetchSemanticsNodes().isNotEmpty() }
         capture("01-inicio", "Guía de campo")
         scrollTap("Buscar fichas")
         capture("02-busqueda", "Buscar por tema")
@@ -51,7 +51,7 @@ class PremiumCaptureTest {
         capture("19-coleccion", "Antes de salir")
         back()
         tap("Explorar")
-        capture("03-explorar", "16 categorías · 190 fichas")
+        capture("03-explorar", "16 categorías · 194 fichas")
         app.onNodeWithText("Emergencias domésticas").performScrollTo()
         capture("04-explorar-final", "Emergencias domésticas")
         scrollTap("Orientación")
