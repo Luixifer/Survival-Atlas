@@ -635,7 +635,7 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Lee la hora de un pronóstico",
-    "summary": "Distingue la fecha del pronóstico de la hora de publicación.",
+    "summary": "Una previsión meteorológica describe condiciones esperadas para un lugar y un periodo determinados. Su fecha de elaboración no es necesariamente la fecha a la que se refiere. Aprender a distinguir ambos datos ayuda a evitar decisiones basadas en capturas antiguas o avisos que corresponden a otra zona.",
     "tags": [
       "pronóstico"
     ],
@@ -647,26 +647,58 @@
       "montaña"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Pronóstico o aviso oficial consultado antes de salir",
+      "Cuaderno o nota local"
     ],
     "warnings": [
-      "Un pronóstico guardado puede quedar desactualizado."
+      "Un pronóstico guardado puede quedar desactualizado.",
+      "Survival Atlas no recibe avisos meteorológicos en tiempo real. No utilices un pronóstico antiguo como garantía de seguridad."
     ],
     "steps": [
       {
-        "text": "Comprueba el lugar, la fecha y las horas a las que se refiere el aviso.",
+        "text": "Identifica la zona, la fecha y la hora de elaboración del pronóstico. El esquema diferencia ese dato del periodo al que se aplica. Comprueba también el fenómeno previsto y la unidad en la que se expresa. En los avisos de AEMET se indican, entre otros datos, la zona afectada y las horas de inicio y fin.",
         "assetId": "diagram_bulletin",
         "alt": "Esquema de dos campos distintos en un pronóstico, la fecha de publicación y las horas a las que se aplica."
+      },
+      {
+        "text": "Utiliza este ejemplo ficticio: un aviso elaborado el lunes a las 08:00 se refiere al martes entre las 12:00 y las 18:00. No significa que el fenómeno esté ocurriendo el lunes a las ocho. Comprueba la referencia horaria utilizada por el servicio y recuerda que los avisos pueden actualizarse o cancelarse antes de terminar el periodo previsto.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Antes de salir y cuando puedas acceder a información actualizada, comprueba los avisos oficiales de la zona. Si guardas una captura para usarla offline, conserva visible la fecha de consulta. Autoevaluación: indica qué hora corresponde a la elaboración y cuál al inicio del fenómeno en el ejemplo. Si no puedes comprobar la evolución de condiciones potencialmente peligrosas, adopta un plan prudente o aplaza la actividad.",
+        "assetId": null,
+        "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "Un pronóstico guardado puede quedar desactualizado.",
-    "relatedIds": [
-      "equipment_intro"
+    "mistakes": [
+      "Confundir la hora de publicación con la de validez.",
+      "Consultar el aviso de otra zona.",
+      "Suponer que un aviso no puede cambiar antes de su hora de finalización."
     ],
-    "sources": [],
+    "limitations": "Práctica de interpretación de información meteorológica. No proporciona previsiones, actualizaciones ni alertas en tiempo real.",
+    "relatedIds": [
+      "equipment_intro",
+      "weather_cloud_shapes",
+      "weather_thunderstorm_development",
+      "weather_wind_gusts"
+    ],
+    "sources": [
+      {
+        "organization": "AEMET",
+        "title": "Interpretación de avisos meteorológicos",
+        "url": "https://www.aemet.es/va/eltiempo/prediccion/avisos/ayuda/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Met Office",
+        "title": "What does this forecast mean?",
+        "url": "https://weather.metoffice.gov.uk/guides/what-does-this-forecast-mean",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
