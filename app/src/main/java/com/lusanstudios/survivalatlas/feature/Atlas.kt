@@ -693,6 +693,7 @@ private fun EntryPage(
 
 /** Editorial chapter cover. Use the actual technique diagram when available, never crop a diagram. */
 @Suppress("DiscouragedApi")
+@Suppress("DiscouragedApi")
 @Composable
 private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
     val context = LocalContext.current
@@ -710,8 +711,8 @@ private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
         modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
             if (illustrated != null) {
-                Image(painterResource(illustrated.first), illustrated.second,
-                    Modifier.fillMaxWidth().aspectRatio(16f / 10f),
+                Image(painterResource(illustrated.first), contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f),
                     contentScale = ContentScale.Fit)
             } else {
                 Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
