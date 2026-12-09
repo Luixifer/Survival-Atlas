@@ -46,7 +46,7 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Organiza el agua que llevas",
-    "summary": "Distingue visualmente tu reserva de agua de los recipientes vacíos.",
+    "summary": "Una reserva de agua potable solo resulta útil si permanece protegida de la contaminación y es posible distinguirla de otros líquidos. Antes de salir, organiza los recipientes, comprueba los cierres y decide dónde guardar cada tipo de agua. Esta práctica ayuda a evitar errores durante el transporte y el abastecimiento.",
     "tags": [
       "hidratación"
     ],
@@ -58,26 +58,59 @@
       "sendero"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Agua potable",
+      "Recipientes aptos para alimentos con tapa",
+      "Etiquetas resistentes a la humedad"
     ],
     "warnings": [
-      "El aspecto del agua no permite determinar su potabilidad."
+      "El aspecto del agua no permite determinar su potabilidad.",
+      "No utilices recipientes que hayan contenido combustibles, pesticidas u otras sustancias tóxicas. No mezcles agua potable con agua de origen desconocido."
     ],
     "steps": [
       {
-        "text": "Marca los recipientes limpios y comprueba que las tapas encajan.",
+        "text": "Selecciona recipientes resistentes, adecuados para contacto alimentario y con cierres que ajusten correctamente. Comprueba su estado y prepara su limpieza y desinfección siguiendo instrucciones sanitarias y del fabricante. Descarta los que hayan contenido sustancias peligrosas, aunque aparentemente estén limpios.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Utiliza el esquema como recordatorio para distinguir la reserva potable de los recipientes vacíos o pendientes de tratamiento. Etiqueta los contenidos y, cuando corresponda, la fecha de llenado. Transporta el agua cerrada, protegida del calor excesivo y separada de productos químicos. No intercambies tapas o utensilios contaminados entre recipientes.",
         "assetId": "diagram_containers",
         "alt": "Dos recipientes cerrados. Una etiqueta señala el que contiene la reserva."
+      },
+      {
+        "text": "Comprueba las reservas durante las pausas seguras y revisa los cierres antes de guardar cada recipiente. Sirve el agua sin introducir las manos ni utensilios sucios. Si la reserva se contamina, no presupongas que sigue siendo potable. Autoevaluación: explica cómo identificarías cada recipiente en condiciones de poca luz y cómo evitarías mezclar sus contenidos.",
+        "assetId": null,
+        "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "El aspecto del agua no permite determinar su potabilidad.",
-    "relatedIds": [
-      "knots_intro"
+    "mistakes": [
+      "Elegir envases por su aspecto sin conocer el uso anterior.",
+      "Mezclar reservas potables con agua pendiente de tratamiento.",
+      "Dar por seguro un recipiente únicamente porque tiene tapa."
     ],
-    "sources": [],
+    "limitations": "Práctica de organización y prevención de recontaminación. No establece cantidades de agua para una actividad ni garantiza la potabilidad del contenido. Sigue los avisos sanitarios y las instrucciones de conservación.",
+    "relatedIds": [
+      "knots_intro",
+      "water_source_assessment",
+      "water_treatment_basics",
+      "water_hydration_plan"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Cómo crear y almacenar una reserva de agua de emergencia",
+        "url": "https://www.cdc.gov/water-emergency/es/about/how-to-create-and-store-an-emergency-water-supply.html",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "CDC",
+        "title": "Almacenamiento seguro del agua",
+        "url": "https://www.cdc.gov/global-water-sanitation-hygiene/es/about/about-safe-water-storage.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
