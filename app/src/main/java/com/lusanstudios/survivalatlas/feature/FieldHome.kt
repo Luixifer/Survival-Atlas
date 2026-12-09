@@ -39,6 +39,7 @@ internal fun FieldHome(
     checklist: () -> Unit,
     browse: () -> Unit,
     tools: () -> Unit,
+    openInstrument: (String) -> Unit,
     openCollection: (String) -> Unit,
     openEntry: (String) -> Unit,
     academy: (() -> Unit)? = null,
@@ -46,6 +47,14 @@ internal fun FieldHome(
     Page {
         ExpeditionCover(Panorama, search)
         EmergencyLink(emergency)
+        if (entries.isNotEmpty()) {
+            Text("${entries.size} fichas en tu biblioteca", Modifier.testTag("home-catalog-ready"),
+                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        FieldSection("Tu equipo")
+        GearShortcut(gear, checklist)
+        FieldSection("Instrumentos de campo", "Ver todos", tools)
+        QuickFieldTools(openInstrument)
         recent?.let {
             FieldSection("Continuar leyendo")
             EntryCard(it, openEntry)
@@ -86,8 +95,26 @@ internal fun FieldHome(
             FieldSection("Aprende y practica")
             ActionTile("book", "Academia de campo", "Ejercicios offline · Prototipo", Modifier.fillMaxWidth(), academy)
         }
-        FieldSection("Tu equipo")
-        GearShortcut(gear, checklist)
-        ActionTile("tools", "Instrumentos", "Brújula, posición y luz", Modifier.fillMaxWidth(), tools)
+    }
+}
+
+private data class QuickTool(val route: String, val icon: String, val title: String, val detail: String)
+
+@Composable
+private fun QuickFieldTools(open: (String) -> Unit) {
+    val largeText = LocalDensity.current.fontScale > 1.35f
+    val items = listOf(
+        QuickTool("compass", "tools", "Brújula", "Rumbo magnético"),
+        QuickTool("location", "pin", "Coordenadas", "Consulta puntual"),
+        QuickTool("torch", "torch", "Linterna", "Flash del móvil"),
+        QuickTool("pressure", "weather", "Barómetro", "Presión ambiente"),
+    )
+    items.chunked(if (largeText) 1 else 2).forEach { group ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            group.forEach { tool ->
+                ActionTile(tool.icon, tool.title, tool.detail,
+                    Modifier.weight(1f).testTag("home-tool-${tool.route}")) { open(tool.route) }
+            }
+        }
     }
 }
