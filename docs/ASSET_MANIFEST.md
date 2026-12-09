@@ -93,3 +93,11 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 |---|---|---|---|
 | diagram_fishing_clean_gear | Vector original de objetos y zonas conceptuales de acumulación, no protocolo de desinfección | fishing_gear_biosecurity | Demo; revisión pendiente |
 | diagram_fishing_documents | Vector original de tarjetas ficticias y tramo esquemático, no documentos oficiales ni cartografía real | fishing_license_permit | Demo; revisión pendiente |
+
+### Orientación terrestre
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_navigation_legend | Mapa ficticio y símbolos vectoriales originales; no es cartografía real ni se reutilizan símbolos de una fuente | navigation_legend_practice | Demo, revisión pendiente |
+| diagram_navigation_bearings | Dial vectorial original con rumbo conceptual de 45 grados | navigation_bearing_practice | Demo, revisión pendiente |
+| diagram_navigation_north | Dos flechas conceptuales originales, ángulo ilustrativo no utilizable | navigation_north_reference | Demo, revisión pendiente |

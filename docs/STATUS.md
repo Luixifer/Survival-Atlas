@@ -186,3 +186,7 @@ CI anterior: nudos (48183055107) y refugios (48183823833) superaron Validate con
 ## Biblioteca · pesca responsable
 
 Tres fichas originales: bioseguridad del material, gestión de cebo sobrante y distinción entre licencia y permiso (ejemplo de Cataluña). Total previsto 186 demos ES y 24 diagramas debug. Dos vectores originales conceptuales con alt. Fuentes consultadas el 9-12-2026: ACA, Generalitat de Catalunya y USFWS. No se fijan cuotas, tallas, vedas, protocolos de desinfección ni se enseña captura. Pruebas de importación y captura actualizadas. Revisión humana editorial/visual/PI y CI pendientes. Fuego y bushcraft (48243905745), refugios (48183823833) y nudos (48183055107): validación de contenido, lint, pruebas JVM y compilación correctas; fallo en subida de artefacto. Instrumentación omitida.
+
+## Biblioteca · orientación terrestre
+
+Cuatro nuevas fichas: leyenda, rumbos en grados, nortes de referencia, hoja de ruta sin conexión. Total previsto 190 demos ES y 27 diagramas debug. Fuentes consultadas el 9-12-2026: IGN, Ordnance Survey y Montaña Segura. Tres esquemas vectoriales originales con alt. Lector guiado limitado a los cuatro nuevos ejercicios, con advertencia específica; se conservan las fichas de pérdida de orientación en lectura completa. Sin mapas offline descargables, navegación activa, permisos ni datos de posición persistentes. Se actualizan pruebas de importación, captura y navegación. CI y revisión técnica/visual/editorial/PI pendientes.

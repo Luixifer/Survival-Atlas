@@ -93,3 +93,7 @@ Se priorizan prevención, extinción de hoguera de leña autorizada y controlada
 ## Pesca responsable
 
 Se amplía el catálogo con bioseguridad y gestión de material y documentación. Las fuentes oficiales regionales se identifican explícitamente y no se extrapolan a otros territorios. No se congelan límites legales variables ni se suministran protocolos químicos. Dos esquemas originales, no documentación oficial ni imágenes del libro. Solo debug, revisión humana antes de aprobar.
+
+## Orientación terrestre
+
+Se amplían fundamentos cartográficos con esquemas originales ficticios y preparación manual de itinerario. No se implanta cartografía offline, cálculo de declinación, seguimiento ni tiempos de ruta. Se aclara la diferencia entre brújula magnética y referencias geográficas. El lector guiado se limita a ejercicios de preparación nuevos; no cambia instrucciones de situaciones de pérdida de orientación. Revisión humana y de derechos obligatoria antes de aprobación.

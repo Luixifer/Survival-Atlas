@@ -605,7 +605,7 @@ private fun EntryPage(
                     }
                 }
                 Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                if (entry.category in setOf("knots", "shelter") && entry.steps.size > 1) {
+                if ((entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet")) && entry.steps.size > 1) {
                     GuidedPractice(entry)
                 } else {
                     entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
@@ -693,11 +693,16 @@ private fun GuidedPractice(entry: Entry) {
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
         Plate {
-            Text(if (entry.category == "knots") "Práctica sin carga" else "Consulta guiada de refugio", style = MaterialTheme.typography.titleMedium)
+            Text(when (entry.category) {
+                "knots" -> "Práctica sin carga"
+                "navigation" -> "Práctica de orientación"
+                else -> "Consulta guiada de refugio"
+            }, style = MaterialTheme.typography.titleMedium)
             Text("Paso ${current + 1} de ${entry.steps.size}")
             LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
                 modifier = Modifier.fillMaxWidth())
             if (entry.category == "knots") Text("No uses este ejercicio para asegurar personas ni objetos.")
+            else if (entry.category == "navigation") Text("Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno.")
             else Text("Consulta las precauciones y límites de la ficha y las instrucciones del fabricante.")
         }
         androidx.compose.runtime.key(current) { GuideStep(current, entry.steps[current]) }

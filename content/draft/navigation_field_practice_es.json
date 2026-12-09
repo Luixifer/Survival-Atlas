@@ -1,0 +1,294 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "navigation_legend_practice",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Interpreta la leyenda de un mapa",
+    "summary": "Aprende a relacionar símbolos y referencias con su significado en la leyenda del mapa concreto.",
+    "tags": [
+      "leyenda",
+      "símbolos",
+      "cartografía"
+    ],
+    "aliases": [
+      "simbología",
+      "mapa topográfico"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Mapa en papel con leyenda"
+    ],
+    "warnings": [
+      "Un símbolo de camino, puente o refugio no confirma que esté abierto, accesible ni en buen estado."
+    ],
+    "steps": [
+      {
+        "text": "Busca la leyenda y la fecha de edición del mapa. Comprueba qué escala y sistema de símbolos utiliza.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En el ejemplo ficticio, compara el trazado discontinuo, la línea azul y el cuadrado con los símbolos de la leyenda inferior. En mapas reales utiliza siempre su propia leyenda.",
+        "assetId": "diagram_navigation_legend",
+        "alt": "Mapa ficticio: línea marrón discontinua, línea azul ondulada y cuadrado verde. Las tres figuras se repiten en una franja inferior como muestra de una leyenda; no corresponden a lugares reales."
+      },
+      {
+        "text": "Localiza dos referencias distinguibles en un mapa real de una zona conocida, anota lo que significan y contrasta su estado antes de planificar.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Interpretar los símbolos de memoria sin leer la leyenda.",
+      "Confundir un elemento cartografiado con una garantía de acceso."
+    ],
+    "limitations": "Ejercicio de lectura, no cartografía operativa. No certifica rutas ni condiciones del terreno.",
+    "relatedIds": [
+      "navigation_intro",
+      "navigation_contours_practice"
+    ],
+    "sources": [
+      {
+        "organization": "Ordnance Survey",
+        "title": "Map symbols",
+        "url": "https://www.ordnancesurvey.co.uk/mapzone/map-skills/map-symbols",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "navigation_bearing_practice",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Lee un rumbo en grados",
+    "summary": "Relaciona las direcciones cardinales con ángulos medidos en sentido horario desde el norte de referencia.",
+    "tags": [
+      "rumbo",
+      "brújula",
+      "grados"
+    ],
+    "aliases": [
+      "azimut",
+      "bearing",
+      "puntos cardinales"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Papel",
+      "Lápiz"
+    ],
+    "warnings": [
+      "Practica en casa. Una dirección angular no determina que exista un camino seguro."
+    ],
+    "steps": [
+      {
+        "text": "Dibuja una cruz y señala el norte arriba, el este a la derecha, el sur abajo y el oeste a la izquierda.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Mide en sentido horario desde el norte: este 90°, sur 180° y oeste 270°. Un giro completo devuelve a la dirección inicial. Noreste 45° es un ejemplo intermedio.",
+        "assetId": "diagram_navigation_bearings",
+        "alt": "Dial abstracto con cuatro ejes cardinales y una flecha hacia el noreste formando 45 grados con el norte situado arriba."
+      },
+      {
+        "text": "Ensaya otros ángulos sobre el papel y comprueba su cuadrante. Indica siempre qué norte estás utilizando.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Medir desde el este.",
+      "Girar en sentido contrario a las agujas del reloj.",
+      "No distinguir el norte de referencia."
+    ],
+    "limitations": "Ejercicio geométrico, sin lectura real del sensor, navegación activa ni corrección magnética.",
+    "relatedIds": [
+      "navigation_intro",
+      "navigation_north_reference"
+    ],
+    "sources": [
+      {
+        "organization": "Ordnance Survey",
+        "title": "Compass bearings",
+        "url": "https://www.ordnancesurvey.co.uk/mapzone/map-skills/compass-bearings",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "navigation_north_reference",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Norte magnético y norte geográfico",
+    "summary": "Reconoce que una brújula magnética y una referencia geográfica no necesariamente indican la misma dirección.",
+    "tags": [
+      "norte",
+      "declinación",
+      "geomagnetismo"
+    ],
+    "aliases": [
+      "declinación magnética",
+      "norte verdadero",
+      "norte magnético"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Mapa de la zona",
+      "Información geomagnética vigente"
+    ],
+    "warnings": [
+      "No uses el ángulo ficticio del diagrama para corregir un rumbo real. La declinación depende del lugar y la fecha."
+    ],
+    "steps": [
+      {
+        "text": "Distingue el norte geográfico, referido al polo geográfico, del norte magnético indicado por una brújula sin interferencias.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "La declinación magnética es el ángulo entre esas referencias. El dibujo exagera una separación únicamente para mostrar el concepto.",
+        "assetId": "diagram_navigation_north",
+        "alt": "Dos flechas desde un punto común: una vertical verde y otra inclinada ocre; un arco marca el ángulo conceptual entre ellas."
+      },
+      {
+        "text": "Consulta el valor vigente en un servicio geomagnético oficial y la referencia de norte de tu mapa. La brújula de Survival Atlas presenta el rumbo magnético; esta ficha no aplica ninguna corrección.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Suponer que la declinación es constante.",
+      "Aplicar automáticamente una corrección sin conocer la referencia del mapa."
+    ],
+    "limitations": "No calcula declinación ni convergencia de cuadrícula. Requiere formación y datos adecuados para cualquier navegación real.",
+    "relatedIds": [
+      "navigation_bearing_practice",
+      "navigation_map_scale_practice"
+    ],
+    "sources": [
+      {
+        "organization": "Instituto Geográfico Nacional",
+        "title": "Declinación magnética",
+        "url": "https://www.ign.es/web/ign/portal/gmt-declinacion-magnetica",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Instituto Geográfico Nacional",
+        "title": "Teoría del geomagnetismo",
+        "url": "https://www.ign.es/web/ca/ign/portal/teoria-geomagnetismo",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "navigation_offline_route_sheet",
+    "categoryId": "navigation",
+    "locale": "es",
+    "title": "Prepara una hoja de ruta sin conexión",
+    "summary": "Organiza en casa referencias, tiempos estimados, alternativas y recursos que puedas consultar aunque no haya cobertura.",
+    "tags": [
+      "planificación",
+      "ruta",
+      "sin conexión"
+    ],
+    "aliases": [
+      "hoja de ruta",
+      "mapa offline",
+      "plan b"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "materials": [
+      "Mapa de la zona en papel",
+      "Cuaderno",
+      "Brújula",
+      "Información actualizada del itinerario"
+    ],
+    "warnings": [
+      "Una hoja de ruta no garantiza la seguridad. Si no puedes comprobar las condiciones, elige otra actividad."
+    ],
+    "steps": [
+      {
+        "text": "Selecciona un itinerario adecuado a tu experiencia y consulta información actualizada sobre terreno, meteorología y restricciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Anota el acceso, destino, cruces relevantes, estimación de ida y vuelta y una alternativa de retorno. Prevé margen y criterios para abandonar el plan.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Antes de salir, verifica que puedes consultar los materiales guardados sin datos móviles y lleva una alternativa independiente en papel. No dependas de un único dispositivo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comunica el plan y horario previsto a una persona de confianza. Si cambian las condiciones, reevalúa la actividad sin seguir automáticamente un rumbo.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Planificar únicamente la ida.",
+      "Confundir disponibilidad de GPS con disponibilidad de mapas.",
+      "No verificar materiales antes de salir."
+    ],
+    "limitations": "Esta ficha funciona offline, pero Survival Atlas no incluye cartografía de rutas descargable ni navegación GPS activa. No calcula tiempos ni recomienda itinerarios.",
+    "relatedIds": [
+      "navigation_intro",
+      "navigation_field_log",
+      "navigation_map_scale_practice"
+    ],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Cómo calcular el horario de una excursión a partir del mapa",
+        "url": "https://montanasegura.com/como-calcular-el-horario-de-una-excursion-a-partir-del-mapa/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Mapa, brújula y GPS",
+        "url": "https://montanasegura.com/mapa-brujula-y-gps/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]
