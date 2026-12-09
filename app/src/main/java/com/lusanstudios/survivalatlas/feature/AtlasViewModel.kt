@@ -105,5 +105,8 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     internal suspend fun recordTrailSample(point: TrailPoint): Boolean = writes.withLock { library.appendTrail(point) }
     fun clearTrail() = change { library.clearTrail() }
     fun recordAcademyCorrect(id: String) = change { library.recordAcademyCorrect(id) }
-    fun reset() = change { library.reset() }
+    fun reset() {
+        com.lusanstudios.survivalatlas.core.TrailRecorder.stop(getApplication<Application>())
+        change { library.reset() }
+    }
 }
