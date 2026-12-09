@@ -4,7 +4,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 data class TrailPoint(val latitude: Double, val longitude: Double, val accuracy: Double, val recordedAt: Long)
-internal const val maxTrailPoints = 200
+internal const val maxTrailPoints = 1000
+internal const val trailCapacityWarningPoints = 100
 internal const val trailSampleIntervalMillis = 15_000L
 internal const val screenOffTrailIntervalMillis = 30_000L
 internal const val economyTrailIntervalMillis = 60_000L
