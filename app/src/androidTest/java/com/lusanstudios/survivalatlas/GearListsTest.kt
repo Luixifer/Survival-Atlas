@@ -20,7 +20,7 @@ class GearListsTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
     @Test fun duplicateStartsUnpackedAndOriginalRetainsItsProgress() {
-        tap("Preparar mi equipo")
+        app.onNodeWithText("Preparar mi equipo").performScrollTo().performClick()
         tap("Agua")
         await("1 de 4 preparados")
         tap("Mis listas")
@@ -73,7 +73,12 @@ class GearListsTest {
         }
     }
 
-    private fun tap(text: String) = app.onNodeWithText(text).performClick()
+    private fun tap(text: String) {
+        if (text in setOf("Agua", "Mis listas")) {
+            app.onNodeWithTag("gear-list").performScrollToNode(hasText(text))
+        }
+        app.onNodeWithText(text).performClick()
+    }
     private fun action(description: String) = app.onNodeWithContentDescription(description).performScrollTo().performClick()
     private fun await(text: String) = app.waitUntil(10_000) {
         app.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
