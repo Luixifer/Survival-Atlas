@@ -214,3 +214,7 @@ Inicio prioriza la preparación de material y cuatro accesos directos a brújula
 ## Instrumentos · tiempo de campo
 
 Cronómetro y cuenta atrás con seis duraciones predefinidas (1, 5, 10, 15, 30 y 60 min), pausa, continuación, reinicio y estado de finalización. Reloj monotónico Android, actualización visual solo en RESUMED, sin alarmas ni notificaciones de fondo, permisos o persistencia. Al salir o recrear la pantalla se pierde la sesión. Uso no crítico. Pruebas JVM y Compose añadidas; compilación, ejecución y revisión visual pendientes.
+
+## Instrumentos · calculadoras de expedición
+
+Tres cálculos offline: duración de trayecto (distancia, velocidad y pausas), velocidad media y total de provisiones según cantidad diaria introducida por el usuario, personas, días y margen. Validación de rangos y coma/punto decimal, sin sugerir cantidades mínimas, autonomía ni seguridad de ruta. Sin permisos ni dependencias. Se añaden pruebas JVM y Compose y se ajusta captura para etiquetas repetidas. PR #30: compilación, lint, validación y pruebas JVM correctos; 21 pruebas funcionales de Android pasaron (incluidos cronómetro, academia y listas). Fallaron cuatro perfiles de captura por etiqueta ambigua y la subida de artefactos. Nuevos cambios pendientes de CI.
