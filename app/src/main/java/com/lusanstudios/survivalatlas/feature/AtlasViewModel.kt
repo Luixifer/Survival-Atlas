@@ -38,6 +38,9 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn<List<Waypoint>?>(viewModelScope, SharingStarted.Eagerly, null)
     val trail = library.trail.catch { error.value = "No se pudo leer el recorrido." }
         .stateIn<List<TrailPoint>?>(viewModelScope, SharingStarted.Eagerly, null)
+    internal val unfinishedTrailSession = library.unfinishedTrailSession
+        .catch { error.value = "No se pudo comprobar el estado del registro GPS." }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
     val expeditions = library.expeditions.catch { error.value = "No se pudo leer el historial de expediciones." }
         .stateIn<List<SavedExpedition>?>(viewModelScope, SharingStarted.Eagerly, null)
     val journal = library.journal.catch { error.value = "No se pudo leer el diario." }
