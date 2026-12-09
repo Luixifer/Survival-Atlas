@@ -175,7 +175,8 @@ fun Atlas(model: AtlasViewModel) {
                             checklist = { instrument("checklist") }, browse = { openTab("browse") },
                             tools = { openTab("tools") }, openInstrument = instrument,
                             openCollection = { nav.navigate("collection/$it") }, openEntry = openEntry,
-                            academy = if (BuildConfig.DEBUG) ({ nav.navigate("academy") }) else null)
+                            academy = if (BuildConfig.DEBUG) ({ nav.navigate("academy") }) else null,
+                            planner = { nav.navigate("expedition-planner") })
                     }
                     if (BuildConfig.DEBUG) {
                         composable("academy") { AcademyHome(settings.academyCorrect) { nav.navigate("academy/$it") } }
@@ -309,6 +310,11 @@ fun Atlas(model: AtlasViewModel) {
                             androidx.compose.runtime.key(list.id) { GearPage(list, model) { nav.navigate("gear-lists") } }
                         }
                         else InstrumentPage(id)
+                    }
+                    composable("expedition-planner") { back ->
+                        ExpeditionPlanner(entries, model::createExpeditionList,
+                            openList = { if (nav.currentBackStackEntry == back) nav.navigate("instrument/checklist") },
+                            openCategory = { nav.navigate("category/$it") })
                     }
                     composable("gear-lists") {
                         GearListsPage(settings.gearLists, model,
