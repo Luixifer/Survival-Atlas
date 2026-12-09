@@ -88,7 +88,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Practica con un cordón suelto",
-    "summary": "Prepara una práctica de identificación de partes de una cuerda.",
+    "summary": "Antes de aprender un nudo, conviene identificar qué parte del cordón se manipula y qué forma tiene cada vuelta. Esta práctica de sobremesa introduce un vocabulario común que facilita seguir las ilustraciones de las fichas posteriores. No requiere peso, herramientas ni un punto de anclaje.",
     "tags": [
       "cuerda"
     ],
@@ -100,26 +100,57 @@
       "casa"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 6,
     "materials": [
-      "Notas"
+      "Cordón corto de práctica",
+      "Mesa despejada"
     ],
     "warnings": [
-      "Este ejercicio no sirve para asegurar cargas ni personas."
+      "Practica únicamente con un cordón corto y suelto sobre una mesa, sin carga ni tensión.",
+      "No enrolles el cordón alrededor del cuerpo, dedos o cuello. No utilices estas prácticas para asegurar personas, animales u objetos."
     ],
     "steps": [
       {
-        "text": "Identifica los dos extremos y la parte central de un cordón sobre una mesa.",
+        "text": "Extiende el cordón sin tensarlo. El extremo que eliges para manipular se denomina chicote o extremo de trabajo; el tramo que permanece sin manipular durante ese movimiento se suele llamar firme. En la ilustración, el segmento ocre destaca el extremo activo del mismo cordón. Puedes cambiar de extremo entre ejercicios; el color solo facilita identificarlo.",
+        "assetId": "diagram_rope_parts",
+        "alt": "Dos ejemplos separados: un cordón recto y un cordón doblado en U. El segmento ocre identifica el extremo de trabajo; el verde muestra el resto del cordón."
+      },
+      {
+        "text": "Dobla suavemente el cordón en forma de U, sin cruzar los dos tramos. Esta forma se denomina seno. Compara el ejemplo inferior de la ilustración con el cordón recto. Si dos partes se cruzan y delimitan un hueco, se forma un bucle. Identifica qué tramo queda por encima y cuál por debajo: distinguir estos cruces es importante al leer un diagrama.",
+        "assetId": "diagram_rope_open_loop",
+        "alt": "Cordón con un bucle abierto y cruce visible, antes de introducir el extremo; no representa un nudo terminado."
+      },
+      {
+        "text": "Vuelve a extender el cordón y señala sucesivamente el extremo activo, el firme y un seno. Autoevaluación: explica la diferencia entre doblar un cordón en U y cruzarlo sobre sí mismo. Si te cuesta seguir el recorrido, utiliza una mesa de color contrastado y observa los cruces sin apretar el cordón. Deshaz cualquier forma antes de comenzar otro ejercicio.",
         "assetId": null,
         "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "Este ejercicio no sirve para asegurar cargas ni personas.",
-    "relatedIds": [
-      "shelter_intro"
+    "mistakes": [
+      "Confundir un seno sin cruce con un bucle cruzado.",
+      "Perder de vista el extremo activo al cambiar de posición.",
+      "Interpretar el aspecto de un nudo como garantía de resistencia."
     ],
-    "sources": [],
+    "limitations": "Introducción al vocabulario y la observación de cordones. No evalúa resistencia, desgaste, compatibilidad de materiales ni aplicaciones de seguridad.",
+    "relatedIds": [
+      "shelter_intro",
+      "knots_overhand_practice",
+      "knots_figure_eight_layout"
+    ],
+    "sources": [
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Terminology",
+        "url": "https://www.animatedknots.com/terminology",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Ropebook",
+        "title": "Knot Terminology",
+        "url": "https://www.ropebook.com/information/knots/terminology/",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
