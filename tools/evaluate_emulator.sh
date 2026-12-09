@@ -61,6 +61,7 @@ run_test offline-navigation -e class "$app.AtlasTest,$app.LibraryTest" || failed
 run_test offline-academy -e class "$app.AcademyPracticeTest" || failed=1
 run_test offline-time -e class "$app.FieldTimeTest" || failed=1
 run_test offline-calculators -e class "$app.ExpeditionCalculatorTest" || failed=1
+run_test offline-field-night -e class "$app.FieldNightTest" || failed=1
 run_test offline-gear -e class "$app.GearTest" || failed=1
 run_test offline-gear-lists -e class "$app.GearListsTest,$app.GearStorageTest" || failed=1
 run_test offline-notes -e class "$app.FieldNotesTest,$app.NotesMigrationTest" || failed=1
