@@ -784,9 +784,9 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Mantener un diario de campo útil",
-    "summary": "Registra información breve y verificable que ayude a reconstruir la ruta, organizar recursos y comunicar incidencias.",
+    "summary": "Un diario de campo reúne observaciones breves que permiten reconstruir lo sucedido durante una salida y aprender de la experiencia. Su utilidad depende de distinguir las referencias confirmadas de las estimaciones y de registrar información cuando hacerlo es seguro. Esta práctica propone una estructura sencilla para anotar el recorrido, las incidencias y las decisiones sin depender de la conexión.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "diario",
@@ -814,42 +814,45 @@
     "mistakes": [
       "Anotar una coordenada estimada como si fuera exacta.",
       "Depender de un único dispositivo sin carga.",
-      "Registrar datos en lugar de atender una urgencia."
+      "Registrar datos en lugar de atender una urgencia.",
+      "Confundir una observación con una conclusión no verificada.",
+      "Suponer que guardar una nota equivale a comunicarla al exterior."
     ],
     "steps": [
       {
-        "text": "Antes de salir, anota la ruta prevista y la hora aproximada de regreso.",
+        "text": "Antes de salir, escribe la fecha, el objetivo, el acceso, la previsión de regreso y las referencias que has identificado en el mapa. Anota también la procedencia y fecha de los datos utilizados para planificar. Comunica el plan a una persona de confianza: conservarlo únicamente en tu cuaderno no permite que otras personas sepan dónde buscarte si surge un problema.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Durante descansos seguros, registra hora, último punto conocido, cambios meteorológicos y recursos que deban reponerse.",
+        "text": "Durante una pausa segura, anota la hora, el último lugar que has reconocido con confianza, el estado del grupo y cualquier cambio relevante del entorno o del material. Puedes usar una fila por observación, siguiendo el esquema de planificación de la ficha. Si registras una posición GPS, indica cuándo se obtuvo y su precisión estimada; si solo es una estimación, identifícala como tal.",
+        "assetId": "diagram_route_sheet",
+        "alt": "Cuaderno esquemático con filas y columnas para ordenar referencias, horarios y anotaciones; no contiene un itinerario real."
+      },
+      {
+        "text": "Separa los hechos de tus interpretaciones. Por ejemplo: «14:20: encontramos el cruce señalizado» describe una observación; «creemos que el siguiente camino llega al refugio» expresa una hipótesis. Si cambias el plan, registra el motivo y comunícalo cuando puedas hacerlo de forma segura. No dediques tiempo a escribir si hay una urgencia o una exposición que requiere atención inmediata.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Diferencia lo observado de las suposiciones. Si cambias el plan, deja constancia y comunícalo cuando sea posible.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Puedes utilizar la nota personal de esta ficha para guardar un resumen local en Survival Atlas. Al volver, revisa qué mejorarías para la siguiente salida.",
+        "text": "Utiliza el diario de expedición o las notas personales de Survival Atlas para conservar un registro local. Las notas no se envían automáticamente a otras personas ni al rescate. Al regresar, revisa qué información te resultó útil y qué dato faltaba. Autoevaluación: ¿otra persona podría distinguir las referencias confirmadas de las estimadas y entender los cambios de plan? Mejora la plantilla antes de la siguiente salida.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Plantilla editorial propia; las notas de la app no son un sistema de seguimiento ni se transmiten al rescate. La app no guarda automáticamente la ubicación.",
+    "limitations": "Plantilla editorial propia para organizar información. No es un sistema de seguimiento remoto, alerta automática ni comunicación con los servicios de emergencia. Las anotaciones del diario no guardan automáticamente tu posición; el registro GPS de recorridos es una herramienta independiente de activación voluntaria.",
     "relatedIds": [
       "navigation_intro",
       "rescue_first_priorities",
-      "equipment_daypack"
+      "equipment_daypack",
+      "navigation_offline_route_sheet"
     ],
     "sources": [
       {
         "organization": "National Park Service",
         "title": "Outdoor Emergency Plan",
         "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
