@@ -16,6 +16,13 @@ class ExpeditionGpxTest {
         assertEquals(saved.name,parsed.name)
         assertEquals(saved.points,parsed.points)
     }
+    @Test fun exportsSmallCoordinatesAsXmlDecimals() {
+        val item=saved.copy(points=listOf(point.copy(latitude=0.0000001,longitude=-0.0000002)))
+        val xml=exportExpeditionGpx(item)
+        assertTrue(xml.contains("lat=\"0.00000010\"") || xml.contains("lat=\"0.0000001\""))
+        assertFalse(xml.contains("E-"))
+        assertEquals(item.points,read(xml).points)
+    }
     @Test fun rejectsUnknownAccuracyAndInvalidCoordinates() {
         val xml=exportExpeditionGpx(saved)
         rejected(xml.replace("<atlas:accuracyMeters>5.0</atlas:accuracyMeters>",""))
