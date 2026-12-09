@@ -1,6 +1,10 @@
 package com.lusanstudios.survivalatlas.feature
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import com.lusanstudios.survivalatlas.core.FieldIcon
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,7 +48,13 @@ internal fun ExpeditionPlanner(
     val plan = expeditionPlan(terrain, duration, weather, activity)
     Page {
         Heading("Planificar expedición")
-        Text("Personaliza un borrador de preparación sin conexión. No comprueba el pronóstico ni la seguridad de una ruta.")
+        Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+            Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FieldIcon("warning", MaterialTheme.colorScheme.onTertiaryContainer)
+                Text("Personaliza un borrador de preparación sin conexión. No comprueba el pronóstico ni la seguridad de una ruta.", Modifier.weight(1f))
+            }
+        }
         Plate {
             FieldSection("1 · Tu salida")
             PlanChoice("Entorno", ExpeditionTerrain.entries, terrain, { it.label }) { terrain = it }
@@ -54,11 +64,13 @@ internal fun ExpeditionPlanner(
         }
         Plate {
             FieldSection("2 · Antes de salir")
+            Text("${plan.checks.size} comprobaciones sugeridas", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             plan.checks.forEach { Text("• $it") }
         }
         Plate {
             FieldSection("3 · Equipo sugerido")
-            Text("${plan.equipment.size} elementos para revisar", color = MaterialTheme.colorScheme.primary)
+            InstrumentReadout("Elementos sugeridos para revisar", plan.equipment.size.toString())
+            Text(plan.name, style = MaterialTheme.typography.titleMedium)
             plan.equipment.forEach { Text("• $it") }
             Text("La lista es orientativa y no exhaustiva. Podrás añadir, quitar y marcar elementos.")
             Button(onClick = { createList(plan.name, plan.equipment, openList) },
@@ -69,8 +81,7 @@ internal fun ExpeditionPlanner(
         FieldSection("4 · Guías relacionadas")
         categories.filter { it.id in plan.topics }.forEach { category ->
             val count = entries.count { it.category == category.id }
-            ActionTile(category.id, category.title, "$count fichas · Consulta la revisión de cada ficha",
-                Modifier.fillMaxWidth()) { openCategory(category.id) }
+            FieldQuickAction(category.id, category.title, "$count fichas · Consulta la revisión de cada ficha") { openCategory(category.id) }
         }
     }
 }

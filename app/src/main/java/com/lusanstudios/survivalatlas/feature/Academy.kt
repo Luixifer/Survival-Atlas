@@ -7,6 +7,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.lusanstudios.survivalatlas.core.FieldIcon
 import com.lusanstudios.survivalatlas.data.AcademyModule
 import com.lusanstudios.survivalatlas.data.academyModules
 import com.lusanstudios.survivalatlas.data.academyReviewIndexes
@@ -16,25 +17,36 @@ internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
     val total = academyModules.sumOf { it.questions.size }
     val complete = academyModules.sumOf { it.completed(correctIds) }
     Page {
-        Cover(categoryArt("navigation"), Modifier.fillMaxWidth().height(150.dp))
+        Cover(categoryArt("navigation"), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         Heading("Academia de campo")
         Text("Práctica offline · Prototipo no revisado", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Plate {
             Text("Mi progreso", style = MaterialTheme.typography.titleLarge)
+            InstrumentReadout("Preguntas acertadas al menos una vez", "$complete / $total")
             Text("$complete de $total preguntas acertadas al menos una vez")
             Text("${academyModules.count { it.completed(correctIds) == it.questions.size }} de ${academyModules.size} módulos completados", style = MaterialTheme.typography.titleMedium)
-            LinearProgressIndicator(progress = { complete.toFloat() / total }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { if (total > 0) complete.toFloat() / total else 0f }, modifier = Modifier.fillMaxWidth())
             Text("No es una certificación ni una guía de emergencia.", style = MaterialTheme.typography.bodyMedium)
         }
         academyModules.forEach { module ->
             Card(onClick = { open(module.id) }, shape = FieldShape, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Cover(categoryArt(module.category), Modifier.fillMaxWidth().height(100.dp))
-                    Text(module.title, style = MaterialTheme.typography.titleLarge)
-                    Text(module.summary)
+                    Cover(categoryArt(module.category), Modifier.fillMaxWidth().height(112.dp))
                     val done = module.completed(correctIds)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        FieldIcon(if (done == module.questions.size) "shield" else "book", dimension = 26)
+                        Text(module.title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                        FieldIcon("chevron")
+                    }
+                    Text(module.summary)
+                    Text("$done / ${module.questions.size} acertadas", style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary)
                     LinearProgressIndicator(progress = { done.toFloat() / module.questions.size }, modifier = Modifier.fillMaxWidth())
-                    Text(if (done == module.questions.size) "Completado · Repasar" else "$done / ${module.questions.size} acertadas · Practicar", style = MaterialTheme.typography.labelLarge)
+                    Text(when {
+                        done == module.questions.size -> "Completado · Repasar"
+                        done == 0 -> "Sin empezar · Practicar"
+                        else -> "En progreso · Practicar"
+                    }, style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
@@ -57,8 +69,10 @@ internal fun AcademyLesson(module: AcademyModule, recordCorrect: (String) -> Uni
         if (index >= indexes.size) {
             Plate {
                 Text("Práctica completada", style = MaterialTheme.typography.headlineSmall)
+                InstrumentReadout("Aciertos en esta sesión", "$score / ${indexes.size}")
                 Text("$score de ${indexes.size} respuestas correctas en esta sesión",
                     style = MaterialTheme.typography.titleLarge)
+                LinearProgressIndicator(progress = { score.toFloat() / indexes.size }, modifier = Modifier.fillMaxWidth())
                 Text("Repite el módulo para practicar de nuevo. El progreso no acredita competencias de supervivencia.")
                 if (missed.isNotEmpty()) {
                     Text("${missed.size} preguntas para repasar")
@@ -99,11 +113,21 @@ internal fun AcademyLesson(module: AcademyModule, recordCorrect: (String) -> Uni
                     Text("Comprobar respuesta")
                 }
             } else {
-                Plate {
-                    Text(if (question.isCorrect(selected)) "Respuesta correcta" else "Vamos a repasarlo",
-                        style = MaterialTheme.typography.titleLarge)
-                    Text("Respuesta: ${question.options[question.correct]}", style = MaterialTheme.typography.titleMedium)
-                    Text(question.explanation)
+                val correct = question.isCorrect(selected)
+                val colors = MaterialTheme.colorScheme
+                Surface(shape = FieldShape,
+                    color = if (correct) colors.primaryContainer else colors.tertiaryContainer,
+                    contentColor = if (correct) colors.onPrimaryContainer else colors.onTertiaryContainer) {
+                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            FieldIcon(if (correct) "shield" else "book",
+                                if (correct) colors.onPrimaryContainer else colors.onTertiaryContainer)
+                            Text(if (correct) "Respuesta correcta" else "Vamos a repasarlo",
+                                Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                        }
+                        Text("Respuesta: ${question.options[question.correct]}", style = MaterialTheme.typography.titleMedium)
+                        Text(question.explanation, style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
                 Button(onClick = { index++ }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(if (index + 1 == indexes.size) "Ver resultado" else "Siguiente pregunta")

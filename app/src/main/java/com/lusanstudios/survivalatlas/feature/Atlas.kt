@@ -2,6 +2,7 @@ package com.lusanstudios.survivalatlas.feature
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.tween
@@ -211,6 +212,7 @@ fun Atlas(model: AtlasViewModel) {
                             item(key = "header") {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Heading("Explorar")
+                                    Text("Biblioteca de supervivencia · sin conexión", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     SearchField(query, { query = it }, submit = { model.rememberSearch(query) })
                                     Filters(entries, difficulty, { difficulty = it }, environment, { environment = it },
                                         type, { type = it })
@@ -306,7 +308,7 @@ fun Atlas(model: AtlasViewModel) {
                             }
                         }
                     }
-                    composable("tools") { ToolsPage(instrument, emergency) }
+                    composable("tools") { ToolsPage(instrument, emergency) { nav.navigate("waypoints") } }
                     composable("instrument/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
                         val id = it.arguments?.getString("id")
                         if (id == "checklist") {
@@ -376,16 +378,17 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
                 val count = section.size
                 val demos = section.count { it.demo }
                 Card(onClick = { open(category.id) }, modifier = Modifier.weight(1f), shape = FieldShape,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                     if (showList) {
                         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically) {
                             Cover(categoryArt(category.id), Modifier.size(if (largeText) 48.dp else 72.dp))
                             CategoryLabel(category, count, demos, Modifier.weight(1f))
-                            if (!largeText) FieldIcon("next")
+                            if (!largeText) FieldIcon("chevron")
                         }
                     } else {
-                        Cover(categoryArt(category.id), Modifier.fillMaxWidth().height(104.dp))
+                        Cover(categoryArt(category.id), Modifier.fillMaxWidth().aspectRatio(16f / 10f))
                         CategoryLabel(category, count, demos, Modifier.padding(12.dp))
                     }
                 }
@@ -399,13 +402,10 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
 private fun CategoryLabel(category: Category, count: Int, demos: Int, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(category.title, style = MaterialTheme.typography.titleMedium)
-        Text(when {
-            count == 1 && demos == 1 -> "1 ficha demo"
-            count == 1 -> "1 ficha"
-            demos > 0 -> "$count fichas · $demos demo"
-            else -> "$count fichas"
-        }, style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(fichaCount(count), style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary)
+        if (demos > 0) Text(if (demos == count) "Pendientes de revisión" else "$demos pendientes de revisión",
+            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
     }
 }
 
@@ -443,7 +443,7 @@ private fun CatalogList(
     LibraryList {
         item(key = "header") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                cover?.let { Cover(it, Modifier.fillMaxWidth().height(116.dp)) }
+                cover?.let { Cover(it, Modifier.fillMaxWidth().aspectRatio(16f / 9f)) }
                 Heading(title)
                 summary?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 SearchField(query, { query = it }, if (cover == null) "Buscar por tema" else "Buscar en esta guía") {
@@ -475,16 +475,20 @@ private fun Filters(entries: List<Entry>, difficulty: String, setDifficulty: (St
     var expanded by rememberSaveable { mutableStateOf(false) }
     val selected = listOf(difficulty, environment, type).filter(String::isNotEmpty)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        OutlinedButton(onClick = { expanded = !expanded }) {
+        OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.heightIn(min = 48.dp)) {
             FieldIcon("settings")
             Spacer(Modifier.size(8.dp))
-            Text(if (expanded) "Ocultar filtros" else "Filtros")
+            Text(if (expanded) "Ocultar filtros" else if (selected.isEmpty()) "Filtros" else "Filtros (${selected.size})")
         }
         if (selected.isNotEmpty()) TextButton(onClick = {
             setDifficulty(""); setEnvironment(""); setType("")
         }) { Text("Limpiar") }
     }
-    if (selected.isNotEmpty()) Text(selected.joinToString(" · "), color = MaterialTheme.colorScheme.primary)
+    if (selected.isNotEmpty()) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+        Text("Filtros activos: " + selected.joinToString(" · "), Modifier.fillMaxWidth().padding(12.dp),
+            style = MaterialTheme.typography.bodyMedium)
+    }
     if (!expanded) return
     Choices("Dificultad", entries.map { it.difficulty }.distinct(), difficulty, setDifficulty)
     Choices("Entorno", entries.flatMap { it.environments }.distinct().sorted(), environment, setEnvironment)
@@ -551,13 +555,21 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
                 Text(category?.title.orEmpty(), style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary)
                 Text(entry.title, style = MaterialTheme.typography.titleMedium)
-                if (entry.demo) Text("Demo / no revisada", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.error)
+                if (entry.demo) Surface(shape = FieldShape,
+                    color = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+                    Text("Demo / no revisada", Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                        style = MaterialTheme.typography.labelMedium)
+                }
                 if (entry.summary.isNotBlank()) Text(entry.summary, style = MaterialTheme.typography.bodyMedium,
                     maxLines = if (largeText) 2 else 3, overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("${entry.difficulty} · ${entry.minutes} min", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FieldIcon("clock", dimension = 16)
+                    Text("${entry.difficulty} · ${entry.minutes} min", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    FieldIcon("chevron", dimension = 18)
+                }
                 if (diagram != null) Text("Incluye ilustración", style = MaterialTheme.typography.labelMedium)
             }
         }
@@ -591,19 +603,36 @@ private fun EntryPage(
         androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Page {
                 val category = categories.first { it.id == entry.category }
-                Text(category.title, color = MaterialTheme.colorScheme.primary,
+                Text(category.title.uppercase(java.util.Locale.forLanguageTag("es-ES")),
+                    color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelLarge)
-                Heading(entry.title)
+                Text(entry.title, Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
                 if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
                     Text("Demo / no revisada",
                         Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
                         color = MaterialTheme.colorScheme.onTertiaryContainer)
                 }
-                Text(listOf(entry.difficulty, "${entry.minutes} min", entry.type)
-                    .plus(entry.environments).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().height(156.dp))
-                Text(entry.summary, Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
-                    style = MaterialTheme.typography.bodyLarge)
+                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (entry.warnings.isNotEmpty()) {
+                    FieldQuickAction("warning", "Consultar precauciones (${entry.warnings.size})",
+                        "Acceso directo a las advertencias",
+                        modifier = Modifier.testTag("entry-jump-warnings"), warning = true) {
+                        scope.launch { sections.getValue("Precauciones").bringIntoView() }
+                    }
+                }
+                FieldQuickAction("list", "Ver apartados de esta ficha",
+                    modifier = Modifier.testTag("entry-open-index")) { indexOpen = true }
+                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Heading("Resumen")
+                    Text(entry.summary, style = MaterialTheme.typography.bodyLarge)
+                    Text((listOf(entry.type) + entry.environments).joinToString(" · "),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 PersonalNote(note, editNote)
                 if (entry.warnings.isNotEmpty()) {
                     Plate(Modifier.bringIntoViewRequester(sections.getValue("Precauciones"))) {
@@ -659,7 +688,10 @@ private fun EntryPage(
                 IconAction("list", "Índice de la ficha") { indexOpen = true }
                 IconAction("book", "Nota personal", editNote)
                 TextButton(onClick = toggle, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                    Text(if (saved) "Quitar de guardados" else "Guardar ficha")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        FieldIcon("saved", dimension = 20)
+                        Text(if (saved) "Quitar de guardados" else "Guardar ficha")
+                    }
                 }
             }
         }
@@ -686,11 +718,17 @@ private fun EntryPage(
 @Composable
 private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step) {
     Plate {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text((index + 1).toString().padStart(2, '0'), color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.titleMedium)
-            Text(step.text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                Text((index + 1).toString().padStart(2, '0'),
+                    Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    style = MaterialTheme.typography.titleLarge)
+            }
+            Text("PASO", style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary)
         }
+        Text(step.text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
         step.asset?.let { EditorialImage(it, step.alt) }
     }
 }
@@ -700,9 +738,8 @@ private fun GuidedPractice(entry: Entry) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
     var index by rememberSaveable(entry.id) { mutableStateOf(0) }
     if (!guided) {
-        Button(onClick = { index = 0; guided = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Iniciar práctica guiada")
-        }
+        FieldQuickAction("book", "Iniciar práctica guiada",
+            "Consulta los ${entry.steps.size} pasos de uno en uno") { index = 0; guided = true }
         entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
@@ -712,12 +749,22 @@ private fun GuidedPractice(entry: Entry) {
                 "navigation" -> "Práctica de orientación"
                 else -> "Consulta guiada de refugio"
             }, style = MaterialTheme.typography.titleMedium)
-            Text("Paso ${current + 1} de ${entry.steps.size}")
+            Text("Paso ${current + 1} de ${entry.steps.size}",
+                style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
                 modifier = Modifier.fillMaxWidth())
-            if (entry.category == "knots") Text("No uses este ejercicio para asegurar personas ni objetos.")
-            else if (entry.category == "navigation") Text("Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno.")
-            else Text("Consulta las precauciones y límites de la ficha y las instrucciones del fabricante.")
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+                Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.Top) {
+                    FieldIcon("warning", MaterialTheme.colorScheme.onTertiaryContainer)
+                    Text(when (entry.category) {
+                        "knots" -> "No uses este ejercicio para asegurar personas ni objetos."
+                        "navigation" -> "Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno."
+                        else -> "Consulta las precauciones y límites de la ficha y las instrucciones del fabricante."
+                    }, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
         }
         androidx.compose.runtime.key(current) { GuideStep(current, entry.steps[current]) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -756,8 +803,18 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     Page {
         Heading("Ajustes")
+        Text("Personalización y datos de Survival Atlas", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Plate {
             SettingsTitle("settings", "Apariencia")
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    FieldIcon(if (settings.theme == "Campo nocturno" || settings.theme == "Oscuro") "moon" else "settings", MaterialTheme.colorScheme.onPrimaryContainer)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Tema actual: ${settings.theme}", style = MaterialTheme.typography.titleMedium)
+                        Text("Tamaño del texto: ${settings.textSize}", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
             Choices("Tema", listOf("Sistema", "Claro", "Oscuro", "Campo nocturno"), settings.theme) {
                 model.theme(it.ifEmpty { "Sistema" })
             }
@@ -776,26 +833,42 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
                 Text("Guardar búsquedas y lecturas recientes", Modifier.weight(1f))
                 Switch(checked = settings.history, onCheckedChange = null)
             }
-            if (settings.history) OutlinedButton(onClick = model::clearHistory) { Text("Borrar historial") }
+            Text(if (settings.history) "El historial se conserva en este dispositivo." else "No se guardan búsquedas ni lecturas recientes.", style = MaterialTheme.typography.bodyMedium)
+            if (settings.history) OutlinedButton(onClick = model::clearHistory, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Borrar historial") }
         }
         Plate {
             SettingsTitle("shield", "Privacidad")
-            Text("Tus guardados y ajustes se quedan en este dispositivo. Las coordenadas de la herramienta no se guardan automáticamente. Las coordenadas que guardes voluntariamente en el diario y en los puntos de referencia se quedan en este dispositivo.")
-            OutlinedButton(onClick = { confirm = true }) { Text("Borrar datos locales") }
+            Text("Tus guardados y ajustes se almacenan localmente. La consulta puntual de coordenadas no guarda automáticamente tu posición. El registro de rutas GPS se activa voluntariamente y puede continuar con la pantalla bloqueada hasta que lo detengas.")
+            Text("El diario, los puntos de referencia, los recorridos y las expediciones se guardan en este dispositivo. Los archivos GPX que exportes quedan bajo tu control fuera de la aplicación.", style = MaterialTheme.typography.bodyMedium)
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer) {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Borrado de datos", style = MaterialTheme.typography.titleMedium)
+                    Text("Elimina tu información local y restablece los ajustes. No elimina los archivos GPX ya exportados.")
+                    OutlinedButton(onClick = { confirm = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Borrar datos locales") }
+                }
+            }
         }
         Plate {
             SettingsTitle("book", "Fuentes y licencias")
             Text("Cada ficha indica sus referencias y estado de revisión. Textos e ilustraciones originales de Survival Atlas.")
-            HorizontalDivider()
-            Text("Survival Atlas ${BuildConfig.VERSION_NAME}")
-            Text("LUSAN STUDIOS", style = MaterialTheme.typography.labelMedium)
+        }
+        Plate {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FieldIcon("brand", dimension = 38)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Survival Atlas", style = MaterialTheme.typography.headlineSmall)
+                    Text("LUSAN STUDIOS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text("Survival Atlas ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Text("Biblioteca e instrumentos de campo sin conexión.", style = MaterialTheme.typography.bodyMedium)
         }
         Spacer(Modifier.height(8.dp))
     }
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("¿Borrar tus datos locales?") },
-        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo, tus notas personales, el diario de expedición, los puntos de referencia y tu progreso de aprendizaje.") },
+        text = { Text("Se detendrá el registro GPS y se borrarán los guardados, el historial, los ajustes, las listas de equipo personalizadas, las notas, el diario, los puntos de referencia, el recorrido activo, las expediciones archivadas y el progreso de aprendizaje. Los archivos GPX ya exportados no se borrarán. Esta acción no se puede deshacer.") },
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )

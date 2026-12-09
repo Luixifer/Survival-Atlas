@@ -34,6 +34,16 @@ class AtlasTest {
         }
     }
 
+    @Test fun priorityFieldShortcutsOpenExistingScreens() {
+        app.onNodeWithTag("home-return-trail").performScrollTo().performClick()
+        app.waitUntil(10_000) { app.onAllNodesWithText("Ruta de regreso").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Ruta de regreso").performScrollTo().assertIsDisplayed()
+        app.onNodeWithContentDescription("Atrás").performClick()
+        app.onNodeWithTag("home-local-signals").performScrollTo().performClick()
+        app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().assertIsDisplayed()
+        app.onNodeWithContentDescription("Atrás").performClick()
+    }
+
     @Test fun searchAndSaveEntryThenOpenSaved() {
         val title = "Lee la hora de un pronóstico"
         app.onNodeWithText("Buscar fichas").performClick()
@@ -60,17 +70,34 @@ class AtlasTest {
         app.onNodeWithText("Buscar en esta guía").performImeAction()
         app.onNodeWithTag("library-list").performScrollToKey("weather_intro")
         app.onNodeWithText("Lee la hora de un pronóstico").performClick()
-        app.onNodeWithContentDescription("Índice de la ficha").performClick()
+        app.onNodeWithTag("entry-open-index").performScrollTo().assertIsDisplayed().performClick()
         app.onNode(hasText("Fuentes y revisión") and hasClickAction()).performScrollTo().performClick()
         app.onNodeWithText("Fuentes y revisión").assertIsDisplayed()
         app.onNodeWithText("Guardar ficha").assertIsDisplayed()
         app.onNodeWithContentDescription("Nota personal").assertIsDisplayed()
     }
 
+    @Test fun toolsDashboardOpensReturnTrailAndSignals() {
+        app.onNodeWithContentDescription("Herramientas").performClick()
+        app.onNodeWithText("Ruta de regreso y lugares").performScrollTo().performClick()
+        app.waitUntil(10_000) { app.onAllNodesWithText("Ruta de regreso").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Ruta de regreso").performScrollTo().assertIsDisplayed()
+        app.onNodeWithContentDescription("Atrás").performClick()
+        app.onNodeWithText("Señalización").performScrollTo().performClick()
+        app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun categoryAndEmergencyNavigation() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Fuego").performScrollTo().performClick()
-        app.onNodeWithTag("library-list").performScrollToKey("fire_intro")
+        // The catalog is populated asynchronously after activity creation.
+        app.waitUntil(10_000) {
+            try {
+                app.onNodeWithTag("library-list").performScrollToKey("fire_intro")
+                true
+            } catch (_: IllegalArgumentException) { false }
+            catch (_: AssertionError) { false }
+        }
         app.onNodeWithText("Revisa las restricciones antes de salir").assertIsDisplayed()
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithContentDescription("Herramientas").performClick()
@@ -107,6 +134,8 @@ class AtlasTest {
         app.onNodeWithText("Nudo llano: práctica con dos colores").performClick()
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
         app.onNodeWithText("Paso 1 de 4").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("No uses este ejercicio para asegurar personas ni objetos.").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("01").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Siguiente").performScrollTo().performClick()
         app.onNodeWithText("Paso 2 de 4").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Anterior").performScrollTo().performClick()

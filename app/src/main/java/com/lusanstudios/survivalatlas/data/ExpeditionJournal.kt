@@ -9,6 +9,15 @@ data class JournalEntry(val id: String, val title: String, val kind: String, val
 internal val journalKinds = listOf("Observación", "Incidencia", "Nota de ruta")
 internal const val maxJournalEntries = 100
 
+internal fun filterJournalEntries(entries: List<JournalEntry>, search: String, kind: String?): List<JournalEntry> {
+    val query = normalized(search.trim())
+    return entries.filter { entry ->
+        (kind == null || entry.kind == kind) &&
+            normalized(entry.title + " " + entry.kind + " " + entry.body).contains(query)
+    }
+}
+
+
 internal fun journalCoordinatesValid(latitude: String, longitude: String): Boolean {
     if (latitude.isBlank() && longitude.isBlank()) return true
     val lat = latitude.trim().replace(',', '.').toDoubleOrNull() ?: return false

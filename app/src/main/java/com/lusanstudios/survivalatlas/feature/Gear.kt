@@ -42,6 +42,26 @@ internal fun gearProgress(gear: List<GearItem>): String =
     else "${gear.count(GearItem::packed)} de ${gear.size} preparados"
 
 @Composable
+internal fun GearProgressPanel(gear: List<GearItem>) {
+    val packed = gear.count(GearItem::packed)
+    val colors = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(gearProgress(gear), style = MaterialTheme.typography.titleLarge)
+        if (gear.isNotEmpty()) {
+            val fraction = packed.toFloat() / gear.size
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("${(packed * 100L / gear.size).toInt()} %", Modifier.weight(1f),
+                    style = com.lusanstudios.survivalatlas.core.InstrumentText, color = colors.primary)
+                Text("${gear.size - packed} pendientes", style = MaterialTheme.typography.bodyMedium)
+            }
+            LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+            if (packed == gear.size) Text("Has marcado todos los elementos. Revisa las condiciones reales antes de salir.",
+                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
 internal fun GearShortcut(list: GearList, open: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(onClick = open, modifier = Modifier.fillMaxWidth(), shape = FieldShape,
@@ -79,11 +99,7 @@ internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Un
                 TextButton(onClick = openLists) { Text("Mis listas") }
                 Plate {
                     Text(list.name, style = MaterialTheme.typography.titleMedium)
-                    Text(gearProgress(gear), style = MaterialTheme.typography.titleLarge)
-                    if (gear.isNotEmpty()) LinearProgressIndicator(
-                        progress = { (gear.size - pending.size).toFloat() / gear.size },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    GearProgressPanel(gear)
                     if (pending.size < gear.size) TextButton(onClick = { reset = true }) { Text("Desmarcar todo") }
                 }
                 Button(onClick = {
@@ -102,7 +118,9 @@ internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Un
             Plate { Text("Todo preparado. Desactiva el filtro para ver tu lista.") }
         }
         items(rows, key = GearItem::id) { item ->
-            Surface(Modifier.fillMaxWidth(), shape = FieldShape, color = MaterialTheme.colorScheme.surface) {
+            Surface(Modifier.fillMaxWidth(), shape = FieldShape,
+                color = if (item.packed) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surfaceContainerHigh,
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f).heightIn(min = 52.dp)
                         .toggleable(item.packed, role = Role.Checkbox,
@@ -111,7 +129,8 @@ internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Un
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Checkbox(checked = item.packed, onCheckedChange = null)
-                        Text(item.name, style = MaterialTheme.typography.bodyLarge)
+                        Text(item.name, style = MaterialTheme.typography.bodyLarge,
+                            color = if (item.packed) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
                     }
                     IconAction("settings", "Editar ${item.name}") {
                         selectedId = item.id

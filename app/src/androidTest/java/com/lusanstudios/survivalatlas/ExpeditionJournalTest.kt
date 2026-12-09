@@ -24,6 +24,12 @@ class ExpeditionJournalTest {
         app.activityRule.scenario.recreate()
         app.waitUntil(10_000) { app.onAllNodesWithText("Ruta de prueba").fetchSemanticsNodes().isNotEmpty() }
         app.onNodeWithText("Latitud: 42.26 · Longitud: 2.96").performScrollTo().assertIsDisplayed()
+        tap("Incidencia")
+        app.onNodeWithText("No hay registros que coincidan.").performScrollTo().assertIsDisplayed()
+        tap("Limpiar filtros")
+        app.onNodeWithText("Ruta de prueba").performScrollTo().assertIsDisplayed()
+        input("Buscar registros", "OBSERVACION")
+        app.onNodeWithText("Ruta de prueba").performScrollTo().assertIsDisplayed()
         tap("Eliminar registro")
         app.onNodeWithText("Eliminar").performClick()
         app.waitUntil(10_000) { app.onAllNodesWithText("Ruta de prueba").fetchSemanticsNodes().isEmpty() }

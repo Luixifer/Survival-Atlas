@@ -50,6 +50,13 @@ internal fun FieldHome(
     Page {
         ExpeditionCover(Panorama, search)
         EmergencyLink(emergency)
+        FieldSection("Acceso rápido en campo")
+        if (waypoints != null) {
+            FieldQuickAction("route", "Ruta de regreso y lugares", "Recorrido GPS y puntos de referencia",
+                modifier = Modifier.testTag("home-return-trail"), onClick = waypoints)
+        }
+        FieldQuickAction("rescue", "Señalización local", "SOS visual y aviso sonoro · no solicita rescate",
+            modifier = Modifier.testTag("home-local-signals")) { openInstrument("signals") }
         if (entries.isNotEmpty()) {
             Text("${entries.size} fichas en tu biblioteca", Modifier.testTag("home-catalog-ready"),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -60,7 +67,6 @@ internal fun FieldHome(
         if (journal != null) ActionTile("book", "Diario de expedición", "Observaciones y notas privadas", Modifier.fillMaxWidth(), journal)
         FieldSection("Instrumentos de campo", "Ver todos", tools)
         QuickFieldTools(openInstrument)
-        if (waypoints != null) ActionTile("pin", "Puntos de referencia", "Lugares guardados · Distancia y rumbo", Modifier.fillMaxWidth(), waypoints)
         recent?.let {
             FieldSection("Continuar leyendo")
             EntryCard(it, openEntry)

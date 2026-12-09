@@ -248,3 +248,45 @@ Modo dedicado al destino seleccionado, con rosa de los vientos fija al norte ver
 ## Brújula dinámica de regreso
 
 Vista relativa al borde superior de la pantalla activada voluntariamente; corrección de declinación con GeomagneticField de Android y una lectura GPS reciente. Descarta sensor de baja precisión, inclinación mayor de 25 grados, pantalla hacia abajo y lecturas antiguas. Detiene el sensor al perder posición, cerrar vista o salir del primer plano; alternativa geográfica fija. Tres pruebas JVM y comprobación instrumentada de desactivación sin GPS. Pendiente CI, calibración y pruebas físicas. Modelo magnético del sistema aproximado. No calcula rutas seguras. Referencias: https://developer.android.com/reference/android/hardware/GeomagneticField y https://developer.android.com/reference/android/hardware/SensorManager . Rama `feature/dynamic-return-compass` basada en PR #36.
+
+
+## Orientación · ruta de regreso manual
+
+Primer registro local de hasta 200 puntos GPS voluntarios, con precisión estimada máxima de 30 m, filtro de separación, recorrido en orden inverso y selección manual de punto. Reutiliza brújula de regreso y DataStore, incluido borrado de datos locales. Sin permisos nuevos, mapa de terreno ni seguimiento automático. La suma de segmentos rectos no representa distancia caminada. Tres pruebas JVM propuestas; compilación, instrumentación y verificación física pendientes. No es una ruta navegable ni garantiza regreso seguro.
+
+
+## Orientación · captura automática visible
+
+Ampliación del registro manual: activación voluntaria, permiso preciso, consultas secuenciales separadas al menos 15 s, persistencia inmediata de muestras válidas, cancelación al abandonar la pantalla activa, parada ante errores y límite. No funciona en segundo plano ni con pantalla bloqueada; pueden faltar tramos incluso durante el registro. Sin nuevos permisos. Se añade prueba JVM de antigüedad monotónica y se habilita instrumentación de la rama. CI y prueba física de ciclo de vida, GPS y batería pendientes.
+
+
+## Orientación · croquis offline del recorrido
+
+Representación vectorial de puntos registrados, norte arriba, escala orientativa, tramos discontinuos, selección táctil y alternativa mediante controles de regreso, zoom 100–400 % y desplazamiento. Proyección local a partir del primer punto; se omite el croquis si supera 20 km de radio o latitud absoluta de 80 grados. No contiene mapas, obstáculos ni información de transitabilidad. Tres pruebas JVM nuevas de proyección, antimeridiano y límites; compilación, accesibilidad, gestos y validación física pendientes.
+
+
+## Orientación · regreso asistido
+
+Consulta GPS automática voluntaria en pantalla activa, con espera mínima de 10 s entre consultas, caducidad de lecturas, precisión máxima estimada de 30 m y parada al salir o perder permiso. Distancia y rumbo al punto seleccionado mediante la brújula existente; suma de tramos restantes registrados desde ese punto, no distancia caminada. Aviso de posible separación del segmento recto seleccionado si excede el umbral orientativo de precisión (mínimo 30 m); no compara segmentos superiores a 500 m ni declara ruta segura. Proximidad orientativa sin avance automático; confirmación manual para consultar punto anterior. Tres pruebas JVM nuevas; CI, GPS, gestos y validación física pendientes.
+
+
+## Orientación · servicio de registro con pantalla apagada
+
+Servicio Android en primer plano de tipo location, no exportado, inicio voluntario desde pantalla visible con ubicación precisa y notificaciones habilitadas. Notificación de control con parada explícita, consultas GPS espaciadas al menos 30 s, sin wakelock ni permiso ACCESS_BACKGROUND_LOCATION, guarda cada muestra aceptada en DataStore. Sin reinicio automático tras interrupciones (START_NOT_STICKY); los puntos se conservan y se puede iniciar otra sesión manualmente. El borrado invalida el token de sesión, reset detiene el servicio. Puede haber huecos por batería, suspensión, falta de señal o cierre del proceso. Límite existente de 200 puntos. Una prueba JVM adicional de aislamiento de sesión. CI, emulador, pruebas físicas con pantalla bloqueada, notificación, revocación, interrupción y batería pendientes. Referencia: https://developer.android.com/develop/background-work/services/fgs/service-types . Declaración de uso de servicio en Play Console pendiente.
+
+
+## Orientación · historial de expediciones
+
+Archivo privado de hasta 30 expediciones, cada una de hasta 200 puntos; nombre editable, fecha, cantidad de muestras, distancia aproximada entre puntos, intervalo temporal entre primera y última muestra y croquis offline. Archivar guarda y vacía el recorrido activo en una sola transacción DataStore, invalida token de sesión, no sobrescribe al alcanzar el límite. Recuperar copia únicamente sobre recorrido activo vacío, preserva original y no inicia GPS. Borrado individual confirmado y reset general integrado; gestión del historial oculta durante registro activo. Tres pruebas JVM adicionales. Pendientes compilación, pruebas de persistencia/gestos, verificación física y cuota de artefactos.
+
+
+## Orientación · intercambio GPX
+
+Exportación GPX 1.1 de expediciones mediante selector de documentos Android, sin nuevos permisos de almacenamiento; contiene nombre, coordenadas, horas y extensión de precisión Atlas. Importación inicial acotada a UTF-8, pista y segmento únicos, 200 puntos, 512 KiB, fechas crecientes y metadatos de precisión Atlas válidos; sin DTD ni entidades externas. Confirmación previa, nueva copia marcada como importada y solo de consulta, no se activa para regreso asistido ni reemplaza ruta activa. No admite GPX genéricos sin precisión ni múltiples segmentos. Aviso de privacidad de coordenadas y proveedor elegido. Tres pruebas JVM añadidas; CI, interoperabilidad y pruebas de archivos físicos pendientes.
+
+
+## Orientación · estabilización y validación
+
+Se verifica la vigencia del token de sesión incluso sin muestra GPS y se vuelve a comprobar permiso/notificación antes de guardar. Exportación GPX usa decimales sin notación científica. Nueva prueba JVM para coordenadas pequeñas y prueba Android real de persistencia, archivo, restauración, intercambio GPX y bloqueo de rutas importadas, incluida en evaluación offline. CI separa fallos de subida de artefactos de compilación/pruebas, conserva advertencias y estado de entrega explícitos; no libera cuota ni recupera el APK. Pendiente ejecución de la revisión completa, validación física y almacenamiento.
+
+Se ha observado además un fallo intermitente de AtlasTest.categoryAndEmergencyNavigation (fire_intro no encontrado al desplazar) en ejecución 48326389135. Se introduce una espera acotada para la carga del catálogo, manteniendo la comprobación de la ficha y las emergencias. Causa asíncrona plausible, pendiente de confirmación por CI.

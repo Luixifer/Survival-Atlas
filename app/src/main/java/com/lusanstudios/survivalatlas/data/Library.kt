@@ -22,6 +22,7 @@ import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -155,6 +156,8 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
     private val store = context.settingsStore
     private val waypointKey = stringPreferencesKey("waypoints_v1")
+    private val trailKey = TrailStore.key
+    private val expeditionsKey = stringPreferencesKey("saved_expeditions_v1")
     private val journalKey = stringPreferencesKey("expedition_journal_v1")
     private val themeKey = stringPreferencesKey("theme")
     private val previousThemeKey = stringPreferencesKey("theme_before_field_night")
@@ -170,6 +173,9 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val visits = dao.visits()
     val notes = dao.notes()
     val waypoints = store.data.map { readWaypoints(it[waypointKey]) }
+    val trail = store.data.map { it[trailKey] }.distinctUntilChanged().map { readTrail(it) }
+    internal val unfinishedTrailSession = store.data.map { it[TrailStore.sessionKey] != null }
+    val expeditions = store.data.map { it[expeditionsKey] }.distinctUntilChanged().map { readExpeditions(it) }
     val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
@@ -379,6 +385,65 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
         }
     }
 
+    suspend fun appendTrail(point: TrailPoint): Boolean {
+        var saved = false
+        store.edit { preferences ->
+            val previous = readTrail(preferences[trailKey])
+            if (canAppendTrail(previous,point)) {
+                preferences[trailKey] = (previous + point).encodeTrail()
+                saved = true
+            }
+        }
+        return saved
+    }
+
+    suspend fun clearTrail() { store.edit { it.remove(trailKey); it.remove(TrailStore.sessionKey) } }
+
+    suspend fun archiveExpedition(name: String) {
+        store.edit { prefs ->
+            val active = readTrail(prefs[trailKey])
+            val history = readExpeditions(prefs[expeditionsKey])
+            require(canArchiveExpedition(history,active,name))
+            val saved = SavedExpedition(UUID.randomUUID().toString(),name.trim(),System.currentTimeMillis(),active)
+            prefs[expeditionsKey] = (history + saved).encodeExpeditions()
+            prefs.remove(trailKey)
+            prefs.remove(TrailStore.sessionKey)
+        }
+    }
+
+    internal suspend fun importExpedition(imported: ImportedGpx) {
+        store.edit { prefs ->
+            val history = readExpeditions(prefs[expeditionsKey])
+            require(canArchiveExpedition(history, imported.points, imported.name))
+            val saved=SavedExpedition(UUID.randomUUID().toString(),imported.name.trim(),System.currentTimeMillis(),imported.points,true)
+            prefs[expeditionsKey]=(history+saved).encodeExpeditions()
+        }
+    }
+
+    suspend fun restoreExpedition(id: String) {
+        store.edit { prefs ->
+            val saved = readExpeditions(prefs[expeditionsKey]).first { it.id == id }
+            require(!saved.imported && canRestoreExpedition(readTrail(prefs[trailKey]),saved))
+            prefs[trailKey] = saved.points.encodeTrail()
+            prefs.remove(TrailStore.sessionKey)
+        }
+    }
+
+    suspend fun renameExpedition(id: String, name: String) {
+        require(validExpeditionName(name))
+        store.edit { prefs ->
+            val history = readExpeditions(prefs[expeditionsKey])
+            require(history.any { it.id == id })
+            prefs[expeditionsKey] = history.map { if(it.id==id) it.copy(name=name.trim()) else it }.encodeExpeditions()
+        }
+    }
+
+    suspend fun deleteExpedition(id: String) {
+        store.edit { prefs ->
+            prefs[expeditionsKey] = readExpeditions(prefs[expeditionsKey]).filterNot { it.id==id }.encodeExpeditions()
+        }
+    }
+
     suspend fun recordAcademyCorrect(questionId: String) {
         store.edit { preferences ->
             preferences[academyCorrectKey] = academyRecordCorrect(preferences[academyCorrectKey].orEmpty(), questionId)
@@ -396,5 +461,31 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
 
     companion object {
         fun open(context: Context) = Library(context, Room.databaseBuilder(context, AtlasDatabase::class.java, "atlas.db").addMigrations(migration1To2).build())
+    }
+}
+
+internal object TrailStore {
+    val key = stringPreferencesKey("return_trail_v1")
+    val sessionKey = stringPreferencesKey("return_trail_session_v1")
+    suspend fun snapshot(context: Context): List<TrailPoint> = readTrail(context.settingsStore.data.first()[key])
+    suspend fun isCurrent(context: Context, token: String): Boolean = context.settingsStore.data.first()[sessionKey]==token
+    suspend fun begin(context: Context, token: String) {
+        context.settingsStore.edit { it[sessionKey] = token }
+    }
+    // A stopped worker must never invalidate a newer recording session.
+    suspend fun end(context: Context, token: String) {
+        context.settingsStore.edit { prefs ->
+            if (prefs[sessionKey] == token) prefs.remove(sessionKey)
+        }
+    }
+
+    suspend fun appendRecording(context: Context, token: String, point: TrailPoint): TrailWriteResult {
+        var result = TrailWriteResult.ENDED
+        context.settingsStore.edit { prefs ->
+            val previous = readTrail(prefs[key])
+            result = recordingWriteDecision(prefs[sessionKey], token, previous, point)
+            if (result == TrailWriteResult.SAVED) prefs[key] = (previous+point).encodeTrail()
+        }
+        return result
     }
 }

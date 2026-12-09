@@ -36,7 +36,10 @@ jobs:
           cp app-debug.apk "$apk"
           sha256sum "$apk" | tee SHA256SUMS
           wc -c "$apk"
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK artifact
+        id: apk_upload
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
         with:
           name: survival-atlas-0.1.5-${{ github.sha }}-debug
           path: |
@@ -44,3 +47,9 @@ jobs:
             app/build/outputs/apk/debug/SHA256SUMS
           if-no-files-found: error
           retention-days: 3
+      - name: Report APK delivery status
+        if: always() && steps.apk_upload.outcome == 'failure'
+        run: |
+          echo "::warning::APK upload failed; build and tests are independent. APK not downloadable from this run."
+          echo '### APK artifact unavailable' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Compilation and artifact delivery are separate; inspect the upload error and storage quota.' >> "$GITHUB_STEP_SUMMARY"

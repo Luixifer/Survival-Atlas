@@ -67,6 +67,68 @@ internal fun ActionTile(icon: String, title: String, detail: String, modifier: M
     }
 }
 
+/** Compact horizontal action, shared by the reader and field dashboard. */
+@Composable
+internal fun FieldQuickAction(
+    icon: String,
+    title: String,
+    detail: String? = null,
+    modifier: Modifier = Modifier,
+    warning: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val accent = if (warning) colors.tertiary else colors.primary
+    val background = if (warning) colors.tertiaryContainer else colors.surfaceContainerHigh
+    val foreground = if (warning) colors.onTertiaryContainer else colors.onSurface
+    Surface(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 60.dp),
+        shape = FieldShape,
+        color = background,
+        contentColor = foreground,
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (warning) accent else colors.outlineVariant),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 13.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FieldIcon(icon, accent, 26)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, color = foreground)
+                if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium,
+                    color = if (warning) foreground else colors.onSurfaceVariant)
+            }
+            FieldIcon("chevron", accent, 20)
+        }
+    }
+}
+
+/** Shared instrument readout; text remains available to accessibility services. */
+@Composable
+internal fun InstrumentReadout(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    warning: Boolean = false,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = FieldShape,
+        color = if (warning) colors.tertiaryContainer else colors.surfaceContainerLowest,
+        contentColor = if (warning) colors.onTertiaryContainer else colors.onSurface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (warning) colors.tertiary else colors.outlineVariant),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelLarge,
+                color = if (warning) colors.onTertiaryContainer else colors.primary)
+            Text(value, style = com.lusanstudios.survivalatlas.core.InstrumentText)
+        }
+    }
+}
+
 @Composable
 internal fun SearchField(value: String, setValue: (String) -> Unit, label: String = "Buscar fichas", submit: () -> Unit = {}) {
     val focus = LocalFocusManager.current
