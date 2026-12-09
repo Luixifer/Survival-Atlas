@@ -90,7 +90,7 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
     key(target?.id) { Page {
         Heading(if (target != null) "Regreso al punto" else "Puntos de referencia")
         if (target != null) OutlinedButton(onClick = { targetId = null }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Volver a mis puntos") }
-        Text("Guarda lugares voluntariamente en este dispositivo. Sin seguimiento ni conexión obligatoria.")
+        Text("Guarda lugares y puntos del recorrido voluntariamente en este dispositivo. Sin seguimiento automático ni conexión obligatoria.")
         Plate {
             FieldSection("Tu posición")
             Button(onClick = {
@@ -109,6 +109,7 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
         if (target != null) ReturnBearingCard(target, fresh)
         else if (points == null) LinearProgressIndicator(Modifier.fillMaxWidth())
         else {
+            ReturnTrailCard(model, fresh)
             Plate {
                 FieldSection("Guardar punto")
                 OutlinedTextField(name,{name=it.take(80)},label={Text("Nombre del lugar")},singleLine=true,modifier=Modifier.fillMaxWidth())
