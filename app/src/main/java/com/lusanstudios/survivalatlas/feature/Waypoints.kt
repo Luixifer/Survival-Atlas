@@ -3,6 +3,7 @@ package com.lusanstudios.survivalatlas.feature
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.SystemClock
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -37,6 +38,9 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
     var latitude by rememberSaveable { mutableStateOf("") }
     var longitude by rememberSaveable { mutableStateOf("") }
     var remove by rememberSaveable { mutableStateOf<String?>(null) }
+    var targetId by rememberSaveable { mutableStateOf<String?>(null) }
+    val target = points?.find { it.id == targetId }
+    BackHandler(enabled = targetId != null) { targetId = null }
     val fine = Manifest.permission.ACCESS_FINE_LOCATION
     val coarse = Manifest.permission.ACCESS_COARSE_LOCATION
     fun locate() {
@@ -74,7 +78,8 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
     // El rumbo se calcula solo con una lectura reciente; nunca es una ruta navegable.
     LaunchedEffect(fix) {
         if (fix != null) {
-            kotlinx.coroutines.delay(30_000)
+            val age = SystemClock.elapsedRealtimeNanos() - (fix?.location?.elapsedRealtimeNanos ?: 0L)
+            kotlinx.coroutines.delay(((30_000_000_000L - age) / 1_000_000L).coerceIn(0L,30_000L))
             fix = null
             status = "Lectura caducada. Actualiza la posición."
         }
@@ -82,8 +87,9 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
     fun currentFresh() = fix?.location?.takeIf {
         SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos in 0L..30_000_000_000L
     }
-    Page {
-        Heading("Puntos de referencia")
+    key(target?.id) { Page {
+        Heading(if (target != null) "Regreso al punto" else "Puntos de referencia")
+        if (target != null) OutlinedButton(onClick = { targetId = null }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Volver a mis puntos") }
         Text("Guarda lugares voluntariamente en este dispositivo. Sin seguimiento ni conexión obligatoria.")
         Plate {
             FieldSection("Tu posición")
@@ -100,7 +106,8 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
             if (status.isNotBlank()) Text(status)
             fresh?.let { Text(String.format(Locale.US,"%.5f, %.5f",it.latitude,it.longitude)) }
         }
-        if (points == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (target != null) ReturnBearingCard(target, fresh)
+        else if (points == null) LinearProgressIndicator(Modifier.fillMaxWidth())
         else {
             Plate {
                 FieldSection("Guardar punto")
@@ -138,18 +145,19 @@ internal fun WaypointsPage(points: List<Waypoint>?, model: AtlasViewModel) {
                     Text(point.accuracy?.let { "Precisión estimada al guardar: ±${it.toInt()} m" } ?: "Coordenadas manuales · precisión desconocida")
                     fresh?.let {
                         val direction = waypointDirection(it.latitude,it.longitude,point.latitude,point.longitude)
-                        val uncertainty = it.accuracy.toDouble() + (point.accuracy ?: 0.0)
+                        val estimate = returnEstimate(direction, it.accuracy.toDouble(), point.accuracy)
                         Text(if(direction.meters < 1000) String.format(Locale.getDefault(),"Distancia aproximada: %.0f m",direction.meters)
                         else String.format(Locale.getDefault(),"Distancia aproximada: %.2f km",direction.meters/1000))
-                        if (direction.bearing != null && direction.meters > maxOf(uncertainty, 10.0))
-                            Text(String.format(Locale.getDefault(),"Rumbo verdadero aproximado: %.0f°",direction.bearing))
+                        if (estimate.bearing != null)
+                            Text("Rumbo verdadero aproximado: " + bearingDisplayDegrees(estimate.bearing) + "°")
                         else Text("Rumbo no fiable cerca del punto o por la geometría.")
                     } ?: Text("Consulta tu posición para calcular distancia y rumbo.")
+                    Button(onClick = { targetId = point.id }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Orientarme hacia este punto") }
                     TextButton(onClick={remove=point.id}) { Text("Eliminar punto") }
                 }
             }
         }
-    }
+    } }
     remove?.let { id ->
         AlertDialog(onDismissRequest={remove=null},title={Text("¿Eliminar punto?")},
             text={Text("Se borrará este lugar del dispositivo.")},
