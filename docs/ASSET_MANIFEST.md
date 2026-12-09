@@ -101,3 +101,12 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_navigation_legend | Mapa ficticio y símbolos vectoriales originales; no es cartografía real ni se reutilizan símbolos de una fuente | navigation_legend_practice | Demo, revisión pendiente |
 | diagram_navigation_bearings | Dial vectorial original con rumbo conceptual de 45 grados | navigation_bearing_practice | Demo, revisión pendiente |
 | diagram_navigation_north | Dos flechas conceptuales originales, ángulo ilustrativo no utilizable | navigation_north_reference | Demo, revisión pendiente |
+
+### Observación meteorológica
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_weather_cloud_forms | Cuatro siluetas conceptuales originales, no fotografías ni copia del Atlas OMM | weather_cloud_shapes | Demo, revisión meteorológica y visual pendiente |
+| diagram_weather_storm_cycle | Vector original de tres fases conceptuales de célula aislada | weather_thunderstorm_development | Demo, revisión pendiente |
+| diagram_weather_wind_gust | Flecha de procedencia y curva ficticia sin mediciones | weather_wind_gusts | Demo, revisión pendiente |
+| diagram_weather_pressure_altitude | Perfil ficticio y puntos de observación; no medición | weather_pressure_interpretation | Demo, revisión pendiente |
