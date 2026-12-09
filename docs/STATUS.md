@@ -288,3 +288,5 @@ Exportación GPX 1.1 de expediciones mediante selector de documentos Android, si
 ## Orientación · estabilización y validación
 
 Se verifica la vigencia del token de sesión incluso sin muestra GPS y se vuelve a comprobar permiso/notificación antes de guardar. Exportación GPX usa decimales sin notación científica. Nueva prueba JVM para coordenadas pequeñas y prueba Android real de persistencia, archivo, restauración, intercambio GPX y bloqueo de rutas importadas, incluida en evaluación offline. CI separa fallos de subida de artefactos de compilación/pruebas, conserva advertencias y estado de entrega explícitos; no libera cuota ni recupera el APK. Pendiente ejecución de la revisión completa, validación física y almacenamiento.
+
+Se ha observado además un fallo intermitente de AtlasTest.categoryAndEmergencyNavigation (fire_intro no encontrado al desplazar) en ejecución 48326389135. Se introduce una espera acotada para la carga del catálogo, manteniendo la comprobación de la ficha y las emergencias. Causa asíncrona plausible, pendiente de confirmación por CI.
