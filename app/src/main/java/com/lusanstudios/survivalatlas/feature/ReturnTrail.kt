@@ -130,7 +130,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
                 Text("Orden inverso. Selecciona manualmente un punto; no hay detección automática de llegada.")
                 val index = selected?.takeIf { it in points.indices }
                 if (index == null) {
-                    Button(onClick = { selected = points.lastIndex }, modifier = Modifier.fillMaxWidth()) { Text("Ver último punto") }
+                    Button(onClick = { selected = points.lastIndex }, modifier = Modifier.fillMaxWidth()) { Text("Iniciar regreso desde el último punto") }
                 } else {
                     val p = points[index]
                     Text("Punto ${index + 1} de ${points.size}" + if (index == 0) " · Inicio" else "")
@@ -143,7 +143,7 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
                         it.hasAccuracy() && validPoint(it.latitude,it.longitude) &&
                             SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos in 0L..30_000_000_000L
                     }
-                    ReturnBearingCard(Waypoint("trail-$index","Punto ${index+1}","Referencia",p.latitude,p.longitude,p.accuracy,p.recordedAt),current)
+                    TrailAssist(points,index,current,onPrevious={ selected=index-1 })
                 }
                 TextButton(onClick = { confirmClear = true }) { Text("Borrar recorrido") }
             }
