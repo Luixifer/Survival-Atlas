@@ -114,4 +114,18 @@ class AtlasTest {
         app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Ver todos los pasos").performScrollTo().performClick()
     }
+
+    @Test fun navigationPracticeUsesItsOwnSafetyContext() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Orientación").performScrollTo().performClick()
+        app.onNodeWithTag("library-list").performScrollToKey("navigation_bearing_practice")
+        app.onNodeWithText("Lee un rumbo en grados").performClick()
+        app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
+        app.onNodeWithText("Práctica de orientación").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Paso 1 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Siguiente").performScrollTo().performClick()
+        app.onNodeWithText("Paso 2 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ver todos los pasos").performScrollTo().performClick()
+    }
 }
