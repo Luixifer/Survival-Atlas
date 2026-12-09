@@ -1,0 +1,30 @@
+package com.lusanstudios.survivalatlas
+
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import org.junit.Rule
+import org.junit.Test
+
+class WaypointsTest {
+    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+    @Test fun manualPointPersistsAndCanBeDeleted() {
+        fun tap(label: String) = app.onNodeWithText(label).performScrollTo().performClick()
+        fun input(label: String, value: String) = app.onNodeWithText(label).performScrollTo().performTextInput(value)
+        tap("Puntos de referencia")
+        tap("Introducir coordenadas")
+        input("Nombre del lugar", "Campamento de prueba")
+        input("Latitud", "42.26")
+        input("Longitud", "2.96")
+        tap("Guardar punto")
+        app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isNotEmpty() }
+        app.activityRule.scenario.recreate()
+        app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isNotEmpty() }
+        tap("Eliminar punto")
+        app.onNodeWithText("Eliminar").performClick()
+        app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isEmpty() }
+    }
+}
