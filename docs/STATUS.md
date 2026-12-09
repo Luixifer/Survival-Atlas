@@ -228,3 +228,8 @@ Rama `feature/night-field-mode`, basada en PR #31. Tema cálido independiente de
 ## Asistente de preparación de expediciones
 
 Rama `feature/expedition-planner`, base PR #32. Cuatro criterios de selección: entorno, pernoctación, condiciones previstas y actividad. Combina plantillas existentes, elimina duplicados y crea una nueva lista editable sin modificar las anteriores. Enlaza categorías de la biblioteca y recordatorios de planificación. No consulta pronósticos ni valida rutas; las sugerencias son orientativas. Dos pruebas JVM y una prueba instrumentada añadidas; CI y revisión visual pendientes. Sin nuevos permisos ni dependencias. No publicado.
+
+
+## Diario de expedición
+
+Registro local de hasta 100 anotaciones con nombre de salida, categoría, texto, fecha de última edición y coordenadas decimales opcionales introducidas manualmente. Búsqueda sin conexión, edición, borrado confirmado e integración con el borrado de datos locales. Sin rastreo de fondo, avisos automáticos, permisos adicionales ni sincronización. Dos pruebas JVM y un recorrido instrumentado de persistencia añadidos. Se ajustan los tests de tema nocturno (etiqueta Sistema duplicada) y del planificador (limpieza de lista de prueba que interfería con GearTest). Pendientes CI y revisión visual. PR #33 compiló y pasó la prueba específica del planificador, pero fallaron esas pruebas de regresión y la cuota de artefactos.

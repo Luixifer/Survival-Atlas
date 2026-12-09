@@ -154,6 +154,7 @@ data class Settings(val theme: String = "Sistema", val textSize: String = "Siste
 class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
     private val store = context.settingsStore
+    private val journalKey = stringPreferencesKey("expedition_journal_v1")
     private val themeKey = stringPreferencesKey("theme")
     private val previousThemeKey = stringPreferencesKey("theme_before_field_night")
     private val sizeKey = stringPreferencesKey("text_size")
@@ -167,6 +168,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     val favorites = dao.favorites().map { it.toSet() }
     val visits = dao.visits()
     val notes = dao.notes()
+    val journal = store.data.map { readJournal(it[journalKey]) }
     val settings = store.data.map { preferences ->
         Settings(preferences[themeKey] ?: "Sistema", preferences[sizeKey] ?: "Sistema",
             preferences[historyKey] ?: false,
@@ -339,6 +341,24 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     }
 
     suspend fun deleteNote(entryId: String) = dao.deleteNote(entryId)
+
+    suspend fun saveJournal(id: String?, title: String, kind: String, body: String, lat: String, lon: String) {
+        require(title.trim().length in 1..80 && body.trim().length in 1..2000)
+        require(kind in journalKinds && lat.length <= 24 && lon.length <= 24 && journalCoordinatesValid(lat, lon))
+        store.edit { preferences ->
+            val previous = readJournal(preferences[journalKey])
+            require(if (id == null) previous.size < maxJournalEntries else previous.any { it.id == id })
+            val entry = JournalEntry(id ?: UUID.randomUUID().toString(), title.trim(), kind, body.trim(),
+                lat.trim(), lon.trim(), System.currentTimeMillis())
+            preferences[journalKey] = (previous.filterNot { it.id == entry.id } + entry).encodeJournal()
+        }
+    }
+
+    suspend fun deleteJournal(id: String) {
+        store.edit { preferences ->
+            preferences[journalKey] = readJournal(preferences[journalKey]).filterNot { it.id == id }.encodeJournal()
+        }
+    }
 
     suspend fun recordAcademyCorrect(questionId: String) {
         store.edit { preferences ->

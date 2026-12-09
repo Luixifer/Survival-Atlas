@@ -1,6 +1,7 @@
 package com.lusanstudios.survivalatlas
 
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -33,6 +34,6 @@ class FieldNightTest {
         awaitAction(activate)
         app.onNodeWithContentDescription("Ajustes").performClick()
         app.onNodeWithText("Claro").performScrollTo().assertIsSelected()
-        app.onNodeWithText("Sistema").performScrollTo().performClick()
+        app.onNodeWithTag("choice-Tema-Sistema").performScrollTo().performClick()
     }
 }
