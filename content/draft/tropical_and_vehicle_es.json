@@ -531,9 +531,9 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Elegir un refugio ventilado frente a lluvia tropical",
-    "summary": "Un emplazamiento seguro y la protección frente a lluvia e insectos importan más que improvisar una estructura compleja.",
+    "summary": "En ambientes tropicales, la lluvia, la humedad persistente y los insectos pueden afectar al descanso y al estado del material. Un refugio adecuado debe formar parte de un emplazamiento seguro y de una planificación que tenga en cuenta las alertas locales. Aprende a distinguir las funciones de la cubierta, la ventilación y la protección frente a insectos.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "refugio",
@@ -551,45 +551,51 @@
       "campamento"
     ],
     "materials": [
-      "Tienda o toldo adecuado",
-      "Mosquitera",
-      "Bolsa para ropa seca"
+      "Tienda o toldo adecuado a las condiciones",
+      "Mosquitera compatible",
+      "Bolsa para proteger ropa y material sanitario",
+      "Información meteorológica y avisos locales"
     ],
     "warnings": [
       "No instales el refugio en cauces, zonas de crecida, bajo ramas inestables o en terrenos prohibidos.",
-      "No enciendas aparatos de combustión dentro de una tienda o refugio cerrado."
+      "No enciendas aparatos de combustión dentro de una tienda o refugio cerrado.",
+      "Una tienda o un toldo no constituyen protección segura frente a rayos, inundaciones o caída de árboles. Si las condiciones son peligrosas, no improvises un refugio para permanecer en ellas."
     ],
     "mistakes": [
       "Confundir suelo seco en ese momento con ausencia de riesgo de inundación.",
-      "Cerrar el refugio sin ventilación."
+      "Cerrar el refugio sin ventilación.",
+      "Depender de una mosquitera dañada.",
+      "Confundir la resistencia de una cubierta frente a lluvia con la protección frente a una tormenta peligrosa."
     ],
     "steps": [
       {
-        "text": "Identifica un lugar autorizado, estable y alejado de zonas inundables.",
+        "text": "Consulta antes de salir la previsión, los avisos de crecidas y las restricciones del área. Utiliza un lugar autorizado, estable y alejado de zonas inundables y árboles peligrosos. Las lluvias pueden cambiar el estado de los cauces rápidamente. Si no puedes valorar el emplazamiento, solicita información a responsables locales o cambia de plan.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Instala el equipo de acuerdo con su manual, manteniendo ventilación y protección frente a la lluvia.",
+        "text": "Observa la sección conceptual: una cubierta exterior recibe la lluvia, las aberturas permiten el intercambio de aire y una malla protege el espacio interior frente a insectos. El dibujo no especifica dimensiones ni un montaje resistente. Instala el equipo real únicamente conforme a su manual y mantén libres las aberturas de ventilación y salida.",
+        "assetId": "diagram_tropical_shelter",
+        "alt": "Sección ficticia de una cubierta exterior frente a lluvia con un espacio interior protegido por malla y flechas de intercambio de aire. No representa un diseño estructural ni una garantía de estanqueidad."
+      },
+      {
+        "text": "Conserva una zona seca para el descanso y protege la ropa de reserva y el material sanitario de la humedad. Comprueba que la mosquitera no presenta roturas y que está instalada según sus instrucciones. En lugares con riesgo de enfermedades transmitidas por mosquitos, utiliza también las medidas preventivas recomendadas por las autoridades sanitarias. No consideres la mosquitera una protección absoluta.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Conserva una zona seca para el descanso, ropa y material sanitario; revisa el estado de la mosquitera.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si cambia el tiempo o el emplazamiento se vuelve inseguro, trasládate por una salida segura y comunica el cambio si procede.",
+        "text": "Reevalúa las condiciones si aumenta la lluvia o aparece un aviso. Si el emplazamiento se vuelve inseguro, abandónalo por una salida segura, sin cruzar aguas de crecida; solicita ayuda si no puedes salir sin exponerte. Autoevaluación: explica qué función cumple cada capa del esquema y por qué mantener el interior seco no elimina el peligro de inundación.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Selección de emplazamiento y equipo, no diseño estructural ni garantía frente a tormentas.",
+    "limitations": "Introducción a la elección de equipo y emplazamiento. No contiene un diseño estructural, instrucciones de construcción ni garantías frente a inundaciones, rayos o enfermedades transmitidas por insectos.",
     "relatedIds": [
       "equipment_mosquito_protection",
       "fire_cold_co",
-      "environments_wetland_risks"
+      "environments_wetland_risks",
+      "shelter_site_observation",
+      "shelter_condensation"
     ],
     "sources": [
       {
@@ -609,6 +615,12 @@
         "title": "Health and Safety",
         "url": "https://dlnr.hawaii.gov/dsp/health-safety/",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Preventing Mosquito Bites While Traveling",
+        "url": "https://www.cdc.gov/mosquitoes/prevention/preventing-mosquito-bites-while-traveling.html",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
