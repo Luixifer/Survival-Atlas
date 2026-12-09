@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="200dp" android:viewportWidth="320" android:viewportHeight="200">
+    <!-- Separate examples: straight cord above, a folded cord below. Not a knot. -->
+    <path android:fillColor="#F4EDD9" android:pathData="M0,0H320V200H0Z"/>
+    <path android:strokeColor="#C5C6A8" android:strokeWidth="1" android:pathData="M16,100H304"/>
+    <path android:strokeColor="#395B45" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M28,58H292"/>
+    <path android:strokeColor="#D0A05E" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M28,58H60"/>
+    <path android:strokeColor="#819C78" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M70,55H285"/>
+    <path android:strokeColor="#395B45" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M32,128H232C292,128 292,173 232,173H32"/>
+    <path android:strokeColor="#D0A05E" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M32,128H60"/>
+    <path android:strokeColor="#819C78" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M70,125H232C285,125 285,170 232,170H38"/>
+    <path android:strokeColor="#886841" android:strokeWidth="1.5" android:pathData="M28,32V44M60,32V44M28,37H60M90,37H278M90,32V44M278,32V44M281,139L298,139M298,139V163M281,163H298"/>
+</vector>
