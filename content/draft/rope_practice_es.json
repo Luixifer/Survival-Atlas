@@ -148,7 +148,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Ordena un cordón en forma de ocho",
-    "summary": "Practica una disposición alterna para ordenar un cordón corto sobre una superficie.",
+    "summary": "Ordenar un cordón corto en vueltas alternas permite observar cómo se cruzan y se liberan sus tramos. La disposición en ocho no es un nudo: conserva los extremos libres y sirve como ejercicio de organización del material. Practica sobre una mesa y compara el resultado con una disposición en círculos, sin aplicar carga.",
     "tags": [
       "cuerda",
       "orden",
@@ -159,7 +159,7 @@
       "figure 8 flake"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Práctica",
     "environments": [
       "casa"
@@ -173,41 +173,50 @@
     ],
     "steps": [
       {
-        "text": "Extiende el cordón y localiza sus extremos; elimina las torsiones que puedas ver.",
-        "assetId": null,
-        "alt": null
+        "text": "Despeja una mesa y extiende un cordón corto de práctica. Identifica ambos extremos antes de empezar. Si encuentras una torsión o un cruce, acomódalo suavemente con el cordón apoyado sobre la superficie. No lo enrolles alrededor de la mano ni utilices un cordón unido a un objeto.",
+        "assetId": "diagram_rope_parts",
+        "alt": "Un cordón recto y un segundo ejemplo doblado en U. El segmento ocre identifica el extremo activo; el resto del cordón aparece en verde."
       },
       {
-        "text": "Deposita una vuelta hacia la izquierda y la siguiente hacia la derecha, formando una figura de ocho sobre la mesa.",
+        "text": "Deposita vueltas amplias hacia lados alternos, dejando que el cordón forme dos lóbulos, como un ocho horizontal. El primer esquema representa el recorrido general del cordón, no una secuencia exacta de cruces. No introduzcas un extremo dentro de las vueltas ni cierres el conjunto con un nudo. Mantén ambos extremos visibles.",
         "assetId": "diagram_eight_layout_a",
         "alt": "Cordón corto dispuesto con dos lóbulos, cruzado en el centro, como un ocho horizontal."
       },
       {
-        "text": "Añade otra vuelta alterna sin apretar ni atar el conjunto. Mantén visibles los extremos.",
+        "text": "Continúa con otra vuelta alterna si la longitud del cordón lo permite. Compara los dos esquemas: el segundo representa varias vueltas ligeramente desplazadas para poder distinguirlas. No intentes reproducir un cruce que no puedas observar. El objetivo es una disposición suelta, no un conjunto compacto ni una preparación para aplicar fuerza.",
         "assetId": "diagram_eight_layout_b",
         "alt": "Dos recorridos en forma de ocho superpuestos y desplazados ligeramente para distinguir las vueltas; no es un nudo."
       },
       {
-        "text": "Levanta despacio el extremo superior para observar si las vueltas se liberan sin engancharse. Vuelve a extender el cordón si se cruza.",
+        "text": "Levanta despacio un extremo libre, sin tirar con fuerza. Observa si las vueltas se liberan o si alguna queda atrapada debajo de otra. Ante un enganche, deja de tirar y extiende de nuevo el cordón. Autoevaluación: explica por qué la figura de ocho no es un nudo y comprueba que puedes recuperar los dos extremos. Repite el ejercicio sin aumentar la tensión.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Enrollarlo alrededor del cuerpo o de una mano.",
-      "Tirar de un cordón que se ha enganchado."
+      "Tirar de un cordón que se ha enganchado.",
+      "Atar los extremos y convertir el ejercicio de organización en otro montaje.",
+      "Confundir una disposición en ocho con un nudo en ocho."
     ],
-    "limitations": "Ejercicio de organización de cordones pequeños. No es un procedimiento de preparación de líneas de seguridad o de trabajo.",
+    "limitations": "Ejercicio de organización con cordones cortos y sueltos. Los dibujos son esquemas de disposición, no planos de montaje. No evalúa la resistencia, la liberación bajo carga ni la preparación de cuerdas para trabajo, escalada o rescate.",
     "relatedIds": [
       "knots_intro",
       "bushcraft_intro",
-      "knots_figure_eight_stop"
+      "knots_figure_eight_stop",
+      "knots_overhand_practice"
     ],
     "sources": [
       {
         "organization": "Animated Knots by Grog",
         "title": "Figure 8 Flake",
         "url": "https://www.animatedknots.com/figure-8-flake-knot",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Rope Care",
+        "url": "https://www.animatedknots.com/rope-care-knots",
         "accessDate": "2026-12-09"
       }
     ],
