@@ -5,7 +5,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Nudo simple: práctica de sobremesa",
-    "summary": "Aprende la forma elemental de un nudo de tope con un cordón sin carga.",
+    "summary": "El nudo simple es una de las formas elementales de nudo de tope en un solo cordón. Aprender su recorrido ayuda a reconocer el cruce inicial, el paso del chicote por un hueco y la forma que resulta al acomodar el cordón. Esta ficha propone una práctica de mesa sin carga; no pretende enseñar una aplicación resistente ni de seguridad.",
     "tags": [
       "cordón",
       "nudo de tope"
@@ -15,49 +15,54 @@
       "overhand"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
-      "Cordón de práctica"
+      "Cordón corto de práctica",
+      "Mesa despejada"
     ],
     "warnings": [
-      "Solo para aprendizaje sin carga. No utilizar para escalar, asegurar personas, rescatar, remolcar ni suspender objetos."
+      "Solo para aprendizaje sin carga. No utilizar para escalar, asegurar personas, rescatar, remolcar ni suspender objetos.",
+      "No cierres el cordón alrededor del cuerpo, dedos ni cuello. No hagas pruebas de carga."
     ],
     "steps": [
       {
-        "text": "Deja el cordón sobre una superficie estable y cruza un extremo sobre el tramo largo para formar un bucle abierto.",
+        "text": "Apoya el cordón suelto sobre una mesa de color contrastado. Distingue el chicote que vas a manipular del tramo largo o firme. Forma un bucle amplio cruzando el extremo sobre el tramo largo; conserva visibles los dos extremos. La primera ilustración solo muestra el cruce de partida: todavía no hay un nudo terminado.",
         "assetId": "diagram_rope_open_loop",
         "alt": "Cordón verde con un bucle abierto y cruce visible, antes de introducir el extremo. No representa un nudo terminado."
       },
       {
-        "text": "Introduce el extremo libre por el hueco del bucle y tira suavemente de ambos lados.",
-        "assetId": null,
-        "alt": null
+        "text": "Introduce el chicote por el hueco del bucle. La flecha ocre del segundo esquema señala el movimiento hacia el hueco; no dibuja el recorrido tridimensional completo. Observa físicamente por qué lado pasa el cordón, sin confundir la flecha con una parte de la cuerda. Acomoda el conjunto suavemente hasta que aparezca la forma del nudo, sin apretar con fuerza.",
+        "assetId": "diagram_overhand_motion",
+        "alt": "Bucle abierto de cordón verde con su chicote destacado en ocre; una flecha orientativa indica el movimiento hacia el hueco. No es un dibujo del nudo terminado."
       },
       {
-        "text": "Deshaz el ejercicio y repítelo, sin utilizar peso ni aplicar fuerza.",
+        "text": "Deshaz el ejercicio y repítelo con calma. Un nudo simple puede quedar difícil de deshacer si se aprieta. Autoevaluación: explica qué diferencia existe entre el bucle inicial y el cordón después de introducir el extremo. Comprueba que sigues reconociendo ambos extremos y deshaz cualquier cruce imprevisto. No aumentes la fuerza para comprobar su resistencia.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Confundir el bucle inicial con el nudo completo.",
-      "Emplear una práctica como elemento de seguridad."
+      "Emplear una práctica como elemento de seguridad.",
+      "Confundir una flecha de movimiento con un tramo real del cordón.",
+      "Apretar el ejercicio hasta dificultar su desmontaje."
     ],
-    "limitations": "La resistencia depende del material y del montaje. No se evalúa resistencia ni se certifica ninguna aplicación de carga.",
+    "limitations": "Práctica de reconocimiento y manipulación sin carga. La resistencia depende del material, estado y montaje. No certifica ninguna aplicación de carga ni sirve como formación de escalada, rescate o trabajos con cuerdas.",
     "relatedIds": [
       "knots_intro",
-      "bushcraft_intro"
+      "bushcraft_intro",
+      "knots_figure_eight_stop"
     ],
     "sources": [
       {
         "organization": "Animated Knots by Grog",
         "title": "Overhand Knot",
         "url": "https://www.animatedknots.com/overhand-knot",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
