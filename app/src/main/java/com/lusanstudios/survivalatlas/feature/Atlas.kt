@@ -601,6 +601,20 @@ private fun EntryPage(
                 }
                 Text(listOf(entry.difficulty, "${entry.minutes} min", entry.type)
                     .plus(entry.environments).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+                if (entry.warnings.isNotEmpty()) {
+                    OutlinedButton(
+                        onClick = { scope.launch { sections.getValue("Precauciones").bringIntoView() } },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("entry-jump-warnings")
+                    ) {
+                        Text("Consultar precauciones (${entry.warnings.size})")
+                    }
+                }
+                OutlinedButton(
+                    onClick = { indexOpen = true },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("entry-open-index")
+                ) {
+                    Text("Ver apartados de esta ficha")
+                }
                 Cover(categoryArt(entry.category), Modifier.fillMaxWidth().height(156.dp))
                 Text(entry.summary, Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
                     style = MaterialTheme.typography.bodyLarge)
