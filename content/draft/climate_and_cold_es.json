@@ -971,9 +971,9 @@
     "categoryId": "fire",
     "locale": "es",
     "title": "Calor en invierno sin riesgo de monóxido",
-    "summary": "La necesidad de calor no justifica encender un aparato de combustión dentro de una tienda o refugio cerrado.",
+    "summary": "El monóxido de carbono (CO) es un gas tóxico que puede producirse durante la combustión. No se detecta por el olor ni por el color. Una tienda, un vehículo o un refugio cerrado pueden acumular concentraciones peligrosas cuando se utilizan aparatos de combustión. La prevención comienza con un sistema de abrigo que no dependa del fuego.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "monóxido de carbono",
@@ -991,7 +991,8 @@
     ],
     "materials": [
       "Ropa de abrigo",
-      "Equipo de aislamiento"
+      "Equipo de aislamiento",
+      "Protección frente a viento y lluvia"
     ],
     "warnings": [
       "El monóxido de carbono es invisible e inodoro y puede causar intoxicación mortal.",
@@ -1000,31 +1001,33 @@
     "mistakes": [
       "Confiar en una abertura pequeña para garantizar ventilación.",
       "Usar el hornillo para dormir caliente.",
-      "Creer que el olor permite detectar el monóxido."
+      "Creer que el olor permite detectar el monóxido.",
+      "Esperar a percibir olor para abandonar un recinto.",
+      "Regresar a un recinto sospechoso sin que los servicios competentes confirmen su seguridad."
     ],
     "steps": [
       {
-        "text": "Antes de salir, planifica protección térmica que no dependa de mantener un fuego encendido.",
+        "text": "Planifica el abrigo mediante ropa, aislamiento del suelo y equipo de descanso adecuados a las condiciones. Si no puedes mantener la protección térmica sin utilizar una fuente de combustión en un espacio cerrado, modifica o cancela la actividad. No consideres el hornillo un sistema de calefacción para dormir.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Usa los aparatos de cocción en condiciones permitidas y siguiendo las instrucciones del fabricante, en un espacio exterior adecuado.",
+        "text": "Observa la advertencia del esquema: un hornillo dentro de una tienda está tachado. No utilices aparatos portátiles de gas, carbón u otros combustibles dentro de tiendas, vehículos ni refugios cerrados. Una abertura o una cremallera entreabierta no garantizan que el CO no se acumule. Utiliza los aparatos únicamente en condiciones exteriores permitidas y según sus instrucciones.",
+        "assetId": "diagram_co_enclosed_warning",
+        "alt": "Sección conceptual de una tienda con un hornillo en su interior y una gran cruz de prohibición; indica el peligro de combustión en un espacio cerrado."
+      },
+      {
+        "text": "Recuerda que el CO no presenta olor ni color. Dolor de cabeza, mareo, debilidad, náuseas o confusión pueden aparecer durante una intoxicación, aunque esos síntomas no bastan para diagnosticarla. Si existe una sospecha de exposición, no esperes a confirmar un olor ni permanezcas dentro para investigar el aparato.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mantén distancia de material inflamable y de combustible. No improvises calefacción con restos de vehículos o aeronaves.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si sospechas exposición al monóxido, sal al aire libre sin ponerte en peligro y llama a emergencias.",
+        "text": "Ante una posible exposición, sal al aire libre sin ponerte en peligro y solicita asistencia urgente. No vuelvas a entrar en un lugar potencialmente contaminado para recuperar material ni intentes rescatar a alguien exponiéndote al gas. Sigue las instrucciones de emergencias. Autoevaluación: explica por qué abrir un poco la tienda no convierte el uso de un hornillo interior en seguro.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Prevención de intoxicación e incendio, no instrucciones de construcción de refugios de nieve o de instalación de calefacción.",
+    "limitations": "Prevención de incendio e intoxicación por CO. No diagnostica ni trata intoxicaciones y no proporciona instrucciones de instalación de calefacción. Una sospecha de exposición requiere valoración urgente.",
     "relatedIds": [
       "shelter_cold_backup",
       "equipment_cold_layers",
@@ -1042,6 +1045,12 @@
         "title": "Preventing Hypothermia",
         "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Clinical Guidance for Carbon Monoxide Poisoning",
+        "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
