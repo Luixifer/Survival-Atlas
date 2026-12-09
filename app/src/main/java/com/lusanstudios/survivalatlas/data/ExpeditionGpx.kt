@@ -43,6 +43,9 @@ private fun gpxDecimal(value: Double): String = BigDecimal.valueOf(value).toPlai
 internal fun exportExpeditionGpx(expedition: SavedExpedition): String {
     require(validExpeditionName(expedition.name) && expedition.points.size in 1..maxTrailPoints &&
         expedition.points.all(::validTrailPoint))
+    require(expedition.points.zipWithNext().all { (a, b) -> b.recordedAt > a.recordedAt }) {
+        "Las fechas de los puntos deben estar en orden estrictamente creciente"
+    }
     return buildString {
         append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
         append("<gpx version=\"1.1\" creator=\"Survival Atlas\" xmlns=\"$gpxNamespace\" xmlns:atlas=\"$atlasGpxNamespace\">\n")
