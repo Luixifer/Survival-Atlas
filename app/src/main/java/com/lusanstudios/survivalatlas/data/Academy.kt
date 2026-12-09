@@ -48,7 +48,44 @@ internal val academyModules = listOf(
             listOf("Una alternativa de escritura que puedes elegir", "Una identificación de una especie", "Un diagnóstico médico"),
             0, "El buscador sugiere términos para consultar. Una sugerencia no certifica identidades ni sustituye una valoración profesional.")
     )),
+    AcademyModule("library", "Explora tu biblioteca", "Encuentra, guarda y consulta fichas con autonomía.", "knots", listOf(
+        AcademyQuestion("library_01_v1", "¿Qué función permite recuperar una ficha sin volver a buscarla?",
+            listOf("Cambiar el brillo", "Añadirla a favoritos", "Borrar el historial"), 1,
+            "Los favoritos ofrecen acceso directo a las fichas que has elegido guardar."),
+        AcademyQuestion("library_02_v1", "Si el dibujo de una ficha es pequeño, ¿qué puedes hacer cuando tiene visor?",
+            listOf("Abrir la ilustración y ampliarla", "Cambiar la fecha del móvil", "Eliminar la ficha"), 0,
+            "El visor permite ampliar y desplazar una ilustración disponible sin cambiar su contenido."),
+        AcademyQuestion("library_03_v1", "¿Dónde puedes consultar los materiales propuestos en una ficha?",
+            listOf("Solo en ajustes", "En el marcador telefónico", "En el apartado de equipo de la ficha"), 2,
+            "El apartado de equipo recoge los materiales de esa ficha. Elige únicamente los pertinentes para tu lista.")
+    )),
+    AcademyModule("instruments", "Conoce tus instrumentos", "Interpreta las etiquetas y límites de las herramientas del móvil.", "weather", listOf(
+        AcademyQuestion("instruments_01_v1", "¿Qué significa que la brújula muestre «Sin rumbo disponible»?",
+            listOf("El rumbo es cero grados", "No hay una lectura utilizable en ese momento", "El teléfono apunta al norte"), 1,
+            "La ausencia de lectura no es una dirección. No debes interpretarla como un rumbo de cero grados."),
+        AcademyQuestion("instruments_02_v1", "¿Qué dato del panel de posición describe cuánto tiempo ha pasado desde la lectura?",
+            listOf("La antigüedad de la lectura", "El tema de la aplicación", "El nombre del instrumento"), 0,
+            "La antigüedad permite distinguir cuándo se obtuvo la lectura, no garantiza que siga representando la posición actual."),
+        AcademyQuestion("instruments_03_v1", "¿Qué ofrece el barómetro de Survival Atlas?",
+            listOf("Una alerta oficial de tormentas", "Un pronóstico garantizado", "Una lectura de presión ambiente si hay sensor"), 2,
+            "El instrumento muestra presión del sensor y una referencia relativa opcional; no predice el tiempo.")
+    )),
+    AcademyModule("organize", "Prepara tu biblioteca offline", "Practica organización de notas, listas y recursos.", "shelter", listOf(
+        AcademyQuestion("organize_01_v1", "¿Cómo compruebas si una lista nueva contiene lo que necesitas?",
+            listOf("Revisando sus elementos antes de marcar los preparados", "Dando por completa cualquier plantilla", "Eligiendo el título más largo"), 0,
+            "Las plantillas son puntos de partida; la revisión personal permite adaptar sus elementos."),
+        AcademyQuestion("organize_02_v1", "¿Qué distingue un apunte personal de una ficha editorial?",
+            listOf("El apunte cambia las fuentes de la ficha", "El apunte es independiente y se guarda localmente", "El apunte se publica al guardarlo"), 1,
+            "Las notas personales no alteran las fichas ni se publican automáticamente."),
+        AcademyQuestion("organize_03_v1", "¿Qué es útil comprobar antes de salir sin conexión?",
+            listOf("Solo el color de la portada", "Que se borren todos los favoritos", "Que las fichas y herramientas que necesitas se abran"), 2,
+            "Una comprobación previa ayuda a detectar qué recursos están disponibles localmente.")
+    )),
 )
 internal val academyQuestionIds = academyModules.flatMap { it.questions }.map { it.id }.toSet()
 internal fun academyRecordCorrect(previous: Set<String>, questionId: String): Set<String> =
     if (questionId in academyQuestionIds) previous + questionId else previous
+
+/** Stable original indexes; ignore invalid or repeated input from a previous round. */
+internal fun academyReviewIndexes(questionCount: Int, missed: IntArray): IntArray =
+    missed.filter { it in 0 until questionCount }.distinct().toIntArray()
