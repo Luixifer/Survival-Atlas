@@ -212,6 +212,7 @@ fun Atlas(model: AtlasViewModel) {
                             item(key = "header") {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Heading("Explorar")
+                                    Text("Biblioteca de supervivencia · sin conexión", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     SearchField(query, { query = it }, submit = { model.rememberSearch(query) })
                                     Filters(entries, difficulty, { difficulty = it }, environment, { environment = it },
                                         type, { type = it })
@@ -377,16 +378,17 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
                 val count = section.size
                 val demos = section.count { it.demo }
                 Card(onClick = { open(category.id) }, modifier = Modifier.weight(1f), shape = FieldShape,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                     if (showList) {
                         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically) {
                             Cover(categoryArt(category.id), Modifier.size(if (largeText) 48.dp else 72.dp))
                             CategoryLabel(category, count, demos, Modifier.weight(1f))
-                            if (!largeText) FieldIcon("next")
+                            if (!largeText) FieldIcon("chevron")
                         }
                     } else {
-                        Cover(categoryArt(category.id), Modifier.fillMaxWidth().height(104.dp))
+                        Cover(categoryArt(category.id), Modifier.fillMaxWidth().aspectRatio(16f / 10f))
                         CategoryLabel(category, count, demos, Modifier.padding(12.dp))
                     }
                 }
@@ -400,13 +402,10 @@ private fun CategoryGrid(categories: List<Category>, entries: List<Entry>, listM
 private fun CategoryLabel(category: Category, count: Int, demos: Int, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(category.title, style = MaterialTheme.typography.titleMedium)
-        Text(when {
-            count == 1 && demos == 1 -> "1 ficha demo"
-            count == 1 -> "1 ficha"
-            demos > 0 -> "$count fichas · $demos demo"
-            else -> "$count fichas"
-        }, style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(fichaCount(count), style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary)
+        if (demos > 0) Text(if (demos == count) "Pendientes de revisión" else "$demos pendientes de revisión",
+            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
     }
 }
 
@@ -444,7 +443,7 @@ private fun CatalogList(
     LibraryList {
         item(key = "header") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                cover?.let { Cover(it, Modifier.fillMaxWidth().height(116.dp)) }
+                cover?.let { Cover(it, Modifier.fillMaxWidth().aspectRatio(16f / 9f)) }
                 Heading(title)
                 summary?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 SearchField(query, { query = it }, if (cover == null) "Buscar por tema" else "Buscar en esta guía") {
@@ -552,13 +551,21 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
                 Text(category?.title.orEmpty(), style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary)
                 Text(entry.title, style = MaterialTheme.typography.titleMedium)
-                if (entry.demo) Text("Demo / no revisada", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.error)
+                if (entry.demo) Surface(shape = FieldShape,
+                    color = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+                    Text("Demo / no revisada", Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                        style = MaterialTheme.typography.labelMedium)
+                }
                 if (entry.summary.isNotBlank()) Text(entry.summary, style = MaterialTheme.typography.bodyMedium,
                     maxLines = if (largeText) 2 else 3, overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("${entry.difficulty} · ${entry.minutes} min", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FieldIcon("clock", dimension = 16)
+                    Text("${entry.difficulty} · ${entry.minutes} min", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    FieldIcon("chevron", dimension = 18)
+                }
                 if (diagram != null) Text("Incluye ilustración", style = MaterialTheme.typography.labelMedium)
             }
         }
