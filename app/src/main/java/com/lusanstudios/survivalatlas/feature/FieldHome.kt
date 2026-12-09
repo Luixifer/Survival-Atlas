@@ -52,11 +52,11 @@ internal fun FieldHome(
         EmergencyLink(emergency)
         FieldSection("Acceso rápido en campo")
         if (waypoints != null) {
-            ActionTile("pin", "Ruta de regreso y lugares", "Recorrido GPS y puntos de referencia",
-                Modifier.fillMaxWidth().testTag("home-return-trail"), waypoints)
+            FieldQuickAction("route", "Ruta de regreso y lugares", "Recorrido GPS y puntos de referencia",
+                modifier = Modifier.testTag("home-return-trail"), onClick = waypoints)
         }
-        ActionTile("phone", "Señalización local", "SOS visual y aviso sonoro · no solicita rescate",
-            Modifier.fillMaxWidth().testTag("home-local-signals")) { openInstrument("signals") }
+        FieldQuickAction("rescue", "Señalización local", "SOS visual y aviso sonoro · no solicita rescate",
+            modifier = Modifier.testTag("home-local-signals")) { openInstrument("signals") }
         if (entries.isNotEmpty()) {
             Text("${entries.size} fichas en tu biblioteca", Modifier.testTag("home-catalog-ready"),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
