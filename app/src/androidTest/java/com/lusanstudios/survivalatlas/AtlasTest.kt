@@ -20,6 +20,20 @@ import org.junit.Test
 class AtlasTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
+    @Test fun homeInstrumentShortcutsOpenExistingTools() {
+        val targets = listOf(
+            "compass" to "RUMBO MAGNÉTICO",
+            "location" to "Consultar posición",
+            "torch" to "La linterna se apaga al salir si Survival Atlas la encendió.",
+            "pressure" to "Barómetro y altímetro"
+        )
+        targets.forEach { (route, label) ->
+            app.onNodeWithTag("home-tool-$route").performScrollTo().performClick()
+            app.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+            app.onNodeWithContentDescription("Atrás").performClick()
+        }
+    }
+
     @Test fun searchAndSaveEntryThenOpenSaved() {
         val title = "Lee la hora de un pronóstico"
         app.onNodeWithText("Buscar fichas").performClick()
