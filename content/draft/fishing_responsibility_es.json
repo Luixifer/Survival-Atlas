@@ -1,0 +1,229 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "fishing_gear_biosecurity",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Limpia el equipo entre masas de agua",
+    "summary": "Evita transportar organismos acuáticos adheridos a material de pesca, botas y recipientes.",
+    "tags": [
+      "limpieza",
+      "especies invasoras",
+      "equipo"
+    ],
+    "aliases": [
+      "mejillón cebra",
+      "bioseguridad",
+      "desinfección"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "casa",
+      "río",
+      "lago"
+    ],
+    "materials": [
+      "Equipo propio",
+      "Indicaciones de la autoridad del agua"
+    ],
+    "warnings": [
+      "No traslades agua ni restos a otro río o lago. Si se exige desinfección, cumple el protocolo oficial específico; limpiar a simple vista no es suficiente."
+    ],
+    "steps": [
+      {
+        "text": "Antes de viajar, identifica las restricciones y los puntos de limpieza o desinfección que correspondan a cada masa de agua.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Al terminar, revisa las superficies y zonas que retienen barro, agua o vegetación: botas, caña, recipientes y equipo húmedo.",
+        "assetId": "diagram_fishing_clean_gear",
+        "alt": "Cuatro objetos esquemáticos: bota, caña, recipiente y bolsa húmeda. Pequeños círculos destacan zonas de posible retención de agua o residuos."
+      },
+      {
+        "text": "Retira los restos visibles de forma autorizada, vacía los recipientes en el lugar permitido y deja secar el material. Cumple además el tratamiento oficial cuando sea obligatorio, antes de utilizarlo en otra masa de agua.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Dar por limpio un equipo que parece seco por fuera.",
+      "Aplicar una receta de desinfección improvisada."
+    ],
+    "limitations": "Los requisitos dependen del lugar, el tipo de equipo y el organismo invasor. No es un protocolo de desinfección ni garantiza eliminar organismos microscópicos.",
+    "relatedIds": [
+      "fishing_intro",
+      "fishing_line_waste_prevention"
+    ],
+    "sources": [
+      {
+        "organization": "Agencia Catalana del Agua",
+        "title": "Actuaciones sobre el mejillón cebra",
+        "url": "https://aca.gencat.cat/es/laigua/proteccio-i-conservacio/especies-invasores/actuacions-sobre-el-musclo-zebrat/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "U.S. Fish & Wildlife Service",
+        "title": "Clean, Drain, Dry",
+        "url": "https://www.fws.gov/story/clean-drain-dry",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_bait_disposal",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Gestiona el cebo sobrante sin liberar organismos",
+    "summary": "Planifica el destino del cebo sobrante antes de abandonar la zona de pesca.",
+    "tags": [
+      "cebo",
+      "especies invasoras",
+      "residuos"
+    ],
+    "aliases": [
+      "cebo vivo",
+      "organismos acuáticos"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "casa",
+      "río",
+      "lago"
+    ],
+    "materials": [
+      "Recipiente adecuado",
+      "Normativa local"
+    ],
+    "warnings": [
+      "No liberes cebo vivo, peces ni otros organismos en una masa de agua distinta; consulta además las prohibiciones locales de posesión, transporte y uso."
+    ],
+    "steps": [
+      {
+        "text": "Comprueba qué tipos de cebo permite la normativa del destino, antes de adquirirlo o llevarlo.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Al finalizar, conserva los sobrantes en un recipiente apropiado mientras consultas las instrucciones de gestión autorizadas.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "No viertas el agua del recipiente ni los organismos sobrantes en otro lugar de pesca. Gestiona los residuos según las instrucciones de la autoridad competente.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Confundir liberar organismos con una actuación beneficiosa para el ecosistema.",
+      "Trasladar agua del recipiente a otra masa de agua."
+    ],
+    "limitations": "No describe métodos de captura ni sacrificio. La gestión de organismos vivos requiere cumplir la normativa regional.",
+    "relatedIds": [
+      "fishing_gear_biosecurity",
+      "fishing_line_waste_prevention"
+    ],
+    "sources": [
+      {
+        "organization": "U.S. Fish & Wildlife Service",
+        "title": "Don't Spread Invasive Species When You Go Fishing!",
+        "url": "https://www.fws.gov/story/2023-07/dont-spread-invasive-species-when-you-go-fishing",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Agencia Catalana del Agua",
+        "title": "Actuaciones sobre el mejillón cebra",
+        "url": "https://aca.gencat.cat/es/laigua/proteccio-i-conservacio/especies-invasores/actuacions-sobre-el-musclo-zebrat/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fishing_license_permit",
+    "categoryId": "fishing",
+    "locale": "es",
+    "title": "Distingue licencia, permiso y restricciones",
+    "summary": "Organiza los documentos y las condiciones que debes comprobar antes de pescar; ejemplo regional de Cataluña.",
+    "tags": [
+      "licencia",
+      "permiso",
+      "normativa"
+    ],
+    "aliases": [
+      "zona de pesca controlada",
+      "ZPC",
+      "veda"
+    ],
+    "difficulty": "Inicial",
+    "minutes": 5,
+    "type": "Preparación",
+    "environments": [
+      "casa",
+      "río",
+      "lago"
+    ],
+    "materials": [
+      "Documentación personal",
+      "Normativa oficial actualizada"
+    ],
+    "warnings": [
+      "Las condiciones cambian según región, fecha, especie y zona. Una licencia no autoriza automáticamente cualquier actividad o tramo."
+    ],
+    "steps": [
+      {
+        "text": "Identifica si el lugar pertenece a aguas continentales o marítimas y cuál es su autoridad reguladora.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "En Cataluña, para la pesca continental, comprueba la licencia recreativa de superficie vigente; en una zona de pesca controlada también se exige el permiso correspondiente.",
+        "assetId": "diagram_fishing_documents",
+        "alt": "Dos tarjetas esquemáticas de documentos junto a un mapa de tramo. La primera representa una licencia general y la segunda un permiso específico; el esquema no es documentación válida."
+      },
+      {
+        "text": "Revisa las restricciones del tramo, fechas, artes permitidas y límites aplicables en la publicación oficial vigente. Si no puedes comprobarlos, no inicies la actividad.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Creer que una licencia equivale a permiso de todos los tramos.",
+      "Reutilizar una normativa guardada sin comprobar su vigencia."
+    ],
+    "limitations": "Ejemplo informativo regional, no asesoramiento jurídico ni licencia. No incluye cuotas, tallas o calendarios que puedan quedar desactualizados.",
+    "relatedIds": [
+      "fishing_intro",
+      "fishing_gear_biosecurity"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Llicència i permisos",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/llicencia-permisos/index.html",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Normativa de pesca continental",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/normativa/",
+        "accessDate": "2026-12-09"
+      }
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo"
+  }
+]

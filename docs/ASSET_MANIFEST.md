@@ -86,3 +86,10 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 | diagram_ember_check | Vector original de sección conceptual de brasas, no indica temperatura real | fire_extinguish_authorized | Demo, revisión pendiente |
 | diagram_fabric_patch | Vector original de retal y parche conceptual | bushcraft_fabric_patch | Demo, revisión pendiente |
 | diagram_pad_bubbles | Vector original de esterilla con burbujas esquemáticas | bushcraft_pad_leak | Demo, revisión pendiente |
+
+### Pesca responsable
+
+| Recurso | Origen | Ficha | Estado |
+|---|---|---|---|
+| diagram_fishing_clean_gear | Vector original de objetos y zonas conceptuales de acumulación, no protocolo de desinfección | fishing_gear_biosecurity | Demo; revisión pendiente |
+| diagram_fishing_documents | Vector original de tarjetas ficticias y tramo esquemático, no documentos oficiales ni cartografía real | fishing_license_permit | Demo; revisión pendiente |
