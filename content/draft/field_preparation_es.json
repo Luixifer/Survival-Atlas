@@ -462,9 +462,9 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Prepara protección térmica de emergencia",
-    "summary": "Revisa qué recursos tienes para protegerte si el tiempo empeora o una parada se prolonga.",
+    "summary": "Una parada imprevista puede prolongar la exposición al viento, la humedad y el frío, incluso durante una excursión de verano. Llevar un conjunto de protección de reserva y saber localizarlo es una medida de preparación. Esta ficha explica cómo organizar ese equipo sin confundir una manta térmica con un sistema completo de descanso ni con un tratamiento médico.",
     "difficulty": "Inicial",
-    "minutes": 7,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "manta térmica",
@@ -482,46 +482,50 @@
     ],
     "materials": [
       "Manta térmica de emergencia",
-      "Ropa de abrigo",
-      "Chaqueta impermeable",
-      "Bolsa de protección"
+      "Ropa de abrigo de reserva",
+      "Chaqueta impermeable y cortavientos",
+      "Bolsa para proteger el equipo de la humedad"
     ],
     "warnings": [
       "Una manta ligera no sustituye la ropa, un refugio adecuado ni un saco de dormir apropiado.",
       "No uses bolsas cerradas sobre la cabeza ni bloquees la respiración.",
-      "Si alguien presenta síntomas de hipotermia, solicita ayuda médica."
+      "Si alguien presenta síntomas de hipotermia, solicita ayuda médica.",
+      "No utilices hornillos ni otras fuentes de combustión dentro de tiendas o refugios cerrados."
     ],
     "mistakes": [
       "Suponer que una manta de emergencia equivale a un saco de dormir.",
-      "Ignorar la posibilidad de lluvia o viento."
+      "Ignorar la posibilidad de lluvia o viento.",
+      "Guardar la protección de emergencia en un lugar difícil de localizar.",
+      "Retrasar una solicitud de auxilio por intentar resolver una situación con equipo insuficiente."
     ],
     "steps": [
       {
-        "text": "Revisa el pronóstico y selecciona prendas de abrigo y protección contra lluvia y viento.",
+        "text": "Antes de salir, consulta la previsión y considera la posibilidad de tener que detenerte más tiempo del previsto. Revisa la ropa de abrigo y la protección frente al viento y la lluvia en función del itinerario y de las personas del grupo. No presupongas que una salida corta o realizada en verano elimina el riesgo de enfriamiento.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Comprueba que la manta de emergencia permanece en buen estado y lee las instrucciones del fabricante antes de necesitarla.",
+        "text": "Identifica las piezas de reserva del esquema: ropa de abrigo, manta térmica plegada y bolsa protectora. Lee las instrucciones de cada producto y comprueba su integridad y disponibilidad. Una manta ligera es un recurso complementario; por sí sola no proporciona el aislamiento del suelo, el abrigo ni la ventilación de un sistema de refugio completo.",
+        "assetId": "diagram_emergency_thermal_kit",
+        "alt": "Conjunto conceptual de ropa de abrigo, manta térmica plegada y bolsa protectora de material. No muestra instrucciones de tratamiento ni de envoltura corporal."
+      },
+      {
+        "text": "Protege las prendas secas de la humedad y distribuye el material de modo que puedas encontrarlo durante una parada segura. Revisa las necesidades de todo el grupo. Si una persona presenta confusión, somnolencia anormal u otros signos de posible hipotermia, solicita ayuda médica urgente y sigue las indicaciones del servicio de emergencias; no retrases la llamada para completar una lista.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege la ropa seca de la humedad y sitúa los recursos de emergencia en un lugar accesible.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si las condiciones superan el equipo o la experiencia del grupo, cambia el plan o cancela la salida.",
+        "text": "Comprueba en casa que sabes localizar el equipo y explicar para qué sirve cada pieza. Autoevaluación: identifica qué protección faltaría si solo llevaras una manta térmica. Si las condiciones previstas no son compatibles con el equipo o la experiencia del grupo, cambia de itinerario o cancela la salida. No ensayes la protección exponiéndote deliberadamente al frío.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No es una guía de tratamiento de hipotermia ni un procedimiento de vivac; requiere revisión técnica antes de publicar.",
+    "limitations": "Ficha preventiva de selección y organización de equipo. No es un protocolo de tratamiento de hipotermia ni una guía de pernocta de emergencia. Sigue las instrucciones del fabricante y de los servicios sanitarios.",
     "relatedIds": [
       "equipment_daypack",
       "shelter_intro",
-      "rescue_visibility_kit"
+      "rescue_visibility_kit",
+      "shelter_ground_insulation"
     ],
     "sources": [
       {
@@ -535,6 +539,12 @@
         "title": "Alta montaña en verano con seguridad",
         "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Cómo actuar en caso de accidente",
+        "url": "https://montanasegura.com/como-actuar-en-caso-de-accidente/",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
