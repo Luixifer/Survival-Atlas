@@ -803,8 +803,18 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     Page {
         Heading("Ajustes")
+        Text("Personalización y datos de Survival Atlas", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Plate {
             SettingsTitle("settings", "Apariencia")
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+                Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    FieldIcon(if (settings.theme == "Campo nocturno" || settings.theme == "Oscuro") "moon" else "settings", MaterialTheme.colorScheme.onPrimaryContainer)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Tema actual: ${settings.theme}", style = MaterialTheme.typography.titleMedium)
+                        Text("Tamaño del texto: ${settings.textSize}", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
             Choices("Tema", listOf("Sistema", "Claro", "Oscuro", "Campo nocturno"), settings.theme) {
                 model.theme(it.ifEmpty { "Sistema" })
             }
@@ -823,26 +833,42 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
                 Text("Guardar búsquedas y lecturas recientes", Modifier.weight(1f))
                 Switch(checked = settings.history, onCheckedChange = null)
             }
-            if (settings.history) OutlinedButton(onClick = model::clearHistory) { Text("Borrar historial") }
+            Text(if (settings.history) "El historial se conserva en este dispositivo." else "No se guardan búsquedas ni lecturas recientes.", style = MaterialTheme.typography.bodyMedium)
+            if (settings.history) OutlinedButton(onClick = model::clearHistory, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Borrar historial") }
         }
         Plate {
             SettingsTitle("shield", "Privacidad")
-            Text("Tus guardados y ajustes se quedan en este dispositivo. Las coordenadas de la herramienta no se guardan automáticamente. Las coordenadas que guardes voluntariamente en el diario y en los puntos de referencia se quedan en este dispositivo.")
-            OutlinedButton(onClick = { confirm = true }) { Text("Borrar datos locales") }
+            Text("Tus guardados y ajustes se almacenan localmente. La consulta puntual de coordenadas no guarda automáticamente tu posición. El registro de rutas GPS se activa voluntariamente y puede continuar con la pantalla bloqueada hasta que lo detengas.")
+            Text("El diario, los puntos de referencia, los recorridos y las expediciones se guardan en este dispositivo. Los archivos GPX que exportes quedan bajo tu control fuera de la aplicación.", style = MaterialTheme.typography.bodyMedium)
+            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer) {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Borrado de datos", style = MaterialTheme.typography.titleMedium)
+                    Text("Elimina tu información local y restablece los ajustes. No elimina los archivos GPX ya exportados.")
+                    OutlinedButton(onClick = { confirm = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Borrar datos locales") }
+                }
+            }
         }
         Plate {
             SettingsTitle("book", "Fuentes y licencias")
             Text("Cada ficha indica sus referencias y estado de revisión. Textos e ilustraciones originales de Survival Atlas.")
-            HorizontalDivider()
-            Text("Survival Atlas ${BuildConfig.VERSION_NAME}")
-            Text("LUSAN STUDIOS", style = MaterialTheme.typography.labelMedium)
+        }
+        Plate {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FieldIcon("brand", dimension = 38)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Survival Atlas", style = MaterialTheme.typography.headlineSmall)
+                    Text("LUSAN STUDIOS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text("Survival Atlas ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Text("Biblioteca e instrumentos de campo sin conexión.", style = MaterialTheme.typography.bodyMedium)
         }
         Spacer(Modifier.height(8.dp))
     }
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("¿Borrar tus datos locales?") },
-        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo, tus notas personales, el diario de expedición, los puntos de referencia y tu progreso de aprendizaje.") },
+        text = { Text("Se detendrá el registro GPS y se borrarán los guardados, el historial, los ajustes, las listas de equipo personalizadas, las notas, el diario, los puntos de referencia, el recorrido activo, las expediciones archivadas y el progreso de aprendizaje. Los archivos GPX ya exportados no se borrarán. Esta acción no se puede deshacer.") },
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )
