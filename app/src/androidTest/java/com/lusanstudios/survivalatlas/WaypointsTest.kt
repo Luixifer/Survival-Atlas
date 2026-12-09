@@ -3,6 +3,7 @@ package com.lusanstudios.survivalatlas
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -23,6 +24,10 @@ class WaypointsTest {
         app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isNotEmpty() }
         app.activityRule.scenario.recreate()
         app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isNotEmpty() }
+        tap("Orientarme hacia este punto")
+        app.onNodeWithText("Regreso al punto").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Consulta una posición GPS reciente para mostrar la dirección.").performScrollTo().assertIsDisplayed()
+        tap("Volver a mis puntos")
         tap("Eliminar punto")
         app.onNodeWithText("Eliminar").performClick()
         app.waitUntil(10_000) { app.onAllNodesWithText("Campamento de prueba").fetchSemanticsNodes().isEmpty() }
