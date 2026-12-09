@@ -233,3 +233,8 @@ Rama `feature/expedition-planner`, base PR #32. Cuatro criterios de selección: 
 ## Diario de expedición
 
 Registro local de hasta 100 anotaciones con nombre de salida, categoría, texto, fecha de última edición y coordenadas decimales opcionales introducidas manualmente. Búsqueda sin conexión, edición, borrado confirmado e integración con el borrado de datos locales. Sin rastreo de fondo, avisos automáticos, permisos adicionales ni sincronización. Dos pruebas JVM y un recorrido instrumentado de persistencia añadidos. Se ajustan los tests de tema nocturno (etiqueta Sistema duplicada) y del planificador (limpieza de lista de prueba que interfería con GearTest). Pendientes CI y revisión visual. PR #33 compiló y pasó la prueba específica del planificador, pero fallaron esas pruebas de regresión y la cuota de artefactos.
+
+
+## Puntos de referencia offline
+
+Hasta 50 lugares privados, guardados voluntariamente desde coordenadas manuales o una lectura precisa reciente del dispositivo. Reutiliza el lector y los permisos existentes, sin rastreo de fondo. Distancia esférica en línea recta y rumbo verdadero inicial aproximado, no navegación ni evaluación de terreno; oculta rumbo cuando la geometría o precisión no lo permite. Borrado individual confirmado y borrado global integrado. Tres pruebas JVM y una instrumentada añadidas; compilación, ejecución de pruebas y revisión visual pendientes. Rama `feature/offline-waypoints`, basada en PR #34. No publicado.

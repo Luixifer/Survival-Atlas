@@ -45,6 +45,7 @@ internal fun FieldHome(
     academy: (() -> Unit)? = null,
     planner: (() -> Unit)? = null,
     journal: (() -> Unit)? = null,
+    waypoints: (() -> Unit)? = null,
 ) {
     Page {
         ExpeditionCover(Panorama, search)
@@ -59,6 +60,7 @@ internal fun FieldHome(
         if (journal != null) ActionTile("book", "Diario de expedición", "Observaciones y notas privadas", Modifier.fillMaxWidth(), journal)
         FieldSection("Instrumentos de campo", "Ver todos", tools)
         QuickFieldTools(openInstrument)
+        if (waypoints != null) ActionTile("pin", "Puntos de referencia", "Lugares guardados · Distancia y rumbo", Modifier.fillMaxWidth(), waypoints)
         recent?.let {
             FieldSection("Continuar leyendo")
             EntryCard(it, openEntry)

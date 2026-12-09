@@ -97,6 +97,7 @@ fun Atlas(model: AtlasViewModel) {
     val favorites by model.favorites.collectAsStateWithLifecycle()
     val visits by model.visits.collectAsStateWithLifecycle()
     val notes by model.notes.collectAsStateWithLifecycle()
+    val waypoints by model.waypoints.collectAsStateWithLifecycle()
     val journal by model.journal.collectAsStateWithLifecycle()
     val notesByEntry = notes.orEmpty().associateBy { it.entryId }
     val settings by model.settings.collectAsStateWithLifecycle()
@@ -178,7 +179,8 @@ fun Atlas(model: AtlasViewModel) {
                             openCollection = { nav.navigate("collection/$it") }, openEntry = openEntry,
                             academy = if (BuildConfig.DEBUG) ({ nav.navigate("academy") }) else null,
                             planner = { nav.navigate("expedition-planner") },
-                            journal = { nav.navigate("expedition-journal") })
+                            journal = { nav.navigate("expedition-journal") },
+                            waypoints = { nav.navigate("waypoints") })
                     }
                     if (BuildConfig.DEBUG) {
                         composable("academy") { AcademyHome(settings.academyCorrect) { nav.navigate("academy/$it") } }
@@ -313,6 +315,7 @@ fun Atlas(model: AtlasViewModel) {
                         }
                         else InstrumentPage(id)
                     }
+                    composable("waypoints") { WaypointsPage(waypoints, model) }
                     composable("expedition-journal") { ExpeditionJournalPage(journal, model) }
                     composable("expedition-planner") { back ->
                         ExpeditionPlanner(entries, model::createExpeditionList,
@@ -777,7 +780,7 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
         }
         Plate {
             SettingsTitle("shield", "Privacidad")
-            Text("Tus guardados y ajustes se quedan en este dispositivo. Las coordenadas de la herramienta no se guardan automáticamente. Las que introduzcas voluntariamente en el diario se guardan en este dispositivo.")
+            Text("Tus guardados y ajustes se quedan en este dispositivo. Las coordenadas de la herramienta no se guardan automáticamente. Las coordenadas que guardes voluntariamente en el diario y en los puntos de referencia se quedan en este dispositivo.")
             OutlinedButton(onClick = { confirm = true }) { Text("Borrar datos locales") }
         }
         Plate {
@@ -792,7 +795,7 @@ private fun SettingsPage(settings: Settings, model: AtlasViewModel) {
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("¿Borrar tus datos locales?") },
-        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo, tus notas personales, el diario de expedición y tu progreso de aprendizaje.") },
+        text = { Text("Se borrarán los guardados, el historial, los ajustes y los cambios de tus listas de equipo, tus notas personales, el diario de expedición, los puntos de referencia y tu progreso de aprendizaje.") },
         confirmButton = { TextButton(onClick = { model.reset(); confirm = false }) { Text("Borrar") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancelar") } },
     )
