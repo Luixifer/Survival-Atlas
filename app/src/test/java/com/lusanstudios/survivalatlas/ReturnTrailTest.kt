@@ -18,6 +18,12 @@ class ReturnTrailTest {
         assertTrue(trailSegmentMeters(listOf(first,next)) in 110.0..113.0)
         assertEquals(0.0,trailSegmentMeters(listOf(first)),0.0)
     }
+    @Test fun acceptsOnlyRecentMonotonicAge() {
+        assertTrue(trailSampleFresh(0L))
+        assertTrue(trailSampleFresh(30_000_000_000L))
+        assertFalse(trailSampleFresh(-1L))
+        assertFalse(trailSampleFresh(30_000_000_001L))
+    }
     @Test fun rejectsInvalidCoordinatesAndFullTrail() {
         assertFalse(canAppendTrail(emptyList(),first.copy(latitude=91.0)))
         assertFalse(canAppendTrail(List(maxTrailPoints){first},first.copy(latitude=42.01,recordedAt=3000L)))
