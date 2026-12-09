@@ -119,3 +119,15 @@ inicial cuando aún no hay preferencia. Se respetan las elecciones anteriores
 y siguen disponibles Claro, Sistema y Campo nocturno. Se conservan
 los textos de seguridad, las fuentes, los recursos, el almacenamiento y
 la lógica GPS.
+
+## 0.1.7 · segunda iteración artística
+
+La panorámica recupera la primera posición en Inicio con la búsqueda integrada.
+Emergencias mantiene el acceso fijo en cabecera y un botón directamente bajo
+la portada. Con texto ampliado la cabecera separa marca y acciones en dos filas.
+Las categorías conservan sus fotografías y reciben insignias propias. El diario
+usa un motivo de papel pautado, Guardados un paisaje y Notas un motivo de hojas.
+
+Los paneles cartográficos distinguen adquisición, lectura GPS, registro activo
+y regreso asistido sin modificar proveedores, permisos, cálculos, almacenamiento
+ni advertencias. Las capturas con datos usan registros de ejemplo en el emulador.

@@ -65,8 +65,10 @@ internal fun TrailAssist(points: List<TrailPoint>, index: Int, manualPosition: L
     val sample=current?.assistSample()
     val hint=sample?.let{trailReturnHint(points,index,it)}
     val target=points[index]
-    FieldSection("Regreso asistido")
-    Text("Consulta de posición voluntaria. No es navegación giro a giro ni detección de obstáculos.")
+    NavigationPanel("Regreso asistido", "navigation", active) {
+        Text("Consulta de posición voluntaria. No es navegación giro a giro ni detección de obstáculos.")
+        Text("Punto ${index + 1} de ${points.size}", style = MaterialTheme.typography.titleLarge)
+    }
     OutlinedButton(onClick={
         if(active){active=false;live=null;status="Consulta automática detenida."}
         else if(context.checkSelfPermission(fine)==PackageManager.PERMISSION_GRANTED) active=true

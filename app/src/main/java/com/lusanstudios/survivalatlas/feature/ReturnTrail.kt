@@ -64,9 +64,12 @@ internal fun ReturnTrailCard(model: AtlasViewModel, position: Location?) {
         if (points == null) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
         } else {
-            Text("${points.size} de $maxTrailPoints puntos", style = MaterialTheme.typography.headlineSmall)
             val distance = remember(points) { trailSegmentMeters(points) }
-            Text(String.format(Locale.getDefault(), "%.0f m entre puntos registrados", distance))
+            NavigationPanel(if (recording) "Registro GPS activo" else "Recorrido local", "route", recording) {
+                Text("${points.size} de $maxTrailPoints puntos", style = MaterialTheme.typography.titleLarge)
+                Text(String.format(Locale.getDefault(), "%.0f m entre puntos registrados", distance),
+                    style = MaterialTheme.typography.bodyMedium)
+            }
             val remainingPoints = maxTrailPoints - points.size
             if (remainingPoints in 1..trailCapacityWarningPoints) {
                 Text("Quedan $remainingPoints puntos disponibles. Prepara el cierre y guardado de la expedición antes de alcanzar el límite.", color = MaterialTheme.colorScheme.error)

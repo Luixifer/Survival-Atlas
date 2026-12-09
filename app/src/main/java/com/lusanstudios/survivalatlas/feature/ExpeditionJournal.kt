@@ -79,11 +79,18 @@ internal fun ExpeditionJournalPage(entries: List<JournalEntry>?, model: AtlasVie
                 OutlinedButton(onClick = { editing = false }, modifier = Modifier.fillMaxWidth()) { Text("Cancelar") }
             }
         } else {
-            Button(onClick = { edit(null) }, enabled = entries.size < maxJournalEntries, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Nuevo registro") }
-            Text("${entries.size} de $maxJournalEntries registros")
-            if (entries.size >= maxJournalEntries) Text("Has alcanzado el límite. Borra un registro para añadir otro.")
-            if (entries.isEmpty()) Text("Todavía no tienes anotaciones.")
-            else {
+            if (entries.isEmpty()) {
+                PersonalEmpty(PersonalSpace.JOURNAL, "Todavía no tienes anotaciones.",
+                    "Anota una observación, un cambio de ruta o qué llevarías la próxima vez.") {
+                    Button(onClick = { edit(null) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text("Nuevo registro")
+                    }
+                }
+            } else {
+                Button(onClick = { edit(null) }, enabled = entries.size < maxJournalEntries,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Nuevo registro") }
+                Text("${entries.size} de $maxJournalEntries registros")
+                if (entries.size >= maxJournalEntries) Text("Has alcanzado el límite. Borra un registro para añadir otro.")
                 SearchField(search, { search = it.take(200) }, label = "Buscar registros")
                 FieldSection("Tipo de anotación")
                 FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text("Todos los registros") })

@@ -88,9 +88,11 @@ internal fun FieldNotesPage(
             }
         }
         if (shown.isEmpty()) item {
-            Plate {
-                Text(if (notes.isEmpty()) "Abre una ficha y toca «Añadir nota personal» para guardar tu primer apunte."
-                    else "Ninguna nota coincide con la búsqueda.")
+            if (notes.isEmpty()) {
+                PersonalEmpty(PersonalSpace.NOTES, "Aún no tienes notas",
+                    "Abre una ficha y toca «Añadir nota personal» para guardar tu primer apunte.")
+            } else {
+                Plate { Text("Ninguna nota coincide con la búsqueda.") }
             }
         }
         items(shown, key = FieldNote::entryId) { note ->

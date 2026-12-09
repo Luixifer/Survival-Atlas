@@ -25,19 +25,20 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lusanstudios.survivalatlas.core.FieldIcon
 
 @Composable
 internal fun AtlasMasthead(
-    home: Boolean,
     root: Boolean,
     reader: Boolean,
     back: () -> Unit,
     actions: @Composable RowScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val stacked = LocalDensity.current.fontScale > 1.35f
     Column(
         Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(colors.surfaceContainerLow, colors.background)))
             .drawWithCache {
@@ -61,28 +62,31 @@ internal fun AtlasMasthead(
         ) {
             if (!root) IconAction("back", "Atrás", back)
             if (root) {
-                FieldIcon("brand", dimension = 26)
+                Box(Modifier.size(34.dp).clip(FieldShape).background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center) {
+                    FieldIcon("brand", colors.onPrimaryContainer, 23)
+                }
                 Spacer(Modifier.width(10.dp))
             }
             Text(
-                if (root) "SURVIVAL ATLAS" else if (reader) "Ficha de campo" else "Survival Atlas",
-                Modifier.weight(1f),
+                if (root) "Survival Atlas" else if (reader) "Ficha de campo" else "Survival Atlas",
+                Modifier.weight(1f).padding(end = 4.dp),
                 style = MaterialTheme.typography.titleLarge.copy(
-                    fontFamily = if (root) FontFamily.SansSerif else FontFamily.Serif,
+                    fontFamily = FontFamily.Serif,
                     fontWeight = if (root) FontWeight.Bold else FontWeight.Medium,
-                    fontSize = if (root) 19.sp else 21.sp,
+                    fontSize = if (root) 22.sp else 20.sp,
                 ),
                 color = colors.onBackground,
-                maxLines = if (root) 2 else 1,
+                maxLines = if (stacked) 3 else 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            actions()
+            if (!stacked) actions()
         }
-        if (home) Text(
-            "Tu compañero de expedición",
-            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-            color = colors.onSurfaceVariant,
-            style = MaterialTheme.typography.bodyMedium,
+        if (stacked) Row(
+            Modifier.fillMaxWidth().padding(end = 4.dp),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically,
+            content = actions,
         )
     }
 }

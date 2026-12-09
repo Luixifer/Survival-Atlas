@@ -48,6 +48,7 @@ internal fun FieldHome(
     waypoints: (() -> Unit)? = null,
 ) {
     Page {
+        ExpeditionCover(Panorama, search)
         EmergencyLink(emergency)
         FieldSection("Acceso rápido en campo")
         if (waypoints != null) {
@@ -60,7 +61,6 @@ internal fun FieldHome(
         if (planner != null) FieldQuickAction("equipment", "Planificar expedición", onClick = planner)
         GearShortcut(gear, checklist)
         if (journal != null) FieldQuickAction("journal", "Diario de expedición", "Observaciones y notas privadas", onClick = journal)
-        ExpeditionCover(Panorama, search)
         if (entries.isNotEmpty()) {
             Text("${entries.size} fichas en tu biblioteca", Modifier.testTag("home-catalog-ready"),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -293,8 +293,7 @@ private fun LocationPanel() {
         Position.Missing -> Text("No hay un proveedor de ubicación compatible con el permiso concedido.")
         Position.Timeout -> Text("Sin lectura tras 20 segundos. Puedes volver a intentarlo.")
         Position.Error -> Text("No se pudo consultar la ubicación.")
-        null -> Plate {
-            FieldIcon("pin")
+        null -> NavigationPanel(if (pending) "Adquiriendo señal" else "Sin lectura", "pin", pending) {
             Text(if (pending) "Esperando una lectura del sistema…" else "Todavía no hay una lectura de ubicación.")
         }
     }
