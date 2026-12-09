@@ -14,7 +14,7 @@ import org.xml.sax.SAXException
 
 internal const val gpxNamespace = "http://www.topografix.com/GPX/1/1"
 internal const val atlasGpxNamespace = "https://lusanstudios.com/survival-atlas/gpx/1"
-internal const val maxGpxBytes = 512 * 1024
+internal const val maxGpxBytes = 2 * 1024 * 1024
 internal data class ImportedGpx(val name: String, val points: List<TrailPoint>)
 
 private fun xmlText(value: String): String = buildString {
