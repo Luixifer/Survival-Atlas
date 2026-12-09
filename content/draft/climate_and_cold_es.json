@@ -5,9 +5,9 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Adaptar el equipo al clima y al terreno",
-    "summary": "Distingue el clima habitual de un lugar de las condiciones concretas de una salida y anticipa los peligros de cada ambiente.",
+    "summary": "El clima describe patrones de condiciones atmosféricas durante periodos largos; la previsión meteorológica se refiere a un lugar y momento determinados. El ambiente habitual ayuda a preparar el equipo, pero no sustituye los avisos ni el análisis del terreno real. Esta ficha propone una comparación de escenarios para organizar una salida.",
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "clima",
@@ -40,31 +40,33 @@
     "mistakes": [
       "Suponer que todos los desiertos son calurosos.",
       "Confundir un bosque templado con ausencia de riesgo de frío.",
-      "Planificar únicamente a partir de la temperatura media."
+      "Planificar únicamente a partir de la temperatura media.",
+      "Elegir el equipo solo por la estación del año.",
+      "Ignorar las diferencias de altitud dentro de un itinerario."
     ],
     "steps": [
       {
-        "text": "Identifica el ambiente previsto: tundra y zonas polares, bosques boreales y templados, praderas, ambientes mediterráneos, tropicales o áridos. Son categorías generales, no fronteras exactas.",
+        "text": "Identifica el ambiente previsto mediante mapas y descripciones generales: tundra y zonas polares, bosques boreales o templados, praderas, ambientes mediterráneos, tropicales o áridos. Estas categorías no son fronteras precisas ni indican por sí solas la disponibilidad de agua o refugio. Un desierto puede registrar temperaturas bajas y un bosque puede sufrir incendios o inundaciones.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Anota los peligros relevantes: exposición al frío, calor, radiación, precipitaciones, incendios, crecidas o aislamiento. Pueden coincidir en un mismo lugar.",
+        "text": "Considera los peligros que pueden coincidir: frío, calor, radiación, viento, precipitaciones, crecidas, incendios y aislamiento. El esquema de planificación muestra que el equipo debe elegirse a partir de las condiciones previstas y del terreno, no solo del nombre de un ambiente. Identifica los recursos imprescindibles y las alternativas si no puedes utilizarlos.",
+        "assetId": "diagram_weather_pressure_altitude",
+        "alt": "Perfil conceptual de una montaña con dos puntos de observación a distinta altitud; recuerda que las condiciones pueden variar a lo largo del itinerario."
+      },
+      {
+        "text": "Consulta las previsiones y los avisos para la fecha, altitud y zona concretas. AEMET ofrece predicciones específicas de áreas de montaña. Comprueba también las condiciones de acceso y posibles cambios entre el día y la noche. No extrapoles una previsión de un valle a una cima ni una media mensual a una jornada concreta.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Consulta previsiones, avisos y condiciones de acceso para la altitud y fecha concretas. Prevé cambios entre día y noche.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Adapta ropa, reservas de agua, protección y comunicaciones; fija condiciones para acortar o cancelar la salida.",
+        "text": "Selecciona ropa, protección, reservas de agua y medios de comunicación adecuados a la actividad y al grupo. Define cuándo acortar o cancelar la salida. Autoevaluación: compara una jornada de montaña con una de ambiente árido e identifica qué información adicional necesitas antes de elegir el equipo. Si existen condiciones que no puedes evaluar, no improvises la exposición.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Introducción a la planificación ambiental, no clasificación climática exhaustiva ni pronóstico en tiempo real.",
+    "limitations": "Introducción a la planificación ambiental, no clasificación exhaustiva ni evaluación de peligros específicos. Survival Atlas no ofrece predicciones en tiempo real.",
     "relatedIds": [
       "equipment_daypack",
       "environments_polar_planning",
@@ -82,6 +84,12 @@
         "title": "Predicción meteorológica y nivológica de montaña",
         "url": "https://www.aemet.es/es/lineas_de_interes/por_sectores/deporte_y_turismo/montana",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "AEMET",
+        "title": "Predicción de montaña",
+        "url": "https://www.aemet.es/es/eltiempo/prediccion/montana",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -188,9 +196,9 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Comprender la sensación térmica por viento",
-    "summary": "El viento acelera la pérdida de calor de la piel expuesta y puede agravar la exposición al frío.",
+    "summary": "El índice de enfriamiento eólico describe el efecto combinado del viento y la temperatura sobre la pérdida de calor de la piel expuesta. No equivale a la temperatura real del aire ni a una medición de la temperatura corporal. Aprende a interpretarlo como un dato de preparación y no como un cálculo exacto de resistencia personal.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "viento",
@@ -216,31 +224,33 @@
     ],
     "mistakes": [
       "Usar una tabla como garantía de seguridad.",
-      "Ignorar el viento durante una parada."
+      "Ignorar el viento durante una parada.",
+      "Confundir el índice con la temperatura corporal.",
+      "Ignorar el estado de las prendas durante una parada."
     ],
     "steps": [
       {
-        "text": "Consulta temperatura real y viento previstos, en particular en crestas o zonas abiertas.",
+        "text": "Consulta la temperatura y el viento previstos para las zonas expuestas de tu itinerario. Comprueba si el servicio meteorológico publica una sensación térmica por frío. El índice tiene condiciones de aplicación específicas; no extrapoles cualquier cifra a situaciones para las que no fue definido.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Comprueba si el servicio meteorológico publica una sensación térmica o avisos de frío. Usa estos datos para planificar, no para calcular un tiempo seguro individual.",
+        "text": "Observa la comparación del esquema: dos personas en condiciones de temperatura similares, una de ellas expuesta al viento. El viento favorece una pérdida más rápida de calor de la piel. El índice no significa que el aire haya alcanzado una temperatura inferior ni que un objeto seco se enfríe necesariamente por debajo de la temperatura ambiente.",
+        "assetId": "diagram_weather_wind_chill",
+        "alt": "Dos figuras esquemáticas en paneles separados; flechas azules representan exposición al viento en la segunda. No se muestran temperaturas ni tiempos seguros."
+      },
+      {
+        "text": "Planifica capas de abrigo y una protección exterior frente al viento. Mantén ropa seca de reserva y prevé lugares seguros para descansar. La humedad de las prendas, el esfuerzo, la fatiga y las condiciones individuales también influyen en la exposición al frío; el índice no resume todas estas variables.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege la piel del viento, conserva capas secas y reduce el tiempo de exposición.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si el frío supera tu equipo o aparecen señales de deterioro, busca protección y suspende la actividad.",
+        "text": "Si las condiciones superan el equipo disponible, suspende la actividad. Ante confusión, habla alterada, somnolencia anormal u otros signos de posible hipotermia, solicita ayuda médica urgente y sigue sus indicaciones. Autoevaluación: explica por qué dos jornadas con la misma temperatura ambiente pueden exigir una protección diferente. No utilices una tabla de sensación térmica para calcular cuánto tiempo puedes exponerte.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Explicación del índice de enfriamiento eólico del NWS; no estima riesgo clínico individual ni implementa un cálculo automático en la app.",
+    "limitations": "Explicación del índice de enfriamiento eólico según NWS. No proporciona un cálculo automático, predice una duración segura ni sustituye la evaluación médica.",
     "relatedIds": [
       "equipment_cold_layers",
       "first_aid_cold_warning",
