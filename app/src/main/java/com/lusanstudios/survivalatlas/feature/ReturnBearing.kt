@@ -27,7 +27,7 @@ internal fun ReturnBearingCard(point: Waypoint, position: Location?) {
         Text("Referencia geográfica · no es una ruta de vuelta", style = MaterialTheme.typography.labelLarge)
         if (position == null) {
             Text("Consulta una posición GPS reciente para mostrar la dirección.")
-            BearingDial(null)
+            ReturnOrientationDial(null, null)
         } else {
             val result = returnEstimate(
                 waypointDirection(position.latitude, position.longitude, point.latitude, point.longitude),
@@ -37,7 +37,7 @@ internal fun ReturnBearingCard(point: Waypoint, position: Location?) {
                 else String.format(Locale.getDefault(), "%.2f km", result.meters / 1000),
                 style = MaterialTheme.typography.displaySmall)
             Text("Distancia aproximada en línea recta")
-            BearingDial(result.bearing)
+            ReturnOrientationDial(result.bearing, position)
             val bearing = result.bearing
             if (bearing == null) {
                 Text("Dirección no disponible: demasiado cerca o geometría imprecisa.",
@@ -52,14 +52,14 @@ internal fun ReturnBearingCard(point: Waypoint, position: Location?) {
                 ?: "Precisión del destino desconocida: coordenadas manuales. La distancia y dirección pueden ser erróneas.")
         }
         HorizontalDivider()
-        Text("Norte arriba. El gráfico no gira con el teléfono ni representa la brújula magnética.")
+        Text("La vista fija señala el norte verdadero. La dinámica usa los sensores del teléfono; no es una ruta navegable.")
         Text("No detecta obstáculos, precipicios, ríos ni caminos. No sigas una flecha sin verificar el mapa y el terreno.")
         Text("Una distancia pequeña no confirma que hayas llegado.")
     }
 }
 
 @Composable
-private fun BearingDial(bearing: Double?) {
+internal fun BearingDial(bearing: Double?, relativeMode: Boolean = false) {
     val scheme = MaterialTheme.colorScheme
     val accent = scheme.primary
     val muted = scheme.onSurfaceVariant
@@ -92,10 +92,10 @@ private fun BearingDial(bearing: Double?) {
                 }
                 drawCircle(muted, 3.dp.toPx(), c)
             }
-            Text("N",Modifier.align(Alignment.TopCenter),style=MaterialTheme.typography.labelLarge)
-            Text("E",Modifier.align(Alignment.CenterEnd),style=MaterialTheme.typography.labelLarge)
-            Text("S",Modifier.align(Alignment.BottomCenter),style=MaterialTheme.typography.labelLarge)
-            Text("O",Modifier.align(Alignment.CenterStart),style=MaterialTheme.typography.labelLarge)
+            Text(if (relativeMode) "Frente" else "N",Modifier.align(Alignment.TopCenter),style=MaterialTheme.typography.labelLarge)
+            Text(if (relativeMode) "Dcha." else "E",Modifier.align(Alignment.CenterEnd),style=MaterialTheme.typography.labelLarge)
+            Text(if (relativeMode) "Atrás" else "S",Modifier.align(Alignment.BottomCenter),style=MaterialTheme.typography.labelLarge)
+            Text(if (relativeMode) "Izq." else "O",Modifier.align(Alignment.CenterStart),style=MaterialTheme.typography.labelLarge)
         }
     }
 }
