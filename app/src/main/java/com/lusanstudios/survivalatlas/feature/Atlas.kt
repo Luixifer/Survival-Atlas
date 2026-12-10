@@ -514,10 +514,12 @@ private fun SearchEmptyState(query: String, scoped: List<Entry>, onSuggestion: (
 internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
     val context = LocalContext.current
     val category = categories.firstOrNull { it.id == entry.category }
-    val diagram = remember(entry, context) {
+    val preview = remember(entry, context) {
         entry.steps.sortedBy { if (it.asset?.startsWith("photo_") == true) 0 else 1 }.firstNotNullOfOrNull { step ->
-            step.asset?.let { context.resources.getIdentifier(it, "drawable", context.packageName) }
-                ?.takeIf { it != 0 }
+            step.asset?.let { asset ->
+                context.resources.getIdentifier(asset, "drawable", context.packageName)
+                    .takeIf { it != 0 }?.let { it to asset.startsWith("photo_") }
+            }
         }
     }
     val largeText = LocalDensity.current.fontScale > 1.35f
@@ -527,9 +529,9 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.Top) {
             if (!largeText) {
-                if (diagram != null) {
+                if (preview != null) {
                     Surface(shape = FieldShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Image(painterResource(diagram), null, Modifier.size(80.dp).padding(5.dp),
+                        Image(painterResource(preview.first), null, Modifier.size(80.dp).padding(5.dp),
                             contentScale = ContentScale.Fit)
                     }
                 } else {
@@ -555,7 +557,10 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FieldIcon("chevron", dimension = 18)
                 }
-                if (diagram != null) Text("Incluye ilustración", style = MaterialTheme.typography.labelMedium)
+                if (preview != null) Text(
+                    if (preview.second) "Incluye recreación fotográfica" else "Incluye ilustración",
+                    style = MaterialTheme.typography.labelMedium,
+                )
             }
         }
     }
