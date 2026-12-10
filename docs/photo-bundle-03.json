@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batch": "03",
-  "status": "planned",
+  "status": "partial_visual_preflight",
   "format": {
     "type": "webp",
     "maxBytes": 524288,
@@ -18,7 +18,17 @@
       "alt": "Silbato, chaleco reflectante plegado, linterna apagada y teléfono sobre una mochila.",
       "reject": "Destellos, fuego, señales dirigidas a vehículos, pantalla con datos personales o garantía de detección.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "candidate",
+        "alt": "Silbato naranja, frontal apagado, material reflectante y espejo de señalización sobre una roca.",
+        "bytes": 228870,
+        "sha256": "d276cdafbdf6f41a72a004055698dd5fe078f2bebab042e8410b96ab4b9d6664",
+        "note": "Muestra una selección de recursos; el móvil no aparece y sigue siendo recomendado en el texto.",
+        "integrated": false,
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "id": "shelter_cold_backup",
@@ -29,7 +39,14 @@
       "alt": "Ropa de abrigo seca, manta térmica plegada, chaqueta y bolsa protectora.",
       "reject": "Persona envuelta, cara cubierta, fuentes de calor, tratamiento médico. Mantener el diagrama existente del paso 2.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "Chaqueta con gotas, calentadores añadidos y ausencia de bolsa protectora: no representa el equipo seco previsto.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "bushcraft_repair_kit",
@@ -40,7 +57,14 @@
       "alt": "Estuche con cinta, parches, bridas y recipiente cerrado para las agujas.",
       "reject": "Cuchillas expuestas, armas, materiales de seguridad reparados, agujas sueltas.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "No queda claro si las agujas están protegidas; se debe mostrar estuche cerrado.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "bushcraft_fabric_patch",
@@ -51,7 +75,14 @@
       "alt": "Retal de tejido extendido con un pequeño parche de esquinas redondeadas.",
       "reject": "Arnés, cuerda, material de protección personal, demostración de resistencia. Mantener el esquema del paso 2.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "Aparece una rasgadura sin cubrir junto al parche, no un retal inequívoco con reparación completa.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "bushcraft_pad_leak",
@@ -62,7 +93,17 @@
       "alt": "Detalle de la válvula y el tejido de una esterilla hinchable extendida.",
       "reject": "Perforaciones artificiales, presión indicada, burbujas exageradas, uso en clima extremo. Mantener el esquema del paso 2.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "candidate",
+        "alt": "Detalle de la válvula abierta y el tejido de una esterilla hinchable en una tienda.",
+        "bytes": 117508,
+        "sha256": "a712ce007f1f4db3b6cdcf10dc60c0c98907a2ed532b749fc115cb9fa2eec48f",
+        "note": "Solo ilustra inspección visual; no muestra una prueba de estanqueidad.",
+        "integrated": false,
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "id": "bushcraft_pack_out",
@@ -73,7 +114,14 @@
       "alt": "Bolsa para residuos propios junto a un envoltorio y un recipiente cerrado.",
       "reject": "Agujas, residuos peligrosos, basura abandonada, animales comiendo residuos.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "Exceso de contenedores, pinza de recogida y área de fuego: no representa la gestión sencilla de residuos propios.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "shelter_condensation",
@@ -84,7 +132,13 @@
       "alt": "Abertura de ventilación con malla y cubierta exterior en una tienda de campaña.",
       "reject": "Aberturas inventadas imposibles, ventilación bloqueada, fuego, condensación atribuida a una causa cierta. Mantener el esquema del paso 2.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "shelter_drying_storage",
@@ -95,7 +149,13 @@
       "alt": "Componentes secos de una tienda ordenados junto a su bolsa de almacenamiento.",
       "reject": "Calefactores, sol intenso, piezas húmedas guardadas, promesa de impermeabilidad. Mantener el esquema del paso 2.",
       "review": "pending",
-      "approved": false
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
     }
   ]
 }
