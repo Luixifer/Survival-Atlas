@@ -71,8 +71,8 @@
       },
       {
         "text": "Comprueba qué servicios estarán disponibles durante tu estancia: agua declarada potable, aseos, gestión de residuos y vías de acceso. Si falta algún servicio imprescindible, prepara una alternativa adecuada antes de viajar.",
-        "assetId": null,
-        "alt": null
+        "assetId": "diagram_camp_service_inventory",
+        "alt": "Inventario esquemático de cuatro servicios: punto de agua, aseos, gestión de residuos y acceso. Las casillas vacías indican que deben comprobarse; el dibujo no confirma disponibilidad ni potabilidad."
       },
       {
         "text": "Anota cómo abandonarías el lugar si cambia el tiempo, se cierra un acceso o falla una reserva. Comparte el plan con el grupo. Si no puedes confirmar condiciones esenciales, elige otro destino.",
@@ -149,8 +149,8 @@
       },
       {
         "text": "Comprueba que los tamaños y características de las piezas son compatibles entre sí. Practica su organización en un entorno controlado y sin exponerte al frío, al viento ni a precipitaciones.",
-        "assetId": null,
-        "alt": null
+        "assetId": "diagram_sleep_compatibility",
+        "alt": "Vista superior esquemática de una superficie de tienda, una esterilla y un saco de dormir superpuestos, con marcas de anchura y longitud sin valores. Ilustra la comparación de dimensiones, no una garantía de protección térmica."
       },
       {
         "text": "Consulta las previsiones del destino y compara las condiciones esperadas con los límites de los productos y la experiencia del grupo. Registra las dudas sin convertir las especificaciones en una garantía. Si el conjunto resulta inadecuado, modifica el plan.",
@@ -231,8 +231,8 @@
       },
       {
         "text": "Anota el acceso a la alternativa y comprueba que todo el grupo conoce el plan. No interpretes una distancia corta en el mapa como prueba de que el camino es seguro o accesible durante una emergencia.",
-        "assetId": null,
-        "alt": null
+        "assetId": "diagram_camp_alternative_plan",
+        "alt": "Esquema abstracto de una zona de tienda, un punto alternativo por confirmar y una hoja de planificación conectados por líneas discontinuas. No representa un itinerario real ni garantiza que un edificio o acceso sea seguro."
       },
       {
         "text": "Establece cuándo cancelar la estancia o marcharte preventivamente. Si las condiciones empeoran, atiende los avisos oficiales, abandona el plan si procede y evita exponerte a peligros para recuperar equipo.",
