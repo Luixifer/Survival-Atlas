@@ -83,7 +83,14 @@ class PremiumCaptureTest {
         capture("27-historial", "Historial de expediciones")
         back()
         tap("Explorar")
-        capture("03-explorar", "16 categorías · 205 fichas")
+        // Derive the expected Spanish catalog count from the packaged assets, not a stale literal.
+        val assets = instrumentation.targetContext.assets
+        val count = assets.list("").orEmpty().filter { it.endsWith(".json") }.sumOf { file ->
+            val rows = org.json.JSONArray(assets.open(file).bufferedReader(Charsets.UTF_8).use { it.readText() })
+            (0 until rows.length()).count { rows.getJSONObject(it).getString("locale") == "es" }
+        }
+        check(count >= 208)
+        capture("03-explorar", "16 categorías · $count fichas")
         app.onNodeWithText("Emergencias domésticas").performScrollTo()
         capture("04-explorar-final", "Emergencias domésticas")
         scrollTap("Orientación")
