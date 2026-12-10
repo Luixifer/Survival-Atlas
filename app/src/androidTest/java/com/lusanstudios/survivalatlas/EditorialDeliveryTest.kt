@@ -49,7 +49,7 @@ class EditorialDeliveryTest {
             app.onNodeWithTag("entry-editorial-title").assertTextEquals(entry.title).assertIsDisplayed()
             app.onNodeWithTag("entry-review-status").assertTextEquals("Demo / no revisada").assertIsDisplayed()
             capture("ficha-cabecera-$id")
-            app.onNodeWithText("Referencia visual de campo").performScrollTo().assertIsDisplayed()
+            app.onAllNodesWithText("Referencia visual de campo").onFirst().performScrollTo().assertIsDisplayed()
             app.onAllNodesWithText("Recreación fotográfica generada por IA")
                 .onFirst().performScrollTo().assertIsDisplayed()
             capture("ficha-$id")

@@ -1,3 +1,17 @@
-# Rediseño premium del lector de fichas
+# Lector de fichas 0.1.9
 
-Referencia: mockup aprobado por el usuario (campamento y permisos). La plantilla compartida usa fotografía ambiental de categoría con degradado, título editorial serif, metadatos, accesos adaptables, tarjetas con iconos y curvas topográficas decorativas, precauciones destacadas y CTA de práctica guiada. Se preservan las ilustraciones técnicas sin recorte, su origen sintético cuando procede, el estado demo, el índice, el guardado, las notas, importación de material, fuentes, navegación, modo nocturno y texto grande. No se marcan materiales como completados sin acción del usuario. La imagen de referencia no se usa como interfaz rasterizada. Las fotos reales actuales de categoría se reutilizan, no son las mismas que las del mockup. Se aplica a todas las fichas mediante EntryPage, no se cambian datos del catálogo. La CTA permanece en el flujo tras equipo; accesos se apilan en pantallas compactas. Nuevas capturas automatizadas de las tres fichas de refugio. Compilación y validación visual pendientes.
+La referencia de 720 × 1280 píxeles tiene márgenes de 20 px, cabecera fotográfica
+de 680 × 303 px y separaciones de 14–18 px. La imagen ilumina la mitad derecha,
+el título y los metadatos se apoyan a la izquierda. Los accesos horizontales
+quedan entre la cabecera y la secuencia Resumen, Precauciones, Equipo y práctica.
+Las esquinas y los bordes son delgados. La paleta visual combina bosque
+profundo, marfil y dorado, con un ámbar reservado para precauciones y la acción
+principal.
+
+La nueva plantilla mantiene esta jerarquía y usa componentes Compose
+reutilizables. La fotografía es una escena original decorativa. Las casillas
+reflejan únicamente la acción de la persona y conservan áreas táctiles de 48 dp.
+En pantallas estrechas o con texto ampliado, la plantilla crece verticalmente
+y reordena sus accesos. Los recursos técnicos aparecen en sus pasos y siguen
+disponibles en el visor. No se modifican los datos del catálogo, el estado
+editorial ni la navegación GPS.

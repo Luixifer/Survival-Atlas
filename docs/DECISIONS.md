@@ -144,3 +144,17 @@ En el paquete adjunto solo se recibió el bloque fotográfico. La validación GP
 emplea datos sintéticos, incluidos 3.060 puntos con CDATA y sin precisión,
 y pruebas de frontera para 10.000 y 10.001 puntos. Ningún recorrido privado
 forma parte del código ni de la APK.
+
+## 0.1.9 · fidelidad del lector de fichas
+
+El lector compartido aplica la nueva composición a las 16 categorías. La cabecera
+usa fotografía ambiental, degradado lateral y metadatos sobre la misma tarjeta.
+Las fotos y diagramas didácticos se conservan en sus pasos, con ampliación y
+descripción. Los accesos pasan a una columna cuando el ancho o el texto lo
+requieren. El icono de guardado y el botón de compartir viven en la cabecera.
+El menú conserva notas, emergencias y ajustes. Compartir abre el selector del
+sistema con el título y el estado editorial, sin incluir datos personales.
+
+Las casillas individuales empiezan vacías y guardan en DataStore las marcas
+introducidas por el usuario para cada ficha. La importación a la lista de
+expedición permanece como operación separada y confirmada.
