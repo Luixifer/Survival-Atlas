@@ -707,7 +707,7 @@ private fun EntryReaderShortcuts(entry: Entry, openIndex: () -> Unit, openEquipm
         }
     }
     val equipmentButton: @Composable (Modifier) -> Unit = { modifier ->
-        OutlinedButton(onClick = openEquipment, modifier = modifier.heightIn(min = 48.dp)) {
+        OutlinedButton(onClick = openEquipment, modifier = modifier.heightIn(min = 48.dp).testTag("entry-jump-equipment")) {
             Text("Material necesario (${entry.materials.size})")
         }
     }

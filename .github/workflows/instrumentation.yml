@@ -17,9 +17,16 @@ permissions:
 
 jobs:
   emulator:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui' || github.head_ref == 'feature/field-kit' || github.head_ref == 'feature/gear-lists' || github.head_ref == 'feature/field-notes' || github.head_ref == 'feature/field-library' || github.head_ref == 'feature/integration-validation' || github.head_ref == 'feature/food-wildlife-hygiene' || github.head_ref == 'feature/fishing-field-practice' || github.head_ref == 'feature/academy-mastery' || github.head_ref == 'feature/field-dashboard' || github.head_ref == 'feature/field-time-tools' || github.head_ref == 'feature/expedition-calculators' || github.head_ref == 'feature/night-field-mode' || github.head_ref == 'feature/expedition-planner' || github.head_ref == 'feature/expedition-journal' || github.head_ref == 'feature/offline-waypoints' || github.head_ref == 'feature/return-bearing' || github.head_ref == 'feature/dynamic-return-compass' || github.head_ref == 'feature/return-trail' || github.head_ref == 'feature/reference-redesign' || github.head_ref == 'feature/editorial-photo-block-03a'
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/premium-ui' || github.head_ref == 'feature/field-kit' || github.head_ref == 'feature/gear-lists' || github.head_ref == 'feature/field-notes' || github.head_ref == 'feature/field-library' || github.head_ref == 'feature/integration-validation' || github.head_ref == 'feature/food-wildlife-hygiene' || github.head_ref == 'feature/fishing-field-practice' || github.head_ref == 'feature/academy-mastery' || github.head_ref == 'feature/field-dashboard' || github.head_ref == 'feature/field-time-tools' || github.head_ref == 'feature/expedition-calculators' || github.head_ref == 'feature/night-field-mode' || github.head_ref == 'feature/expedition-planner' || github.head_ref == 'feature/expedition-journal' || github.head_ref == 'feature/offline-waypoints' || github.head_ref == 'feature/return-bearing' || github.head_ref == 'feature/dynamic-return-compass' || github.head_ref == 'feature/return-trail' || github.head_ref == 'feature/reference-redesign' || github.head_ref == 'feature/editorial-photo-block-03a' || github.head_ref == 'feature/android-runtime-stabilization'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [visual, navigation, equipment, editorial]
+    name: emulator (${{ matrix.suite }})
+    env:
+      ATLAS_SUITE: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -49,7 +56,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: survival-atlas-m11-evidence
+          name: survival-atlas-evidence-${{ matrix.suite }}
           path: app/build/outputs/premium-evidence/
           if-no-files-found: warn
           retention-days: 3

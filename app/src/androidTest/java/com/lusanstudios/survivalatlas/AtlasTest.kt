@@ -20,6 +20,16 @@ import org.junit.Test
 class AtlasTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
+    private fun awaitCatalogKey(id: String) {
+        app.waitUntil(20_000) {
+            try {
+                app.onNodeWithTag("library-list").performScrollToKey(id)
+                true
+            } catch (_: IllegalArgumentException) { false }
+            catch (_: AssertionError) { false }
+        }
+    }
+
     @Test fun homeInstrumentShortcutsOpenExistingTools() {
         val targets = listOf(
             "compass" to "RUMBO MAGNÉTICO",
@@ -68,7 +78,7 @@ class AtlasTest {
         app.onNodeWithText("Antes de salir").performScrollTo().performClick()
         app.onNodeWithText("Buscar en esta guía").performTextInput("Lee la hora de un pronostico")
         app.onNodeWithText("Buscar en esta guía").performImeAction()
-        app.onNodeWithTag("library-list").performScrollToKey("weather_intro")
+        awaitCatalogKey("weather_intro")
         app.onNodeWithText("Lee la hora de un pronóstico").performClick()
         app.onNodeWithTag("entry-open-index").performScrollTo().assertIsDisplayed().performClick()
         app.onNode(hasText("Fuentes y revisión") and hasClickAction()).performScrollTo().performClick()
@@ -175,13 +185,16 @@ class AtlasTest {
     @Test fun editorialContourLessonHasSpecificIllustrationsAndMaterialJump() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Orientación").performScrollTo().performClick()
-        app.onNodeWithTag("library-list").performScrollToKey("navigation_contours_practice")
+        awaitCatalogKey("navigation_contours_practice")
         app.onNodeWithText("Lee las curvas de nivel").performClick()
         app.onNodeWithText("MANUAL DE CAMPO / ORIENTACIÓN").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Ilustración de la técnica").performScrollTo().assertIsDisplayed()
         app.onNodeWithTag("entry-review-status").performScrollTo().assertTextEquals("Demo / no revisada")
-        app.onNodeWithText("Material necesario").performScrollTo().performClick()
-        app.onNodeWithText("Mapa topográfico con leyenda").performScrollTo().assertIsDisplayed()
+        app.onNodeWithTag("entry-jump-equipment").performScrollTo().performClick()
+        // Verify the shortcut itself brings the material into view, without manually scrolling to the target.
+        app.waitUntil(10_000) {
+            runCatching { app.onNodeWithText("Mapa topográfico con leyenda").assertIsDisplayed() }.isSuccess
+        }
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
         app.onNodeWithText("Paso 1 de 3").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()

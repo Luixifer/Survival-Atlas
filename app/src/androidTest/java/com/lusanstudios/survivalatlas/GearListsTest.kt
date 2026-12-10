@@ -39,6 +39,7 @@ class GearListsTest {
         await("Lista de equipo")
         app.onNodeWithTag("gear-list").performScrollToNode(hasText("Agua"))
         await("1 de 4 preparados")
+        app.onNodeWithTag("gear-list").performScrollToNode(hasText("Agua"))
         app.onNodeWithText("Agua").assertIsOn()
         tap("Agua")
         await("0 de 4 preparados")
@@ -87,7 +88,10 @@ class GearListsTest {
         app.onNodeWithText(text).performClick()
     }
     private fun action(description: String) = app.onNodeWithContentDescription(description).performScrollTo().performClick()
-    private fun await(text: String) = app.waitUntil(10_000) {
+    private fun await(text: String) = app.waitUntil(15_000) {
+        if (app.onAllNodesWithTag("gear-list").fetchSemanticsNodes().isNotEmpty()) {
+            runCatching { app.onNodeWithTag("gear-list").performScrollToNode(hasText(text)) }
+        }
         app.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
     }
     private fun awaitAction(description: String) = app.waitUntil(10_000) {

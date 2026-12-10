@@ -6,6 +6,9 @@ runner="$app.test/androidx.test.runner.AndroidJUnitRunner"
 adb_bin="${ADB_BIN:-adb}"
 results="${1:-app/build/outputs/premium-evidence}"
 mkdir -p "$results"
+suite="${ATLAS_SUITE:-all}"
+case "$suite" in all|visual|navigation|equipment|editorial) ;; *) echo "Unknown suite: $suite" >&2; exit 2 ;; esac
+selected() { [[ "$suite" == all || "$suite" == "$1" ]]; }
 
 device() { "$adb_bin" "$@"; }
 # The dedicated CI emulator can briefly report offline during startup.
@@ -52,11 +55,15 @@ run_test() {
     shift
     if ! ensure_device; then
         printf '%s\n' 'INFRASTRUCTURE: ADB unavailable before test' > "$results/$label.txt"
-        return 1
+        exit 75
     fi
     if ! device shell am instrument -w "$@" "$runner" 2>&1 | tee "$results/$label.txt"; then
         echo "Instrumentation command interrupted or failed: $label" >&2
         timeout 5s "$adb_bin" devices -l >&2 || true
+        if ! ensure_device; then
+            printf '%s\n' 'INFRASTRUCTURE: ADB lost during instrumentation' >> "$results/$label.txt"
+            exit 75
+        fi
         return 1
     fi
     grep -Eq '^OK \([1-9][0-9]* tests?\)' "$results/$label.txt"
@@ -71,6 +78,7 @@ device shell cmd connectivity airplane-mode enable
 device shell settings get global airplane_mode_on | grep -q '^1'
 failed=0
 
+if selected visual; then
 for profile in claro-360-normal oscuro-430-normal oscuro-360-grande claro-430-grande; do
     case "$profile" in
         *-360-*) device shell wm size 720x1600 ;;
@@ -87,9 +95,11 @@ for profile in claro-360-normal oscuro-430-normal oscuro-360-grande claro-430-gr
     run_test "$profile" -e class "$app.PremiumCaptureTest" -e captureProfile "$profile" || failed=1
     device pull "/sdcard/Android/data/$app/files/m11/$profile" "$results/" || failed=1
 done
+fi
 
 device shell wm size 720x1600
 device shell settings put system font_scale 1.0
+if selected navigation; then
 run_test offline-navigation -e class "$app.AtlasTest,$app.LibraryTest" || failed=1
 run_test offline-academy -e class "$app.AcademyPracticeTest" || failed=1
 run_test offline-time -e class "$app.FieldTimeTest" || failed=1
@@ -99,13 +109,24 @@ run_test offline-expedition-planner -e class "$app.ExpeditionPlannerTest" || fai
 run_test offline-expedition-journal -e class "$app.ExpeditionJournalTest" || failed=1
 run_test offline-waypoints -e class "$app.WaypointsTest" || failed=1
 run_test offline-trail-persistence -e class "$app.TrailPersistenceTest" || failed=1
+fi
+
+if selected equipment; then
 run_test offline-gear -e class "$app.GearTest" || failed=1
+
+# Isolate the default-list fixture from edits made by the preceding gear test.
+# This script only runs on a disposable test emulator.
+device shell pm clear "$app" | grep -q Success || exit 1
 run_test offline-gear-lists -e class "$app.GearListsTest,$app.GearStorageTest" || failed=1
 run_test offline-notes -e class "$app.FieldNotesTest,$app.NotesMigrationTest" || failed=1
 run_test permission-denied -e class "$app.FieldRuntimeTest#denyLocationInSystemDialog" || failed=1
 run_test favorites-write -e class "$app.FieldRuntimeTest#storeFavoriteBeforeRestart" -e restartProbe true || failed=1
 device shell am force-stop "$app"
 run_test favorites-restart -e class "$app.FieldRuntimeTest#verifyFavoriteAfterRestart" -e restartProbe true || failed=1
+fi
+
+if selected editorial; then
 run_test editorial-photos -e class "$app.EditorialDeliveryTest#photographGuides" -e editorialCapture true || failed=1
 device pull "/sdcard/Android/data/$app/files/editorial" "$results/" || failed=1
+fi
 exit "$failed"
