@@ -34,7 +34,8 @@
     ],
     "warnings": [
       "El estuche no reemplaza el agua, la ropa, el botiquín ni la planificación de la salida.",
-      "Mantén las pilas protegidas contra cortocircuitos y los artículos cortantes separados."
+      "Mantén las pilas protegidas contra cortocircuitos y los artículos cortantes separados.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "mistakes": [
       "Depender del kit como único equipo.",
@@ -45,9 +46,9 @@
     ],
     "steps": [
       {
-        "text": "Elige un estuche de tamaño manejable, que puedas abrir sin dispersar su contenido. Comprueba qué protección frente a la humedad declara el fabricante. Si necesitas acceder a un mapa o una linterna durante una parada, debes poder encontrarlos sin vaciar la mochila. No atribuyas al estuche una impermeabilidad que no hayas comprobado.",
-        "assetId": null,
-        "alt": null
+        "text": "Elige un estuche de tamaño manejable, que puedas abrir sin dispersar su contenido. Comprueba qué protección frente a la humedad declara el fabricante. Si necesitas acceder a un mapa o una linterna durante una parada, debes poder encontrarlos sin vaciar la mochila. No atribuyas al estuche una impermeabilidad que no hayas comprobado. La fotografía muestra algunos elementos organizados en un estuche. No representa un inventario completo: comprueba también tus medios de orientación, aviso y el resto de material necesario. Las pilas aparecen separadas de los objetos metálicos; consulta las instrucciones de tus repuestos reales.",
+        "assetId": "photo_equipment_pocket_kit",
+        "alt": "Recreación fotográfica de un estuche abierto con linterna compacta, cinta, accesorio naranja y pilas en un estuche protector."
       },
       {
         "text": "Distribuye los elementos por función. El esquema compara una brújula, una linterna y una tira de cinta para reparaciones menores. Completa la revisión con el silbato, los repuestos compatibles y los artículos personales que correspondan a tu actividad. No almacenes pilas sueltas junto a llaves, monedas o piezas metálicas. Aprende el uso de cada artículo antes de depender de él.",
@@ -129,7 +130,8 @@
     ],
     "warnings": [
       "Adapta el equipo a la duración, el terreno, el pronóstico y la distancia a la ayuda.",
-      "No salgas si faltan recursos esenciales para las condiciones previstas."
+      "No salgas si faltan recursos esenciales para las condiciones previstas.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "mistakes": [
       "Confiar toda la orientación a un teléfono sin carga.",
@@ -146,9 +148,9 @@
         "alt": null
       },
       {
-        "text": "Agrupa los elementos por función: hidratación y alimento, protección frente al tiempo, orientación, iluminación, comunicación y atención personal. Comprueba las reservas de agua y comida según la actividad, sin depender de un abastecimiento no confirmado. Incluye ropa de abrigo y protección frente a lluvia o sol según las condiciones previstas. Si faltan recursos esenciales, cambia el plan.",
-        "assetId": null,
-        "alt": null
+        "text": "Agrupa los elementos por función: hidratación y alimento, protección frente al tiempo, orientación, iluminación, comunicación y atención personal. Comprueba las reservas de agua y comida según la actividad, sin depender de un abastecimiento no confirmado. Incluye ropa de abrigo y protección frente a lluvia o sol según las condiciones previstas. Si faltan recursos esenciales, cambia el plan. En la imagen se distinguen varios grupos de equipo: agua, ropa, iluminación, botiquín y alimento. Es una selección parcial, no una lista completa. No se muestran todos los elementos de orientación, protección solar y comunicación que pueden ser necesarios.",
+        "assetId": "photo_equipment_daypack",
+        "alt": "Recreación fotográfica de una mochila junto a una botella cerrada, prendas dobladas, un frontal, un botiquín y un alimento envasado."
       },
       {
         "text": "Protege las prendas secas y los materiales sensibles a la humedad con bolsas adecuadas. Mantén accesibles el mapa, el frontal, el silbato y los medios de comunicación. Conserva los objetos cortantes protegidos y las baterías de repuesto según su manual. No dejes elementos que puedan derramarse junto al material que debe permanecer seco.",
@@ -227,7 +229,8 @@
     "warnings": [
       "Esta ficha no enseña a tratar heridas ni sustituye la formación sanitaria.",
       "No uses antibióticos por iniciativa propia ni compartas medicamentos.",
-      "Mantén la medicación personal identificada y consulta a un profesional si necesitas adaptar su transporte o conservación."
+      "Mantén la medicación personal identificada y consulta a un profesional si necesitas adaptar su transporte o conservación.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "mistakes": [
       "Llevar medicamentos sin identificar.",
@@ -243,9 +246,9 @@
         "alt": null
       },
       {
-        "text": "Agrupa los guantes, las gasas, los apósitos y el material de fijación de forma que puedas localizarlos sin vaciar la bolsa. Mantén intactos los envases estériles y protege los materiales de la humedad. Conserva la medicación personal identificada y en su envase adecuado. No compartas medicamentos ni añadas antibióticos por iniciativa propia.",
-        "assetId": null,
-        "alt": null
+        "text": "Agrupa los guantes, las gasas, los apósitos y el material de fijación de forma que puedas localizarlos sin vaciar la bolsa. Mantén intactos los envases estériles y protege los materiales de la humedad. Conserva la medicación personal identificada y en su envase adecuado. No compartas medicamentos ni añadas antibióticos por iniciativa propia. La escena ilustra la separación y accesibilidad del material, no la esterilidad de los productos. Los envases de los productos sanitarios reales deben mantenerse intactos y conservar su identificación. Esta imagen no es una lista completa de botiquín ni una guía de tratamiento.",
+        "assetId": "photo_first_aid_kit",
+        "alt": "Recreación fotográfica de un botiquín abierto con gasas y apósitos en envoltorios, una venda y guantes guardados aparte."
       },
       {
         "text": "Comprueba las fechas de caducidad cuando existan, los cierres y el estado de cada envoltorio. Retira los productos deteriorados y reemplázalos antes de salir. No des por estéril un material cuyo envase está abierto o roto. Consulta las condiciones de temperatura y almacenamiento que indique cada fabricante.",
@@ -325,7 +328,8 @@
     ],
     "warnings": [
       "Utiliza únicamente las pilas o baterías admitidas por el fabricante.",
-      "No mires directamente al haz intenso ni lo dirijas hacia los ojos de otras personas."
+      "No mires directamente al haz intenso ni lo dirijas hacia los ojos de otras personas.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "mistakes": [
       "Confiar exclusivamente en el flash del móvil.",
@@ -345,9 +349,9 @@
         "alt": null
       },
       {
-        "text": "Protege individualmente los repuestos frente a contactos metálicos y humedad conforme a las instrucciones del fabricante. Si el aparato dispone de bloqueo de transporte, comprueba cómo activarlo y desactivarlo en casa. Evita guardar el frontal de forma que otros objetos puedan accionar sus mandos de manera accidental.",
-        "assetId": null,
-        "alt": null
+        "text": "Protege individualmente los repuestos frente a contactos metálicos y humedad conforme a las instrucciones del fabricante. Si el aparato dispone de bloqueo de transporte, comprueba cómo activarlo y desactivarlo en casa. Evita guardar el frontal de forma que otros objetos puedan accionar sus mandos de manera accidental. Observa que el frontal está apagado y los repuestos aparecen en estuches individuales. La apariencia de los repuestos no permite verificar su compatibilidad, carga ni seguridad; revisa las indicaciones del equipo real.",
+        "assetId": "photo_equipment_headlamp",
+        "alt": "Recreación fotográfica de una linterna frontal apagada junto a dos pilas, cada una dentro de un estuche protector."
       },
       {
         "text": "Guarda la linterna en un bolsillo accesible sin depender de otra luz. Autoevaluación: localízala con los ojos cerrados, sentado en un sitio seguro, y explica qué harías si no se enciende. Antes de salir, planifica el regreso con margen de luz diurna; si una demora crea peligro, solicita ayuda en lugar de avanzar a ciegas.",

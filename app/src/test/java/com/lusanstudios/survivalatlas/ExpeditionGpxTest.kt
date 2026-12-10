@@ -90,6 +90,24 @@ class ExpeditionGpxTest {
         assertNull(trailPlot(parsed.points))
         assertEquals(parsed.points,read(exportExpeditionGpx(saved.copy(name=parsed.name,points=parsed.points,imported=true))).points)
     }
+    @Test fun externalTrackAcceptsExactlyTenThousandSamples() {
+        fun xml(count: Int) = buildString {
+            append("<gpx xmlns=\"$gpxNamespace\" version=\"1.1\" creator=\"Atlas QA\"><trk><name>Prueba de capacidad</name><trkseg>")
+            repeat(count) { index ->
+                val time = java.time.Instant.ofEpochSecond(1_790_000_000L + index)
+                append("<trkpt lat=\"42.0\" lon=\"-4.0\"><time>$time</time></trkpt>")
+            }
+            append("</trkseg></trk></gpx>")
+        }
+        val parsed = read(xml(10_000))
+        assertEquals(10_000, parsed.points.size)
+        val expedition = saved.copy(name = parsed.name, points = parsed.points, imported = true)
+        val exported = exportExpeditionGpx(expedition)
+        assertFalse(exported.contains("<atlas:accuracyMeters>"))
+        assertEquals(parsed.points, read(exported).points)
+        assertThrows(IllegalArgumentException::class.java) { read(xml(10_001)) }
+    }
+
     @Test fun rejectsInvalidCoordinatesTimestampsAndReportedAccuracy() {
         val xml=exportExpeditionGpx(saved)
         rejected(xml.replace("lat=\"42.0\"","lat=\"91.0\""))

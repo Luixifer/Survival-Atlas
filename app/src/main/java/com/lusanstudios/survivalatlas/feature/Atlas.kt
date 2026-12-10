@@ -697,7 +697,7 @@ private fun EntryPage(
 private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
     val context = LocalContext.current
     val illustrated = remember(entry, context) {
-        entry.steps.firstNotNullOfOrNull { step ->
+        entry.steps.sortedBy { if (it.asset?.startsWith("photo_") == true) 0 else 1 }.firstNotNullOfOrNull { step ->
             step.asset?.let { asset ->
                 context.resources.getIdentifier(asset, "drawable", context.packageName)
                     .takeIf { it != 0 }?.let { Triple(it, step.alt, asset.startsWith("photo_")) }

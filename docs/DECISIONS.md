@@ -131,3 +131,16 @@ usa un motivo de papel pautado, Guardados un paisaje y Notas un motivo de hojas.
 Los paneles cartográficos distinguen adquisición, lectura GPS, registro activo
 y regreso asistido sin modificar proveedores, permisos, cálculos, almacenamiento
 ni advertencias. Las capturas con datos usan registros de ejemplo en el emulador.
+
+## 0.1.8 · integración del bloque fotográfico 02
+
+La entrega se basa en `a1e902b` (PR #41), descendiente de `115a019` (PR #40).
+El instalador acumulativo incorpora doce WebP a nueve fichas demo en debug.
+Las cabeceras priorizan una fotografía existente si la ficha también tiene
+diagramas, que siguen disponibles en sus pasos. Se mantienen los textos
+alternativos y el aviso de procedencia en la guía. No consta aprobación humana.
+
+En el paquete adjunto solo se recibió el bloque fotográfico. La validación GPX
+emplea datos sintéticos, incluidos 3.060 puntos con CDATA y sin precisión,
+y pruebas de frontera para 10.000 y 10.001 puntos. Ningún recorrido privado
+forma parte del código ni de la APK.
