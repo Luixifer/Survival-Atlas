@@ -40,8 +40,12 @@ class EditorialDeliveryTest {
             app.onNode(hasText("Buscar por tema")).performImeAction()
             app.onNodeWithTag("library-list").performScrollToKey(id)
             tap(entry.title)
-            app.onNodeWithTag("entry-review-status").assertTextEquals("Demo / no revisada")
+            app.onNodeWithTag("entry-editorial-title").assertTextEquals(entry.title).assertIsDisplayed()
+            app.onNodeWithTag("entry-review-status").assertTextEquals("Demo / no revisada").assertIsDisplayed()
+            capture("ficha-cabecera-$id")
             app.onNodeWithText("Referencia visual de campo").performScrollTo().assertIsDisplayed()
+            app.onAllNodesWithText("Recreación fotográfica generada por IA")
+                .onFirst().performScrollTo().assertIsDisplayed()
             capture("ficha-$id")
             if (id == ids.first()) {
                 for ((theme, slug) in listOf("Claro" to "claro", "Campo nocturno" to "nocturno")) {
