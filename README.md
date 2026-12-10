@@ -1,6 +1,6 @@
 # Survival Atlas
 
-Guía de campo Android sin conexión. La versión interna 0.1.8 contiene 205 fichas demo en español y 20 fotografías editoriales de referencia. Consulta [la especificación](MASTER_SURVIVAL_ATLAS.md) y [el estado](docs/STATUS.md).
+Guía de campo Android sin conexión. La versión interna 0.1.8 contiene 208 fichas demo en español y 20 fotografías editoriales de referencia. Consulta [la especificación](MASTER_SURVIVAL_ATLAS.md) y [el estado](docs/STATUS.md).
 
 ## Compilar e instalar
 

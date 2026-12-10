@@ -7,7 +7,7 @@ adb_bin="${ADB_BIN:-adb}"
 results="${1:-app/build/outputs/premium-evidence}"
 mkdir -p "$results"
 suite="${ATLAS_SUITE:-all}"
-case "$suite" in all|visual|navigation|equipment|editorial) ;; *) echo "Unknown suite: $suite" >&2; exit 2 ;; esac
+case "$suite" in all|visual|navigation|equipment|editorial|gpx) ;; *) echo "Unknown suite: $suite" >&2; exit 2 ;; esac
 selected() { [[ "$suite" == all || "$suite" == "$1" ]]; }
 
 device() { "$adb_bin" "$@"; }
@@ -128,5 +128,17 @@ fi
 if selected editorial; then
 run_test editorial-photos -e class "$app.EditorialDeliveryTest#photographGuides" -e editorialCapture true || failed=1
 device pull "/sdcard/Android/data/$app/files/editorial" "$results/" || failed=1
+fi
+if selected gpx; then
+# A dedicated fresh emulator exercises a real stop/reopen boundary and local persistence.
+# In the all-suite local mode isolate the fixture only on the already-verified disposable emulator.
+device shell pm clear "$app" | grep -q Success || exit 1
+if run_test gpx-store -e class "$app.EditorialDeliveryTest#externalGpxAfterReopening" -e gpxCapture store; then
+    device shell am force-stop "$app"
+    run_test gpx-reopen -e class "$app.EditorialDeliveryTest#externalGpxAfterReopening" -e gpxCapture reopen || failed=1
+    device pull "/sdcard/Android/data/$app/files/editorial" "$results/gpx-evidence" || failed=1
+else
+    failed=1
+fi
 fi
 exit "$failed"
