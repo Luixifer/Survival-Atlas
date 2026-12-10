@@ -1,6 +1,6 @@
 # Bloque fotográfico 03 — preparación y mantenimiento
 
-Estado: lote 03-A integrado en debug (tres recursos); compilación, ejecución y revisión visual en dispositivo pendientes. Las fichas siguen siendo demo.
+Estado: lotes 03-A y 03-B integrados en debug (ocho recursos); compilación, ejecución y revisión visual en dispositivo pendientes. Las fichas siguen siendo demo. La escena de residuos es una variante provisional, no la escena del banco originalmente prevista.
 
 Objetivo: ocho fichas actualmente sin fotografía, con una escena propia por ficha. Mantener los diagramas existentes cuando aportan una explicación que una fotografía no puede transmitir. Las imágenes serán recreaciones de IA, no fotografías documentales de una técnica realmente ejecutada ni prueba de seguridad. Todas las fichas permanecen como demo sin revisión cualificada.
 

@@ -26,7 +26,8 @@ class EditorialDeliveryTest {
         assumeTrue(InstrumentationRegistry.getArguments().getString("editorialCapture") == "true")
         val ids = listOf("weather_cloud_shapes", "water_source_assessment", "water_treatment_basics",
             "shelter_ground_insulation", "fire_stove_precheck", "equipment_pocket_backup",
-            "equipment_daypack", "equipment_light_check", "first_aid_pack_review", "rescue_visibility_kit", "bushcraft_pad_leak", "shelter_condensation")
+            "equipment_daypack", "equipment_light_check", "first_aid_pack_review", "rescue_visibility_kit", "bushcraft_pad_leak", "shelter_condensation", "shelter_drying_storage", "shelter_cold_backup",
+            "bushcraft_repair_kit", "bushcraft_fabric_patch", "bushcraft_pack_out")
         app.waitUntil(45_000) {
             app.onAllNodesWithTag("home-catalog-ready", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
@@ -89,7 +90,7 @@ class EditorialDeliveryTest {
             back()
             back()
         }
-        check(pictures == 15)
+        check(pictures == 20)
     }
 
     @Test fun externalGpxAfterReopening() {

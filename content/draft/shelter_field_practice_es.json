@@ -276,8 +276,8 @@
       },
       {
         "text": "Una vez seco, revisa costuras, tejidos, cremalleras, varillas y piezas de montaje. Registra las reparaciones o sustituciones necesarias en tu lista de equipo. Guarda el material en un lugar fresco y seco según el manual. Autoevaluación: explica qué harías si una pieza sigue húmeda o si descubres una costura deteriorada. No consideres el refugio reparado ni apto para condiciones exigentes sin verificarlo.",
-        "assetId": null,
-        "alt": null
+        "assetId": "photo_shelter_dry_storage",
+        "alt": "Tejido plegado, varillas recogidas y bolsa de tienda abierta sobre una mesa de porche."
       }
     ],
     "mistakes": [
@@ -286,7 +286,7 @@
       "Dar por seca toda la tienda después de comprobar únicamente la cubierta.",
       "Confundir limpieza y revisión con una recuperación demostrada de la impermeabilidad."
     ],
-    "limitations": "Rutina de mantenimiento doméstico. No certifica la resistencia de los componentes ni la impermeabilidad del refugio. Los métodos de reparación y almacenamiento dependen del fabricante y del estado real del equipo.",
+    "limitations": "Rutina de mantenimiento doméstico. No certifica la resistencia de los componentes ni la impermeabilidad del refugio. Los métodos de reparación y almacenamiento dependen del fabricante y del estado real del equipo. La imagen es una recreación fotográfica generada por IA, no una prueba real. La imagen ilustra la preparación para guardar el equipo; no permite verificar que esté seco.",
     "relatedIds": [
       "shelter_intro",
       "bushcraft_repair_kit"

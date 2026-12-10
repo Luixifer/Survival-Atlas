@@ -532,8 +532,8 @@
       },
       {
         "text": "Protege las prendas secas de la humedad y distribuye el material de modo que puedas encontrarlo durante una parada segura. Revisa las necesidades de todo el grupo. Si una persona presenta confusión, somnolencia anormal u otros signos de posible hipotermia, solicita ayuda médica urgente y sigue las indicaciones del servicio de emergencias; no retrases la llamada para completar una lista.",
-        "assetId": null,
-        "alt": null
+        "assetId": "photo_shelter_thermal_backup",
+        "alt": "Prendas de abrigo plegadas, manta térmica, bolsa abierta y chaqueta impermeable."
       },
       {
         "text": "Comprueba en casa que sabes localizar el equipo y explicar para qué sirve cada pieza. Autoevaluación: identifica qué protección faltaría si solo llevaras una manta térmica. Si las condiciones previstas no son compatibles con el equipo o la experiencia del grupo, cambia de itinerario o cancela la salida. No ensayes la protección exponiéndote deliberadamente al frío.",
@@ -541,7 +541,7 @@
         "alt": null
       }
     ],
-    "limitations": "Ficha preventiva de selección y organización de equipo. No es un protocolo de tratamiento de hipotermia ni una guía de pernocta de emergencia. Sigue las instrucciones del fabricante y de los servicios sanitarios.",
+    "limitations": "Ficha preventiva de selección y organización de equipo. No es un protocolo de tratamiento de hipotermia ni una guía de pernocta de emergencia. Sigue las instrucciones del fabricante y de los servicios sanitarios. La imagen es una recreación fotográfica generada por IA, no una prueba real. Ejemplo de equipo de reserva, no certifica protección térmica.",
     "relatedIds": [
       "equipment_daypack",
       "shelter_intro",
@@ -628,8 +628,8 @@
       },
       {
         "text": "Guarda las agujas en un estuche cerrado y protege individualmente cualquier elemento punzante. Organiza los consumibles para que no se mezclen con alimentos, medicamentos o pilas. Comprueba que los productos de reparación puedan conservarse y utilizarse según sus instrucciones. No improvises mezclas de adhesivos ni uses calor para acelerar su aplicación.",
-        "assetId": null,
-        "alt": null
+        "assetId": "photo_bushcraft_repair_kit",
+        "alt": "Estuche abierto, cinta reparadora, dos parches, bridas y una caja cerrada."
       },
       {
         "text": "Registra los consumibles utilizados y las averías pendientes. Revisa en casa el material que haya sufrido daños y consulta al fabricante cuando no puedas determinar su estado. Autoevaluación: distingue un pequeño desperfecto en una bolsa de transporte de un daño en material de protección personal. Explica en cuál de los dos casos debes retirar el equipo de servicio.",
@@ -637,7 +637,7 @@
         "alt": null
       }
     ],
-    "limitations": "No incluye técnicas de corte, afilado, caza ni reparación de material de protección individual.",
+    "limitations": "No incluye técnicas de corte, afilado, caza ni reparación de material de protección individual. La imagen es una recreación fotográfica generada por IA, no una prueba real. La caja cerrada representa un recipiente para accesorios pequeños; no permite comprobar su contenido.",
     "relatedIds": [
       "equipment_pocket_backup",
       "equipment_daypack",
