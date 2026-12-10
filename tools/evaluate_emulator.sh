@@ -100,6 +100,10 @@ run_test offline-expedition-journal -e class "$app.ExpeditionJournalTest" || fai
 run_test offline-waypoints -e class "$app.WaypointsTest" || failed=1
 run_test offline-trail-persistence -e class "$app.TrailPersistenceTest" || failed=1
 run_test offline-gear -e class "$app.GearTest" || failed=1
+
+# Isolate the default-list fixture from edits made by the preceding gear test.
+# This script only runs on a disposable test emulator.
+adb shell pm clear "$app" | grep -q Success || exit 1
 run_test offline-gear-lists -e class "$app.GearListsTest,$app.GearStorageTest" || failed=1
 run_test offline-notes -e class "$app.FieldNotesTest,$app.NotesMigrationTest" || failed=1
 run_test permission-denied -e class "$app.FieldRuntimeTest#denyLocationInSystemDialog" || failed=1

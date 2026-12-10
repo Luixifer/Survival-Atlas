@@ -55,6 +55,7 @@ class PremiumCaptureTest {
             app.onNodeWithContentDescription(label).assertHasClickAction().assertHeightIsAtLeast(48.dp)
         }
         app.waitUntil(30_000) { app.onAllNodesWithTag("home-catalog-ready", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithText("Acceso rápido en campo").performScrollTo()
         capture("01-inicio", "Acceso rápido en campo")
         app.onNodeWithTag("home-tool-compass").performScrollTo()
         capture("21-accesos-instrumentos", "Brújula")

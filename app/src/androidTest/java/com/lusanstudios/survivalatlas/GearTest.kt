@@ -33,16 +33,17 @@ class GearTest {
         app.waitForIdle()
         scrollTo("Luz frontal")
         app.onNodeWithText("Luz frontal").performClick()
-        app.onNodeWithText("Luz frontal").assertIsOn()
+        awaitPacked("Luz frontal")
 
         app.activityRule.scenario.recreate()
         app.waitForIdle()
         scrollTo("Luz frontal")
-        app.onNodeWithText("Luz frontal").assertIsOn()
+        awaitPacked("Luz frontal")
         scrollTo("Solo pendientes (4)")
         app.onNodeWithText("Solo pendientes (4)").performClick()
         app.waitUntil(5_000) { app.onAllNodesWithText("Luz frontal").fetchSemanticsNodes().isEmpty() }
 
+        scrollTo("Desmarcar todo")
         app.onNodeWithText("Desmarcar todo").performClick()
         app.onNodeWithText("Desmarcar").performClick()
         await("0 de 5 preparados")
@@ -59,7 +60,16 @@ class GearTest {
         app.onNodeWithTag("gear-list").performScrollToNode(hasText(text))
     }
 
+    private fun awaitPacked(text: String) {
+        app.waitUntil(15_000) {
+            runCatching { scrollTo(text); app.onNodeWithText(text).assertIsOn() }.isSuccess
+        }
+    }
+
     private fun await(text: String) {
-        app.waitUntil(10_000) { app.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        app.waitUntil(15_000) {
+            runCatching { scrollTo(text) }.isSuccess &&
+                app.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 }

@@ -2,6 +2,7 @@ package com.lusanstudios.survivalatlas
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -18,7 +19,8 @@ class WaypointsTest {
     @Test fun manualPointPersistsAndCanBeDeleted() {
         fun tap(label: String) = app.onNodeWithText(label).performScrollTo().performClick()
         fun input(label: String, value: String) = app.onNodeWithText(label).performScrollTo().performTextInput(value)
-        tap("Puntos de referencia")
+        app.onNodeWithTag("home-return-trail").performScrollTo().performClick()
+        app.onNodeWithText("Puntos de referencia").performScrollTo().assertIsDisplayed()
         tap("Introducir coordenadas")
         input("Nombre del lugar", "Campamento de prueba")
         input("Latitud", "42.26")
