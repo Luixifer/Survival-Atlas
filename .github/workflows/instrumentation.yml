@@ -42,7 +42,7 @@ jobs:
           api-level: 35
           arch: x86_64
           disable-animations: true
-          script: tools/evaluate_emulator.sh
+          script: bash tools/evaluate_emulator.sh
       - name: Save emulator evidence
         id: evidence
         continue-on-error: true
