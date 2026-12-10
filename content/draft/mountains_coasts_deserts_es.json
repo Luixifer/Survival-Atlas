@@ -164,9 +164,9 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Planificar una actividad en terreno de aludes",
-    "summary": "Combina el boletín de peligro con la exposición de la ruta y la formación del grupo; ningún dato aislado garantiza seguridad.",
+    "summary": "El boletín de peligro de aludes describe las condiciones previstas en una región, pero no garantiza la estabilidad de cada ladera. La planificación debe tener en cuenta el terreno, los problemas de aludes, la exposición del itinerario y la preparación del grupo. Esta ficha introduce criterios de prevención sin sustituir la formación específica.",
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "aludes",
@@ -189,36 +189,38 @@
     ],
     "warnings": [
       "También puede haber aludes en rutas de raquetas o senderismo.",
-      "No interpretes la ausencia de aludes recientes como prueba de estabilidad."
+      "No interpretes la ausencia de aludes recientes como prueba de estabilidad.",
+      "No entres en terreno expuesto para comprobar la estabilidad de la nieve."
     ],
     "mistakes": [
       "Usar una pendiente fija como único criterio.",
       "Suponer que esperar un día tras una nevada elimina el peligro.",
-      "Copiar huellas ajenas."
+      "Copiar huellas ajenas.",
+      "Confundir la clasificación del terreno con el peligro previsto para un día concreto."
     ],
     "steps": [
       {
-        "text": "Consulta el boletín nivológico vigente para la zona y revisa sus problemas, orientaciones y altitudes afectadas.",
+        "text": "Antes de salir, consulta el boletín vigente del área que vas a visitar. Revisa el grado de peligro, los problemas de aludes descritos, las orientaciones y altitudes afectadas y la evolución prevista. En el Pirineo catalán puedes consultar el boletín del ICGC; para otras zonas, utiliza el servicio competente. Un grado regional bajo no significa ausencia de peligro.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Distingue peligro regional y exposición concreta: considera pendientes, zonas de salida, trayectoria y acumulación, incluso por encima de tu ruta.",
+        "text": "Distingue la zona donde puede iniciarse un alud, su trayectoria y la zona donde se acumula la nieve. El esquema recuerda que un itinerario situado en terreno poco inclinado puede quedar expuesto a un alud procedente de una ladera superior. No utilices el dibujo para medir pendientes ni determinar si una ruta real es segura.",
+        "assetId": "diagram_weather_avalanche_exposure",
+        "alt": "Perfil esquemático de montaña con una zona nevada en altura y una franja descendente que alcanza terreno inferior. Ilustra exposición potencial desde laderas superiores; no es un mapa de riesgo."
+      },
+      {
+        "text": "Consulta la clasificación ATES del itinerario cuando exista y considera alternativas que eviten terreno expuesto. La clasificación describe características del terreno y no reemplaza el boletín sobre las condiciones de la nieve. Las huellas de otras personas, la ausencia de aludes recientes o una pendiente aparentemente suave no demuestran estabilidad.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Usa la clasificación ATES cuando esté disponible y selecciona alternativas que eviten terreno expuesto.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si la actividad entra en terreno de aludes, requiere formación y equipo adecuado que todos sepan utilizar; modifica o cancela si no se cumplen las condiciones.",
+        "text": "Las actividades en terreno de aludes requieren formación práctica y material adecuado de localización y rescate que el grupo sepa utilizar. Si faltan esos requisitos, evita el terreno expuesto. Reevalúa la salida ante cambios de las condiciones. Autoevaluación: explica por qué una ruta llana puede estar expuesta y por qué el boletín no certifica una ladera concreta.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No calcula estabilidad de la nieve, no sustituye un boletín vigente y no enseña rescate de víctimas.",
+    "limitations": "Introducción preventiva. No calcula estabilidad, no clasifica una ruta concreta y no enseña técnicas de rescate. Requiere boletines actualizados, formación y revisión especializada.",
     "relatedIds": [
       "mobility_snowshoes",
       "environments_ice_hazards",
@@ -236,6 +238,18 @@
         "title": "Predicción de montaña",
         "url": "https://www.aemet.es/es/lineas_de_interes/por_sectores/deporte_y_turismo/montana",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "ICGC",
+        "title": "Boletín de Peligro de Aludes",
+        "url": "https://www.icgc.cat/es/Ambitos-tematicos/Riesgos-y-emergencias/Aludes/Boletin-de-Peligro-de-Aludes-BPA",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "ICGC",
+        "title": "Decálogo de medidas de seguridad y buenos hábitos",
+        "url": "https://www.icgc.cat/es/Ambitos-tematicos/Riesgos-y-emergencias/Aludes/Decalogo-de-medidas-de-seguridad-y-buenos-habitos",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -397,9 +411,9 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Mareas y oleaje: evitar quedar aislado",
-    "summary": "La subida del nivel del mar y las olas pueden cerrar un acceso que parecía practicable al llegar.",
+    "summary": "Un acceso costero visible durante la bajamar puede desaparecer con la subida del mar. Las olas, el viento y el temporal también modifican las condiciones reales. Aprende a planificar una visita evitando depender de pasos intermareales y distinguiendo una predicción de marea de una garantía de acceso.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "mareas",
@@ -426,31 +440,32 @@
     ],
     "mistakes": [
       "Confiar en un horario de marea de otra localidad.",
-      "Dar la espalda al oleaje en un borde expuesto."
+      "Dar la espalda al oleaje en un borde expuesto.",
+      "Confundir el horario de pleamar con una hora límite universal de regreso."
     ],
     "steps": [
       {
-        "text": "Consulta horarios y alturas de marea del lugar y fecha concretos, además de previsiones de viento y oleaje.",
+        "text": "Consulta las horas y alturas de marea para el lugar y la fecha previstos, junto con los avisos marítimos de viento y oleaje. Comprueba la referencia horaria. La altura del agua en la costa puede diferir de una predicción astronómica debido a condiciones meteorológicas y locales.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Localiza vías de salida que no dependan de una franja intermareal y deja margen suficiente para regresar.",
+        "text": "Compara las dos escenas del esquema: un paso de arena conecta tierra firme con una zona rocosa en la primera, mientras que en la segunda aparece cubierto por el mar. Identifica salidas que no dependan del descenso del agua. Si el regreso seguro no está garantizado, evita el acceso.",
+        "assetId": "diagram_weather_tide_access",
+        "alt": "Dos vistas esquemáticas de una costa: en una aparece un paso de arena continuo y en otra el paso queda cubierto por agua. No indica alturas ni horarios reales."
+      },
+      {
+        "text": "Durante la visita, mantente lejos de bordes expuestos y zonas alcanzadas por el oleaje. No utilices marcas de algas, fotografías antiguas o la presencia de otras personas como prueba de seguridad. Las olas pueden alcanzar puntos que permanecían secos unos minutos antes. Regresa con margen y respeta los cierres.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Vigila los cambios del mar durante la visita; evita rocas y pasos donde una ola pueda arrastrarte.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si quedas aislado, busca una posición segura fuera del alcance del agua si es posible y pide ayuda al 112; no intentes cruzar una corriente peligrosa.",
+        "text": "Si quedas aislado, busca una posición segura fuera del alcance del agua si es posible, sin cruzar corrientes ni exponerte a una caída. Solicita ayuda al servicio de emergencias e indica tu ubicación; en España y la Unión Europea puedes utilizar el 112. Autoevaluación: explica por qué conocer la hora de pleamar no basta para decidir si un paso es seguro.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No ofrece mareas ni oleaje en tiempo real; requiere datos locales actualizados.",
+    "limitations": "Prevención de aislamiento por mareas y oleaje. No proporciona predicciones marítimas en directo ni certifica accesos concretos. Consulta datos y autoridades locales.",
     "relatedIds": [
       "environments_coastal_terrain",
       "mobility_rip_current",
@@ -462,6 +477,12 @@
         "title": "Know the risks in and beside the water",
         "url": "https://rnli.org/water-safety/know-the-risks",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "RNLI",
+        "title": "Tides Can Be Dangerous",
+        "url": "https://rnli.org/water-safety/know-the-risks/tides",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -623,9 +644,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Agua potable en costas e islas",
-    "summary": "La cercanía al mar no implica disponer de agua dulce segura; prepara reservas y puntos confirmados.",
+    "summary": "Una costa o isla puede estar rodeada de agua sin disponer de un abastecimiento potable accesible. Las fuentes costeras pueden contener sales, microorganismos o sustancias químicas. Aprende a planificar reservas y alternativas antes de salir, en lugar de depender de una fuente de calidad desconocida.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Preparación",
     "tags": [
       "agua dulce",
@@ -652,31 +673,32 @@
     ],
     "mistakes": [
       "Cavar junto al mar esperando obtener agua potable.",
-      "Usar agua de escorrentía sin valorar contaminación."
+      "Usar agua de escorrentía sin valorar contaminación.",
+      "Confundir agua dulce con agua potable."
     ],
     "steps": [
       {
-        "text": "Identifica abastecimientos autorizados y confirma su funcionamiento antes de salir.",
+        "text": "Consulta con antelación los abastecimientos autorizados y confirma su disponibilidad. Considera los horarios, restricciones, distancia y condiciones del regreso. Lleva una reserva independiente y una alternativa realista si el punto previsto falla. No supongas que una playa, una duna o una población pequeña dispone de agua potable.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mantén la reserva potable protegida y separada de agua natural o marina.",
+        "text": "Compara las fuentes representadas en el esquema. La presencia de agua dulce, nieve o agua marina no determina su potabilidad; el agua marina añade un problema de salinidad. Mantén la reserva potable cerrada e identificada, separada de agua natural o marina. Hervir agua salada de forma ordinaria no retira la sal.",
+        "assetId": "diagram_water_fresh_salt",
+        "alt": "Comparación conceptual entre una fuente de agua dulce congelada y el mar con símbolos de sal; no representa ubicaciones reales."
+      },
+      {
+        "text": "Si encuentras agua de origen desconocido, no pruebes su sabor para decidir si puedes beberla. La salinidad puede variar y existen contaminantes que no se detectan visualmente. No caves en dunas ni entres en pozos o zonas de oleaje para buscar agua. Prioriza un abastecimiento confirmado; no dependas de una desalinizadora improvisada.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si el agua de una fuente costera tiene salinidad o contaminación desconocida, busca una alternativa segura en vez de probarla.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si el abastecimiento falla y no puedes regresar con seguridad, comunica tu posición y necesidad al rescate.",
+        "text": "Si el abastecimiento previsto falla, modifica el itinerario antes de consumir la última reserva. Si no puedes regresar con seguridad, solicita ayuda e informa de tu posición y necesidad. Autoevaluación: explica por qué una fuente cercana al mar puede no ser adecuada para beber, aunque parezca transparente.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No enseña excavación ni desalinización improvisada; enlaza con las fichas de tratamiento y reservas.",
+    "limitations": "Planificación preventiva de abastecimiento costero. No incluye excavación, análisis de muestras ni instrucciones de desalinización.",
     "relatedIds": [
       "water_snow_sea",
       "water_treatment_basics",
@@ -688,6 +710,12 @@
         "title": "Tratamiento del agua al hacer senderismo, acampar o viajar",
         "url": "https://www.cdc.gov/drinking-water/es/prevention/water-treatment-hiking-camping-traveling.html",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "NOAA",
+        "title": "Can humans drink seawater?",
+        "url": "https://oceanservice.noaa.gov/facts/drinksw.html",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -1106,9 +1134,9 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Buscar sombra y protección en zonas áridas",
-    "summary": "Reduce la exposición solar sin instalarte en lugares expuestos a inundaciones, derrumbes o acumulación de calor.",
+    "summary": "La sombra y la reducción de la exposición solar son elementos importantes de la preparación en zonas áridas. El calor intenso puede coexistir con crecidas repentinas, escasez de agua y enfriamiento nocturno. Esta ficha explica cómo valorar un lugar de descanso y reconocer las funciones de una protección solar ventilada, sin convertir un esquema en un diseño de refugio.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "sombra",
@@ -1125,45 +1153,51 @@
       "entorno extremo"
     ],
     "materials": [
-      "Toldo adecuado",
+      "Toldo adecuado a las condiciones",
       "Ropa protectora",
-      "Agua potable"
+      "Agua potable suficiente para la actividad",
+      "Previsión y avisos locales"
     ],
     "warnings": [
       "No excaves túneles en arena ni descanses en cauces secos.",
-      "No uses combustibles de vehículos o residuos como calefacción improvisada."
+      "No uses combustibles de vehículos o residuos como calefacción improvisada.",
+      "Una cubierta de sombra no elimina el riesgo de enfermedad por calor. Si aparecen signos de enfermedad grave, solicita ayuda urgente."
     ],
     "mistakes": [
       "Elegir el fondo de un cauce por tener sombra.",
-      "Cerrar una cubierta hasta impedir la ventilación."
+      "Cerrar una cubierta hasta impedir la ventilación.",
+      "Suponer que la sombra permite prolongar sin límites una actividad con calor.",
+      "Ignorar la previsión nocturna porque la temperatura diurna es elevada."
     ],
     "steps": [
       {
-        "text": "Busca un lugar estable y seguro fuera de cauces, taludes inestables y zonas de tránsito.",
+        "text": "Planifica la actividad teniendo en cuenta la temperatura, las horas de exposición, el agua disponible y los avisos de crecida. Elige lugares autorizados fuera de cauces, taludes inestables y zonas de tránsito. No des por seguro un cauce seco: una tormenta en otra parte de la cuenca puede provocar una inundación. Cambia de actividad si no puedes mantener una protección suficiente.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Utiliza sombra existente o un toldo ventilado instalado según sus instrucciones; evita encerrar el calor.",
+        "text": "Observa el esquema de una cubierta elevada: proporciona una zona de sombra sin cerrar los laterales, donde las flechas representan el intercambio de aire. Es una representación conceptual, no un plano ni una garantía de enfriamiento. Si utilizas un toldo comercial, respeta sus instrucciones, sus límites de viento y las condiciones del emplazamiento. Evita espacios que acumulen calor.",
+        "assetId": "diagram_desert_shade",
+        "alt": "Paisaje árido ficticio con una cubierta de sombra abierta por los lados y flechas de ventilación; no indica dimensiones, anclajes ni instrucciones de montaje."
+      },
+      {
+        "text": "Reduce el esfuerzo durante la exposición intensa y organiza descansos y acceso a agua potable conforme a las necesidades del grupo y las recomendaciones locales. La sombra complementa la ropa protectora y la planificación; no compensa una falta de agua ni una actividad incompatible con el calor. Si alguien se encuentra mal, interrumpe la actividad y solicita ayuda ante síntomas graves.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Reduce el esfuerzo durante la exposición intensa y ajusta ropa y protección al viento, sol y temperatura.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Reevalúa el lugar si cambia el tiempo y prepara protección frente al enfriamiento nocturno.",
+        "text": "Reevalúa el lugar si cambia el tiempo y prepara protección adecuada frente al descenso de temperatura después del anochecer. Autoevaluación: explica por qué un cauce sombreado puede seguir siendo peligroso y qué información necesitarías antes de elegir una cubierta. No continúes con el plan si las condiciones superan el equipo disponible.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No contiene diseños estructurales de refugios ni instrucciones de fuego.",
+    "limitations": "Ficha de prevención y selección de protección solar. No establece cantidades universales de agua, temperaturas seguras, tratamientos médicos ni diseños estructurales de refugios. Las condiciones y avisos locales tienen prioridad.",
     "relatedIds": [
       "equipment_hot_weather",
       "environments_desert_planning",
-      "weather_desert_flood"
+      "weather_desert_flood",
+      "shelter_site_observation",
+      "shelter_cold_backup"
     ],
     "sources": [
       {
@@ -1183,6 +1217,12 @@
         "title": "Glen Canyon: Safety",
         "url": "https://www.nps.gov/glca/planyourvisit/safety.htm",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Day Hikes – Glen Canyon",
+        "url": "https://www.nps.gov/glca/planyourvisit/day-hikes.htm",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -1362,9 +1402,9 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Crecidas repentinas en cauces secos",
-    "summary": "Una tormenta distante puede provocar una inundación rápida en un barranco o cauce que parecía seco.",
+    "summary": "Las crecidas repentinas pueden aparecer en barrancos y cauces que estaban secos poco antes. La lluvia caída en otras partes de una cuenca puede desplazarse hacia zonas donde el cielo parece despejado. Esta ficha explica por qué la prevención debe comenzar antes de entrar en un cauce o estrechamiento.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "inundación",
@@ -1392,31 +1432,32 @@
     ],
     "mistakes": [
       "Suponer que no hay peligro porque no llueve en ese punto.",
-      "Esperar en el fondo del barranco."
+      "Esperar en el fondo del barranco.",
+      "Intentar evaluar una corriente por su profundidad aparente."
     ],
     "steps": [
       {
-        "text": "Consulta previsiones y avisos de toda la cuenca, no solo el cielo visible desde tu posición.",
+        "text": "Consulta avisos meteorológicos e hidrológicos de la zona y de la cuenca que alimenta el cauce. No confíes exclusivamente en el tiempo visible desde el punto de partida. Si hay previsión de tormentas o crecidas, evita barrancos, estrechamientos y rutas cuya salida dependa de atravesar un cauce.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Identifica zonas elevadas y salidas seguras antes de entrar en una zona susceptible de inundarse.",
+        "text": "Observa el dibujo: la lluvia en una zona elevada alimenta un curso de agua hacia un valle más bajo. El peligro puede aparecer lejos del lugar donde llueve. Identifica antes de salir alternativas alejadas de cauces y zonas inundables. El esquema no permite calcular la velocidad ni el recorrido real del agua.",
+        "assetId": "diagram_weather_flash_flood",
+        "alt": "Paisaje esquemático con lluvia en montañas y agua que desciende hacia un cauce inferior. Un símbolo advierte del riesgo aguas abajo."
+      },
+      {
+        "text": "Si existe un aviso o indicio de crecida, no entres en el cauce. Si ya estás expuesto, busca terreno elevado y seguro cuanto antes, siempre que no tengas que atravesar el flujo. No cruces corrientes a pie ni en vehículo. Evita quedarte bajo puentes, en depresiones o en lugares sin salida.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si existe aviso o indicio de crecida, evita entrar. Si ya estás expuesto, abandona el cauce hacia terreno elevado seguro sin atravesar el flujo.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si quedas atrapado, llama al 112 e indica tu ubicación.",
+        "text": "Si no puedes alcanzar una posición segura, solicita ayuda e indica tu ubicación y las condiciones observadas. No intentes rescatar a otra persona entrando en una corriente. Autoevaluación: explica por qué un cauce seco no es necesariamente una zona segura para acampar y por qué no basta observar el cielo local.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No predice caudales ni enseña cruces o rescate en aguas rápidas.",
+    "limitations": "Información preventiva, no modelo hidrológico ni procedimiento de rescate. No estima tiempos, caudales ni alturas de inundación.",
     "relatedIds": [
       "mobility_flood_vehicle",
       "shelter_desert_shade",
@@ -1428,6 +1469,12 @@
         "title": "Glen Canyon: Safety",
         "url": "https://www.nps.gov/glca/planyourvisit/safety.htm",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Weather Service",
+        "title": "Safety Tips To Follow During Severe Weather",
+        "url": "https://www.weather.gov/ffc/safety",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -1440,9 +1487,9 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Tormentas de arena y polvo",
-    "summary": "Una reducción brusca de visibilidad y el polvo suspendido pueden comprometer la orientación, la respiración y la conducción.",
+    "summary": "El polvo y la arena transportados por el viento pueden reducir repentinamente la visibilidad y dificultar la respiración. Una tormenta de polvo puede alcanzar una carretera o un itinerario sin dejar tiempo suficiente para improvisar un plan. Aprende a reducir la exposición y a reconocer cuándo debe suspenderse la actividad.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Preparación",
     "tags": [
       "polvo",
@@ -1469,31 +1516,32 @@
     ],
     "mistakes": [
       "Seguir referencias visuales que ya no puedes confirmar.",
-      "Detenerse en un carril activo."
+      "Detenerse en un carril activo.",
+      "Confiar únicamente en un dispositivo de navegación cuando no se distingue el entorno."
     ],
     "steps": [
       {
-        "text": "Consulta avisos y pospón la actividad si se prevé una tormenta de polvo importante.",
+        "text": "Consulta los avisos de polvo, viento y visibilidad antes de viajar. Si se prevé una tormenta importante, aplaza la actividad o selecciona una alternativa que evite la exposición. Las personas con enfermedades respiratorias pueden necesitar medidas adicionales indicadas por su profesional sanitario.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si estás a pie, interrumpe el desplazamiento peligroso y busca protección estable y segura, evitando cauces y bordes expuestos.",
+        "text": "Si estás a pie y pierdes visibilidad, evita seguir una dirección basada en referencias que ya no puedes confirmar. Busca protección estable y segura si puedes hacerlo sin exponerte a tráfico, caídas o crecidas. Protege los ojos del polvo. No consideres unas gafas una protección suficiente frente al riesgo respiratorio.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si conduces, reduce la exposición al tráfico siguiendo las indicaciones de seguridad vial locales y busca un lugar seguro fuera de la calzada cuando sea posible.",
+        "text": "Si conduces, evita entrar en una zona con visibilidad insuficiente. Si te sorprende el polvo, adapta la conducción a las circunstancias y a las normas locales, y busca un lugar seguro fuera de la zona de circulación cuando sea posible. No te detengas deliberadamente en un carril activo. Las indicaciones específicas sobre luces y señalización dependen de la situación y de la normativa local.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si tienes dificultad respiratoria importante o quedas atrapado, solicita asistencia.",
+        "text": "Ante dificultad respiratoria importante, lesiones o una situación de aislamiento peligrosa, solicita asistencia. Autoevaluación: explica por qué una referencia visual conocida deja de ser útil si no puedes confirmar su posición y por qué detenerse en un carril activo puede crear otro peligro.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Prevención general, no protocolo de conducción específico de cada país ni tratamiento respiratorio.",
+    "limitations": "Prevención general, no protocolo de circulación universal, tratamiento respiratorio ni predicción de polvo. Sigue los avisos y las indicaciones de seguridad vial locales.",
     "relatedIds": [
       "navigation_whiteout",
       "environments_desert_planning",

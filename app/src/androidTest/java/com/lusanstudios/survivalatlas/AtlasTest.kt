@@ -158,6 +158,38 @@ class AtlasTest {
         app.onNodeWithText("Ver todos los pasos").performScrollTo().performClick()
     }
 
+    @Test fun editorialScaleLessonProvidesIllustratedPractice() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Orientación").performScrollTo().performClick()
+        app.onNodeWithTag("library-list").performScrollToKey("navigation_map_scale_practice")
+        app.onNodeWithText("Calcula una distancia en el mapa").performClick()
+        app.onNodeWithText("Ilustración de la técnica").performScrollTo().assertIsDisplayed()
+        app.onNodeWithTag("entry-review-status").performScrollTo().assertTextEquals("Demo / no revisada")
+        app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
+        app.onNodeWithText("Paso 1 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Siguiente").performScrollTo().performClick()
+        app.onNodeWithText("Paso 2 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun editorialContourLessonHasSpecificIllustrationsAndMaterialJump() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Orientación").performScrollTo().performClick()
+        app.onNodeWithTag("library-list").performScrollToKey("navigation_contours_practice")
+        app.onNodeWithText("Lee las curvas de nivel").performClick()
+        app.onNodeWithText("MANUAL DE CAMPO / ORIENTACIÓN").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ilustración de la técnica").performScrollTo().assertIsDisplayed()
+        app.onNodeWithTag("entry-review-status").performScrollTo().assertTextEquals("Demo / no revisada")
+        app.onNodeWithText("Material necesario").performScrollTo().performClick()
+        app.onNodeWithText("Mapa topográfico con leyenda").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
+        app.onNodeWithText("Paso 1 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Siguiente").performScrollTo().performClick()
+        app.onNodeWithText("Paso 2 de 3").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun navigationPracticeUsesItsOwnSafetyContext() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Orientación").performScrollTo().performClick()

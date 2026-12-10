@@ -41,8 +41,8 @@ private fun xmlText(value: String): String = buildString {
 private fun gpxDecimal(value: Double): String = BigDecimal.valueOf(value).toPlainString()
 
 internal fun exportExpeditionGpx(expedition: SavedExpedition): String {
-    require(validExpeditionName(expedition.name) && expedition.points.size in 1..maxTrailPoints &&
-        expedition.points.all(::validTrailPoint))
+    require(validExpeditionName(expedition.name) && expedition.points.size in 1..(if (expedition.imported) maxImportedTrailPoints else maxTrailPoints) &&
+        expedition.points.all { if (expedition.imported) validImportedTrailPoint(it) else validTrailPoint(it) })
     require(expedition.points.zipWithNext().all { (a, b) -> b.recordedAt > a.recordedAt }) {
         "Las fechas de los puntos deben estar en orden estrictamente creciente"
     }
@@ -52,7 +52,8 @@ internal fun exportExpeditionGpx(expedition: SavedExpedition): String {
         append("<trk><name>${xmlText(expedition.name)}</name><desc>Recorded samples; straight connections may contain gaps and do not establish safe passage.</desc><trkseg>\n")
         expedition.points.forEach { p ->
             append("<trkpt lat=\"${gpxDecimal(p.latitude)}\" lon=\"${gpxDecimal(p.longitude)}\"><time>${Instant.ofEpochMilli(p.recordedAt)}</time>")
-            append("<extensions><atlas:accuracyMeters>${gpxDecimal(p.accuracy)}</atlas:accuracyMeters></extensions></trkpt>\n")
+            if (p.accuracy != unknownImportedAccuracy) append("<extensions><atlas:accuracyMeters>${gpxDecimal(p.accuracy)}</atlas:accuracyMeters></extensions>")
+            append("</trkpt>\n")
         }
         append("</trkseg></trk></gpx>\n")
     }
@@ -74,8 +75,8 @@ internal fun importExpeditionGpx(input: InputStream): ImportedGpx {
     val xml=Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
         .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes.toByteArray())).toString()
         .removePrefix("\uFEFF")
-    // This first version accepts plain UTF-8 XML only, without declarations such as DTD or CDATA.
-    require(!xml.contains("<!") && !xml.contains('\u0000')) { "Declaraciones XML no admitidas" }
+    // Allow ordinary comments and CDATA (used by Wikiloc). DTDs/entities are never needed.
+    require(!Regex("<!\\s*(DOCTYPE|ENTITY)", RegexOption.IGNORE_CASE).containsMatchIn(xml) && !xml.contains('\u0000')) { "DTD y entidades no admitidos" }
     val factory=DocumentBuilderFactory.newInstance().apply {
         isNamespaceAware=true
         isValidating=false
@@ -90,14 +91,17 @@ internal fun importExpeditionGpx(input: InputStream): ImportedGpx {
     require(validExpeditionName(name))
     val segment=track.children(gpxNamespace,"trkseg").single()
     val nodes=segment.children(gpxNamespace,"trkpt")
-    require(nodes.size in 1..maxTrailPoints)
+    require(nodes.size in 1..maxImportedTrailPoints)
     val points=nodes.map { node ->
         val lat=node.getAttribute("lat").toDouble()
         val lon=node.getAttribute("lon").toDouble()
         val time=Instant.parse(node.children(gpxNamespace,"time").single().textContent.trim()).toEpochMilli()
-        val accuracy=node.children(gpxNamespace,"extensions").single()
-            .children(atlasGpxNamespace,"accuracyMeters").single().textContent.trim().toDouble()
-        TrailPoint(lat,lon,accuracy,time).also { require(validTrailPoint(it)) }
+        val extensions = node.children(gpxNamespace,"extensions")
+        require(extensions.size <= 1)
+        val reported = extensions.flatMap { it.children(atlasGpxNamespace,"accuracyMeters") }
+        require(reported.size <= 1)
+        val accuracy = if (reported.isEmpty()) unknownImportedAccuracy else reported.single().textContent.trim().toDouble().also { require(it.isFinite() && it >= 0.0) }
+        TrailPoint(lat,lon,accuracy,time).also { require(validImportedTrailPoint(it)) }
     }
     require(points.zipWithNext().all { (a,b) -> b.recordedAt>a.recordedAt })
     return ImportedGpx(name,points)

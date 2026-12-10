@@ -5,7 +5,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Interpreta la leyenda de un mapa",
-    "summary": "Aprende a relacionar símbolos y referencias con su significado en la leyenda del mapa concreto.",
+    "summary": "La leyenda es el diccionario de un mapa: explica las formas, líneas, colores y abreviaturas que representan elementos del territorio. Aprender a consultarla permite distinguir referencias, interpretar un mapa desconocido y reconocer qué información falta antes de preparar una salida. Practicarás con un esquema ficticio y después con un mapa de una zona conocida, sin necesidad de conexión.",
     "tags": [
       "leyenda",
       "símbolos",
@@ -16,39 +16,43 @@
       "mapa topográfico"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
-      "Mapa en papel con leyenda"
+      "Mapa en papel con leyenda",
+      "Lápiz y papel para las anotaciones"
     ],
     "warnings": [
-      "Un símbolo de camino, puente o refugio no confirma que esté abierto, accesible ni en buen estado."
+      "Un símbolo de camino, puente o refugio no confirma que esté abierto, accesible ni en buen estado.",
+      "No utilices el esquema ilustrado como mapa real. Los símbolos varían según la edición y el organismo cartográfico."
     ],
     "steps": [
       {
-        "text": "Busca la leyenda y la fecha de edición del mapa. Comprueba qué escala y sistema de símbolos utiliza.",
+        "text": "Antes de interpretar el mapa, localiza su leyenda (a menudo en el margen o reverso) y la información de edición. Lee la escala, las abreviaturas y las convenciones empleadas. Separa tres tipos de símbolos: elementos puntuales como edificios, líneas como cursos de agua y superficies como áreas de vegetación. La leyenda del mapa concreto tiene prioridad sobre lo que recuerdes de otros mapas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "En el ejemplo ficticio, compara el trazado discontinuo, la línea azul y el cuadrado con los símbolos de la leyenda inferior. En mapas reales utiliza siempre su propia leyenda.",
+        "text": "Observa el esquema ficticio. Compara los tres signos del dibujo con sus muestras inferiores: trazado marrón discontinuo, línea azul ondulada y cuadrado verde. El objetivo es reconocer la misma forma en el mapa y en la clave, no aprender una simbología universal. En un mapa real, busca la descripción escrita de cada signo antes de atribuirle significado.",
         "assetId": "diagram_navigation_legend",
         "alt": "Mapa ficticio: línea marrón discontinua, línea azul ondulada y cuadrado verde. Las tres figuras se repiten en una franja inferior como muestra de una leyenda; no corresponden a lugares reales."
       },
       {
-        "text": "Localiza dos referencias distinguibles en un mapa real de una zona conocida, anota lo que significan y contrasta su estado antes de planificar.",
+        "text": "Practica en casa con un mapa de una zona que conozcas. Elige dos referencias claramente identificables, localiza su símbolo en la leyenda y anota su significado. Comprueba si la información sobre acceso, restricciones y estado procede de fuentes actuales. Autoevaluación: ¿puedes explicar qué representa cada símbolo y qué información no te proporciona? Si tienes dudas, vuelve a la leyenda y no conviertas la suposición en una decisión de navegación.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Interpretar los símbolos de memoria sin leer la leyenda.",
-      "Confundir un elemento cartografiado con una garantía de acceso."
+      "Confundir un elemento cartografiado con una garantía de acceso.",
+      "Suponer que los colores tienen un significado idéntico en todos los mapas.",
+      "Usar una referencia de una edición antigua sin comprobar si ha cambiado."
     ],
-    "limitations": "Ejercicio de lectura, no cartografía operativa. No certifica rutas ni condiciones del terreno.",
+    "limitations": "Práctica de lectura e interpretación, no cartografía operativa. El esquema carece de escala y coordenadas reales. Un mapa no refleja necesariamente cierres recientes, obstáculos, permisos ni condiciones meteorológicas. Esta ficha no sustituye la formación práctica en orientación ni acredita la seguridad de una ruta.",
     "relatedIds": [
       "navigation_intro",
       "navigation_contours_practice"
@@ -71,7 +75,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Lee un rumbo en grados",
-    "summary": "Relaciona las direcciones cardinales con ángulos medidos en sentido horario desde el norte de referencia.",
+    "summary": "Un rumbo expresado en grados describe una dirección angular respecto a un norte de referencia. Con este ejercicio de mesa aprenderás a leer una escala circular y a reconocer los cuadrantes sin depender de un sensor electrónico. El objetivo es interpretar un ángulo, no elegir un itinerario sobre el terreno.",
     "tags": [
       "rumbo",
       "brújula",
@@ -83,31 +87,33 @@
       "puntos cardinales"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
       "Papel",
-      "Lápiz"
+      "Lápiz",
+      "Transportador de ángulos (opcional)"
     ],
     "warnings": [
-      "Practica en casa. Una dirección angular no determina que exista un camino seguro."
+      "Practica en casa. Una dirección angular no determina que exista un camino seguro.",
+      "Los ángulos de este ejercicio son ficticios. No los uses como instrucciones de desplazamiento."
     ],
     "steps": [
       {
-        "text": "Dibuja una cruz y señala el norte arriba, el este a la derecha, el sur abajo y el oeste a la izquierda.",
+        "text": "Dibuja una cruz y un círculo alrededor del centro. Marca N en la parte superior, E a la derecha, S abajo y O a la izquierda. Divide visualmente el círculo en cuatro sectores. El dibujo representa una referencia fija: todavía no estamos midiendo el rumbo de un teléfono ni el de una brújula real.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mide en sentido horario desde el norte: este 90°, sur 180° y oeste 270°. Un giro completo devuelve a la dirección inicial. Noreste 45° es un ejemplo intermedio.",
+        "text": "Lee los grados aumentando en sentido horario desde el norte elegido. Los cuatro ejes corresponden a 000°, 090°, 180° y 270°. Un giro completo de 360° coincide con 000°. La flecha del esquema representa 045°: una dirección situada entre norte y este. Los ceros iniciales facilitan la lectura uniforme de tres cifras.",
         "assetId": "diagram_navigation_bearings",
         "alt": "Dial abstracto con cuatro ejes cardinales y una flecha hacia el noreste formando 45 grados con el norte situado arriba."
       },
       {
-        "text": "Ensaya otros ángulos sobre el papel y comprueba su cuadrante. Indica siempre qué norte estás utilizando.",
+        "text": "Autoevaluación: dibuja tres flechas de ejemplo para 135°, 225° y 315°. Comprueba que señalan, respectivamente, los cuadrantes sureste, suroeste y noroeste. Después escribe junto a cada una qué norte has utilizado. Si cambias la referencia de norte, el número que describe la misma dirección puede cambiar. Repite el ejercicio hasta que puedas explicar el resultado sin memorizar solamente cuatro valores.",
         "assetId": null,
         "alt": null
       }
@@ -115,9 +121,11 @@
     "mistakes": [
       "Medir desde el este.",
       "Girar en sentido contrario a las agujas del reloj.",
-      "No distinguir el norte de referencia."
+      "No distinguir el norte de referencia.",
+      "Confundir 000° y 360° como si fueran direcciones diferentes.",
+      "Leer el rumbo del teléfono como si fuera automáticamente el rumbo verdadero."
     ],
-    "limitations": "Ejercicio geométrico, sin lectura real del sensor, navegación activa ni corrección magnética.",
+    "limitations": "Práctica geométrica. No mide la posición, no aplica corrección magnética y no determina una ruta transitable. La orientación real requiere comprobar la referencia de norte, la fiabilidad del instrumento y las condiciones del terreno.",
     "relatedIds": [
       "navigation_intro",
       "navigation_north_reference"
@@ -126,7 +134,7 @@
       {
         "organization": "Ordnance Survey",
         "title": "Compass bearings",
-        "url": "https://www.ordnancesurvey.co.uk/mapzone/map-skills/compass-bearings",
+        "url": "https://www.ordnancesurvey.co.uk/mapzone/map-skills/compass-bearings/page-two",
         "accessDate": "2026-12-09"
       }
     ],
@@ -140,7 +148,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Norte magnético y norte geográfico",
-    "summary": "Reconoce que una brújula magnética y una referencia geográfica no necesariamente indican la misma dirección.",
+    "summary": "Una aguja magnética, el meridiano geográfico y las líneas de una cuadrícula cartográfica pueden definir direcciones distintas. Esta ficha explica las tres referencias y por qué no deben mezclarse sin comprobar la información del mapa y del instrumento. Practicarás a reconocer el concepto de declinación sin utilizar valores de ejemplo como correcciones reales.",
     "tags": [
       "norte",
       "declinación",
@@ -152,40 +160,43 @@
       "norte magnético"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
-      "Mapa de la zona",
+      "Mapa de la zona con información marginal",
       "Información geomagnética vigente"
     ],
     "warnings": [
-      "No uses el ángulo ficticio del diagrama para corregir un rumbo real. La declinación depende del lugar y la fecha."
+      "No uses el ángulo ficticio del diagrama para corregir un rumbo real. La declinación depende del lugar y la fecha.",
+      "Los objetos metálicos y las interferencias pueden afectar a la brújula. Una lectura electrónica no garantiza precisión."
     ],
     "steps": [
       {
-        "text": "Distingue el norte geográfico, referido al polo geográfico, del norte magnético indicado por una brújula sin interferencias.",
+        "text": "Identifica el norte geográfico como la dirección del meridiano hacia el polo geográfico norte. El norte magnético corresponde a la dirección horizontal del campo magnético local. En determinados mapas también aparece el norte de cuadrícula, asociado a las líneas verticales de la cuadrícula. Busca estas referencias en la información marginal del mapa y no presupongas que coinciden.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "La declinación magnética es el ángulo entre esas referencias. El dibujo exagera una separación únicamente para mostrar el concepto.",
+        "text": "Observa el esquema: la flecha vertical y la inclinada representan, de manera ficticia, dos referencias de norte. El arco representa su diferencia angular. La declinación magnética relaciona el norte geográfico con el magnético; la diferencia entre norte geográfico y de cuadrícula se denomina convergencia de cuadrícula. El dibujo no asigna un valor utilizable a ninguno de los ángulos.",
         "assetId": "diagram_navigation_north",
         "alt": "Dos flechas desde un punto común: una vertical verde y otra inclinada ocre; un arco marca el ángulo conceptual entre ellas."
       },
       {
-        "text": "Consulta el valor vigente en un servicio geomagnético oficial y la referencia de norte de tu mapa. La brújula de Survival Atlas presenta el rumbo magnético; esta ficha no aplica ninguna corrección.",
+        "text": "Antes de una práctica real, identifica el lugar y la fecha a los que corresponde la información geomagnética. Consulta un servicio oficial y la referencia declarada en el mapa. Autoevaluación: explica por qué un mismo rumbo magnético no se puede trasladar automáticamente a cualquier mapa. En Survival Atlas, la brújula muestra rumbo magnético y el regreso dinámico puede estimar una corrección geográfica con el modelo de Android: comprueba la referencia indicada en cada pantalla y contrasta con medios independientes.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Suponer que la declinación es constante.",
-      "Aplicar automáticamente una corrección sin conocer la referencia del mapa."
+      "Aplicar automáticamente una corrección sin conocer la referencia del mapa.",
+      "Confundir la declinación magnética con la convergencia de cuadrícula.",
+      "Tratar un valor antiguo o de otra ubicación como si fuese vigente."
     ],
-    "limitations": "No calcula declinación ni convergencia de cuadrícula. Requiere formación y datos adecuados para cualquier navegación real.",
+    "limitations": "Ejercicio conceptual. No proporciona una corrección numérica para tu ubicación ni sustituye una calibración o formación práctica. La función de regreso de la app ofrece referencias aproximadas, no navegación por un camino seguro.",
     "relatedIds": [
       "navigation_bearing_practice",
       "navigation_map_scale_practice"
@@ -200,7 +211,13 @@
       {
         "organization": "Instituto Geográfico Nacional",
         "title": "Teoría del geomagnetismo",
-        "url": "https://www.ign.es/web/ca/ign/portal/teoria-geomagnetismo",
+        "url": "https://www.ign.es/web/teoria-geomagnetismo",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Ordnance Survey",
+        "title": "Compasses and directions: types of north",
+        "url": "https://www.ordnancesurvey.co.uk/mapzone/map-skills/compasses-and-directions/page-five",
         "accessDate": "2026-12-09"
       }
     ],
@@ -214,7 +231,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Prepara una hoja de ruta sin conexión",
-    "summary": "Organiza en casa referencias, tiempos estimados, alternativas y recursos que puedas consultar aunque no haya cobertura.",
+    "summary": "Una hoja de ruta reúne las decisiones importantes de una excursión antes de salir: referencias, horarios estimados, alternativas y medios de consulta. Debe resultar comprensible incluso sin batería o cobertura. Este ejercicio te ayuda a organizar la información en papel y a comprobar si tienes los recursos necesarios, sin dar por segura ninguna ruta.",
     "tags": [
       "planificación",
       "ruta",
@@ -226,7 +243,7 @@
       "plan b"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 10,
     "type": "Práctica",
     "environments": [
       "casa"
@@ -238,26 +255,27 @@
       "Información actualizada del itinerario"
     ],
     "warnings": [
-      "Una hoja de ruta no garantiza la seguridad. Si no puedes comprobar las condiciones, elige otra actividad."
+      "Una hoja de ruta no garantiza la seguridad. Si no puedes comprobar las condiciones, elige otra actividad.",
+      "No sigas una flecha o un horario previsto si el terreno, el tiempo o el estado del grupo hacen inseguro continuar."
     ],
     "steps": [
       {
-        "text": "Selecciona un itinerario adecuado a tu experiencia y consulta información actualizada sobre terreno, meteorología y restricciones.",
+        "text": "Define una salida adecuada al grupo y comprueba información actual sobre accesos, restricciones, previsión meteorológica y estado del terreno. Anota el nombre de la zona y la fecha de consulta. Identifica la salida y el regreso sobre un mapa apropiado. Si faltan datos esenciales o el itinerario supera la preparación del grupo, cambia de plan antes de salir.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Anota el acceso, destino, cruces relevantes, estimación de ida y vuelta y una alternativa de retorno. Prevé margen y criterios para abandonar el plan.",
+        "text": "Utiliza el esquema de cuaderno como modelo. En cada fila escribe una referencia del itinerario, la hora estimada de paso y una observación. Reserva espacio para la alternativa de regreso, los límites del horario y las condiciones que te llevarían a abandonar el plan. Calcula los tiempos de ida y vuelta con información apropiada a la ruta y al grupo, sin confundir distancia en línea recta con recorrido real. Incluye márgenes para descansos e imprevistos.",
+        "assetId": "diagram_route_sheet",
+        "alt": "Hoja de planificación ficticia con varias filas, una columna de referencias enlazadas, una alternativa discontinua y otra columna para horarios y notas. No representa una ruta real."
+      },
+      {
+        "text": "Haz una prueba en casa: desactiva la conexión de datos y verifica que puedes abrir el material que pretendes consultar. Conserva una copia en papel del itinerario y un mapa independiente; comprueba el equipo y las baterías. Recuerda que recibir coordenadas por GPS no significa disponer de cartografía descargada. Survival Atlas permite registrar puntos y recorridos, pero no incorpora mapas topográficos descargables ni instrucciones giro a giro.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Antes de salir, verifica que puedes consultar los materiales guardados sin datos móviles y lleva una alternativa independiente en papel. No dependas de un único dispositivo.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Comunica el plan y horario previsto a una persona de confianza. Si cambian las condiciones, reevalúa la actividad sin seguir automáticamente un rumbo.",
+        "text": "Comparte el itinerario y la previsión de regreso con una persona de confianza antes de salir. Durante la actividad, compara el progreso con el plan y reevalúa las condiciones. Autoevaluación: ¿tu hoja permite localizar las referencias, explicar el regreso previsto y reconocer cuándo abandonar la actividad? Si no puedes responder, revisa la preparación. El papel y la app complementan tu juicio; ninguno convierte un itinerario en seguro.",
         "assetId": null,
         "alt": null
       }
@@ -265,9 +283,12 @@
     "mistakes": [
       "Planificar únicamente la ida.",
       "Confundir disponibilidad de GPS con disponibilidad de mapas.",
-      "No verificar materiales antes de salir."
+      "No verificar materiales antes de salir.",
+      "No informar a nadie del plan.",
+      "Confundir una estimación de tiempo con un compromiso de llegada.",
+      "Depender de un solo teléfono o de un archivo sin comprobar que se abre sin conexión."
     ],
-    "limitations": "Esta ficha funciona offline, pero Survival Atlas no incluye cartografía de rutas descargable ni navegación GPS activa. No calcula tiempos ni recomienda itinerarios.",
+    "limitations": "El ejercicio no calcula automáticamente tiempos ni recomienda itinerarios. La app registra recorridos y ofrece referencias aproximadas de regreso, pero no dispone de cartografía descargable ni navegación giro a giro. Consulta las condiciones reales y fuentes actualizadas antes de cada salida.",
     "relatedIds": [
       "navigation_intro",
       "navigation_field_log",
@@ -284,6 +305,12 @@
         "organization": "Montaña Segura",
         "title": "Mapa, brújula y GPS",
         "url": "https://montanasegura.com/mapa-brujula-y-gps/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Planifica, equípate y actúa con prudencia",
+        "url": "https://montanasegura.com/planifica-equipate-y-actua-con-prudencia/",
         "accessDate": "2026-12-09"
       }
     ],

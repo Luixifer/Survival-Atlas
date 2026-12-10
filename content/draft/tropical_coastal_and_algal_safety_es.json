@@ -663,9 +663,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Proliferaciones de algas: cuándo descartar una fuente de agua",
-    "summary": "Las cianobacterias y otras proliferaciones nocivas pueden contaminar agua dulce o salada con toxinas.",
+    "summary": "Algunas proliferaciones de algas y cianobacterias pueden producir toxinas que afectan a personas y animales. Las señales visibles pueden servir para reconocer una situación sospechosa, pero no para certificar la ausencia o presencia de toxinas. Esta ficha explica cuándo evitar una fuente y buscar otra alternativa.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Consulta",
     "tags": [
       "cianobacterias",
@@ -688,26 +688,28 @@
       "No uses filtros de campo comunes como garantía contra una proliferación nociva."
     ],
     "mistakes": [
-      "Confundir desinfección microbiológica con eliminación de toxinas."
+      "Confundir desinfección microbiológica con eliminación de toxinas.",
+      "Utilizar una fotografía o el color del agua para descartar el riesgo.",
+      "Permitir que los animales beban mientras las personas evitan el agua."
     ],
     "steps": [
       {
-        "text": "Respeta los avisos sanitarios y evita fuentes con espumas, manchas anómalas o animales muertos.",
+        "text": "Respeta los avisos de las autoridades. El esquema muestra manchas de color en una masa de agua como ejemplo de una señal de incertidumbre. Espumas, películas superficiales, cambios anómalos de color o animales muertos pueden justificar evitar el contacto, pero no identifican por sí mismos una proliferación tóxica. Tampoco una apariencia normal garantiza seguridad.",
+        "assetId": "diagram_water_bloom_warning",
+        "alt": "Masa de agua ficticia con manchas verdes y un símbolo de advertencia. No es una guía de identificación de especies ni un análisis de toxicidad."
+      },
+      {
+        "text": "Evita que niños y animales domésticos entren, jueguen o beban en agua sospechosa. No recojas muestras por curiosidad ni manipules acumulaciones de algas. Sigue las instrucciones sanitarias sobre contacto, baño y consumo. Si una persona enferma tras la exposición, consulta al personal sanitario; si un animal presenta síntomas, contacta con un veterinario.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mantén alejados a niños y animales domésticos de masas de agua sospechosas.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Busca otro suministro potable: hervir agua con estas toxinas no las elimina y puede aumentar su concentración.",
+        "text": "Busca otro suministro potable. Los CDC advierten que hervir el agua no elimina las toxinas de estas proliferaciones y puede concentrarlas. Tampoco atribuyas a un filtro portátil una capacidad que no ha sido demostrada. Autoevaluación: explica por qué una medida de desinfección microbiológica no permite declarar segura una fuente con sospecha de toxinas.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Prevención de exposición; no sustituye un análisis del agua ni los avisos de las autoridades.",
+    "limitations": "Prevención de exposición. No identifica especies ni concentraciones de toxinas, no certifica potabilidad y no sustituye los avisos oficiales.",
     "relatedIds": [
       "water_source_assessment",
       "water_treatment_basics",
@@ -725,6 +727,12 @@
         "title": "How to Recognize a Harmful Algal Bloom",
         "url": "https://www.cdc.gov/harmful-algal-blooms/about/how-to-recognize-a-harmful-algal-bloom.html",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "CDC",
+        "title": "Cómo prevenir las enfermedades causadas por proliferaciones de algas nocivas",
+        "url": "https://www.cdc.gov/harmful-algal-blooms/es/prevention/como-prevenir-las-enfermedades-causadas-por-proliferaciones-de-algas-nocivas.html",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,

@@ -5,7 +5,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Nudo en ocho: ejercicio de tope",
-    "summary": "Practica el recorrido de un extremo libre y reconoce un ocho simple, sin aplicaciones de seguridad.",
+    "summary": "El ocho simple es un nudo de tope formado con un único cordón. Compararlo con el nudo simple ayuda a distinguir una vuelta adicional alrededor del tramo firme y el regreso al bucle inicial. El objetivo es comprender la forma y el recorrido del chicote mediante una práctica de mesa, sin aplicar carga.",
     "tags": [
       "cordón",
       "tope",
@@ -16,47 +16,52 @@
       "figure eight"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
-      "Cordón de práctica"
+      "Cordón corto de práctica",
+      "Mesa despejada"
     ],
     "warnings": [
-      "Solo con cordones de práctica sobre una mesa, sin carga ni tensión. No usar para asegurar personas, escalada, rescate, remolque, animales ni suspensión de objetos."
+      "Solo con cordones de práctica sobre una mesa, sin carga ni tensión. No usar para asegurar personas, escalada, rescate, remolque, animales ni suspensión de objetos.",
+      "No cierres el cordón alrededor del cuerpo ni sometas el montaje a tensión."
     ],
     "steps": [
       {
-        "text": "Forma un bucle amplio llevando el extremo libre sobre el tramo largo del cordón. Deja espacio para manipularlo.",
+        "text": "Coloca un cordón corto y suelto sobre una superficie estable. Identifica el chicote y el firme. Cruza el extremo de trabajo sobre el tramo largo para formar un bucle amplio. Conserva espacio para observar los cruces: el esquema inicial todavía no representa un ocho terminado.",
         "assetId": "diagram_rope_open_loop",
         "alt": "Bucle inicial abierto de un solo cordón, sin nudo terminado."
       },
       {
-        "text": "Rodea el tramo largo por debajo con el extremo libre y vuelve hacia el hueco inicial.",
+        "text": "Lleva el chicote por debajo y alrededor del tramo firme, antes de volver hacia el bucle inicial. Esta vuelta adicional distingue el ejercicio del nudo simple. La flecha ocre del dibujo solo indica la dirección general de la maniobra, no todas las relaciones de profundidad del cordón. Observa los cruces en tu práctica y no confundas la flecha con una cuerda adicional.",
+        "assetId": "diagram_figure_eight_motion",
+        "alt": "Bucle inicial de cordón verde con chicote ocre y flecha orientativa alrededor del lado del firme; muestra una maniobra intermedia, no un ocho terminado."
+      },
+      {
+        "text": "Pasa el chicote hacia abajo por el hueco inicial y acomoda las vueltas sin tensión. Observa cómo la vuelta adicional modifica la forma respecto al nudo simple. No fuerces el cordón para conseguir una figura que parezca correcta y no consideres la silueta una verificación de resistencia. Si pierdes de vista el extremo activo, deshaz el ejercicio y empieza de nuevo.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Pasa el extremo por ese hueco y acomoda las vueltas sin tensión. Compara la silueta de las dos vueltas con tu práctica.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Deshaz el ejercicio y repítelo con calma. Un ocho simple puede aflojarse.",
+        "text": "Deshaz el montaje sin aplicar fuerza. El ocho simple puede aflojarse o deshacerse, por lo que reconocer su forma no demuestra que sea fiable en un uso real. Autoevaluación: describe la vuelta que diferencia este ejercicio del nudo simple y explica por qué no equivale a un ocho de encordamiento. Repite con el cordón completamente suelto.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Omitir la vuelta alrededor del tramo largo.",
-      "Confundir este ejercicio con un ocho de encordamiento."
+      "Confundir este ejercicio con un ocho de encordamiento.",
+      "Confundir el dibujo de un movimiento con una imagen del montaje final.",
+      "Dar por seguro un nudo porque su forma parece familiar."
     ],
-    "limitations": "No es un nudo de encordamiento ni una prueba de resistencia. La forma por sí sola no certifica que un montaje sea seguro.",
+    "limitations": "Práctica del ocho simple sin carga. No enseña un ocho de encordamiento ni valida montajes para escalada, rescate o suspensión. No se realizan ensayos de resistencia.",
     "relatedIds": [
       "knots_intro",
-      "knots_overhand_practice"
+      "knots_overhand_practice",
+      "knots_figure_eight_layout"
     ],
     "sources": [
       {
@@ -76,7 +81,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Nudo llano: práctica con dos colores",
-    "summary": "Distingue los cruces alternos de un nudo decorativo con dos cordones sueltos.",
+    "summary": "El nudo llano, también llamado de rizo, combina dos medios nudos. Usar cordones de colores distintos ayuda a reconocer qué extremo pasa por encima en cada cruce y cómo cambia su posición. Es una práctica decorativa de sobremesa, nunca una unión fiable para soportar cargas.",
     "tags": [
       "nudo llano",
       "cruces",
@@ -88,47 +93,52 @@
       "nudo cuadrado"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
-      "Dos cordones de diferente color"
+      "Dos cordones cortos de colores distintos",
+      "Mesa despejada"
     ],
     "warnings": [
-      "Solo con cordones de práctica sobre una mesa, sin carga ni tensión. No usar para asegurar personas, escalada, rescate, remolque, animales ni suspensión de objetos."
+      "Solo con cordones de práctica sobre una mesa, sin carga ni tensión. No usar para asegurar personas, escalada, rescate, remolque, animales ni suspensión de objetos.",
+      "Puede deslizarse, deformarse o deshacerse. Nunca se debe confiar en él para una unión crítica."
     ],
     "steps": [
       {
-        "text": "Sitúa los dos extremos activos frente a ti. Cruza el que queda a la derecha sobre el de la izquierda.",
+        "text": "Coloca dos cordones cortos y sueltos sobre la mesa, uno verde y otro ocre (o dos colores que distingas con facilidad). Elige un extremo de cada cordón. Sitúa el verde a la izquierda y el ocre a la derecha, y cruza el ocre por encima del verde. El esquema muestra solamente ese cruce, sin un nudo terminado.",
         "assetId": "diagram_square_cross_a",
         "alt": "Dos cordones de colores distintos cruzados: el extremo derecho de color ocre pasa por encima del verde izquierdo. Solo se muestra el cruce inicial."
       },
       {
-        "text": "Pasa ese extremo por debajo del otro para completar el primer medio nudo. Los extremos cambian de lado.",
+        "text": "Pasa el extremo ocre por debajo del verde para completar el primer medio nudo, sin apretarlo. Identifica los extremos de nuevo: ahora han intercambiado sus lados. El color identifica cada cordón aunque cambie de posición. Mantén todo apoyado sobre la mesa, sin atarlo a un objeto.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Ahora cruza el extremo que queda a la izquierda sobre el de la derecha; es el mismo cordón que quedó arriba en el primer cruce.",
+        "text": "Para el segundo cruce, coloca el ocre, situado ahora a la izquierda, sobre el verde. Comprueba que el mismo color pasa por encima en ambos cruces aunque haya cambiado de lado. La ilustración representa ese segundo cruce de manera aislada: no muestra el medio nudo que ya has realizado.",
         "assetId": "diagram_square_cross_b",
         "alt": "Cruce conceptual invertido: el extremo ocre situado ahora a la izquierda pasa por encima del verde. No muestra el medio nudo previo."
       },
       {
-        "text": "Termina el segundo medio nudo pasando ese extremo por debajo. Acomoda suavemente y deshaz la práctica.",
-        "assetId": null,
-        "alt": null
+        "text": "Completa el segundo medio nudo pasando el extremo activo por debajo. Compara los dos cruces aislados del esquema: el color ocre permanece encima, primero desde la derecha y después desde la izquierda. Autoevaluación: explica qué error cometerías al repetir el mismo lado del primer cruce. Deshaz el ejercicio sin apretar. La comparación sirve para entender la alternancia, no para certificar la forma final ni su seguridad.",
+        "assetId": "diagram_square_alternation",
+        "alt": "Dos cruces independientes separados por una línea vertical. En ambos, el cordón ocre pasa por encima del verde, desde lados opuestos. No representan el nudo completo."
       }
     ],
     "mistakes": [
       "Repetir el mismo lado del cruce en vez de alternarlo.",
-      "Usar el nudo llano como unión fiable de cuerdas."
+      "Usar el nudo llano como unión fiable de cuerdas.",
+      "Identificar un cordón solo por el lado que ocupa, en lugar de seguir su color.",
+      "Comprobar el resultado aplicando peso o tensión."
     ],
-    "limitations": "El nudo llano puede deslizarse o deshacerse. Limítalo a ejercicios decorativos de sobremesa, nunca a una unión sometida a carga.",
+    "limitations": "El nudo llano puede deslizarse, volcarse o deshacerse. Se limita aquí a la manipulación decorativa de cordones cortos sobre una mesa. No es una unión para asegurar cargas, personas o animales; los diagramas no certifican un montaje.",
     "relatedIds": [
       "knots_intro",
-      "knots_overhand_practice"
+      "knots_overhand_practice",
+      "knots_figure_eight_stop"
     ],
     "sources": [
       {
@@ -148,7 +158,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Ordena un cordón en forma de ocho",
-    "summary": "Practica una disposición alterna para ordenar un cordón corto sobre una superficie.",
+    "summary": "Ordenar un cordón corto en vueltas alternas permite observar cómo se cruzan y se liberan sus tramos. La disposición en ocho no es un nudo: conserva los extremos libres y sirve como ejercicio de organización del material. Practica sobre una mesa y compara el resultado con una disposición en círculos, sin aplicar carga.",
     "tags": [
       "cuerda",
       "orden",
@@ -159,7 +169,7 @@
       "figure 8 flake"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Práctica",
     "environments": [
       "casa"
@@ -173,41 +183,50 @@
     ],
     "steps": [
       {
-        "text": "Extiende el cordón y localiza sus extremos; elimina las torsiones que puedas ver.",
-        "assetId": null,
-        "alt": null
+        "text": "Despeja una mesa y extiende un cordón corto de práctica. Identifica ambos extremos antes de empezar. Si encuentras una torsión o un cruce, acomódalo suavemente con el cordón apoyado sobre la superficie. No lo enrolles alrededor de la mano ni utilices un cordón unido a un objeto.",
+        "assetId": "diagram_rope_parts",
+        "alt": "Un cordón recto y un segundo ejemplo doblado en U. El segmento ocre identifica el extremo activo; el resto del cordón aparece en verde."
       },
       {
-        "text": "Deposita una vuelta hacia la izquierda y la siguiente hacia la derecha, formando una figura de ocho sobre la mesa.",
+        "text": "Deposita vueltas amplias hacia lados alternos, dejando que el cordón forme dos lóbulos, como un ocho horizontal. El primer esquema representa el recorrido general del cordón, no una secuencia exacta de cruces. No introduzcas un extremo dentro de las vueltas ni cierres el conjunto con un nudo. Mantén ambos extremos visibles.",
         "assetId": "diagram_eight_layout_a",
         "alt": "Cordón corto dispuesto con dos lóbulos, cruzado en el centro, como un ocho horizontal."
       },
       {
-        "text": "Añade otra vuelta alterna sin apretar ni atar el conjunto. Mantén visibles los extremos.",
+        "text": "Continúa con otra vuelta alterna si la longitud del cordón lo permite. Compara los dos esquemas: el segundo representa varias vueltas ligeramente desplazadas para poder distinguirlas. No intentes reproducir un cruce que no puedas observar. El objetivo es una disposición suelta, no un conjunto compacto ni una preparación para aplicar fuerza.",
         "assetId": "diagram_eight_layout_b",
         "alt": "Dos recorridos en forma de ocho superpuestos y desplazados ligeramente para distinguir las vueltas; no es un nudo."
       },
       {
-        "text": "Levanta despacio el extremo superior para observar si las vueltas se liberan sin engancharse. Vuelve a extender el cordón si se cruza.",
+        "text": "Levanta despacio un extremo libre, sin tirar con fuerza. Observa si las vueltas se liberan o si alguna queda atrapada debajo de otra. Ante un enganche, deja de tirar y extiende de nuevo el cordón. Autoevaluación: explica por qué la figura de ocho no es un nudo y comprueba que puedes recuperar los dos extremos. Repite el ejercicio sin aumentar la tensión.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Enrollarlo alrededor del cuerpo o de una mano.",
-      "Tirar de un cordón que se ha enganchado."
+      "Tirar de un cordón que se ha enganchado.",
+      "Atar los extremos y convertir el ejercicio de organización en otro montaje.",
+      "Confundir una disposición en ocho con un nudo en ocho."
     ],
-    "limitations": "Ejercicio de organización de cordones pequeños. No es un procedimiento de preparación de líneas de seguridad o de trabajo.",
+    "limitations": "Ejercicio de organización con cordones cortos y sueltos. Los dibujos son esquemas de disposición, no planos de montaje. No evalúa la resistencia, la liberación bajo carga ni la preparación de cuerdas para trabajo, escalada o rescate.",
     "relatedIds": [
       "knots_intro",
       "bushcraft_intro",
-      "knots_figure_eight_stop"
+      "knots_figure_eight_stop",
+      "knots_overhand_practice"
     ],
     "sources": [
       {
         "organization": "Animated Knots by Grog",
         "title": "Figure 8 Flake",
         "url": "https://www.animatedknots.com/figure-8-flake-knot",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Rope Care",
+        "url": "https://www.animatedknots.com/rope-care-knots",
         "accessDate": "2026-12-09"
       }
     ],

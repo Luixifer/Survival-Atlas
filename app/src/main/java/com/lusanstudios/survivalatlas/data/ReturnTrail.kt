@@ -5,6 +5,9 @@ import org.json.JSONObject
 
 data class TrailPoint(val latitude: Double, val longitude: Double, val accuracy: Double, val recordedAt: Long)
 internal const val maxTrailPoints = 1000
+internal const val maxImportedTrailPoints = 10_000
+// Unknown external horizontal accuracy. Never valid for a live or restored trail.
+internal const val unknownImportedAccuracy = -1.0
 internal const val trailCapacityWarningPoints = 100
 internal const val trailSampleIntervalMillis = 15_000L
 internal const val screenOffTrailIntervalMillis = 30_000L
@@ -20,6 +23,10 @@ internal fun validTrailPoint(point: TrailPoint): Boolean =
     validPoint(point.latitude, point.longitude) && point.accuracy.isFinite() &&
         point.accuracy in 0.0..30.0 && point.recordedAt > 0
 
+internal fun validImportedTrailPoint(point: TrailPoint): Boolean =
+    validPoint(point.latitude, point.longitude) && point.recordedAt > 0 &&
+        (point.accuracy == unknownImportedAccuracy || point.accuracy.isFinite() && point.accuracy >= 0.0)
+
 internal fun canAppendTrail(points: List<TrailPoint>, point: TrailPoint): Boolean {
     if (points.size >= maxTrailPoints || !validTrailPoint(point)) return false
     val previous = points.lastOrNull() ?: return true
@@ -31,13 +38,13 @@ internal fun canAppendTrail(points: List<TrailPoint>, point: TrailPoint): Boolea
 internal fun trailSegmentMeters(points: List<TrailPoint>): Double =
     points.zipWithNext().sumOf { (a,b) -> waypointDirection(a.latitude,a.longitude,b.latitude,b.longitude).meters }
 
-internal fun readTrail(raw: String?): List<TrailPoint> {
+internal fun readTrail(raw: String?, imported: Boolean = false): List<TrailPoint> {
     val array = JSONArray(raw ?: "[]")
-    require(array.length() <= maxTrailPoints)
+    require(array.length() <= if (imported) maxImportedTrailPoints else maxTrailPoints)
     return List(array.length()) { i ->
         val v = array.getJSONObject(i)
         TrailPoint(v.getDouble("lat"),v.getDouble("lon"),v.getDouble("accuracy"),v.getLong("time"))
-            .also { require(validTrailPoint(it)) }
+            .also { require(if (imported) validImportedTrailPoint(it) else validTrailPoint(it)) }
     }
 }
 

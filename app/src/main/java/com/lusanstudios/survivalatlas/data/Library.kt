@@ -414,7 +414,7 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     internal suspend fun importExpedition(imported: ImportedGpx) {
         store.edit { prefs ->
             val history = readExpeditions(prefs[expeditionsKey])
-            require(canArchiveExpedition(history, imported.points, imported.name))
+            require(canImportExpedition(history, imported))
             val saved=SavedExpedition(UUID.randomUUID().toString(),imported.name.trim(),System.currentTimeMillis(),imported.points,true)
             prefs[expeditionsKey]=(history+saved).encodeExpeditions()
         }

@@ -48,6 +48,24 @@ def validate():
                         require(any((ROOT / f"app/src/{variant}/res/{directory}/{asset}.{extension}").is_file()
                                     for variant in variants for directory in ("drawable", "drawable-nodpi")
                                     for extension in ("xml", "webp", "png")), f"{label}: recurso ausente")
+                # Photographic drafts must disclose their synthetic origin and have descriptive alt text.
+                photo_steps = [step for step in entry["steps"] if (step["assetId"] or "").startswith("photo_")]
+                for step in photo_steps:
+                    asset = step["assetId"]
+                    matches = [ROOT / f"app/src/{variant}/res/drawable-nodpi/{asset}.webp"
+                               for variant in (("main", "debug") if status == "demo" else ("main",))]
+                    matches = [path for path in matches if path.is_file()]
+                    require(len(matches) == 1, f"{label}: foto WebP ausente o duplicada: {asset}")
+                    data = matches[0].read_bytes()
+                    require(len(data) >= 20 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+                            and int.from_bytes(data[4:8], "little") + 8 == len(data),
+                            f"{label}: contenedor WebP inválido: {asset}")
+                    require(len(data) <= 512 * 1024, f"{label}: foto supera 512 KiB: {asset}")
+                    require(len(step["alt"].strip()) >= 20, f"{label}: descripción fotográfica insuficiente")
+                if photo_steps:
+                    disclosure = " ".join([entry["summary"], entry["limitations"], *entry["warnings"]]).lower()
+                    require(any(term in disclosure for term in ("recreación", "recreaciones", "generada por ia", "generadas por ia")),
+                            f"{label}: falta identificar el origen sintético de las fotos")
                 require(isinstance(entry["sources"], list), f"{label}: fuentes")
                 for source in entry["sources"]:
                     require(all(nonempty(source[field]) for field in ("organization", "title", "url", "accessDate"))

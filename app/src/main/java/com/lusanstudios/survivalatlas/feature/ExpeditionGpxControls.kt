@@ -54,18 +54,18 @@ internal fun ExpeditionGpxControls(model: AtlasViewModel, entries: List<SavedExp
                         checkNotNull(context.contentResolver.openInputStream(uri)).use(::importExpeditionGpx)
                     }
                 } catch(cancelled:CancellationException){throw cancelled}
-                catch(_:Exception){message="Archivo no admitido o dañado. Esta versión restaura GPX de una sola pista y segmento con fecha y precisión Atlas."}
+                catch(_:Exception){message="No se pudo importar. Se admite GPX 1.1 en UTF-8, hasta 10.000 puntos y 2 MB, una pista y segmento con fechas crecientes. La precisión es opcional."}
                 finally { busy=false }
             }
         }
     }
     FieldSection("Archivos GPX")
-    Text("Exporta para usar en otras aplicaciones compatibles. La importación inicial admite copias GPX con metadatos de precisión Atlas; no inventa la precisión ausente.")
+    Text("Importa recorridos GPX 1.1 de una sola pista y segmento, hasta 10.000 puntos. La precisión GPS ausente se conserva como desconocida. Las rutas externas son solo de consulta.")
     Text("Los archivos contienen ubicaciones y horas. El proveedor de archivos que elijas puede almacenarlos fuera del dispositivo.")
     OutlinedButton(onClick={chooseExport=true;message=""},enabled=!busy && entries.isNotEmpty(),
         modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text("Exportar expedición GPX")}
     OutlinedButton(onClick={message="";importer.launch(arrayOf("*/*"))},enabled=!busy && entries.size<maxSavedExpeditions,
-        modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text("Importar copia GPX")}
+        modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text("Importar recorrido GPX")}
     if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
     if(message.isNotBlank()) Text(message)
     if(chooseExport) AlertDialog(
@@ -79,7 +79,7 @@ internal fun ExpeditionGpxControls(model: AtlasViewModel, entries: List<SavedExp
         confirmButton={TextButton(onClick={chooseExport=false}){Text("Cancelar")}})
     pendingImport?.let { imported ->
         AlertDialog(onDismissRequest={pendingImport=null},title={Text("¿Importar expedición?")},
-            text={Text("${imported.name} · ${imported.points.size} puntos. Se guardará una nueva copia en el historial sin modificar la ruta activa. Los datos del archivo no están verificados.")},
+            text={Text("${imported.name} · ${imported.points.size} puntos. Se guardará una nueva copia en el historial sin modificar la ruta activa. Los datos del archivo no están verificados." + if (imported.points.any { it.accuracy == unknownImportedAccuracy }) " Hay puntos sin precisión GPS declarada." else "")},
             confirmButton={TextButton(enabled=entries.size<maxSavedExpeditions,onClick={
                 model.importExpedition(imported){pendingImport=null;message="Expedición importada en el historial."}
             }){Text("Importar")}},

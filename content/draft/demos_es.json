@@ -4,7 +4,7 @@
     "categoryId": "fire",
     "locale": "es",
     "title": "Revisa las restricciones antes de salir",
-    "summary": "Incorpora los avisos de incendios a la preparación de la ruta.",
+    "summary": "La decisión de utilizar fuego debe comenzar por comprobar si está permitido y si las condiciones son adecuadas. Las restricciones pueden afectar también a hornillos y barbacoas, y cambiar durante la jornada. Esta ficha organiza una comprobación previa que evita depender del fuego para comer o protegerse del frío.",
     "tags": [
       "incendios"
     ],
@@ -16,26 +16,66 @@
       "bosque"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Información oficial del destino",
+      "Avisos de peligro de incendio",
+      "Alternativa de alimentación sin cocción"
     ],
     "warnings": [
-      "Los avisos pueden cambiar durante la jornada."
+      "Los avisos pueden cambiar durante la jornada.",
+      "Una autorización no garantiza que las condiciones sean seguras. Si no puedes comprobar las restricciones actuales, no enciendas fuego.",
+      "No utilices una ficha offline como confirmación de permisos vigentes."
     ],
     "steps": [
       {
-        "text": "Consulta el aviso vigente de la autoridad del lugar de destino.",
+        "text": "Consulta las normas de la autoridad del lugar de destino y las restricciones del espacio natural o camping. En Cataluña, por ejemplo, la Generalitat publica información sobre actividades con riesgo de incendio y mapas diarios de peligro. Comprueba el tipo de aparato, ubicación y condiciones aplicables sin presuponer que una excepción para un equipo se extiende a otros.",
+        "assetId": "diagram_fire_restriction_check",
+        "alt": "Paisaje forestal ficticio y hoja de comprobación con una señal de advertencia. Representa la necesidad de consultar los avisos antes de utilizar fuego."
+      },
+      {
+        "text": "Revisa los avisos meteorológicos, cierres y peligro de incendio antes de salir y al llegar al destino. Una zona habilitada puede quedar temporalmente cerrada. Si el viento, la vegetación seca o los avisos hacen insegura la actividad, prescinde del fuego aunque estuviera permitido inicialmente.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Prepara alimentos que no requieran cocción y equipo de abrigo adecuado. Autoevaluación: explica cómo completarías la salida si se prohíben tanto las hogueras como los hornillos. Si no puedes realizarla sin depender de un fuego, modifica el plan o aplázalo. No enciendas fuego para practicar.",
         "assetId": null,
         "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "Los avisos pueden cambiar durante la jornada.",
-    "relatedIds": [
-      "water_intro"
+    "mistakes": [
+      "Confiar en un aviso guardado sin comprobar su vigencia.",
+      "Interpretar una autorización antigua como permiso actual.",
+      "Suponer que una prohibición de hogueras permite cualquier hornillo."
     ],
-    "sources": [],
+    "limitations": "Guía de planificación, no asesoramiento jurídico ni información de peligro en tiempo real. Las normas, permisos y avisos oficiales vigentes en el lugar tienen prioridad.",
+    "relatedIds": [
+      "water_intro",
+      "fire_stove_precheck",
+      "fire_extinguish_authorized",
+      "fire_cold_co"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "¿Se puede hacer una hoguera u otra actividad cerca de una zona forestal?",
+        "url": "https://web.gencat.cat/es/entitats/serveis-tramits/boscos-caca-pesca/fer-activitat-foc-risc-incendi",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Mapes diaris de perill d'incendis forestals",
+        "url": "https://gencat.cat/medinatural/incendis/mapaperill/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Fire Safety",
+        "url": "https://www.nps.gov/glac/learn/nature/fire-safety.htm",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -46,7 +86,7 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Organiza el agua que llevas",
-    "summary": "Distingue visualmente tu reserva de agua de los recipientes vacíos.",
+    "summary": "Una reserva de agua potable solo resulta útil si permanece protegida de la contaminación y es posible distinguirla de otros líquidos. Antes de salir, organiza los recipientes, comprueba los cierres y decide dónde guardar cada tipo de agua. Esta práctica ayuda a evitar errores durante el transporte y el abastecimiento.",
     "tags": [
       "hidratación"
     ],
@@ -58,26 +98,59 @@
       "sendero"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Agua potable",
+      "Recipientes aptos para alimentos con tapa",
+      "Etiquetas resistentes a la humedad"
     ],
     "warnings": [
-      "El aspecto del agua no permite determinar su potabilidad."
+      "El aspecto del agua no permite determinar su potabilidad.",
+      "No utilices recipientes que hayan contenido combustibles, pesticidas u otras sustancias tóxicas. No mezcles agua potable con agua de origen desconocido."
     ],
     "steps": [
       {
-        "text": "Marca los recipientes limpios y comprueba que las tapas encajan.",
+        "text": "Selecciona recipientes resistentes, adecuados para contacto alimentario y con cierres que ajusten correctamente. Comprueba su estado y prepara su limpieza y desinfección siguiendo instrucciones sanitarias y del fabricante. Descarta los que hayan contenido sustancias peligrosas, aunque aparentemente estén limpios.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Utiliza el esquema como recordatorio para distinguir la reserva potable de los recipientes vacíos o pendientes de tratamiento. Etiqueta los contenidos y, cuando corresponda, la fecha de llenado. Transporta el agua cerrada, protegida del calor excesivo y separada de productos químicos. No intercambies tapas o utensilios contaminados entre recipientes.",
         "assetId": "diagram_containers",
         "alt": "Dos recipientes cerrados. Una etiqueta señala el que contiene la reserva."
+      },
+      {
+        "text": "Comprueba las reservas durante las pausas seguras y revisa los cierres antes de guardar cada recipiente. Sirve el agua sin introducir las manos ni utensilios sucios. Si la reserva se contamina, no presupongas que sigue siendo potable. Autoevaluación: explica cómo identificarías cada recipiente en condiciones de poca luz y cómo evitarías mezclar sus contenidos.",
+        "assetId": null,
+        "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "El aspecto del agua no permite determinar su potabilidad.",
-    "relatedIds": [
-      "knots_intro"
+    "mistakes": [
+      "Elegir envases por su aspecto sin conocer el uso anterior.",
+      "Mezclar reservas potables con agua pendiente de tratamiento.",
+      "Dar por seguro un recipiente únicamente porque tiene tapa."
     ],
-    "sources": [],
+    "limitations": "Práctica de organización y prevención de recontaminación. No establece cantidades de agua para una actividad ni garantiza la potabilidad del contenido. Sigue los avisos sanitarios y las instrucciones de conservación.",
+    "relatedIds": [
+      "knots_intro",
+      "water_source_assessment",
+      "water_treatment_basics",
+      "water_hydration_plan"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "Cómo crear y almacenar una reserva de agua de emergencia",
+        "url": "https://www.cdc.gov/water-emergency/es/about/how-to-create-and-store-an-emergency-water-supply.html",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "CDC",
+        "title": "Almacenamiento seguro del agua",
+        "url": "https://www.cdc.gov/global-water-sanitation-hygiene/es/about/about-safe-water-storage.html",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -88,7 +161,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Practica con un cordón suelto",
-    "summary": "Prepara una práctica de identificación de partes de una cuerda.",
+    "summary": "Antes de aprender un nudo, conviene identificar qué parte del cordón se manipula y qué forma tiene cada vuelta. Esta práctica de sobremesa introduce un vocabulario común que facilita seguir las ilustraciones de las fichas posteriores. No requiere peso, herramientas ni un punto de anclaje.",
     "tags": [
       "cuerda"
     ],
@@ -100,26 +173,57 @@
       "casa"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 6,
     "materials": [
-      "Notas"
+      "Cordón corto de práctica",
+      "Mesa despejada"
     ],
     "warnings": [
-      "Este ejercicio no sirve para asegurar cargas ni personas."
+      "Practica únicamente con un cordón corto y suelto sobre una mesa, sin carga ni tensión.",
+      "No enrolles el cordón alrededor del cuerpo, dedos o cuello. No utilices estas prácticas para asegurar personas, animales u objetos."
     ],
     "steps": [
       {
-        "text": "Identifica los dos extremos y la parte central de un cordón sobre una mesa.",
+        "text": "Extiende el cordón sin tensarlo. El extremo que eliges para manipular se denomina chicote o extremo de trabajo; el tramo que permanece sin manipular durante ese movimiento se suele llamar firme. En la ilustración, el segmento ocre destaca el extremo activo del mismo cordón. Puedes cambiar de extremo entre ejercicios; el color solo facilita identificarlo.",
+        "assetId": "diagram_rope_parts",
+        "alt": "Dos ejemplos separados: un cordón recto y un cordón doblado en U. El segmento ocre identifica el extremo de trabajo; el verde muestra el resto del cordón."
+      },
+      {
+        "text": "Dobla suavemente el cordón en forma de U, sin cruzar los dos tramos. Esta forma se denomina seno. Compara el ejemplo inferior de la ilustración con el cordón recto. Si dos partes se cruzan y delimitan un hueco, se forma un bucle. Identifica qué tramo queda por encima y cuál por debajo: distinguir estos cruces es importante al leer un diagrama.",
+        "assetId": "diagram_rope_open_loop",
+        "alt": "Cordón con un bucle abierto y cruce visible, antes de introducir el extremo; no representa un nudo terminado."
+      },
+      {
+        "text": "Vuelve a extender el cordón y señala sucesivamente el extremo activo, el firme y un seno. Autoevaluación: explica la diferencia entre doblar un cordón en U y cruzarlo sobre sí mismo. Si te cuesta seguir el recorrido, utiliza una mesa de color contrastado y observa los cruces sin apretar el cordón. Deshaz cualquier forma antes de comenzar otro ejercicio.",
         "assetId": null,
         "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "Este ejercicio no sirve para asegurar cargas ni personas.",
-    "relatedIds": [
-      "shelter_intro"
+    "mistakes": [
+      "Confundir un seno sin cruce con un bucle cruzado.",
+      "Perder de vista el extremo activo al cambiar de posición.",
+      "Interpretar el aspecto de un nudo como garantía de resistencia."
     ],
-    "sources": [],
+    "limitations": "Introducción al vocabulario y la observación de cordones. No evalúa resistencia, desgaste, compatibilidad de materiales ni aplicaciones de seguridad.",
+    "relatedIds": [
+      "shelter_intro",
+      "knots_overhand_practice",
+      "knots_figure_eight_layout"
+    ],
+    "sources": [
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Terminology",
+        "url": "https://www.animatedknots.com/terminology",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Ropebook",
+        "title": "Knot Terminology",
+        "url": "https://www.ropebook.com/information/knots/terminology/",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -130,7 +234,7 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Revisa el refugio antes de viajar",
-    "summary": "Familiarízate con el contenido de la bolsa de tu tienda.",
+    "summary": "La preparación de un refugio comienza en casa, no cuando empieza a llover. Comprobar los componentes, practicar el montaje siguiendo el manual y revisar el estado de los materiales permite detectar olvidos y daños con tiempo para resolverlos. Esta ficha organiza una comprobación básica antes de una salida.",
     "tags": [
       "tienda"
     ],
@@ -142,26 +246,59 @@
       "campamento"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Refugio o tienda",
+      "Manual y lista de componentes del fabricante",
+      "Espacio autorizado para practicar"
     ],
     "warnings": [
-      "La revisión del material no evalúa la seguridad de un emplazamiento."
+      "La revisión del material no evalúa la seguridad de un emplazamiento.",
+      "No fuerces piezas dañadas ni improvises reparaciones estructurales. Realiza la práctica en condiciones controladas, lejos de tormentas o vientos intensos."
     ],
     "steps": [
       {
-        "text": "Compara las piezas con la lista del fabricante en casa.",
+        "text": "Extiende las piezas en una superficie limpia y compara el inventario con el manual del modelo. En el esquema se muestran tejidos, varillas, piquetas y cordones como ejemplos; tu equipo puede utilizar otros componentes. Comprueba que cada pieza pertenece al modelo y que dispones de los accesorios necesarios para instalarlo correctamente.",
+        "assetId": "diagram_shelter_inventory",
+        "alt": "Cuatro ejemplos separados de componentes de tienda: tejido plegado, varillas curvas, piquetas y cordón enrollado. No representa una secuencia de montaje."
+      },
+      {
+        "text": "Inspecciona el tejido, las costuras, las cremalleras y las uniones. Busca daños evidentes, piezas deformadas o elementos que falten. Practica el montaje y desmontaje siguiendo el manual, en un espacio seguro y permitido. Identifica las aberturas de ventilación y salida sin modificar su diseño.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba que el refugio es adecuado para las condiciones previstas y que puedes transportarlo y utilizarlo. Guarda las piezas secas y registra las sustituciones pendientes. Autoevaluación: explica qué harías si falta una varilla o el pronóstico supera los límites del equipo. No salgas confiando en una reparación improvisada sin comprobar su idoneidad.",
         "assetId": null,
         "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "La revisión del material no evalúa la seguridad de un emplazamiento.",
-    "relatedIds": [
-      "navigation_intro"
+    "mistakes": [
+      "Comprobar el peso de la bolsa en lugar de su contenido.",
+      "Descubrir cómo se monta la tienda por primera vez bajo condiciones adversas.",
+      "Confundir una inspección visual con una certificación de resistencia."
     ],
-    "sources": [],
+    "limitations": "Lista de preparación general. No sustituye las instrucciones del fabricante ni confirma la seguridad del montaje, la impermeabilidad o la idoneidad del lugar.",
+    "relatedIds": [
+      "navigation_intro",
+      "shelter_site_observation",
+      "shelter_drying_storage",
+      "shelter_cold_backup"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Camping Safely Step 1 – Before the Trip",
+        "url": "https://www.nps.gov/articles/camp-safety-before-the-trip.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Finding and Setting Up a Campsite",
+        "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -172,7 +309,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Guarda el punto de inicio",
-    "summary": "Prepara una referencia de partida accesible sin conexión.",
+    "summary": "El punto de inicio es la referencia desde la que comienza una salida. Guardarlo antes de ponerse en marcha ayuda a relacionar el acceso con el mapa, el itinerario previsto y las alternativas de regreso. Es una ayuda de preparación: no convierte una línea recta hacia el inicio en un camino seguro.",
     "tags": [
       "mapa"
     ],
@@ -184,26 +321,58 @@
       "sendero"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Mapa de la zona",
+      "Cuaderno y lápiz"
     ],
     "warnings": [
-      "El punto marcado no permite determinar si un camino es transitable."
+      "El punto marcado no permite determinar si un camino es transitable.",
+      "Una lectura GPS puede ser imprecisa, antigua o inexistente. No sustituyas el mapa y las referencias independientes por una flecha de regreso."
     ],
     "steps": [
       {
-        "text": "Anota el nombre del acceso y márcalo en tu mapa antes de salir.",
+        "text": "Anota el nombre del acceso y márcalo en tu mapa antes de salir. Comprueba que corresponde al lugar donde realmente empiezas: un aparcamiento autorizado, una entrada señalizada o un punto reconocible. El esquema muestra una referencia de partida y un trazado ficticio; no representa terreno real.",
         "assetId": "diagram_map_origin",
         "alt": "Un punto de inicio señalado en un mapa esquemático. La ruta aparece como una línea discontinua."
+      },
+      {
+        "text": "En Survival Atlas, puedes consultar las coordenadas del dispositivo y guardar voluntariamente un punto de referencia con un nombre identificable. Comprueba la antigüedad y la precisión estimada de la lectura; si no es suficientemente fiable, conserva una referencia cartográfica independiente. No introduzcas valores inventados para completar los campos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Verifica que puedes recuperar las anotaciones sin conexión. Revisa el itinerario de regreso sobre un mapa y comparte tu plan y horario previsto con una persona de confianza. Autoevaluación: explica dónde empieza la salida, cómo reconocerás ese lugar y qué alternativas has previsto. Si no puedes comprobar un regreso seguro, reevalúa la actividad.",
+        "assetId": null,
+        "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "El punto marcado no permite determinar si un camino es transitable.",
+    "mistakes": [
+      "Guardar una posición sin comprobar a qué lugar corresponde.",
+      "Confundir un punto GPS con un itinerario transitable.",
+      "Depender exclusivamente de un dispositivo sin una alternativa independiente."
+    ],
+    "limitations": "La referencia de partida no indica el estado de los caminos ni garantiza el acceso. Survival Atlas ofrece distancias y rumbos aproximados y un croquis de muestras, no mapas topográficos descargables ni navegación giro a giro.",
     "relatedIds": [
+      "navigation_offline_route_sheet",
+      "navigation_field_log",
+      "navigation_map_scale_practice",
       "plants_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Outdoor Emergency Plan",
+        "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Mapa, brújula y GPS",
+        "url": "https://montanasegura.com/mapa-brujula-y-gps/",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -466,7 +635,7 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Lee la hora de un pronóstico",
-    "summary": "Distingue la fecha del pronóstico de la hora de publicación.",
+    "summary": "Una previsión meteorológica describe condiciones esperadas para un lugar y un periodo determinados. Su fecha de elaboración no es necesariamente la fecha a la que se refiere. Aprender a distinguir ambos datos ayuda a evitar decisiones basadas en capturas antiguas o avisos que corresponden a otra zona.",
     "tags": [
       "pronóstico"
     ],
@@ -478,26 +647,58 @@
       "montaña"
     ],
     "type": "Preparación",
-    "minutes": 3,
+    "minutes": 7,
     "materials": [
-      "Notas"
+      "Pronóstico o aviso oficial consultado antes de salir",
+      "Cuaderno o nota local"
     ],
     "warnings": [
-      "Un pronóstico guardado puede quedar desactualizado."
+      "Un pronóstico guardado puede quedar desactualizado.",
+      "Survival Atlas no recibe avisos meteorológicos en tiempo real. No utilices un pronóstico antiguo como garantía de seguridad."
     ],
     "steps": [
       {
-        "text": "Comprueba el lugar, la fecha y las horas a las que se refiere el aviso.",
+        "text": "Identifica la zona, la fecha y la hora de elaboración del pronóstico. El esquema diferencia ese dato del periodo al que se aplica. Comprueba también el fenómeno previsto y la unidad en la que se expresa. En los avisos de AEMET se indican, entre otros datos, la zona afectada y las horas de inicio y fin.",
         "assetId": "diagram_bulletin",
         "alt": "Esquema de dos campos distintos en un pronóstico, la fecha de publicación y las horas a las que se aplica."
+      },
+      {
+        "text": "Utiliza este ejemplo ficticio: un aviso elaborado el lunes a las 08:00 se refiere al martes entre las 12:00 y las 18:00. No significa que el fenómeno esté ocurriendo el lunes a las ocho. Comprueba la referencia horaria utilizada por el servicio y recuerda que los avisos pueden actualizarse o cancelarse antes de terminar el periodo previsto.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Antes de salir y cuando puedas acceder a información actualizada, comprueba los avisos oficiales de la zona. Si guardas una captura para usarla offline, conserva visible la fecha de consulta. Autoevaluación: indica qué hora corresponde a la elaboración y cuál al inicio del fenómeno en el ejemplo. Si no puedes comprobar la evolución de condiciones potencialmente peligrosas, adopta un plan prudente o aplaza la actividad.",
+        "assetId": null,
+        "alt": null
       }
     ],
-    "mistakes": [],
-    "limitations": "Un pronóstico guardado puede quedar desactualizado.",
-    "relatedIds": [
-      "equipment_intro"
+    "mistakes": [
+      "Confundir la hora de publicación con la de validez.",
+      "Consultar el aviso de otra zona.",
+      "Suponer que un aviso no puede cambiar antes de su hora de finalización."
     ],
-    "sources": [],
+    "limitations": "Práctica de interpretación de información meteorológica. No proporciona previsiones, actualizaciones ni alertas en tiempo real.",
+    "relatedIds": [
+      "equipment_intro",
+      "weather_cloud_shapes",
+      "weather_thunderstorm_development",
+      "weather_wind_gusts"
+    ],
+    "sources": [
+      {
+        "organization": "AEMET",
+        "title": "Interpretación de avisos meteorológicos",
+        "url": "https://www.aemet.es/va/eltiempo/prediccion/avisos/ayuda/",
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Met Office",
+        "title": "What does this forecast mean?",
+        "url": "https://weather.metoffice.gov.uk/guides/what-does-this-forecast-mean",
+        "accessDate": "2026-12-09"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,

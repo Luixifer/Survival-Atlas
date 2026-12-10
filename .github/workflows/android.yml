@@ -12,6 +12,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  content:
+    name: Validate editorial catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate content
+        run: python3 tools/validate_content.py
+      - name: Parse vector resource XML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          files = sorted(Path("app/src/debug/res/drawable").glob("diagram_*.xml"))
+          for path in files:
+              ET.parse(path)
+          print(f"XML parsed: {len(files)} diagram resources")
+          PY
   debug:
     runs-on: ubuntu-latest
     timeout-minutes: 30

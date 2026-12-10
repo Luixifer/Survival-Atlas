@@ -514,7 +514,7 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
     val context = LocalContext.current
     val category = categories.firstOrNull { it.id == entry.category }
     val diagram = remember(entry, context) {
-        entry.steps.firstNotNullOfOrNull { step ->
+        entry.steps.sortedBy { if (it.asset?.startsWith("photo_") == true) 0 else 1 }.firstNotNullOfOrNull { step ->
             step.asset?.let { context.resources.getIdentifier(it, "drawable", context.packageName) }
                 ?.takeIf { it != 0 }
         }
@@ -587,19 +587,7 @@ private fun EntryPage(
         androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Page {
                 val category = categories.first { it.id == entry.category }
-                Text(category.title.uppercase(java.util.Locale.forLanguageTag("es-ES")),
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.labelLarge)
-                Text(entry.title, Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif),
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                if (entry.demo) Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
-                    Text("Demo / no revisada",
-                        Modifier.testTag("entry-review-status").padding(horizontal = 12.dp, vertical = 6.dp),
-                        color = MaterialTheme.colorScheme.onTertiaryContainer)
-                }
-                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                EditorialEntryHeader(entry, category.title)
                 if (entry.warnings.isNotEmpty()) {
                     FieldQuickAction("warning", "Consultar precauciones (${entry.warnings.size})",
                         "Acceso directo a las advertencias",
@@ -609,7 +597,11 @@ private fun EntryPage(
                 }
                 FieldQuickAction("list", "Ver apartados de esta ficha",
                     modifier = Modifier.testTag("entry-open-index")) { indexOpen = true }
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                if (entry.materials.isNotEmpty()) {
+                    FieldQuickAction("equipment", "Material necesario", "${entry.materials.size} elementos para revisar") {
+                        scope.launch { sections.getValue("Equipo").bringIntoView() }
+                    }
+                }
                 Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Resumen", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
@@ -632,7 +624,7 @@ private fun EntryPage(
                     }
                 }
                 Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                if ((entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet")) && entry.steps.size > 1) {
+                if ((entry.steps.any { it.asset?.startsWith("photo_") == true } || entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet", "navigation_contours_practice", "navigation_map_scale_practice")) && entry.steps.size > 1) {
                     GuidedPractice(entry)
                 } else {
                     entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
@@ -699,6 +691,51 @@ private fun EntryPage(
     )
 }
 
+/** Editorial chapter cover. Use the actual technique diagram when available, never crop a diagram. */
+@Suppress("DiscouragedApi")
+@Composable
+private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
+    val context = LocalContext.current
+    val illustrated = remember(entry, context) {
+        entry.steps.firstNotNullOfOrNull { step ->
+            step.asset?.let { asset ->
+                context.resources.getIdentifier(asset, "drawable", context.packageName)
+                    .takeIf { it != 0 }?.let { Triple(it, step.alt, asset.startsWith("photo_")) }
+            }
+        }
+    }
+    val colors = MaterialTheme.colorScheme
+    Surface(shape = FieldShape, color = colors.surfaceContainerHigh,
+        border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
+        modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+            if (illustrated != null) {
+                Image(painterResource(illustrated.first), contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f),
+                    contentScale = ContentScale.Fit)
+            } else {
+                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+            }
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (illustrated != null) Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant)
+                Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
+                    color = colors.primary, style = MaterialTheme.typography.labelLarge)
+                Text(entry.title, Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                if (entry.demo) Surface(shape = FieldShape, color = colors.tertiaryContainer,
+                    contentColor = colors.onTertiaryContainer) {
+                    Text("Demo / no revisada", Modifier.testTag("entry-review-status")
+                        .padding(horizontal = 12.dp, vertical = 6.dp))
+                }
+                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            }
+        }
+    }
+}
+
 @Composable
 private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step) {
     Plate {
@@ -712,8 +749,10 @@ private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step
             Text("PASO", style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary)
         }
+        val photo = step.asset?.startsWith("photo_") == true
+        if (photo) step.asset?.let { EditorialImage(it, step.alt) }
         Text(step.text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
-        step.asset?.let { EditorialImage(it, step.alt) }
+        if (!photo) step.asset?.let { EditorialImage(it, step.alt) }
     }
 }
 
@@ -731,7 +770,8 @@ private fun GuidedPractice(entry: Entry) {
             Text(when (entry.category) {
                 "knots" -> "Práctica sin carga"
                 "navigation" -> "Práctica de orientación"
-                else -> "Consulta guiada de refugio"
+                "shelter" -> "Consulta guiada de refugio"
+                else -> "Consulta visual guiada"
             }, style = MaterialTheme.typography.titleMedium)
             Text("Paso ${current + 1} de ${entry.steps.size}",
                 style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
@@ -745,6 +785,7 @@ private fun GuidedPractice(entry: Entry) {
                     Text(when (entry.category) {
                         "knots" -> "No uses este ejercicio para asegurar personas ni objetos."
                         "navigation" -> "Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno."
+                        "weather" -> "Las imágenes son recreaciones orientativas. Consulta los avisos oficiales; no son un pronóstico."
                         else -> "Consulta las precauciones y límites de la ficha y las instrucciones del fabricante."
                     }, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 }
@@ -773,9 +814,13 @@ private fun EditorialImage(asset: String, alt: String?) {
     if (resource != 0) {
         var open by rememberSaveable(asset) { mutableStateOf(false) }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Image(painterResource(resource), alt, Modifier.fillMaxWidth())
+            Image(painterResource(resource), alt, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit)
+            if (asset.startsWith("photo_")) {
+                Text("Recreación fotográfica generada por IA", style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text("Ampliar ilustración")
+                Text(if (asset.startsWith("photo_")) "Ampliar imagen" else "Ampliar ilustración")
             }
         }
         if (open) IllustrationViewer(resource, alt) { open = false }

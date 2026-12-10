@@ -5,7 +5,7 @@
     "categoryId": "knots",
     "locale": "es",
     "title": "Nudo simple: práctica de sobremesa",
-    "summary": "Aprende la forma elemental de un nudo de tope con un cordón sin carga.",
+    "summary": "El nudo simple es una de las formas elementales de nudo de tope en un solo cordón. Aprender su recorrido ayuda a reconocer el cruce inicial, el paso del chicote por un hueco y la forma que resulta al acomodar el cordón. Esta ficha propone una práctica de mesa sin carga; no pretende enseñar una aplicación resistente ni de seguridad.",
     "tags": [
       "cordón",
       "nudo de tope"
@@ -15,49 +15,54 @@
       "overhand"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Práctica",
     "environments": [
       "casa"
     ],
     "materials": [
-      "Cordón de práctica"
+      "Cordón corto de práctica",
+      "Mesa despejada"
     ],
     "warnings": [
-      "Solo para aprendizaje sin carga. No utilizar para escalar, asegurar personas, rescatar, remolcar ni suspender objetos."
+      "Solo para aprendizaje sin carga. No utilizar para escalar, asegurar personas, rescatar, remolcar ni suspender objetos.",
+      "No cierres el cordón alrededor del cuerpo, dedos ni cuello. No hagas pruebas de carga."
     ],
     "steps": [
       {
-        "text": "Deja el cordón sobre una superficie estable y cruza un extremo sobre el tramo largo para formar un bucle abierto.",
+        "text": "Apoya el cordón suelto sobre una mesa de color contrastado. Distingue el chicote que vas a manipular del tramo largo o firme. Forma un bucle amplio cruzando el extremo sobre el tramo largo; conserva visibles los dos extremos. La primera ilustración solo muestra el cruce de partida: todavía no hay un nudo terminado.",
         "assetId": "diagram_rope_open_loop",
         "alt": "Cordón verde con un bucle abierto y cruce visible, antes de introducir el extremo. No representa un nudo terminado."
       },
       {
-        "text": "Introduce el extremo libre por el hueco del bucle y tira suavemente de ambos lados.",
-        "assetId": null,
-        "alt": null
+        "text": "Introduce el chicote por el hueco del bucle. La flecha ocre del segundo esquema señala el movimiento hacia el hueco; no dibuja el recorrido tridimensional completo. Observa físicamente por qué lado pasa el cordón, sin confundir la flecha con una parte de la cuerda. Acomoda el conjunto suavemente hasta que aparezca la forma del nudo, sin apretar con fuerza.",
+        "assetId": "diagram_overhand_motion",
+        "alt": "Bucle abierto de cordón verde con su chicote destacado en ocre; una flecha orientativa indica el movimiento hacia el hueco. No es un dibujo del nudo terminado."
       },
       {
-        "text": "Deshaz el ejercicio y repítelo, sin utilizar peso ni aplicar fuerza.",
+        "text": "Deshaz el ejercicio y repítelo con calma. Un nudo simple puede quedar difícil de deshacer si se aprieta. Autoevaluación: explica qué diferencia existe entre el bucle inicial y el cordón después de introducir el extremo. Comprueba que sigues reconociendo ambos extremos y deshaz cualquier cruce imprevisto. No aumentes la fuerza para comprobar su resistencia.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Confundir el bucle inicial con el nudo completo.",
-      "Emplear una práctica como elemento de seguridad."
+      "Emplear una práctica como elemento de seguridad.",
+      "Confundir una flecha de movimiento con un tramo real del cordón.",
+      "Apretar el ejercicio hasta dificultar su desmontaje."
     ],
-    "limitations": "La resistencia depende del material y del montaje. No se evalúa resistencia ni se certifica ninguna aplicación de carga.",
+    "limitations": "Práctica de reconocimiento y manipulación sin carga. La resistencia depende del material, estado y montaje. No certifica ninguna aplicación de carga ni sirve como formación de escalada, rescate o trabajos con cuerdas.",
     "relatedIds": [
       "knots_intro",
-      "bushcraft_intro"
+      "bushcraft_intro",
+      "knots_figure_eight_stop"
     ],
     "sources": [
       {
         "organization": "Animated Knots by Grog",
         "title": "Overhand Knot",
         "url": "https://www.animatedknots.com/overhand-knot",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -70,7 +75,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Lee las curvas de nivel",
-    "summary": "Compara cómo cambia la separación de las líneas en un relieve esquemático.",
+    "summary": "Un mapa topográfico representa el relieve mediante líneas que conectan lugares de la misma altitud. Comprender la equidistancia y la separación de estas curvas ayuda a interpretar colinas y pendientes, incluso antes de visitar el lugar. En esta práctica compararás dos esquemas originales y un mapa real.",
     "tags": [
       "relieve",
       "cartografía",
@@ -82,50 +87,54 @@
       "equidistancia"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa",
       "sendero"
     ],
     "materials": [
-      "Mapa topográfico con leyenda"
+      "Mapa topográfico con leyenda",
+      "Lápiz y papel para las anotaciones"
     ],
     "warnings": [
-      "No determines si un paso es transitable solo por la separación de curvas."
+      "No determines si un paso es transitable solo por la separación de curvas.",
+      "Los esquemas son ficticios y no sirven para orientarse sobre el terreno."
     ],
     "steps": [
       {
-        "text": "Localiza en la leyenda el intervalo de altura entre curvas sucesivas.",
-        "assetId": null,
-        "alt": null
+        "text": "Localiza la equidistancia indicada en la leyenda: es el desnivel vertical entre curvas consecutivas. Imagina una colina con cinco curvas cerradas, de 200, 220, 240, 260 y 280 metros desde el exterior hacia el centro. En este ejemplo ficticio la equidistancia es de 20 metros. El rombo central es solo una referencia del dibujo, no una cota medida. En mapas reales comprueba las cifras de altitud y las convenciones del propio mapa.",
+        "assetId": "diagram_contour_hill",
+        "alt": "Colina ficticia con cinco curvas cerradas, de separación desigual, y un rombo central. Las alturas de ejemplo se indican en el texto; no corresponde a un terreno real."
       },
       {
-        "text": "En un mismo mapa, compara dos grupos de curvas: una separación menor señala una pendiente más pronunciada si la equidistancia es la misma.",
+        "text": "Compara los dos grupos de curvas del esquema. Si ambos tienen la misma escala y equidistancia, atravesar curvas más próximas supone recorrer menos distancia horizontal para alcanzar el mismo desnivel: la pendiente es mayor. No confundas esa separación horizontal con la equidistancia vertical. En un mapa real, busca también las curvas maestras y sus cotas.",
         "assetId": "diagram_contour_spacing",
         "alt": "Dos grupos de cinco curvas marrones con igual intervalo vertical: a la izquierda aparecen separadas y a la derecha juntas. Es un esquema, no un mapa real."
       },
       {
-        "text": "Busca las cotas y contrasta el relieve con otras fuentes antes de planificar.",
+        "text": "Practica con un mapa conocido: señala dos sectores con distinta separación entre curvas y explica cuál parece más inclinado. Identifica la escala, la equidistancia y las cotas antes de comparar. Autoevaluación: en el ejemplo de 20 metros entre curvas, pasar de 200 a 280 metros supone 80 metros de desnivel. Eso no indica cuántos metros se caminan ni garantiza que exista un paso seguro. Contrasta accesos, terreno y condiciones actuales antes de planificar.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Confundir distancia vertical entre curvas con distancia sobre el papel.",
-      "Comparar mapas con escalas distintas sin comprobar sus leyendas."
+      "Comparar mapas con escalas distintas sin comprobar sus leyendas.",
+      "Suponer que toda curva cerrada representa una cumbre sin comprobar sus cotas y símbolos."
     ],
-    "limitations": "Ejercicio de lectura de cartografía. No indica accesibilidad, dificultad técnica ni ausencia de riesgos.",
+    "limitations": "Ejercicio de interpretación de cartografía. La pendiente deducida del mapa es una aproximación: la escala, la resolución y la representación pueden ocultar detalles locales. No determina accesibilidad, dificultad técnica ni ausencia de riesgos.",
     "relatedIds": [
       "navigation_intro",
-      "navigation_field_log"
+      "navigation_field_log",
+      "navigation_legend_practice"
     ],
     "sources": [
       {
         "organization": "Instituto Geográfico Nacional",
         "title": "Representación del relieve",
         "url": "https://educativo.ign.es/atlas-didactico/cartografia-bach/representacin_del_relieve.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -138,7 +147,7 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Calcula una distancia en el mapa",
-    "summary": "Entiende la escala numérica con un ejemplo de papel y una regla.",
+    "summary": "La escala relaciona las distancias sobre un mapa con las distancias horizontales del terreno. Aprender a interpretarla permite comparar dos referencias y estimar la longitud de un trazado dibujado, sin confundir esos resultados con el esfuerzo, el desnivel o el tiempo de una excursión. En esta práctica de mesa utilizarás una regla y un ejemplo numérico.",
     "tags": [
       "escala",
       "distancia",
@@ -149,7 +158,7 @@
       "medir mapa"
     ],
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Práctica",
     "environments": [
       "casa",
@@ -157,33 +166,37 @@
     ],
     "materials": [
       "Mapa en papel",
-      "Regla"
+      "Regla",
+      "Lápiz y papel"
     ],
     "warnings": [
-      "El resultado de una medición recta no equivale a la distancia recorrida."
+      "El resultado de una medición recta no equivale a la distancia recorrida.",
+      "La ilustración es un esquema didáctico sin escala física: no la midas sobre la pantalla como si fuera un mapa real."
     ],
     "steps": [
       {
-        "text": "Busca la escala del mapa; por ejemplo, 1:25 000.",
+        "text": "Localiza la escala numérica y, si existe, la escala gráfica. Una escala 1:25 000 significa que una unidad de longitud del mapa corresponde a 25 000 unidades de la misma clase en la representación del terreno. Así, un centímetro equivale a 250 metros. Comprueba las unidades antes de comenzar y utiliza un mapa con escala apropiada a tu ejercicio.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "En ese ejemplo, dos centímetros sobre el mapa representan 50 000 centímetros en el terreno, es decir, 500 metros.",
-        "assetId": null,
-        "alt": null
+        "text": "En el esquema ficticio se distinguen una línea recta entre dos referencias y un trazado sinuoso. Imagina que la distancia recta mide 2 cm en un mapa impreso a escala 1:25 000. Multiplica 2 por 25 000: obtienes 50 000 cm, o 500 m. Si el trazado dibujado mide 3 cm, su longitud horizontal aproximada será 750 m. El desnivel y las curvas no representadas pueden aumentar la distancia real caminada.",
+        "assetId": "diagram_map_scale_measure",
+        "alt": "Mapa ficticio con dos puntos unidos por una línea recta y un trazado sinuoso, una regla esquemática y una barra gráfica. No permite medir distancias reales."
       },
       {
-        "text": "Comprueba que el mapa no haya sido ampliado o reducido sin actualizar la escala. Compara el resultado con la escala gráfica.",
+        "text": "Repite el cálculo con 4 cm en un mapa a escala 1:25 000: el resultado es 1 km. En una copia redimensionada, la escala numérica original deja de ser válida si no se actualiza; una barra gráfica que se haya ampliado o reducido proporcionalmente con el mapa conserva su relación. Autoevaluación: explica por qué medir una recta no permite conocer la duración de la excursión. Contrasta los datos de distancia, desnivel y condiciones antes de planificar.",
         "assetId": null,
         "alt": null
       }
     ],
     "mistakes": [
       "Usar una escala original en una copia redimensionada.",
-      "Confundir distancia horizontal y recorrido real."
+      "Confundir distancia horizontal y recorrido real.",
+      "Multiplicar sin convertir las unidades.",
+      "Medir una captura de pantalla redimensionada con una regla y utilizar la escala numérica original."
     ],
-    "limitations": "Ejercicio de cálculo, no una estimación del tiempo, desnivel ni seguridad de una ruta.",
+    "limitations": "Ejercicio de cálculo de distancias cartográficas aproximadas. El esquema no es un mapa operativo. No determina el desnivel, los obstáculos, la longitud real sobre una ladera ni los tiempos de marcha.",
     "relatedIds": [
       "navigation_contours_practice",
       "navigation_intro"
@@ -193,7 +206,13 @@
         "organization": "Instituto Geográfico Nacional",
         "title": "Partes de un mapa",
         "url": "https://educativo.ign.es/atlas-didactico/cartografia-bach/partes_de_un_mapa.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Mapa, brújula y GPS",
+        "url": "https://montanasegura.com/mapa-brujula-y-gps/",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,

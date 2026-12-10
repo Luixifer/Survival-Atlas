@@ -5,9 +5,9 @@
     "categoryId": "rescue",
     "locale": "es",
     "title": "Decidir qué hacer primero en una emergencia",
-    "summary": "Ordena las necesidades según los peligros reales, sin aplicar una secuencia rígida válida para cualquier entorno.",
+    "summary": "En una emergencia al aire libre, las prioridades dependen de la amenaza inmediata, el estado de las personas y las posibilidades de pedir ayuda. La conducta PAS —proteger, avisar y socorrer— ofrece un marco de actuación, no una autorización para intervenir sin formación ni exponerse a peligros adicionales.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "prioridades",
@@ -36,26 +36,28 @@
     "mistakes": [
       "Seguir una regla fija sin considerar el entorno.",
       "Separar al grupo sin un plan seguro.",
-      "Continuar por orgullo pese a una lesión."
+      "Continuar por orgullo pese a una lesión.",
+      "Intentar un rescate que suponga exponerse al mismo peligro.",
+      "Cambiar de posición sin informar después de haber comunicado la ubicación."
     ],
     "steps": [
       {
-        "text": "Interrumpe la actividad y comprueba si existe una amenaza inmediata en el lugar, como tráfico, caída de piedras o incendio.",
+        "text": "Interrumpe la actividad y observa si existe un peligro inmediato: incendio, tráfico, caída de piedras, crecida o exposición a una tormenta. No te acerques a una persona lesionada si hacerlo te expone al mismo peligro. Busca una posición segura cuando sea posible y evita generar nuevas víctimas. No abandones una posición segura por intentar recuperar equipamiento.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Evalúa si alguien necesita atención urgente. Contacta con emergencias cuando sea posible; en España, 112.",
+        "text": "Solicita ayuda cuanto antes si hay lesiones importantes, desorientación peligrosa o imposibilidad de regresar con seguridad. En España, llama al 112 cuando sea posible. Comunica lo ocurrido, la ubicación confirmada o estimada, el número de personas y los peligros presentes. Sigue las instrucciones del operador y presta ayuda solo dentro de tus conocimientos y de condiciones seguras.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si estás en un lugar seguro y has comunicado tu posición, evita desplazarte sin necesidad y sigue las indicaciones del rescate.",
+        "text": "Una vez comunicada la posición, evita desplazamientos innecesarios salvo amenaza inmediata o indicación de los equipos de rescate. Si tienes que cambiar de lugar por seguridad, comunica el cambio cuando puedas. No obligues a caminar a una persona lesionada ni dividas el grupo sin valorar los riesgos y las indicaciones recibidas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Revisa la exposición al frío o calor, los medios de comunicación, el agua disponible y el estado del grupo. Reevalúa si cambian las condiciones.",
+        "text": "Durante la espera, protege al grupo frente a la exposición ambiental y conserva accesibles los medios de comunicación. Reevalúa el estado de las personas y avisa si aparecen cambios relevantes. Autoevaluación: ante una lesión y un empeoramiento del tiempo, identifica qué riesgos debes comprobar y qué información facilitarías al 112. No retrases el aviso para completar tareas de supervivencia.",
         "assetId": null,
         "alt": null
       }
@@ -73,6 +75,18 @@
         "title": "Outdoor Emergency Plan",
         "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Cómo actuar en caso de accidente",
+        "url": "https://montanasegura.com/como-actuar-en-caso-de-accidente/",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Llamada al 112 en montaña",
+        "url": "https://montanasegura.com/llamada-al-112-en-montana/",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -85,9 +99,9 @@
     "categoryId": "rescue",
     "locale": "es",
     "title": "Gestionar el estrés y decidir en equipo",
-    "summary": "El miedo y la incertidumbre son respuestas frecuentes; organizar las tareas ayuda a reducir decisiones precipitadas.",
+    "summary": "La incertidumbre, la fatiga y la preocupación pueden dificultar la toma de decisiones. Un grupo puede organizar sus tareas mediante observaciones concretas, comunicación breve y revisiones periódicas del plan. Esta ficha propone un ejercicio de preparación sin exposición deliberada al riesgo ni sustitución de asistencia médica o psicológica.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "estrés",
@@ -111,26 +125,28 @@
     "mistakes": [
       "Culpar a quien siente miedo.",
       "Insistir en avanzar sin valorar el cansancio.",
-      "Tomar rumores como hechos."
+      "Tomar rumores como hechos.",
+      "Dar una estimación como un hecho confirmado.",
+      "Retrasar el aviso de emergencia para completar una tarea secundaria."
     ],
     "steps": [
       {
-        "text": "Si no hay peligro inmediato, haz una pausa breve y describe qué sabes y qué desconoces.",
+        "text": "Si no hay una amenaza inmediata y ya se ha solicitado la ayuda urgente necesaria, detén los desplazamientos innecesarios. Describe los hechos confirmados: última referencia conocida, hora, estado del grupo y recursos disponibles. Separa las estimaciones de lo que puedes comprobar. No deduzcas que una persona está bien únicamente porque atribuyes sus síntomas a los nervios.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Elige una acción sencilla y realizable, como comprobar el mapa o preparar la llamada de ayuda.",
+        "text": "Elige una acción concreta y segura que responda al problema actual. Por ejemplo, prepara la información necesaria para comunicar la ubicación o comprueba si el grupo dispone de protección frente al tiempo. No acumules tareas que retrasen una llamada de emergencia. Si una acción no puede realizarse sin peligro, descártala.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si estás acompañado, asigna responsabilidades según las capacidades de cada persona y mantén la comunicación.",
+        "text": "Cuando estés acompañado, distribuye responsabilidades según las capacidades reales de las personas. Una puede encargarse de la comunicación mientras otra reúne el material accesible, sin separar al grupo ni abandonar a quien necesita atención. Escucha las dudas y confirma que todos comprenden el plan. Evita las acusaciones y las decisiones basadas en presión social.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Reduce los esfuerzos innecesarios, permite descansos seguros y revisa las decisiones cuando aparezca información nueva.",
+        "text": "Revisa el plan cuando cambien el tiempo, las reservas o el estado de las personas. Haz descansos en un lugar seguro y evita esfuerzos que no contribuyan a resolver el problema. Autoevaluación en casa: plantea una demora ficticia y distingue hechos, incertidumbres y acciones seguras. Si alguien presenta síntomas graves, prioriza la atención urgente; no utilices este ejercicio como diagnóstico.",
         "assetId": null,
         "alt": null
       }
@@ -152,6 +168,12 @@
         "title": "Outdoor Emergency Plan",
         "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Trip Planning Guide",
+        "url": "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -164,9 +186,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Planificar la hidratación y las sales minerales",
-    "summary": "Prepara agua suficiente para la actividad y ajusta el esfuerzo a las condiciones ambientales y a tus necesidades personales.",
+    "summary": "Preparar la hidratación implica prever agua potable, oportunidades de descanso y alternativas si el abastecimiento falla. El esfuerzo, la temperatura, la duración de la actividad y las condiciones individuales modifican las necesidades. Esta ficha ayuda a organizar la salida sin convertir una cantidad fija de agua o sales en una recomendación universal.",
     "difficulty": "Inicial",
-    "minutes": 7,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "hidratación",
@@ -187,7 +209,8 @@
     "materials": [
       "Agua potable",
       "Botella apta para alimentos",
-      "Protección solar"
+      "Protección solar",
+      "Información meteorológica"
     ],
     "warnings": [
       "No bebas agua de mar ni prepares mezclas salinas improvisadas como tratamiento.",
@@ -197,31 +220,33 @@
     "mistakes": [
       "Esperar a agotar el agua para pensar en reponerla.",
       "Tomar pastillas de sal por iniciativa propia.",
-      "Interpretar cualquier calambre como falta de sal."
+      "Interpretar cualquier calambre como falta de sal.",
+      "Aplicar la misma pauta de líquidos a todas las personas.",
+      "Confiar en las sales como sustituto de la protección frente al calor."
     ],
     "steps": [
       {
-        "text": "Consulta el pronóstico y calcula las necesidades de agua antes de salir teniendo en cuenta la duración y el esfuerzo.",
+        "text": "Consulta la previsión y valora la duración, el esfuerzo y la disponibilidad de abastecimientos confirmados. Anota en tu plan las reservas iniciales, las pausas y las alternativas si no puedes reponer agua. El esquema recuerda que la botella y la planificación forman parte de un mismo conjunto, no indica una cantidad concreta de líquido.",
+        "assetId": "diagram_water_hydration_plan",
+        "alt": "Botella cerrada con agua y una hoja de planificación con tres comprobaciones; no indica cantidades recomendadas."
+      },
+      {
+        "text": "Organiza las pausas en zonas frescas y reduce la exposición y el esfuerzo si aumenta la temperatura. Evita las horas de calor intenso cuando sea posible. Considera especialmente las necesidades de las personas más vulnerables y respeta las indicaciones médicas sobre restricciones de líquidos.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Planifica pausas en zonas frescas y reduce la actividad cuando aumente la temperatura.",
+        "text": "El Ministerio de Sanidad recomienda beber agua con frecuencia durante el calor, salvo contraindicación médica. No fuerces grandes cantidades de líquido en poco tiempo: el exceso también puede ser perjudicial. Si necesitas productos de rehidratación, sigue sus instrucciones y la orientación sanitaria. No interpretes automáticamente el cansancio o los calambres como falta de sal, ni tomes pastillas de sal por iniciativa propia.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Bebe agua potable con regularidad, sin obligarte a consumir grandes volúmenes de golpe. Si necesitas productos de rehidratación, sigue sus instrucciones y el consejo sanitario.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Comprueba las reservas durante la ruta. Si no puedes mantener una hidratación segura, modifica el itinerario o pide ayuda.",
+        "text": "Comprueba las reservas durante las pausas y modifica el plan antes de agotarlas. Ante confusión, desmayo o deterioro importante, solicita ayuda urgente y sigue las indicaciones del servicio de emergencias; no fuerces líquidos a quien no pueda tragar con seguridad. Autoevaluación: explica cómo adaptarías una salida si desaparece un abastecimiento previsto o aumenta el calor.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No establece dosis de líquidos o electrolitos ni trata deshidratación grave. La orientación de la OMS sobre sal se refiere a alimentación habitual, no a una pauta de reposición durante emergencias.",
+    "limitations": "Preparación general, no pauta clínica de hidratación ni tratamiento de deshidratación, golpe de calor o alteraciones de electrolitos. No fija dosis de agua o sales. Las restricciones médicas y el consejo sanitario prevalecen.",
     "relatedIds": [
       "water_source_assessment",
       "water_treatment_basics",
@@ -246,6 +271,12 @@
         "title": "Can humans drink seawater?",
         "url": "https://oceanservice.noaa.gov/facts/drinksw.html?dom=prime&src=syn",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Ministerio de Sanidad",
+        "title": "Recomendaciones ante temperaturas excesivas",
+        "url": "https://www.sanidad.gob.es/campannas/campanas10/calorRecomendaciones.htm",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -258,9 +289,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Localizar fuentes de agua sin confundirlas con agua potable",
-    "summary": "Usa mapas, información local y señales del terreno para planificar posibles puntos de abastecimiento sin asumir que su agua sea segura.",
+    "summary": "Encontrar agua en el terreno y disponer de agua apta para beber son objetivos diferentes. Una fuente señalada en un mapa puede estar seca, cerrada o contaminada. Esta ficha propone clasificar los posibles puntos de abastecimiento antes de una salida y decidir cuándo conviene descartar una fuente en lugar de depender de ella.",
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "fuentes",
@@ -282,7 +313,8 @@
     "materials": [
       "Mapa de la ruta",
       "Agua potable de reserva",
-      "Recipiente identificado"
+      "Recipiente identificado",
+      "Información actualizada de abastecimientos"
     ],
     "warnings": [
       "No sigas animales, ni entres en barrancos, pozos o cauces peligrosos buscando agua.",
@@ -292,31 +324,33 @@
     "mistakes": [
       "Confiar en huellas o insectos como prueba de agua cercana.",
       "Beber de una fuente no señalizada por parecer limpia.",
-      "Cruzar terreno peligroso por un punto de agua incierto."
+      "Cruzar terreno peligroso por un punto de agua incierto.",
+      "Tomar una indicación cartográfica antigua como confirmación actual.",
+      "Interpretar el sabor o la ausencia de olor como análisis sanitario."
     ],
     "steps": [
       {
-        "text": "Antes de partir, marca puntos de abastecimiento cuya disponibilidad y potabilidad hayan sido confirmadas.",
+        "text": "Antes de salir, identifica abastecimientos autorizados y comprueba su funcionamiento y condición sanitaria mediante información local. Anota la fecha y procedencia de la confirmación. Lleva una reserva suficiente para no depender exclusivamente de una fuente natural o de un punto indicado en una edición antigua del mapa.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Distingue los puntos verificados de los posibles: arroyos, manantiales, charcas y pozos pueden estar secos o contaminados.",
+        "text": "Compara las referencias del esquema. El símbolo de confirmación representa un abastecimiento que se ha comprobado para el ejercicio; el curso de agua y la señal de incertidumbre representan lugares que necesitan evaluación. La vegetación, las huellas y el agua en movimiento no permiten conocer la disponibilidad ni la calidad sanitaria. No interpretes esos indicios como una autorización para beber.",
+        "assetId": "diagram_water_source_uncertainty",
+        "alt": "Paisaje esquemático con un punto de abastecimiento identificado mediante una marca de comprobación, un curso de agua azul y una señal de incertidumbre. No contiene ubicaciones reales."
+      },
+      {
+        "text": "Si encuentras agua natural, observa primero si el acceso es seguro y si existen avisos sanitarios o posibles focos de contaminación. Si sospechas presencia de combustibles, residuos químicos o toxinas, descarta esa fuente para consumo. No pruebes el agua para valorar su calidad. Mantente fuera de pozos, barrancos y cauces peligrosos.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si localizas agua natural, valora el acceso y el entorno sin ponerte en peligro. No pruebes el agua para evaluar su calidad.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Mantén separado cualquier recipiente con agua sin tratar y utiliza únicamente fuentes seguras o un tratamiento adecuado al riesgo.",
+        "text": "Conserva las reservas potables separadas de cualquier agua pendiente de evaluación. Si falla el abastecimiento previsto, reconsidera la actividad antes de agotar la reserva. Autoevaluación: distingue un punto confirmado, uno posible y otro descartado, y explica qué información necesitas para clasificarlos. Si no puedes disponer de agua segura o regresar sin exponerte, solicita ayuda.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Las pistas ambientales no predicen distancia, disponibilidad ni calidad del agua. No incluye excavación de pozos ni acceso a propiedad ajena.",
+    "limitations": "Práctica de planificación y clasificación de fuentes. No determina potabilidad, cantidad disponible ni distancia al agua. No enseña excavaciones, acceso a pozos ni desplazamientos por cauces. Sigue los avisos sanitarios locales.",
     "relatedIds": [
       "water_treatment_basics",
       "water_rain_collection",
@@ -327,13 +361,13 @@
         "organization": "CDC",
         "title": "Tratamiento del agua al hacer senderismo, acampar o viajar",
         "url": "https://www.cdc.gov/drinking-water/es/prevention/water-treatment-hiking-camping-traveling.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "CDC",
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -346,9 +380,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Tratamiento del agua: microbios y contaminantes",
-    "summary": "Distingue qué problemas puede resolver un tratamiento doméstico o de campo y cuándo debes descartar una fuente.",
+    "summary": "El tratamiento de agua depende del tipo de contaminación. Una operación que reduce partículas visibles no necesariamente elimina microorganismos, y desinfectar no resuelve todos los contaminantes químicos. Aprende a distinguir los métodos, sus límites y la importancia de conservar el agua tratada sin volver a contaminarla.",
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 10,
     "type": "Preparación",
     "tags": [
       "potabilización",
@@ -373,40 +407,43 @@
     ],
     "warnings": [
       "El calor y los desinfectantes no eliminan de forma fiable combustibles, toxinas ni contaminantes químicos; descarta esas fuentes.",
-      "Usa fuego o equipos de cocción únicamente donde esté permitido y sea seguro. No los uses en espacios cerrados."
+      "Usa fuego o equipos de cocción únicamente donde esté permitido y sea seguro. No los uses en espacios cerrados.",
+      "Si sospechas contaminación química, toxinas, combustible o material radiactivo, utiliza otro suministro. No intentes comprobar el resultado bebiendo."
     ],
     "mistakes": [
       "Confundir filtración de sedimentos con desinfección.",
-      "Hervir agua sospechosa de contaminación química esperando hacerla potable."
+      "Hervir agua sospechosa de contaminación química esperando hacerla potable.",
+      "Suponer que todos los filtros tienen la misma capacidad.",
+      "Mezclar el agua tratada con una reserva sin tratar."
     ],
     "steps": [
       {
-        "text": "Da prioridad al agua de abastecimiento seguro. Consulta los avisos sanitarios locales.",
+        "text": "Prioriza un suministro potable confirmado y consulta los avisos de las autoridades. El esquema compara dos grupos de problemas: microorganismos y contaminantes químicos. Un agua transparente puede contener cualquiera de ellos. Si el origen presenta un riesgo químico o toxinas, descártalo para beber; hervir y desinfectar no garantizan su eliminación.",
+        "assetId": "diagram_water_risk_types",
+        "alt": "Dos recipientes esquemáticos: el primero representa microorganismos mediante figuras pequeñas; el segundo muestra sustancias químicas y una cruz de advertencia. No es un análisis del agua."
+      },
+      {
+        "text": "Cuando el riesgo identificado es microbiológico y el agua presenta partículas, una separación previa de sedimentos ayuda a preparar el tratamiento posterior. No confundas claridad con desinfección: aunque desaparezcan las partículas visibles, pueden quedar organismos capaces de provocar enfermedades.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si el problema es microbiológico y el agua es turbia, separa primero las partículas visibles con un filtro adecuado o por sedimentación; esto no la desinfecta.",
+        "text": "Para combatir microorganismos, la guía de los CDC recomienda mantener el agua clara en ebullición durante un minuto, o tres minutos por encima de 6500 pies (aproximadamente 1980 metros). Deja enfriar el agua antes de manipularla y consérvala en un recipiente limpio y desinfectado con tapa. Utiliza el equipo de cocción únicamente en condiciones seguras y permitidas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Según los CDC, mantén el agua clara en ebullición durante un minuto; por encima de unos 1980 metros, durante tres minutos. Deja que enfríe y guárdala en un recipiente limpio y cerrado.",
+        "text": "Cuando hervir no sea posible, los CDC recomiendan filtrar y después desinfectar. Comprueba qué organismos cubre el filtro y qué desinfectante está autorizado para agua de consumo. Los filtros portátiles no suelen cubrir todos los virus y algunos desinfectantes son menos eficaces frente a ciertos parásitos. Respeta las instrucciones específicas, incluidos los tiempos de contacto. No improvises mezclas ni dosis.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si no puedes hervir, utiliza un sistema apropiado de filtración y desinfección siguiendo las instrucciones del fabricante. No todos los filtros eliminan los mismos organismos.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "No mezcles agua tratada con agua sin tratar.",
+        "text": "Evita reintroducir contaminación al guardar el agua. Identifica los recipientes y mantenlos cerrados, sin mezclar el contenido con agua sin tratar. Autoevaluación: explica por qué un filtro de sedimentos no sustituye a la desinfección y por qué hervir agua con combustible no la hace apta para beber. Si no puedes evaluar el riesgo, busca otra fuente segura.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Orientación microbiológica de los CDC, pendiente de adaptación y revisión sanitaria para España. No certifica potabilidad ni describe dosificaciones químicas improvisadas.",
+    "limitations": "Orientación sobre riesgos microbiológicos basada en los CDC. No certifica potabilidad ni establece dosificaciones químicas. Las recomendaciones sanitarias locales y las instrucciones de productos autorizados prevalecen. Pendiente de revisión sanitaria para España.",
     "relatedIds": [
       "water_source_assessment",
       "water_rain_collection",
@@ -417,13 +454,13 @@
         "organization": "CDC",
         "title": "Tratamiento del agua al hacer senderismo, acampar o viajar",
         "url": "https://www.cdc.gov/drinking-water/es/prevention/water-treatment-hiking-camping-traveling.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "CDC",
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -436,9 +473,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Recoger lluvia y reconocer sus limitaciones",
-    "summary": "El agua de lluvia puede servir para distintos usos, pero su origen atmosférico no garantiza que sea apta para beber.",
+    "summary": "Recoger lluvia puede aportar agua para determinados usos, pero no garantiza una reserva potable. La calidad depende del aire, de las superficies de recogida, de los recipientes y de su mantenimiento. Aprende a mantenerla separada del agua de consumo y a reconocer situaciones en las que no debe utilizarse.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "lluvia",
@@ -464,31 +501,33 @@
     ],
     "mistakes": [
       "Considerar potable cualquier lluvia recién caída.",
-      "Usar envases que han contenido combustibles o productos de limpieza."
+      "Usar envases que han contenido combustibles o productos de limpieza.",
+      "Confundir una recogida ordenada con un tratamiento sanitario.",
+      "Mezclar agua de lluvia con una reserva de consumo."
     ],
     "steps": [
       {
-        "text": "Comprueba que la recogida es segura y está permitida. No te expongas a una tormenta para conseguir agua.",
+        "text": "Antes de recoger agua de lluvia, comprueba los avisos meteorológicos y las normas del lugar. No te expongas a rayos, crecidas o superficies peligrosas para conseguir agua. Planifica una reserva potable independiente; la lluvia es variable y puede no llegar cuando se necesita.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Mantén los recipientes limpios, identificados y protegidos de insectos y suciedad.",
+        "text": "Comprueba el estado de las superficies y de los recipientes. Polvo, residuos, microorganismos y sustancias de los materiales pueden contaminar la lluvia. Evita superficies de composición desconocida y envases que hayan contenido sustancias peligrosas. Mantén limpios y cerrados los recipientes cuando no estés recogiendo agua.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Separa el agua recogida de las reservas potables; evita introducirla en una botella que contenga agua segura.",
-        "assetId": null,
-        "alt": null
+        "text": "Observa la separación entre el recipiente de lluvia y la botella identificada como agua potable. No viertas la lluvia directamente en la reserva segura. Evita que tapas, utensilios o manos sucias transfieran contaminantes. Identifica el agua recogida como no apta para beber hasta que exista una evaluación sanitaria adecuada.",
+        "assetId": "diagram_rainwater_separation",
+        "alt": "Recipiente que recibe lluvia y botella cerrada con marca de comprobación, separados por una línea y una cruz que advierte de no mezclar sus contenidos."
       },
       {
-        "text": "Antes de destinarla al consumo, evalúa los riesgos microbiológicos y químicos y aplica las indicaciones sanitarias pertinentes.",
+        "text": "Reserva preferentemente el agua de lluvia sin evaluar para usos que no impliquen ingerirla, si son compatibles con las indicaciones sanitarias. Para consumo, cocina o higiene oral, utiliza agua segura. Autoevaluación: explica por qué la lluvia recién caída no es necesariamente potable y por qué mezclarla con una reserva limpia puede estropear ambas.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No es una garantía de abastecimiento ni una técnica para eliminar sustancias químicas. El rocío no constituye una fuente fiable de agua potable.",
+    "limitations": "Ficha sobre recogida y separación de usos. No garantiza abastecimiento, calidad ni eliminación de sustancias químicas. El agua de lluvia requiere evaluación y tratamiento apropiados a su uso.",
     "relatedIds": [
       "water_treatment_basics",
       "water_condensation_demo",
@@ -499,13 +538,13 @@
         "organization": "CDC",
         "title": "La recolección del agua de lluvias y su salud",
         "url": "https://www.cdc.gov/drinking-water/es/about/collecting-rainwater-and-your-health-an-overview.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       },
       {
         "organization": "CDC",
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -518,9 +557,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Condensación y destilación: cómo funcionan",
-    "summary": "Experimento de observación para comprender el paso del agua de vapor a líquido y sus diferencias con la potabilización.",
+    "summary": "La evaporación transforma agua líquida en vapor; la condensación transforma vapor en líquido. Comprender estos cambios de estado ayuda a interpretar fenómenos cotidianos como el rocío y la humedad sobre un vaso frío, y a distinguirlos de un tratamiento que produzca agua segura. El ejercicio utiliza únicamente materiales domésticos y no requiere calor ni equipos improvisados.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Preparación",
     "tags": [
       "condensación",
@@ -547,31 +586,32 @@
     ],
     "mistakes": [
       "Confundir un experimento con un sistema de suministro fiable.",
-      "Gastar tiempo y energía cavando para obtener una cantidad de agua incierta."
+      "Gastar tiempo y energía cavando para obtener una cantidad de agua incierta.",
+      "Confundir un cambio de estado con una garantía de ausencia de contaminantes."
     ],
     "steps": [
       {
-        "text": "En casa, llena un vaso limpio con agua potable fría y hielo. Observa el exterior durante unos minutos.",
+        "text": "En casa, utiliza un vaso limpio, agua potable fría y hielo. Apóyalo sobre una superficie estable y observa su exterior durante unos minutos. Compara la superficie fría con otro vaso a temperatura ambiente, si lo tienes. La aparición de gotas depende, entre otros factores, de la humedad ambiental y de la temperatura de la superficie.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Las gotas de la pared exterior proceden del vapor del aire que se enfría. El dibujo representa ese cambio de estado, no un equipo de purificación.",
+        "text": "Examina el esquema del vaso. Las gotas exteriores se forman cuando el vapor de agua del aire se enfría y se condensa sobre la superficie. No proceden de una filtración a través del vidrio. Observa el fenómeno sin beber el líquido acumulado por fuera del recipiente.",
         "assetId": "diagram_condensation_glass",
         "alt": "Un vaso con cubos de hielo y gotas exteriores, junto a flechas que señalan el paso del vapor a gotas."
       },
       {
-        "text": "Relaciona el fenómeno con la evaporación y la posterior condensación que intervienen en una destilación.",
+        "text": "La destilación utiliza cambios de estado y la recogida separada de condensado. El principio no demuestra que un sistema concreto elimine todos los contaminantes: algunas sustancias pueden acompañar al vapor y el equipo puede introducir contaminación. El ensayo del vaso solo permite observar la condensación; no constituye un destilador ni un método de potabilización.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Recuerda que la cantidad recuperada depende de las condiciones y que la destilación improvisada no garantiza la eliminación de todos los contaminantes.",
+        "text": "Autoevaluación: explica por qué las gotas exteriores no implican que haya aparecido agua de la nada y por qué observar condensación no permite garantizar un suministro potable. La cantidad obtenida depende de las condiciones. No dependas de sistemas improvisados ni dediques recursos a un rendimiento que no has podido comprobar.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Experimento educativo, no receta para producir agua potable ni alternativa suficiente a reservas y sistemas comprobados.",
+    "limitations": "Experimento doméstico de observación de cambios de estado. No proporciona instrucciones de construcción de destiladores, no permite certificar calidad sanitaria y no sustituye reservas seguras.",
     "relatedIds": [
       "water_rain_collection",
       "water_treatment_basics"
@@ -588,6 +628,12 @@
         "title": "Cómo hacer que el agua sea segura en caso de emergencia",
         "url": "https://www.cdc.gov/water-emergency/es/about/how-to-make-water-safe.html",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "USGS",
+        "title": "Condensation and the Water Cycle",
+        "url": "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -600,9 +646,9 @@
     "categoryId": "water",
     "locale": "es",
     "title": "Nieve, hielo y agua de mar: riesgos",
-    "summary": "Distingue las reservas congeladas de agua dulce de las fuentes salinas y evita confiar en su aspecto para valorar su seguridad.",
+    "summary": "La nieve y el hielo son formas sólidas del agua, pero fundirlos no garantiza que el líquido resultante sea potable. El agua marina presenta además un problema de salinidad que no se resuelve con la ebullición habitual. Aprende a distinguir el cambio de estado, el tratamiento microbiológico y la desalinización antes de planificar una salida.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "nieve",
@@ -632,31 +678,32 @@
     "mistakes": [
       "Comer nieve como sustituto fiable de una reserva líquida.",
       "Juzgar la salinidad por el color del hielo.",
-      "Depender de un destilador improvisado."
+      "Depender de un destilador improvisado.",
+      "Interpretar la fusión como un tratamiento microbiológico."
     ],
     "steps": [
       {
-        "text": "Planifica reservas potables antes de una salida a zonas nevadas o costeras.",
+        "text": "Prepara reservas potables y puntos de abastecimiento confirmados antes de viajar a lugares nevados o costeros. Ten en cuenta las dificultades de reposición y transporte, así como las restricciones del itinerario. No cuentes con el hielo o la nieve como reserva segura sin una evaluación apropiada.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si se considera nieve o hielo de agua dulce como posible fuente, ten en cuenta el gasto de energía para fundirlos y los riesgos del emplazamiento.",
+        "text": "Compara el esquema: la nieve de agua dulce y el agua marina representan fuentes de distinta naturaleza. Fundir nieve requiere energía y produce una cantidad de líquido que no puede deducirse solo de su volumen aparente. No salgas a superficies heladas, ni entres en el agua para conseguir hielo. La ilustración no permite identificar la salinidad de una muestra real.",
+        "assetId": "diagram_water_fresh_salt",
+        "alt": "Dos escenas conceptuales: montaña nevada y agua líquida a la izquierda; mar con símbolos de sal y señal de advertencia a la derecha."
+      },
+      {
+        "text": "El agua obtenida al fundir nieve o hielo puede contener microorganismos, partículas y sustancias químicas. Evalúa el origen y sigue las recomendaciones sanitarias aplicables. No presupongas que el frío ha desinfectado el agua ni que su transparencia certifica la potabilidad. Descarta fuentes con sospecha de contaminación química o toxinas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Una vez fundida, el agua puede seguir contaminada y requiere la misma evaluación que otras fuentes naturales.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "La desalinización necesita un sistema apto para ese propósito; no la confundas con hervir el agua para eliminar microbios.",
+        "text": "No bebas agua marina: su concentración de sales supera lo que el organismo puede eliminar sin perder agua adicional. Hervirla normalmente no retira esas sales del líquido restante. Autoevaluación: explica qué diferencia existe entre fundir hielo, desinfectar agua y retirar sales disueltas. No dependas de un sistema de desalinización improvisado para abastecerte.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No ofrece un procedimiento de desalinización ni una guía de desplazamiento sobre hielo. La disponibilidad de agua segura requiere planificación específica.",
+    "limitations": "Comparación de fuentes y procesos. No enseña desplazamiento sobre hielo, desalinización improvisada ni preparación de agua cuya contaminación se desconoce.",
     "relatedIds": [
       "water_treatment_basics",
       "water_condensation_demo",
@@ -784,9 +831,9 @@
     "categoryId": "navigation",
     "locale": "es",
     "title": "Mantener un diario de campo útil",
-    "summary": "Registra información breve y verificable que ayude a reconstruir la ruta, organizar recursos y comunicar incidencias.",
+    "summary": "Un diario de campo reúne observaciones breves que permiten reconstruir lo sucedido durante una salida y aprender de la experiencia. Su utilidad depende de distinguir las referencias confirmadas de las estimaciones y de registrar información cuando hacerlo es seguro. Esta práctica propone una estructura sencilla para anotar el recorrido, las incidencias y las decisiones sin depender de la conexión.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "diario",
@@ -814,42 +861,45 @@
     "mistakes": [
       "Anotar una coordenada estimada como si fuera exacta.",
       "Depender de un único dispositivo sin carga.",
-      "Registrar datos en lugar de atender una urgencia."
+      "Registrar datos en lugar de atender una urgencia.",
+      "Confundir una observación con una conclusión no verificada.",
+      "Suponer que guardar una nota equivale a comunicarla al exterior."
     ],
     "steps": [
       {
-        "text": "Antes de salir, anota la ruta prevista y la hora aproximada de regreso.",
+        "text": "Antes de salir, escribe la fecha, el objetivo, el acceso, la previsión de regreso y las referencias que has identificado en el mapa. Anota también la procedencia y fecha de los datos utilizados para planificar. Comunica el plan a una persona de confianza: conservarlo únicamente en tu cuaderno no permite que otras personas sepan dónde buscarte si surge un problema.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Durante descansos seguros, registra hora, último punto conocido, cambios meteorológicos y recursos que deban reponerse.",
+        "text": "Durante una pausa segura, anota la hora, el último lugar que has reconocido con confianza, el estado del grupo y cualquier cambio relevante del entorno o del material. Puedes usar una fila por observación, siguiendo el esquema de planificación de la ficha. Si registras una posición GPS, indica cuándo se obtuvo y su precisión estimada; si solo es una estimación, identifícala como tal.",
+        "assetId": "diagram_route_sheet",
+        "alt": "Cuaderno esquemático con filas y columnas para ordenar referencias, horarios y anotaciones; no contiene un itinerario real."
+      },
+      {
+        "text": "Separa los hechos de tus interpretaciones. Por ejemplo: «14:20: encontramos el cruce señalizado» describe una observación; «creemos que el siguiente camino llega al refugio» expresa una hipótesis. Si cambias el plan, registra el motivo y comunícalo cuando puedas hacerlo de forma segura. No dediques tiempo a escribir si hay una urgencia o una exposición que requiere atención inmediata.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Diferencia lo observado de las suposiciones. Si cambias el plan, deja constancia y comunícalo cuando sea posible.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Puedes utilizar la nota personal de esta ficha para guardar un resumen local en Survival Atlas. Al volver, revisa qué mejorarías para la siguiente salida.",
+        "text": "Utiliza el diario de expedición o las notas personales de Survival Atlas para conservar un registro local. Las notas no se envían automáticamente a otras personas ni al rescate. Al regresar, revisa qué información te resultó útil y qué dato faltaba. Autoevaluación: ¿otra persona podría distinguir las referencias confirmadas de las estimadas y entender los cambios de plan? Mejora la plantilla antes de la siguiente salida.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "Plantilla editorial propia; las notas de la app no son un sistema de seguimiento ni se transmiten al rescate. La app no guarda automáticamente la ubicación.",
+    "limitations": "Plantilla editorial propia para organizar información. No es un sistema de seguimiento remoto, alerta automática ni comunicación con los servicios de emergencia. Las anotaciones del diario no guardan automáticamente tu posición; el registro GPS de recorridos es una herramienta independiente de activación voluntaria.",
     "relatedIds": [
       "navigation_intro",
       "rescue_first_priorities",
-      "equipment_daypack"
+      "equipment_daypack",
+      "navigation_offline_route_sheet"
     ],
     "sources": [
       {
         "organization": "National Park Service",
         "title": "Outdoor Emergency Plan",
         "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
-        "accessDate": "2026-12-08"
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,

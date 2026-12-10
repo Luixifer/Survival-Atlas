@@ -5,9 +5,9 @@
     "categoryId": "equipment",
     "locale": "es",
     "title": "Kit personal de respaldo",
-    "summary": "Un pequeño conjunto de recursos accesibles complementa la mochila principal si necesitas consultar un mapa, hacerte visible o resolver un contratiempo menor.",
+    "summary": "Un kit personal de respaldo reúne recursos pequeños que puedes localizar con rapidez si necesitas orientación, iluminación, aviso o una reparación menor. No existe un contenido universal: elige elementos compatibles con tu actividad, revisa su funcionamiento y conserva la mochila principal con las reservas y la protección necesarias.",
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "equipo de bolsillo",
@@ -39,26 +39,28 @@
     "mistakes": [
       "Depender del kit como único equipo.",
       "Guardar pilas sueltas junto a objetos metálicos.",
-      "Llevar material que no conoces."
+      "Llevar material que no conoces.",
+      "Incluir artículos sin comprobar compatibilidad o estado.",
+      "Confundir resistencia a salpicaduras con impermeabilidad certificada."
     ],
     "steps": [
       {
-        "text": "Elige una bolsa pequeña que puedas abrir y cerrar con facilidad. El objetivo es tener recursos a mano, no comprimir todo el equipo en el menor espacio posible.",
+        "text": "Elige un estuche de tamaño manejable, que puedas abrir sin dispersar su contenido. Comprueba qué protección frente a la humedad declara el fabricante. Si necesitas acceder a un mapa o una linterna durante una parada, debes poder encontrarlos sin vaciar la mochila. No atribuyas al estuche una impermeabilidad que no hayas comprobado.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Distribuye los elementos por función: orientación, aviso e iluminación, y pequeñas reparaciones. Comprueba que cada uno se pueda localizar sin vaciar la bolsa.",
+        "text": "Distribuye los elementos por función. El esquema compara una brújula, una linterna y una tira de cinta para reparaciones menores. Completa la revisión con el silbato, los repuestos compatibles y los artículos personales que correspondan a tu actividad. No almacenes pilas sueltas junto a llaves, monedas o piezas metálicas. Aprende el uso de cada artículo antes de depender de él.",
         "assetId": "diagram_backup_kit",
         "alt": "Tres compartimentos esquemáticos: una brújula, una linterna y una tira de cinta de reparación."
       },
       {
-        "text": "Prueba la linterna y revisa cierres, estado de los artículos y carga de las pilas antes de salir.",
+        "text": "Con el equipo en casa, comprueba los mandos de la linterna, la sujeción del silbato, los cierres y el estado de los artículos. Protege los repuestos según las indicaciones del fabricante. Si un elemento está deteriorado o no sabes utilizarlo, resuelve el problema antes de salir. No realices pruebas peligrosas para demostrar que el kit funciona.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Guarda el estuche en un bolsillo seguro y recuerda reponer lo que utilices al regresar.",
+        "text": "Guarda el estuche en un lugar accesible y seguro. Tras cada salida repón los elementos consumidos y seca los que lo necesiten. Autoevaluación: explica qué utilizarías para orientarte si se agota la batería del móvil y qué recursos esenciales seguirían faltando aunque el estuche estuviera completo. El objetivo es tener respaldo, no sustituir la planificación.",
         "assetId": null,
         "alt": null
       }
@@ -93,7 +95,7 @@
     "categoryId": "equipment",
     "locale": "es",
     "title": "Prepara una mochila para una salida de día",
-    "summary": "Organiza los recursos según lo que necesitas durante la ruta y lo que podrías necesitar si se retrasa el regreso.",
+    "summary": "Una mochila de día debe responder a las necesidades de la salida prevista y a posibles retrasos. No basta con copiar una lista de internet: revisa el itinerario, la exposición, el agua disponible, el grupo y las posibilidades de regreso. Organiza el material por funciones para que los elementos urgentes sean fáciles de localizar.",
     "difficulty": "Inicial",
     "minutes": 12,
     "type": "Preparación",
@@ -132,31 +134,34 @@
     "mistakes": [
       "Confiar toda la orientación a un teléfono sin carga.",
       "Preparar el equipo sin conocer el recorrido.",
-      "Dejar el material de aviso en el fondo de la mochila."
+      "Dejar el material de aviso en el fondo de la mochila.",
+      "Usar una lista genérica sin adaptarla al terreno.",
+      "Guardar prendas húmedas junto a la ropa de reserva.",
+      "Confundir la lista marcada con una comprobación física del equipo."
     ],
     "steps": [
       {
-        "text": "Antes de preparar la mochila, revisa el itinerario, la previsión meteorológica y la hora de regreso. Comparte el plan con una persona de confianza.",
+        "text": "Define el itinerario, los accesos, la previsión de regreso y las alternativas antes de preparar el equipo. Consulta avisos meteorológicos y restricciones del lugar. Comparte el plan con una persona de confianza y acuerda cómo actuar si se retrasa el regreso. Una salida corta no garantiza condiciones sencillas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Reúne lo necesario para beber, comer, protegerte del tiempo y orientarte. Ajusta las cantidades a la actividad y prevé un margen para retrasos.",
+        "text": "Agrupa los elementos por función: hidratación y alimento, protección frente al tiempo, orientación, iluminación, comunicación y atención personal. Comprueba las reservas de agua y comida según la actividad, sin depender de un abastecimiento no confirmado. Incluye ropa de abrigo y protección frente a lluvia o sol según las condiciones previstas. Si faltan recursos esenciales, cambia el plan.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege el contenido sensible a la humedad con bolsas adecuadas. Deja accesibles el mapa, el frontal y los medios de aviso.",
+        "text": "Protege las prendas secas y los materiales sensibles a la humedad con bolsas adecuadas. Mantén accesibles el mapa, el frontal, el silbato y los medios de comunicación. Conserva los objetos cortantes protegidos y las baterías de repuesto según su manual. No dejes elementos que puedan derramarse junto al material que debe permanecer seco.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Ajusta la mochila en casa, comprueba el peso y verifica que todos los cierres funcionan.",
+        "text": "Ajusta la mochila en casa siguiendo las instrucciones del fabricante. Comprueba que las correas y cierres funcionan y que el equipo puede transportarse de forma razonable. Haz una breve prueba en un entorno seguro, sin convertirla en una salida exigente. Si tienes molestias, adapta la carga y consulta a un profesional si lo necesitas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Tras la salida, limpia, seca y repón el material que hayas utilizado.",
+        "text": "Al regresar, limpia y seca el material según su manual, revisa el estado de los consumibles y repón las reservas. Autoevaluación: identifica qué necesitarías cambiar si el pronóstico anuncia lluvia o si la salida puede prolongarse hasta el anochecer. Usa la lista de equipo de Survival Atlas como ayuda, no como certificación de que la mochila está completa.",
         "assetId": null,
         "alt": null
       }
@@ -192,9 +197,9 @@
     "categoryId": "first_aid",
     "locale": "es",
     "title": "Organiza y revisa el botiquín de campo",
-    "summary": "Un botiquín ordenado permite identificar rápidamente el material disponible y detectar lo que falta antes de salir.",
+    "summary": "El botiquín de campo es un recurso de preparación que debe adaptarse al itinerario, al número de personas y a sus necesidades. Organizarlo permite localizar el material y comprobar su estado antes de una salida. Esta ficha se limita a la revisión del equipo: no sustituye un curso práctico de primeros auxilios ni autoriza a administrar medicamentos.",
     "difficulty": "Inicial",
-    "minutes": 10,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "botiquín",
@@ -227,26 +232,28 @@
     "mistakes": [
       "Llevar medicamentos sin identificar.",
       "Conservar material estéril con el envoltorio roto.",
-      "Incluir instrumental clínico que no sabes manejar."
+      "Incluir instrumental clínico que no sabes manejar.",
+      "Confundir una lista de material con conocimientos de primeros auxilios.",
+      "Dejar el botiquín inaccesible bajo todo el equipaje."
     ],
     "steps": [
       {
-        "text": "Revisa qué material sanitario tienes y compáralo con las necesidades previsibles de la actividad. Pide asesoramiento profesional para personalizar el botiquín.",
+        "text": "Consulta las condiciones de la actividad, la distancia a los servicios de ayuda y las necesidades personales del grupo. Revisa con un profesional sanitario el contenido apropiado y la conservación de la medicación prescrita. No adoptes automáticamente una lista doméstica como botiquín completo para montaña.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Separa el material de protección del material de cura. Mantén intactos los envoltorios estériles.",
+        "text": "Agrupa los guantes, las gasas, los apósitos y el material de fijación de forma que puedas localizarlos sin vaciar la bolsa. Mantén intactos los envases estériles y protege los materiales de la humedad. Conserva la medicación personal identificada y en su envase adecuado. No compartas medicamentos ni añadas antibióticos por iniciativa propia.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Comprueba las caducidades y el estado de los envases; sustituye lo que esté deteriorado.",
+        "text": "Comprueba las fechas de caducidad cuando existan, los cierres y el estado de cada envoltorio. Retira los productos deteriorados y reemplázalos antes de salir. No des por estéril un material cuyo envase está abierto o roto. Consulta las condiciones de temperatura y almacenamiento que indique cada fabricante.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Deja la bolsa accesible y registra cualquier elemento utilizado para reponerlo al volver.",
+        "text": "Guarda el botiquín en un lugar accesible y conocido por las personas responsables del grupo, fuera del alcance de menores sin supervisión. Registra el material utilizado y repónlo al regresar. Autoevaluación: localiza unos guantes y una gasa sin abrir sus envases y explica qué harías si encuentras un apósito deteriorado. Practica las técnicas sanitarias únicamente con formación adecuada.",
         "assetId": null,
         "alt": null
       }
@@ -275,6 +282,12 @@
         "title": "Alta montaña en verano con seguridad",
         "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Primeros auxilios en montaña",
+        "url": "https://montanasegura.com/primeros-auxilios-en-montana/",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -287,9 +300,9 @@
     "categoryId": "equipment",
     "locale": "es",
     "title": "Comprueba tu iluminación de reserva",
-    "summary": "Verifica el equipo de luz antes de partir, incluso si tienes previsto regresar durante el día.",
+    "summary": "Una linterna frontal o portátil puede resultar necesaria aunque la actividad esté prevista de día. Antes de salir, verifica su estado, carga, mandos y repuestos compatibles. La iluminación es un respaldo ante retrasos y no una razón para prolongar una ruta con condiciones inseguras.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 7,
     "type": "Preparación",
     "tags": [
       "linterna",
@@ -316,26 +329,28 @@
     ],
     "mistakes": [
       "Confiar exclusivamente en el flash del móvil.",
-      "Dar por cargada una batería que lleva meses guardada."
+      "Dar por cargada una batería que lleva meses guardada.",
+      "Interpretar la autonomía anunciada como una garantía.",
+      "No saber desbloquear el frontal durante una parada."
     ],
     "steps": [
       {
-        "text": "Enciende la linterna en casa y revisa que los mandos y la sujeción funcionan.",
+        "text": "En un lugar seguro y con luz ambiental, inspecciona el cuerpo, el cierre y la correa del frontal. Enciéndelo brevemente y comprueba los modos de uso que describe su manual. No mires directamente al haz ni lo dirijas hacia los ojos. Si detectas daños o un funcionamiento irregular, revisa el aparato antes de depender de él.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Comprueba el nivel de carga o instala pilas en buen estado según el manual del dispositivo.",
+        "text": "Comprueba el estado de carga y el tipo de batería o pila admitido por el fabricante. Las indicaciones de autonomía dependen del modo de iluminación, la temperatura y el estado de la batería. Una lectura de carga alta no garantiza una duración concreta en cualquier condición. No mezcles tipos de pilas ni utilices unidades dañadas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege los repuestos individualmente y evita la activación accidental durante el transporte.",
+        "text": "Protege individualmente los repuestos frente a contactos metálicos y humedad conforme a las instrucciones del fabricante. Si el aparato dispone de bloqueo de transporte, comprueba cómo activarlo y desactivarlo en casa. Evita guardar el frontal de forma que otros objetos puedan accionar sus mandos de manera accidental.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Guarda la linterna en un lugar que puedas alcanzar sin depender de otra fuente de luz.",
+        "text": "Guarda la linterna en un bolsillo accesible sin depender de otra luz. Autoevaluación: localízala con los ojos cerrados, sentado en un sitio seguro, y explica qué harías si no se enciende. Antes de salir, planifica el regreso con margen de luz diurna; si una demora crea peligro, solicita ayuda en lugar de avanzar a ciegas.",
         "assetId": null,
         "alt": null
       }
@@ -376,9 +391,9 @@
     "categoryId": "rescue",
     "locale": "es",
     "title": "Equipo para hacerte visible y pedir ayuda",
-    "summary": "Prepara medios sencillos de aviso que no dependan exclusivamente de la cobertura móvil.",
+    "summary": "Los medios de aviso pueden facilitar la comunicación en una emergencia, pero su alcance y eficacia dependen del entorno. Un silbato, una linterna, un elemento visible y un teléfono cargado son recursos complementarios. Aprende a localizarlos y a comunicar tu posición sin exponerte a nuevos peligros.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "señalización",
@@ -408,26 +423,28 @@
     "mistakes": [
       "Dejar el medio de aviso inaccesible.",
       "Suponer que una señal ha sido recibida sin confirmación.",
-      "Confiar en que siempre habrá cobertura."
+      "Confiar en que siempre habrá cobertura.",
+      "Dar una posición estimada como si fuera exacta.",
+      "Dirigir una luz intensa hacia tráfico o aeronaves."
     ],
     "steps": [
       {
-        "text": "Identifica los medios de aviso que llevas y sitúalos en un bolsillo accesible.",
+        "text": "Antes de salir, reúne los recursos de aviso adecuados al lugar y comprueba que puedes acceder a ellos sin desmontar toda la mochila. Lleva un teléfono cargado y planifica alternativas para zonas sin cobertura. Un elemento de alta visibilidad no garantiza que alguien pueda verte desde el aire o desde otro punto del terreno.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Comprueba que la luz funciona y que el silbato está en buen estado antes de salir.",
+        "text": "Comprueba en casa el funcionamiento de la linterna y el estado del silbato. Evita dirigir haces intensos hacia personas, vehículos o aeronaves. No utilices llamas, bengalas ni humo improvisado como señal. Si practicas el manejo de los objetos, hazlo sin provocar falsas alarmas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Practica en casa localizar en el mapa el punto de partida y las referencias útiles para comunicar tu posición.",
+        "text": "Practica con un mapa de una zona conocida: identifica el nombre del itinerario, las referencias visibles y la forma de consultar tus coordenadas. Distingue la posición confirmada de una estimación. Si utilizas el GPS del teléfono, comprueba la antigüedad y precisión de la lectura; un valor mostrado en pantalla no certifica por sí solo la ubicación.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si necesitas ayuda, prioriza un lugar seguro y comunica lo ocurrido, tu ubicación y las necesidades del grupo cuando consigas contactar con emergencias.",
+        "text": "En una emergencia, prioriza la seguridad y llama al 112 cuando sea posible en España. Explica qué ha ocurrido, dónde estás, cuántas personas necesitan ayuda y qué peligros existen. Sigue las instrucciones del operador. Autoevaluación: explica cómo informarías de una posición incierta sin inventar coordenadas. No te desplaces hacia un precipicio o una carretera para hacerte visible.",
         "assetId": null,
         "alt": null
       }
@@ -462,9 +479,9 @@
     "categoryId": "shelter",
     "locale": "es",
     "title": "Prepara protección térmica de emergencia",
-    "summary": "Revisa qué recursos tienes para protegerte si el tiempo empeora o una parada se prolonga.",
+    "summary": "Una parada imprevista puede prolongar la exposición al viento, la humedad y el frío, incluso durante una excursión de verano. Llevar un conjunto de protección de reserva y saber localizarlo es una medida de preparación. Esta ficha explica cómo organizar ese equipo sin confundir una manta térmica con un sistema completo de descanso ni con un tratamiento médico.",
     "difficulty": "Inicial",
-    "minutes": 7,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "manta térmica",
@@ -482,46 +499,50 @@
     ],
     "materials": [
       "Manta térmica de emergencia",
-      "Ropa de abrigo",
-      "Chaqueta impermeable",
-      "Bolsa de protección"
+      "Ropa de abrigo de reserva",
+      "Chaqueta impermeable y cortavientos",
+      "Bolsa para proteger el equipo de la humedad"
     ],
     "warnings": [
       "Una manta ligera no sustituye la ropa, un refugio adecuado ni un saco de dormir apropiado.",
       "No uses bolsas cerradas sobre la cabeza ni bloquees la respiración.",
-      "Si alguien presenta síntomas de hipotermia, solicita ayuda médica."
+      "Si alguien presenta síntomas de hipotermia, solicita ayuda médica.",
+      "No utilices hornillos ni otras fuentes de combustión dentro de tiendas o refugios cerrados."
     ],
     "mistakes": [
       "Suponer que una manta de emergencia equivale a un saco de dormir.",
-      "Ignorar la posibilidad de lluvia o viento."
+      "Ignorar la posibilidad de lluvia o viento.",
+      "Guardar la protección de emergencia en un lugar difícil de localizar.",
+      "Retrasar una solicitud de auxilio por intentar resolver una situación con equipo insuficiente."
     ],
     "steps": [
       {
-        "text": "Revisa el pronóstico y selecciona prendas de abrigo y protección contra lluvia y viento.",
+        "text": "Antes de salir, consulta la previsión y considera la posibilidad de tener que detenerte más tiempo del previsto. Revisa la ropa de abrigo y la protección frente al viento y la lluvia en función del itinerario y de las personas del grupo. No presupongas que una salida corta o realizada en verano elimina el riesgo de enfriamiento.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Comprueba que la manta de emergencia permanece en buen estado y lee las instrucciones del fabricante antes de necesitarla.",
+        "text": "Identifica las piezas de reserva del esquema: ropa de abrigo, manta térmica plegada y bolsa protectora. Lee las instrucciones de cada producto y comprueba su integridad y disponibilidad. Una manta ligera es un recurso complementario; por sí sola no proporciona el aislamiento del suelo, el abrigo ni la ventilación de un sistema de refugio completo.",
+        "assetId": "diagram_emergency_thermal_kit",
+        "alt": "Conjunto conceptual de ropa de abrigo, manta térmica plegada y bolsa protectora de material. No muestra instrucciones de tratamiento ni de envoltura corporal."
+      },
+      {
+        "text": "Protege las prendas secas de la humedad y distribuye el material de modo que puedas encontrarlo durante una parada segura. Revisa las necesidades de todo el grupo. Si una persona presenta confusión, somnolencia anormal u otros signos de posible hipotermia, solicita ayuda médica urgente y sigue las indicaciones del servicio de emergencias; no retrases la llamada para completar una lista.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege la ropa seca de la humedad y sitúa los recursos de emergencia en un lugar accesible.",
-        "assetId": null,
-        "alt": null
-      },
-      {
-        "text": "Si las condiciones superan el equipo o la experiencia del grupo, cambia el plan o cancela la salida.",
+        "text": "Comprueba en casa que sabes localizar el equipo y explicar para qué sirve cada pieza. Autoevaluación: identifica qué protección faltaría si solo llevaras una manta térmica. Si las condiciones previstas no son compatibles con el equipo o la experiencia del grupo, cambia de itinerario o cancela la salida. No ensayes la protección exponiéndote deliberadamente al frío.",
         "assetId": null,
         "alt": null
       }
     ],
-    "limitations": "No es una guía de tratamiento de hipotermia ni un procedimiento de vivac; requiere revisión técnica antes de publicar.",
+    "limitations": "Ficha preventiva de selección y organización de equipo. No es un protocolo de tratamiento de hipotermia ni una guía de pernocta de emergencia. Sigue las instrucciones del fabricante y de los servicios sanitarios.",
     "relatedIds": [
       "equipment_daypack",
       "shelter_intro",
-      "rescue_visibility_kit"
+      "rescue_visibility_kit",
+      "shelter_ground_insulation"
     ],
     "sources": [
       {
@@ -535,6 +556,12 @@
         "title": "Alta montaña en verano con seguridad",
         "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Cómo actuar en caso de accidente",
+        "url": "https://montanasegura.com/como-actuar-en-caso-de-accidente/",
+        "accessDate": "2026-12-09"
       }
     ],
     "revisionDate": null,
@@ -547,7 +574,7 @@
     "categoryId": "bushcraft",
     "locale": "es",
     "title": "Revisa tus herramientas y el kit de reparación",
-    "summary": "Un pequeño conjunto de reparación ayuda a mantener el equipamiento en buen estado sin recurrir a improvisaciones peligrosas.",
+    "summary": "Un kit de reparación permite preparar respuestas a pequeños desperfectos del equipo, como un desgarro en un tejido o la pérdida de un accesorio no estructural. La selección depende de los materiales que realmente llevas. Una reparación improvisada no convierte un elemento de seguridad dañado en material apto para seguir utilizándolo.",
     "difficulty": "Inicial",
     "minutes": 8,
     "type": "Preparación",
@@ -580,26 +607,28 @@
     "mistakes": [
       "Llevar herramientas innecesarias.",
       "Guardar elementos punzantes sin protección.",
-      "Confiar en una reparación improvisada para soportar cargas o asegurar personas."
+      "Confiar en una reparación improvisada para soportar cargas o asegurar personas.",
+      "Usar adhesivos incompatibles sin leer sus instrucciones.",
+      "Confundir una reparación cosmética con una recuperación estructural demostrada."
     ],
     "steps": [
       {
-        "text": "Identifica qué averías menores podrían surgir en el equipo, como una correa suelta o un cierre deteriorado, y lleva material compatible.",
+        "text": "Revisa el equipo antes de salir y anota qué pequeñas averías podrían impedir su uso normal. Elige únicamente consumibles compatibles con los tejidos y componentes: cinta o parches adecuados, elementos de organización y útiles de costura protegidos. Comprueba en casa el procedimiento recomendado por el fabricante para cada reparación prevista.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Inspecciona mangos, cierres y fundas de las herramientas. Retira del equipo las que estén dañadas.",
+        "text": "Inspecciona los cierres, las fundas y las partes visibles de tus herramientas. Retira las que estén dañadas o no puedas transportar legalmente. Distingue los elementos de confort de los componentes cuya rotura compromete la seguridad. Una cuerda de seguridad, un arnés o una pieza estructural dañados requieren una evaluación específica, no una solución de emergencia con cinta.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege agujas y elementos cortantes en sus propios estuches. Sigue las instrucciones del fabricante para la limpieza y el mantenimiento.",
+        "text": "Guarda las agujas en un estuche cerrado y protege individualmente cualquier elemento punzante. Organiza los consumibles para que no se mezclen con alimentos, medicamentos o pilas. Comprueba que los productos de reparación puedan conservarse y utilizarse según sus instrucciones. No improvises mezclas de adhesivos ni uses calor para acelerar su aplicación.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Al regresar, comprueba lo que se ha utilizado y sustituye los consumibles.",
+        "text": "Registra los consumibles utilizados y las averías pendientes. Revisa en casa el material que haya sufrido daños y consulta al fabricante cuando no puedas determinar su estado. Autoevaluación: distingue un pequeño desperfecto en una bolsa de transporte de un daño en material de protección personal. Explica en cuál de los dos casos debes retirar el equipo de servicio.",
         "assetId": null,
         "alt": null
       }

@@ -25,8 +25,14 @@ internal fun validExpeditionName(name: String): Boolean = name.trim().length in 
 internal fun canArchiveExpedition(history: List<SavedExpedition>, points: List<TrailPoint>, name: String): Boolean =
     history.size < maxSavedExpeditions && validExpeditionName(name) &&
         points.size in 1..maxTrailPoints && points.all(::validTrailPoint)
+internal fun canImportExpedition(history: List<SavedExpedition>, imported: ImportedGpx): Boolean =
+    history.size < maxSavedExpeditions && validExpeditionName(imported.name) &&
+        imported.points.size in 1..maxImportedTrailPoints &&
+        imported.points.all(::validImportedTrailPoint) &&
+        imported.points.zipWithNext().all { (a,b) -> b.recordedAt > a.recordedAt }
+
 internal fun canRestoreExpedition(active: List<TrailPoint>, saved: SavedExpedition): Boolean =
-    active.isEmpty() && saved.points.size in 1..maxTrailPoints && saved.points.all(::validTrailPoint)
+    !saved.imported && active.isEmpty() && saved.points.size in 1..maxTrailPoints && saved.points.all(::validTrailPoint)
 
 internal fun readExpeditions(raw: String?): List<SavedExpedition> {
     val array = JSONArray(raw ?: "[]")
@@ -34,7 +40,7 @@ internal fun readExpeditions(raw: String?): List<SavedExpedition> {
     return List(array.length()) { i ->
         val v = array.getJSONObject(i)
         SavedExpedition(v.getString("id"),v.getString("name"),v.getLong("savedAt"),
-            readTrail(v.getJSONArray("points").toString()),v.optBoolean("imported",false)).also {
+            readTrail(v.getJSONArray("points").toString(), imported = v.optBoolean("imported",false)),v.optBoolean("imported",false)).also {
             require(it.id.isNotBlank() && validExpeditionName(it.name) && it.savedAt>0 &&
                 it.points.isNotEmpty())
         }

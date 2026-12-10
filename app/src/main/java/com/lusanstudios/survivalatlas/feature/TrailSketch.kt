@@ -30,8 +30,8 @@ private fun plotOffset(point: TrailXY, plot: TrailPlot, center: Offset, side: Fl
 }
 
 @Composable
-internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((Int)->Unit)?) {
-    val plot = remember(points) { trailPlot(points) }
+internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((Int)->Unit)?, imported: Boolean = false) {
+    val plot = remember(points, imported) { trailPlot(points, imported) }
     if (plot == null) {
         Text("Vista gráfica no disponible para este recorrido. Conserva el listado de puntos y sus coordenadas.")
         return
@@ -53,7 +53,7 @@ internal fun TrailSketch(points: List<TrailPoint>, selected: Int?, onSelect: ((I
         Box(Modifier.fillMaxWidth().height(270.dp).clip(RoundedCornerShape(16.dp))
             .background(colors.surfaceContainerHigh)) {
             Canvas(Modifier.fillMaxSize()
-                .semantics { contentDescription = "Croquis de ${points.size} puntos. Los botones de regreso permiten seleccionar un punto sin usar el gráfico." }
+                .semantics { contentDescription = if (imported) "Croquis de ${points.size} puntos importados, solo consulta." else "Croquis de ${points.size} puntos. Los botones de regreso permiten seleccionar un punto sin usar el gráfico." }
                 .pointerInput(Unit) {
                     detectTransformGestures { _, delta, factor, _ ->
                         val next = (zoom * factor).coerceIn(1f,4f)
