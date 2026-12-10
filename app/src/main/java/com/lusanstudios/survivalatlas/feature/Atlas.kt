@@ -757,6 +757,7 @@ private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GuidedPractice(entry: Entry) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
