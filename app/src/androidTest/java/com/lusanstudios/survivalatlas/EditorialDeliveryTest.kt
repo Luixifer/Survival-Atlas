@@ -93,6 +93,52 @@ class EditorialDeliveryTest {
         check(pictures == 20)
     }
 
+    @Test fun shelterVectorGuides() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("editorialCapture") == "true")
+        val ids = listOf("shelter_camp_permission_and_facilities", "shelter_sleep_system_inventory",
+            "shelter_severe_weather_exit_plan")
+        app.waitUntil(45_000) {
+            app.onAllNodesWithTag("home-catalog-ready", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        val catalog = runBlocking { library.entries.first { entries -> ids.all { id -> entries.any { it.id == id } } } }
+        for (id in ids) {
+            val entry = catalog.single { it.id == id }
+            val visual = entry.steps[1]
+            val asset = checkNotNull(visual.asset)
+            check(asset.startsWith("diagram_"))
+            val alt = checkNotNull(visual.alt)
+            tap("Buscar fichas")
+            app.onNode(hasText("Buscar por tema")).performTextInput(entry.title)
+            app.onNode(hasText("Buscar por tema")).performImeAction()
+            app.waitUntil(20_000) {
+                runCatching { app.onNodeWithTag("library-list").performScrollToKey(id) }.isSuccess
+            }
+            tap(entry.title)
+            app.onNodeWithTag("entry-editorial-title").assertTextEquals(entry.title)
+            app.onNodeWithTag("entry-review-status").assertTextEquals("Demo / no revisada")
+            tap("Iniciar práctica guiada")
+            app.onNodeWithTag("guided-step-heading").assertTextEquals("Paso 1 de 3")
+            tap("Siguiente")
+            app.onNodeWithTag("guided-step-heading").assertTextEquals("Paso 2 de 3")
+            app.onNodeWithContentDescription(alt).performScrollTo().assertIsDisplayed()
+            capture("shelter-step-$id")
+            tap("Ampliar ilustración")
+            app.onNode(hasTestTag("illustration-canvas") and hasContentDescription(alt)).assertIsDisplayed()
+            app.onNodeWithText("Ampliar", substring = false).performClick()
+            app.onNodeWithText("Ampliación 150 %").assertIsDisplayed()
+            capture("shelter-zoom-$asset")
+            app.onNodeWithText("Restablecer vista").performClick()
+            app.onNodeWithText("Ampliación 100 %").assertIsDisplayed()
+            app.onNodeWithText("Cerrar visor").performClick()
+            tap("Siguiente")
+            app.onNodeWithTag("guided-step-heading").assertTextEquals("Paso 3 de 3")
+            tap("Finalizar")
+            app.onNodeWithText("Iniciar práctica guiada").performScrollTo().assertIsDisplayed()
+            back()
+            back()
+        }
+    }
+
     @Test fun externalGpxAfterReopening() {
         val phase = InstrumentationRegistry.getArguments().getString("gpxCapture")
         assumeTrue(phase == "store" || phase == "reopen")

@@ -26,6 +26,15 @@ class LibraryTest {
                 val entry = entries.single { it.id == id }
                 assertTrue(entry.category == "shelter" && entry.demo && entry.sources.isNotEmpty())
                 assertEquals(3, entry.steps.size)
+                val expectedAsset = when (id) {
+                    "shelter_camp_permission_and_facilities" -> "diagram_camp_service_inventory"
+                    "shelter_sleep_system_inventory" -> "diagram_sleep_compatibility"
+                    else -> "diagram_camp_alternative_plan"
+                }
+                val visual = entry.steps[1]
+                assertEquals(expectedAsset, visual.asset)
+                assertTrue(!visual.alt.isNullOrBlank())
+                assertTrue(context.resources.getIdentifier(expectedAsset, "drawable", context.packageName) != 0)
             }
             assertTrue(entries.any { it.id == "fishing_bank_habitat" && it.demo && it.steps.any { step -> step.asset == "diagram_fishing_bank_profile" } })
             assertTrue(entries.any { it.id == "fishing_float_basics" && it.demo && it.steps.any { step -> step.asset == "diagram_fishing_float_basics" } })
