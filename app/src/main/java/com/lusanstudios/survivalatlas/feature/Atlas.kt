@@ -596,13 +596,11 @@ private fun EntryPage(
                         scope.launch { sections.getValue("Precauciones").bringIntoView() }
                     }
                 }
-                FieldQuickAction("list", "Ver apartados de esta ficha",
-                    modifier = Modifier.testTag("entry-open-index")) { indexOpen = true }
-                if (entry.materials.isNotEmpty()) {
-                    FieldQuickAction("equipment", "Material necesario", "${entry.materials.size} elementos para revisar") {
-                        scope.launch { sections.getValue("Equipo").bringIntoView() }
-                    }
-                }
+                EntryReaderShortcuts(
+                    entry = entry,
+                    openIndex = { indexOpen = true },
+                    openEquipment = { scope.launch { sections.getValue("Equipo").bringIntoView() } },
+                )
                 Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Resumen", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
@@ -692,7 +690,37 @@ private fun EntryPage(
     )
 }
 
-/** Editorial chapter cover. Use the actual technique diagram when available, never crop a diagram. */
+/** Secondary reader shortcuts; safety warnings retain their full-width dedicated treatment. */
+@Composable
+private fun EntryReaderShortcuts(entry: Entry, openIndex: () -> Unit, openEquipment: () -> Unit) {
+    val wideEnough = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 400 &&
+        LocalDensity.current.fontScale <= 1.15f
+    val indexButton: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = openIndex,
+            modifier = modifier.heightIn(min = 48.dp).testTag("entry-open-index")) {
+            Text("Ver apartados de esta ficha")
+        }
+    }
+    val equipmentButton: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = openEquipment, modifier = modifier.heightIn(min = 48.dp)) {
+            Text("Material necesario (${entry.materials.size})")
+        }
+    }
+    if (wideEnough && entry.materials.isNotEmpty()) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            indexButton(Modifier.weight(1f))
+            equipmentButton(Modifier.weight(1f))
+        }
+    } else {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            indexButton(Modifier.fillMaxWidth())
+            if (entry.materials.isNotEmpty()) equipmentButton(Modifier.fillMaxWidth())
+        }
+    }
+}
+
+/** Title-first field chapter; preserve uncropped technical imagery and disclose generated photos. */
 @Suppress("DiscouragedApi")
 @Composable
 private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
@@ -708,30 +736,37 @@ private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
     val colors = MaterialTheme.colorScheme
     Surface(shape = FieldShape, color = colors.surfaceContainerHigh,
         border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth()) {
+        modifier = Modifier.fillMaxWidth().testTag("entry-editorial-header")) {
         Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-            if (illustrated != null) {
-                Image(painterResource(illustrated.first), contentDescription = null,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f),
-                    contentScale = ContentScale.Fit)
-            } else {
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
-            }
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (illustrated != null) Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
-                    color = colors.onSurfaceVariant)
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
                     color = colors.primary, style = MaterialTheme.typography.labelLarge)
-                Text(entry.title, Modifier.semantics { heading() },
+                Text(entry.title, Modifier.testTag("entry-editorial-title").semantics { heading() },
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 if (entry.demo) Surface(shape = FieldShape, color = colors.tertiaryContainer,
                     contentColor = colors.onTertiaryContainer) {
                     Text("Demo / no revisada", Modifier.testTag("entry-review-status")
-                        .padding(horizontal = 12.dp, vertical = 6.dp))
+                        .padding(horizontal = 10.dp, vertical = 5.dp))
                 }
-                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            }
+            if (illustrated != null) {
+                HorizontalDivider(color = colors.outlineVariant)
+                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica",
+                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                    Image(painterResource(illustrated.first), contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 188.dp)
+                            .aspectRatio(if (illustrated.third) 16f / 9f else 16f / 10f),
+                        contentScale = ContentScale.Fit)
+                    if (illustrated.third) Text("Recreación fotográfica generada por IA",
+                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                }
+            } else {
+                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(21f / 9f))
             }
         }
     }
