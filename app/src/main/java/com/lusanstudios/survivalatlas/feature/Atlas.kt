@@ -700,7 +700,7 @@ private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
         entry.steps.firstNotNullOfOrNull { step ->
             step.asset?.let { asset ->
                 context.resources.getIdentifier(asset, "drawable", context.packageName)
-                    .takeIf { it != 0 }?.let { it to step.alt }
+                    .takeIf { it != 0 }?.let { Triple(it, step.alt, asset.startsWith("photo_")) }
             }
         }
     }
@@ -717,7 +717,7 @@ private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
                 Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
             }
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (illustrated != null) Text(if (entry.steps.any { it.asset?.startsWith("photo_") == true }) "Referencia visual de campo" else "Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
+                if (illustrated != null) Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
                     color = colors.onSurfaceVariant)
                 Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
                     color = colors.primary, style = MaterialTheme.typography.labelLarge)
