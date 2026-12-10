@@ -190,8 +190,11 @@ class AtlasTest {
         app.onNodeWithText("MANUAL DE CAMPO / ORIENTACIÓN").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Ilustración de la técnica").performScrollTo().assertIsDisplayed()
         app.onNodeWithTag("entry-review-status").performScrollTo().assertTextEquals("Demo / no revisada")
-        app.onNodeWithText("Material necesario").performScrollTo().performClick()
-        app.onNodeWithText("Mapa topográfico con leyenda").performScrollTo().assertIsDisplayed()
+        app.onNodeWithTag("entry-jump-equipment").performScrollTo().performClick()
+        // Verify the shortcut itself brings the material into view, without manually scrolling to the target.
+        app.waitUntil(10_000) {
+            runCatching { app.onNodeWithText("Mapa topográfico con leyenda").assertIsDisplayed() }.isSuccess
+        }
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
         app.onNodeWithText("Paso 1 de 3").performScrollTo().assertIsDisplayed()
         app.onNodeWithText("Ampliar ilustración").performScrollTo().assertIsDisplayed()
