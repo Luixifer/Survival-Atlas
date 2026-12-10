@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "batch": "04",
+  "status": "planned",
+  "format": {
+    "type": "webp",
+    "width": 1200,
+    "height": 800,
+    "maxBytes": 524288,
+    "style": "fotografía natural de referencia, sin rótulos superpuestos, sin marcas ni collage; recreación IA"
+  },
+  "entries": [
+    {
+      "id": "navigation_legend_practice",
+      "file": "navigation_field_practice_es",
+      "step": 1,
+      "asset": "photo_navigation_map_legend",
+      "scene": "Mapa topográfico ficticio plegado sobre mesa, con una franja de leyenda impresa en el margen, lápiz al lado; sin topónimos ni coordenadas legibles.",
+      "alt": "Mapa de papel con una franja de leyenda y un lápiz.",
+      "reject": "No exigir símbolos generados correctos ni usar la fotografía como clave cartográfica.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    },
+    {
+      "id": "navigation_bearing_practice",
+      "file": "navigation_field_practice_es",
+      "step": 1,
+      "asset": "photo_navigation_bearing_practice",
+      "scene": "Cuaderno abierto con un círculo geométrico y cuatro ejes sencillos trazados a lápiz, sin cifras ni flechas añadidas; lápiz al lado.",
+      "alt": "Cuaderno con un círculo y dos ejes perpendiculares.",
+      "reject": "No representar una lectura numérica ni sustituir el esquema del paso 2.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    },
+    {
+      "id": "navigation_north_reference",
+      "file": "navigation_field_practice_es",
+      "step": 1,
+      "asset": "photo_navigation_map_compass",
+      "scene": "Brújula de placa transparente junto a un mapa de papel plegado, ambos sobre mesa de madera, sin lectura de rumbo destacada.",
+      "alt": "Brújula de placa junto a un mapa plegado.",
+      "reject": "No interpretar orientación de aguja, ángulo o declinación como datos reales.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    },
+    {
+      "id": "navigation_offline_route_sheet",
+      "file": "navigation_field_practice_es",
+      "step": 3,
+      "asset": "photo_navigation_offline_kit",
+      "scene": "Mapa de papel plegado, cuaderno de ruta, lápiz y teléfono con pantalla apagada sobre mesa seca.",
+      "alt": "Mapa, cuaderno, lápiz y teléfono con pantalla apagada.",
+      "reject": "No mostrar mapas descargados ni prometer navegación sin conexión.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    },
+    {
+      "id": "navigation_field_log",
+      "file": "water_and_emergency_es",
+      "step": 3,
+      "asset": "photo_navigation_field_log",
+      "scene": "Cuaderno abierto con anotaciones no legibles, lápiz y mochila junto a un banco de descanso seco, sin personas.",
+      "alt": "Cuaderno de anotaciones y lápiz junto a una mochila.",
+      "reject": "Sin datos de ubicación reales, sin afirmar seguimiento remoto.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    },
+    {
+      "id": "water_hydration_plan",
+      "file": "water_and_emergency_es",
+      "step": 2,
+      "asset": "photo_water_hydration_break",
+      "scene": "Dos botellas cerradas y una mochila junto a banco sombreado, sin personas.",
+      "alt": "Botellas cerradas y mochila junto a un banco a la sombra.",
+      "reject": "Sin dosis, sales, cantidades recomendadas ni promesas médicas.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    },
+    {
+      "id": "water_rain_collection",
+      "file": "water_and_emergency_es",
+      "step": 2,
+      "asset": "photo_water_rain_container",
+      "scene": "Recipiente limpio vacío con tapa a un lado, bajo un porche protegido, sin lluvia intensa ni agua almacenada.",
+      "alt": "Recipiente limpio con tapa separada en un porche.",
+      "reject": "No presentar agua de lluvia como potable ni mostrar captación peligrosa.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    },
+    {
+      "id": "water_condensation_demo",
+      "file": "water_and_emergency_es",
+      "step": 1,
+      "asset": "photo_water_glass_condensation",
+      "scene": "Vaso transparente con hielo y pequeñas gotas exteriores sobre mesa de cocina; otro vaso a temperatura ambiente al fondo.",
+      "alt": "Vaso con hielo y gotas visibles en su superficie exterior.",
+      "reject": "Sin calor, destilador ni afirmaciones de potabilidad.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false
+      }
+    }
+  ]
+}
