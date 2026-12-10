@@ -27,8 +27,11 @@ class FieldReaderTest {
         val original = runBlocking { library.settings.first() }
         fun capture(name: String) {
             if (args.getString("readerCapture") != "true") return
+            app.mainClock.advanceTimeBy(500)
             app.waitForIdle()
             instrumentation.waitForIdleSync()
+            // The emulator compositor can present the previous navigation frame after Compose settles.
+            android.os.SystemClock.sleep(1200)
             val parent = File(checkNotNull(instrumentation.targetContext.getExternalFilesDir(null)), "reader")
             check(parent.isDirectory || parent.mkdirs())
             val screen = checkNotNull(instrumentation.uiAutomation.takeScreenshot())

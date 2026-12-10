@@ -76,7 +76,7 @@ internal fun ReaderHero(entry: Entry, category: String) {
         .background(ink).border(1.dp, c.edge, cardShape).testTag("entry-editorial-header")) {
         val scale = LocalDensity.current.fontScale
         val compact = maxWidth < 310.dp || scale > 1.3f
-        val titleFraction = if (compact) 1f else if (maxWidth > 420.dp) .61f else .74f
+        val titleFraction = if (compact) 1f else if (maxWidth > 420.dp) .61f else .70f
         val art = if (entry.category == "shelter") R.drawable.reader_camp_hero else categoryArt(entry.category)
         Image(painterResource(art), null, Modifier.matchParentSize().testTag("reader-photo-hero"),
             contentScale = ContentScale.Crop, alignment = Alignment.CenterEnd, alpha = if (night) .45f else 1f)
