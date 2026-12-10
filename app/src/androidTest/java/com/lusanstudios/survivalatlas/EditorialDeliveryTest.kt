@@ -41,7 +41,7 @@ class EditorialDeliveryTest {
             app.onNodeWithTag("library-list").performScrollToKey(id)
             tap(entry.title)
             app.onNodeWithTag("entry-review-status").assertTextEquals("Demo / no revisada")
-            app.onNodeWithText("Referencia visual de campo").assertIsDisplayed()
+            app.onNodeWithText("Referencia visual de campo").performScrollTo().assertIsDisplayed()
             capture("ficha-$id")
             if (id == ids.first()) {
                 for ((theme, slug) in listOf("Claro" to "claro", "Campo nocturno" to "nocturno")) {
@@ -53,9 +53,14 @@ class EditorialDeliveryTest {
             }
             tap("Iniciar práctica guiada")
             entry.steps.forEachIndexed { index, step ->
-                app.onNodeWithTag("guided-step-heading")
-                    .assertTextEquals("Paso ${index + 1} de ${entry.steps.size}")
-                    .assertIsDisplayed()
+                app.waitUntil(5_000) {
+                    runCatching {
+                        app.onNodeWithTag("guided-step-heading")
+                            .assertTextEquals("Paso ${index + 1} de ${entry.steps.size}")
+                            .assertIsDisplayed()
+                    }.isSuccess
+                }
+                capture("guided-${id}-${index + 1}")
                 val asset = step.asset
                 if (asset != null && asset.startsWith("photo_")) {
                     val alt = checkNotNull(step.alt)
