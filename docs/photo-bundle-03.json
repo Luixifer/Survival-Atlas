@@ -134,10 +134,14 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "not_generated",
+        "status": "candidate",
+        "alt": "Abertura de ventilación con malla y cubierta exterior en una tienda de campaña.",
+        "bytes": 123484,
+        "sha256": "8cfdb1a29f04f39719c3089acf74cf27163eb63d0e4426c4034f6a5e1c274857",
+        "note": "La foto muestra una abertura de ventilación; no permite diagnosticar condensación ni confirmar el diseño de otros modelos.",
         "integrated": false,
-        "width": null,
-        "height": null
+        "width": 1200,
+        "height": 800
       }
     },
     {
@@ -157,5 +161,13 @@
         "height": null
       }
     }
-  ]
+  ],
+  "delivery": {
+    "archive": "Survival_Atlas_bloque03_lote_A.zip",
+    "status": "awaiting_private_upload",
+    "entryCount": 3,
+    "format": "ZIP_STORED",
+    "targetBranch": "qa/private-apk-input",
+    "note": "Archivo verificado localmente; no se ha integrado ni compilado. No usar composiciones con rótulos."
+  }
 }
