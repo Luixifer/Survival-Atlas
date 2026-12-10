@@ -52,6 +52,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -513,10 +514,12 @@ private fun SearchEmptyState(query: String, scoped: List<Entry>, onSuggestion: (
 internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
     val context = LocalContext.current
     val category = categories.firstOrNull { it.id == entry.category }
-    val diagram = remember(entry, context) {
+    val preview = remember(entry, context) {
         entry.steps.sortedBy { if (it.asset?.startsWith("photo_") == true) 0 else 1 }.firstNotNullOfOrNull { step ->
-            step.asset?.let { context.resources.getIdentifier(it, "drawable", context.packageName) }
-                ?.takeIf { it != 0 }
+            step.asset?.let { asset ->
+                context.resources.getIdentifier(asset, "drawable", context.packageName)
+                    .takeIf { it != 0 }?.let { it to asset.startsWith("photo_") }
+            }
         }
     }
     val largeText = LocalDensity.current.fontScale > 1.35f
@@ -526,9 +529,9 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.Top) {
             if (!largeText) {
-                if (diagram != null) {
+                if (preview != null) {
                     Surface(shape = FieldShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Image(painterResource(diagram), null, Modifier.size(80.dp).padding(5.dp),
+                        Image(painterResource(preview.first), null, Modifier.size(80.dp).padding(5.dp),
                             contentScale = ContentScale.Fit)
                     }
                 } else {
@@ -554,7 +557,10 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FieldIcon("chevron", dimension = 18)
                 }
-                if (diagram != null) Text("Incluye ilustración", style = MaterialTheme.typography.labelMedium)
+                if (preview != null) Text(
+                    if (preview.second) "Incluye recreación fotográfica" else "Incluye ilustración",
+                    style = MaterialTheme.typography.labelMedium,
+                )
             }
         }
     }
@@ -595,13 +601,11 @@ private fun EntryPage(
                         scope.launch { sections.getValue("Precauciones").bringIntoView() }
                     }
                 }
-                FieldQuickAction("list", "Ver apartados de esta ficha",
-                    modifier = Modifier.testTag("entry-open-index")) { indexOpen = true }
-                if (entry.materials.isNotEmpty()) {
-                    FieldQuickAction("equipment", "Material necesario", "${entry.materials.size} elementos para revisar") {
-                        scope.launch { sections.getValue("Equipo").bringIntoView() }
-                    }
-                }
+                EntryReaderShortcuts(
+                    entry = entry,
+                    openIndex = { indexOpen = true },
+                    openEquipment = { scope.launch { sections.getValue("Equipo").bringIntoView() } },
+                )
                 Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Resumen", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
@@ -691,13 +695,43 @@ private fun EntryPage(
     )
 }
 
-/** Editorial chapter cover. Use the actual technique diagram when available, never crop a diagram. */
+/** Secondary reader shortcuts; safety warnings retain their full-width dedicated treatment. */
+@Composable
+private fun EntryReaderShortcuts(entry: Entry, openIndex: () -> Unit, openEquipment: () -> Unit) {
+    val wideEnough = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 400 &&
+        LocalDensity.current.fontScale <= 1.15f
+    val indexButton: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = openIndex,
+            modifier = modifier.heightIn(min = 48.dp).testTag("entry-open-index")) {
+            Text("Ver apartados de esta ficha")
+        }
+    }
+    val equipmentButton: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = openEquipment, modifier = modifier.heightIn(min = 48.dp)) {
+            Text("Material necesario (${entry.materials.size})")
+        }
+    }
+    if (wideEnough && entry.materials.isNotEmpty()) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            indexButton(Modifier.weight(1f))
+            equipmentButton(Modifier.weight(1f))
+        }
+    } else {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            indexButton(Modifier.fillMaxWidth())
+            if (entry.materials.isNotEmpty()) equipmentButton(Modifier.fillMaxWidth())
+        }
+    }
+}
+
+/** Title-first field chapter; preserve uncropped technical imagery and disclose generated photos. */
 @Suppress("DiscouragedApi")
 @Composable
 private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
     val context = LocalContext.current
     val illustrated = remember(entry, context) {
-        entry.steps.firstNotNullOfOrNull { step ->
+        entry.steps.sortedBy { if (it.asset?.startsWith("photo_") == true) 0 else 1 }.firstNotNullOfOrNull { step ->
             step.asset?.let { asset ->
                 context.resources.getIdentifier(asset, "drawable", context.packageName)
                     .takeIf { it != 0 }?.let { Triple(it, step.alt, asset.startsWith("photo_")) }
@@ -707,30 +741,37 @@ private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
     val colors = MaterialTheme.colorScheme
     Surface(shape = FieldShape, color = colors.surfaceContainerHigh,
         border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth()) {
+        modifier = Modifier.fillMaxWidth().testTag("entry-editorial-header")) {
         Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-            if (illustrated != null) {
-                Image(painterResource(illustrated.first), contentDescription = null,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f),
-                    contentScale = ContentScale.Fit)
-            } else {
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
-            }
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (illustrated != null) Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
-                    color = colors.onSurfaceVariant)
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
                     color = colors.primary, style = MaterialTheme.typography.labelLarge)
-                Text(entry.title, Modifier.semantics { heading() },
+                Text(entry.title, Modifier.testTag("entry-editorial-title").semantics { heading() },
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 if (entry.demo) Surface(shape = FieldShape, color = colors.tertiaryContainer,
                     contentColor = colors.onTertiaryContainer) {
                     Text("Demo / no revisada", Modifier.testTag("entry-review-status")
-                        .padding(horizontal = 12.dp, vertical = 6.dp))
+                        .padding(horizontal = 10.dp, vertical = 5.dp))
                 }
-                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            }
+            if (illustrated != null) {
+                HorizontalDivider(color = colors.outlineVariant)
+                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica",
+                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                    Image(painterResource(illustrated.first), contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 188.dp)
+                            .aspectRatio(if (illustrated.third) 16f / 9f else 16f / 10f),
+                        contentScale = ContentScale.Fit)
+                    if (illustrated.third) Text("Recreación fotográfica generada por IA",
+                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                }
+            } else {
+                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(21f / 9f))
             }
         }
     }
@@ -756,6 +797,7 @@ private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GuidedPractice(entry: Entry) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
@@ -766,6 +808,13 @@ private fun GuidedPractice(entry: Entry) {
         entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
+        val stepHeading = remember(entry.id) { BringIntoViewRequester() }
+        LaunchedEffect(entry.id, current) {
+            // The previous step may have been much longer than the new one.
+            // Wait for composition/layout before revealing the new step heading.
+            withFrameNanos { }
+            stepHeading.bringIntoView()
+        }
         Plate {
             Text(when (entry.category) {
                 "knots" -> "Práctica sin carga"
@@ -774,7 +823,9 @@ private fun GuidedPractice(entry: Entry) {
                 else -> "Consulta visual guiada"
             }, style = MaterialTheme.typography.titleMedium)
             Text("Paso ${current + 1} de ${entry.steps.size}",
-                style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.bringIntoViewRequester(stepHeading)
+                    .testTag("guided-step-heading").semantics { heading() })
             LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
                 modifier = Modifier.fillMaxWidth())
             Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,

@@ -5,7 +5,7 @@
     "categoryId": "weather",
     "locale": "es",
     "title": "Observa las formas de las nubes",
-    "summary": "Las nubes ofrecen información sobre el estado de la atmósfera, pero no constituyen por sí solas una previsión. La Organización Meteorológica Mundial distingue diez géneros. Esta introducción compara cuatro de ellos mediante siluetas originales y una práctica de observación desde un lugar seguro.",
+    "summary": "Las nubes aportan indicios sobre la atmósfera, pero no constituyen una previsión. Reconoce tres formas características y practica cómo distinguir una capa nubosa de género incierto. Las imágenes son recreaciones fotográficas generadas por IA, no registros de observaciones meteorológicas reales.",
     "tags": [
       "nubes",
       "observación",
@@ -21,7 +21,7 @@
       "estratos"
     ],
     "difficulty": "Inicial",
-    "minutes": 8,
+    "minutes": 9,
     "type": "Consulta",
     "environments": [
       "casa",
@@ -31,21 +31,37 @@
       "Atlas de nubes de la OMM para consulta previa"
     ],
     "warnings": [
-      "La forma de una nube no permite asegurar que el tiempo sea estable ni descartar tormentas."
+      "La forma de una nube no permite asegurar que el tiempo sea estable ni descartar tormentas.",
+      "Las imágenes generadas son ejemplos educativos, no fotografías de observaciones reales."
     ],
     "steps": [
       {
-        "text": "Compara los cuatro ejemplos del dibujo. Los cirros (Ci) presentan estructuras finas o fibrosas; los estratos (St) suelen extenderse como una capa; los cúmulos (Cu) son formaciones con contornos abultados; los cumulonimbos (Cb) pueden alcanzar un gran desarrollo vertical y presentar una cima en forma de yunque. Son características orientativas, no una clave completa de identificación. En el cielo real pueden coexistir varios géneros.",
-        "assetId": "diagram_weather_cloud_forms",
-        "alt": "Cuatro siluetas conceptuales: cirro fibroso arriba a la izquierda, estrato en capa arriba a la derecha, cúmulo abultado abajo a la izquierda y cumulonimbo con desarrollo vertical abajo a la derecha."
+        "text": "Cirros (Ci). Observa los filamentos blancos y finos, de aspecto sedoso, que se curvan sobre el cielo azul. La forma fibrosa es un rasgo orientativo; no permite deducir por sí sola la evolución del tiempo.",
+        "assetId": "photo_weather_cirrus",
+        "alt": "Recreación fotográfica de nubes blancas y fibrosas en un cielo azul sobre colinas lejanas."
       },
       {
-        "text": "Desde un lugar seguro, observa la extensión, textura y evolución de las nubes. Anota la hora y si distingues una capa continua, formaciones aisladas o crecimiento vertical. Compara tus notas con la guía de identificación del Atlas Internacional de Nubes de la OMM. No intentes deducir la altura exacta a simple vista ni clasifiques una nube únicamente por su color.",
+        "text": "Capa nubosa: identificación incierta. Los estratos (St) suelen formar una capa baja y relativamente uniforme; los estratocúmulos (Sc) pueden mostrar elementos redondeados u ondulados. En esta imagen hay una capa gris con ondulaciones: no se puede asignar con seguridad un género. Compárala con el atlas oficial de la OMM.",
+        "assetId": "photo_weather_layer_uncertain",
+        "alt": "Recreación fotográfica de un cielo gris cubierto por una capa de nubes con ondulaciones; género sin confirmar."
+      },
+      {
+        "text": "Cúmulos (Cu). Fíjate en los contornos abultados, las partes iluminadas y la base de las nubes. Su aspecto recuerda al algodón. En esta escena los cúmulos destacan sobre el cielo azul; no interpretes su presencia como garantía de estabilidad.",
+        "assetId": "photo_weather_cumulus",
+        "alt": "Recreación fotográfica de nubes abultadas blancas con bases grises sobre un paisaje verde."
+      },
+      {
+        "text": "Cumulonimbos (Cb). Busca un gran desarrollo vertical y, en este ejemplo, una cima extendida parecida a un yunque. Pueden asociarse a tormentas. Si oyes truenos, interrumpe la observación y busca un edificio cerrado y sólido o un vehículo cerrado con techo rígido, si puedes llegar con seguridad.",
+        "assetId": "photo_weather_cumulonimbus",
+        "alt": "Recreación fotográfica de una gran nube de tormenta con cima en forma de yunque y cortina de precipitación al fondo."
+      },
+      {
+        "text": "Practica desde un lugar seguro: anota la hora, la forma, la extensión y los cambios observados. Compara tus notas con la guía de identificación del Atlas Internacional de Nubes. Si la imagen o la observación no permiten distinguir el género, registra la duda.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Consulta el pronóstico y los avisos oficiales antes de decidir una actividad. Si aparecen signos de tormenta, suspende la observación y prioriza un refugio seguro. Autoevaluación: identifica las cuatro formas del dibujo y explica por qué un cúmulo aparentemente pequeño no garantiza estabilidad meteorológica. Si no puedes distinguir una nube, registra la incertidumbre en lugar de asignar un nombre por intuición.",
+        "text": "Comprueba la previsión y los avisos oficiales antes de decidir una salida. Autoevaluación: explica las diferencias entre filamentos, abultamientos y una nube de gran desarrollo vertical. ¿Por qué una capa gris no basta para distinguir estratos de otros géneros? No uses esta ficha como método de pronóstico.",
         "assetId": null,
         "alt": null
       }
@@ -54,9 +70,10 @@
       "Asignar un nombre solo por la altura aparente.",
       "Confundir una ilustración simplificada con una identificación fiable.",
       "Suponer que una nube clara no puede evolucionar.",
-      "Confundir un género de nube con una predicción de lluvia a una hora concreta."
+      "Confundir un género de nube con una predicción de lluvia a una hora concreta.",
+      "Confundir una recreación fotográfica con una observación real."
     ],
-    "limitations": "Introducción a cuatro de los diez géneros de la OMM. Las siluetas no representan todas sus variantes y no certifican la identificación, la altura ni la evolución del tiempo.",
+    "limitations": "Introducción visual a cuatro géneros, con tres ejemplos generados orientativos y un ejercicio de incertidumbre. No son fotografías documentales ni constituyen una clave completa de identificación. No certifica altura, género, intensidad ni evolución meteorológica. Pendiente de revisión humana cualificada.",
     "relatedIds": [
       "weather_intro",
       "weather_thunderstorm_development"

@@ -183,7 +183,8 @@
     ],
     "warnings": [
       "No extrapoles un valor R a una temperatura segura. Consulta las condiciones previstas y el conjunto de equipo; evita pernoctar si no resulta adecuado.",
-      "No realices una prueba de aislamiento durmiendo en condiciones de frío para las que no estás preparado. No emplees combustión para calentar la tienda."
+      "No realices una prueba de aislamiento durmiendo en condiciones de frío para las que no estás preparado. No emplees combustión para calentar la tienda.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "steps": [
       {
@@ -197,9 +198,9 @@
         "alt": null
       },
       {
-        "text": "Revisa las condiciones nocturnas previstas, el saco, la esterilla, las prendas y el refugio como un conjunto. Comprueba el estado del equipo y las condiciones de ensayo indicadas por sus fabricantes. Autoevaluación: ¿qué información falta si solo conoces el valor R? Identifica las condiciones, el resto del equipo y las características del usuario. Si no puedes determinar que el conjunto es adecuado, evita la pernocta o cambia de plan.",
-        "assetId": null,
-        "alt": null
+        "text": "Revisa las condiciones nocturnas previstas, el saco, la esterilla, las prendas y el refugio como un conjunto. Comprueba el estado del equipo y las condiciones de ensayo indicadas por sus fabricantes. Autoevaluación: ¿qué información falta si solo conoces el valor R? Identifica las condiciones, el resto del equipo y las características del usuario. Si no puedes determinar que el conjunto es adecuado, evita la pernocta o cambia de plan. En la fotografía distingue la lona, el saco y la esterilla. No es posible determinar visualmente el valor R, la temperatura de uso o la seguridad del montaje; consulta las especificaciones del equipo real.",
+        "assetId": "photo_shelter_sleep_system",
+        "alt": "Recreación fotográfica de un saco de dormir sobre una esterilla, bajo una lona."
       }
     ],
     "mistakes": [

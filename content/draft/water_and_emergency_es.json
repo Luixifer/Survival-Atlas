@@ -319,7 +319,8 @@
     "warnings": [
       "No sigas animales, ni entres en barrancos, pozos o cauces peligrosos buscando agua.",
       "El aspecto transparente, el movimiento del agua y la presencia de vegetación o animales no prueban potabilidad.",
-      "Evita fuentes con sospecha de contaminación química, agrícola o industrial."
+      "Evita fuentes con sospecha de contaminación química, agrícola o industrial.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "mistakes": [
       "Confiar en huellas o insectos como prueba de agua cercana.",
@@ -340,9 +341,9 @@
         "alt": "Paisaje esquemático con un punto de abastecimiento identificado mediante una marca de comprobación, un curso de agua azul y una señal de incertidumbre. No contiene ubicaciones reales."
       },
       {
-        "text": "Si encuentras agua natural, observa primero si el acceso es seguro y si existen avisos sanitarios o posibles focos de contaminación. Si sospechas presencia de combustibles, residuos químicos o toxinas, descarta esa fuente para consumo. No pruebes el agua para valorar su calidad. Mantente fuera de pozos, barrancos y cauces peligrosos.",
-        "assetId": null,
-        "alt": null
+        "text": "Si encuentras agua natural, observa primero si el acceso es seguro y si existen avisos sanitarios o posibles focos de contaminación. Si sospechas presencia de combustibles, residuos químicos o toxinas, descarta esa fuente para consumo. No pruebes el agua para valorar su calidad. Mantente fuera de pozos, barrancos y cauces peligrosos. Observa la escena: la transparencia del arroyo no informa sobre microorganismos o sustancias disueltas. La botella cerrada representa una reserva independiente; la fotografía no demuestra que la orilla sea un acceso seguro ni un lugar apropiado para cocinar.",
+        "assetId": "photo_water_equipment",
+        "alt": "Recreación fotográfica de una mochila, botella cerrada, recipiente y hornillo apagado junto a un arroyo de montaña."
       },
       {
         "text": "Conserva las reservas potables separadas de cualquier agua pendiente de evaluación. Si falla el abastecimiento previsto, reconsidera la actividad antes de agotar la reserva. Autoevaluación: distingue un punto confirmado, uno posible y otro descartado, y explica qué información necesitas para clasificarlos. Si no puedes disponer de agua segura o regresar sin exponerte, solicita ayuda.",
@@ -408,7 +409,8 @@
     "warnings": [
       "El calor y los desinfectantes no eliminan de forma fiable combustibles, toxinas ni contaminantes químicos; descarta esas fuentes.",
       "Usa fuego o equipos de cocción únicamente donde esté permitido y sea seguro. No los uses en espacios cerrados.",
-      "Si sospechas contaminación química, toxinas, combustible o material radiactivo, utiliza otro suministro. No intentes comprobar el resultado bebiendo."
+      "Si sospechas contaminación química, toxinas, combustible o material radiactivo, utiliza otro suministro. No intentes comprobar el resultado bebiendo.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "mistakes": [
       "Confundir filtración de sedimentos con desinfección.",
@@ -423,9 +425,9 @@
         "alt": "Dos recipientes esquemáticos: el primero representa microorganismos mediante figuras pequeñas; el segundo muestra sustancias químicas y una cruz de advertencia. No es un análisis del agua."
       },
       {
-        "text": "Cuando el riesgo identificado es microbiológico y el agua presenta partículas, una separación previa de sedimentos ayuda a preparar el tratamiento posterior. No confundas claridad con desinfección: aunque desaparezcan las partículas visibles, pueden quedar organismos capaces de provocar enfermedades.",
-        "assetId": null,
-        "alt": null
+        "text": "Cuando el riesgo identificado es microbiológico y el agua presenta partículas, una separación previa de sedimentos ayuda a preparar el tratamiento posterior. No confundas claridad con desinfección: aunque desaparezcan las partículas visibles, pueden quedar organismos capaces de provocar enfermedades. La imagen muestra una separación de residuos visibles con un tejido. Debe estar limpio antes de usarlo y este paso no sustituye un filtro adecuado ni la desinfección. No bebas el agua obtenida solo por haber atravesado el tejido.",
+        "assetId": "photo_water_prefilter",
+        "alt": "Recreación fotográfica de agua con partículas vertida a través de un tejido hacia un recipiente; no representa agua desinfectada."
       },
       {
         "text": "Para combatir microorganismos, la guía de los CDC recomienda mantener el agua clara en ebullición durante un minuto, o tres minutos por encima de 6500 pies (aproximadamente 1980 metros). Deja enfriar el agua antes de manipularla y consérvala en un recipiente limpio y desinfectado con tapa. Utiliza el equipo de cocción únicamente en condiciones seguras y permitidas.",

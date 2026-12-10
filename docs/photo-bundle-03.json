@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "batch": "03",
+  "status": "partial_visual_preflight",
+  "format": {
+    "type": "webp",
+    "maxBytes": 524288,
+    "aspect": "3:2",
+    "style": "fotografía documental natural, sin texto superpuesto ni marcas; recreación IA, no evidencia real"
+  },
+  "entries": [
+    {
+      "id": "rescue_visibility_kit",
+      "file": "field_preparation_es",
+      "step": 1,
+      "asset": "photo_rescue_visibility_kit",
+      "scene": "Fotografía cenital de un silbato, un chaleco reflectante plegado, una linterna apagada y un móvil con pantalla apagada sobre una mochila de senderismo. Luz natural suave, colores naturales, sin texto ni marcas.",
+      "alt": "Silbato, chaleco reflectante plegado, linterna apagada y teléfono sobre una mochila.",
+      "reject": "Destellos, fuego, señales dirigidas a vehículos, pantalla con datos personales o garantía de detección.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "candidate",
+        "alt": "Silbato naranja, frontal apagado, material reflectante y espejo de señalización sobre una roca.",
+        "bytes": 228870,
+        "sha256": "d276cdafbdf6f41a72a004055698dd5fe078f2bebab042e8410b96ab4b9d6664",
+        "note": "Muestra una selección de recursos; el móvil no aparece y sigue siendo recomendado en el texto.",
+        "integrated": false,
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": "shelter_cold_backup",
+      "file": "field_preparation_es",
+      "step": 3,
+      "asset": "photo_shelter_thermal_backup",
+      "scene": "Ropa seca de abrigo, manta térmica plegada y bolsa protectora abierta, sobre banco de madera seco; una chaqueta impermeable junto al conjunto. Luz natural.",
+      "alt": "Ropa de abrigo seca, manta térmica plegada, chaqueta y bolsa protectora.",
+      "reject": "Persona envuelta, cara cubierta, fuentes de calor, tratamiento médico. Mantener el diagrama existente del paso 2.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "Chaqueta con gotas, calentadores añadidos y ausencia de bolsa protectora: no representa el equipo seco previsto.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "bushcraft_repair_kit",
+      "file": "field_preparation_es",
+      "step": 3,
+      "asset": "photo_bushcraft_repair_kit",
+      "scene": "Estuche pequeño abierto con parches de tela, cinta reparadora, bridas y estuche de agujas cerrado; equipo organizado en superficie neutra.",
+      "alt": "Estuche con cinta, parches, bridas y recipiente cerrado para las agujas.",
+      "reject": "Cuchillas expuestas, armas, materiales de seguridad reparados, agujas sueltas.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "No queda claro si las agujas están protegidas; se debe mostrar estuche cerrado.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "bushcraft_fabric_patch",
+      "file": "fire_bushcraft_field_es",
+      "step": 3,
+      "asset": "photo_bushcraft_fabric_patch",
+      "scene": "Primer plano de un retal de tejido azul mate extendido con parche adhesivo de esquinas redondeadas ya colocado, una regla al margen sin cifras legibles. Entorno doméstico.",
+      "alt": "Retal de tejido extendido con un pequeño parche de esquinas redondeadas.",
+      "reject": "Arnés, cuerda, material de protección personal, demostración de resistencia. Mantener el esquema del paso 2.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "Aparece una rasgadura sin cubrir junto al parche, no un retal inequívoco con reparación completa.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "bushcraft_pad_leak",
+      "file": "fire_bushcraft_field_es",
+      "step": 1,
+      "asset": "photo_bushcraft_pad_inspection",
+      "scene": "Esterilla hinchable de camping extendida en el suelo de una habitación iluminada, detalle de la zona de válvula y tejido intacto. Sin herramientas ni líquido.",
+      "alt": "Detalle de la válvula y el tejido de una esterilla hinchable extendida.",
+      "reject": "Perforaciones artificiales, presión indicada, burbujas exageradas, uso en clima extremo. Mantener el esquema del paso 2.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "candidate",
+        "alt": "Detalle de la válvula abierta y el tejido de una esterilla hinchable en una tienda.",
+        "bytes": 117508,
+        "sha256": "a712ce007f1f4db3b6cdcf10dc60c0c98907a2ed532b749fc115cb9fa2eec48f",
+        "note": "Solo ilustra inspección visual; no muestra una prueba de estanqueidad.",
+        "integrated": false,
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": "bushcraft_pack_out",
+      "file": "fire_bushcraft_field_es",
+      "step": 2,
+      "asset": "photo_bushcraft_pack_out",
+      "scene": "Mochila junto a bolsa reutilizable para residuos propios, un envoltorio vacío y recipiente cerrado; suelo limpio junto a un banco de área de descanso. Imagen sobria.",
+      "alt": "Bolsa para residuos propios junto a un envoltorio y un recipiente cerrado.",
+      "reject": "Agujas, residuos peligrosos, basura abandonada, animales comiendo residuos.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "regenerate",
+        "note": "Exceso de contenedores, pinza de recogida y área de fuego: no representa la gestión sencilla de residuos propios.",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "shelter_condensation",
+      "file": "shelter_field_practice_es",
+      "step": 1,
+      "asset": "photo_shelter_tent_vent",
+      "scene": "Detalle de una abertura de ventilación de una tienda moderna de doble pared, vista desde fuera, malla y pequeño faldón visibles, en condiciones secas y tranquilas.",
+      "alt": "Abertura de ventilación con malla y cubierta exterior en una tienda de campaña.",
+      "reject": "Aberturas inventadas imposibles, ventilación bloqueada, fuego, condensación atribuida a una causa cierta. Mantener el esquema del paso 2.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "candidate",
+        "alt": "Abertura de ventilación con malla y cubierta exterior en una tienda de campaña.",
+        "bytes": 123484,
+        "sha256": "8cfdb1a29f04f39719c3089acf74cf27163eb63d0e4426c4034f6a5e1c274857",
+        "note": "La foto muestra una abertura de ventilación; no permite diagnosticar condensación ni confirmar el diseño de otros modelos.",
+        "integrated": false,
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": "shelter_drying_storage",
+      "file": "shelter_field_practice_es",
+      "step": 3,
+      "asset": "photo_shelter_dry_storage",
+      "scene": "Cubierta y componentes de una tienda ya secos, ordenados sobre una mesa en un espacio ventilado y sombreado, bolsa de almacenamiento abierta al lado.",
+      "alt": "Componentes secos de una tienda ordenados junto a su bolsa de almacenamiento.",
+      "reject": "Calefactores, sol intenso, piezas húmedas guardadas, promesa de impermeabilidad. Mantener el esquema del paso 2.",
+      "review": "pending",
+      "approved": false,
+      "production": {
+        "status": "not_generated",
+        "integrated": false,
+        "width": null,
+        "height": null
+      }
+    }
+  ],
+  "delivery": {
+    "archive": "Survival_Atlas_bloque03_lote_A.zip",
+    "status": "awaiting_private_upload",
+    "entryCount": 3,
+    "format": "ZIP_STORED",
+    "targetBranch": "qa/private-apk-input",
+    "note": "Archivo verificado localmente; no se ha integrado ni compilado. No usar composiciones con rótulos."
+  }
+}

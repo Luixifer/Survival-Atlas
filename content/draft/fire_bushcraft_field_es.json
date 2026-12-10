@@ -110,13 +110,14 @@
     ],
     "warnings": [
       "No lo enciendas en interiores, tiendas ni zonas prohibidas. No compruebes fugas con una llama ni improvises conexiones.",
-      "No manipules conexiones dañadas ni utilices aparatos con sospecha de fuga."
+      "No manipules conexiones dañadas ni utilices aparatos con sospecha de fuga.",
+      "La recreación fotográfica es orientativa; no demuestra que la situación, el equipo o la técnica sean seguros."
     ],
     "steps": [
       {
-        "text": "Antes de viajar, consulta las restricciones específicas para aparatos portátiles y combustibles del lugar. Comprueba los avisos actuales y las condiciones del camping o espacio natural. No presupongas que una zona de acampada autoriza el uso de cualquier aparato. Prepara una comida que no necesite cocción si el uso está prohibido.",
-        "assetId": null,
-        "alt": null
+        "text": "Antes de viajar, consulta las restricciones específicas para aparatos portátiles y combustibles del lugar. Comprueba los avisos actuales y las condiciones del camping o espacio natural. No presupongas que una zona de acampada autoriza el uso de cualquier aparato. Prepara una comida que no necesite cocción si el uso está prohibido. La fotografía sirve para reconocer el tipo de aparato apagado, no como ejemplo de conexión, emplazamiento seguro ni funcionamiento. Antes de usar un equipo real sigue las instrucciones de su fabricante y elige una superficie adecuada y un lugar autorizado.",
+        "assetId": "photo_stove_cold",
+        "alt": "Recreación fotográfica de un hornillo portátil sin llama, sobre una roca próxima a un arroyo."
       },
       {
         "text": "Con el equipo apagado y frío, revisa visualmente su estado y consulta el manual para comprobar qué combustible y componentes admite. El dibujo representa una revisión del aparato y sus instrucciones, no un plano de conexión. Si observas daños, corrosión importante o sospechas una fuga, no utilices el equipo. No compruebes fugas con fuego ni improvises adaptadores.",
