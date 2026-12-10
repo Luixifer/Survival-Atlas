@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate content
-        run: python3 tools/validate_content.py
+        run: |
+          python3 tools/validate_content.py
+          python3 tools/audit_photo_coverage.py --strict
       - name: Parse vector resource XML
         run: |
           python3 - <<'PY'

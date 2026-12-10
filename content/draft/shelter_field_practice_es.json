@@ -109,8 +109,8 @@
     "steps": [
       {
         "text": "Consulta el manual de tu modelo e identifica las entradas de aire, la cubierta exterior y, si existe, la pared interior. Reconoce qué aberturas están diseñadas para permanecer operativas en las condiciones previstas. No todos los refugios tienen la misma construcción. Realiza primero esta identificación en un entorno controlado, sin exponerte deliberadamente al frío o a la lluvia.",
-        "assetId": null,
-        "alt": null
+        "assetId": "photo_shelter_tent_vent",
+        "alt": "Abertura de ventilación con malla y cubierta exterior en una tienda de campaña."
       },
       {
         "text": "Observa el corte esquemático de una tienda de doble pared: las flechas representan intercambio de aire y las gotas aparecen en la superficie interior de la cubierta exterior. La humedad puede condensarse incluso cuando no llueve. Si aparecen gotas repartidas en una superficie fría, considera esa posibilidad; una zona húmeda localizada cerca de una costura también puede indicar entrada de agua. Ninguna de estas señales confirma por sí sola el origen.",
@@ -129,7 +129,7 @@
       "Utilizar una llama para secar el interior.",
       "Confundir un esquema de doble pared con las instrucciones de cualquier modelo."
     ],
-    "limitations": "La ilustración muestra un mecanismo conceptual, no una prueba de ventilación. No garantiza eliminar la humedad, impermeabilidad ni una temperatura concreta. Consulta el diseño y los límites de uso del fabricante.",
+    "limitations": "La ilustración muestra un mecanismo conceptual, no una prueba de ventilación. No garantiza eliminar la humedad, impermeabilidad ni una temperatura concreta. Consulta el diseño y los límites de uso del fabricante. La imagen es una recreación fotográfica generada por IA, no una prueba real. La foto muestra una abertura de ventilación; no permite diagnosticar condensación ni confirmar el diseño de otros modelos.",
     "relatedIds": [
       "shelter_intro",
       "shelter_cold_backup"
@@ -276,8 +276,8 @@
       },
       {
         "text": "Una vez seco, revisa costuras, tejidos, cremalleras, varillas y piezas de montaje. Registra las reparaciones o sustituciones necesarias en tu lista de equipo. Guarda el material en un lugar fresco y seco según el manual. Autoevaluación: explica qué harías si una pieza sigue húmeda o si descubres una costura deteriorada. No consideres el refugio reparado ni apto para condiciones exigentes sin verificarlo.",
-        "assetId": null,
-        "alt": null
+        "assetId": "photo_shelter_dry_storage",
+        "alt": "Tejido plegado, varillas recogidas y bolsa de tienda abierta sobre una mesa de porche."
       }
     ],
     "mistakes": [
@@ -286,7 +286,7 @@
       "Dar por seca toda la tienda después de comprobar únicamente la cubierta.",
       "Confundir limpieza y revisión con una recuperación demostrada de la impermeabilidad."
     ],
-    "limitations": "Rutina de mantenimiento doméstico. No certifica la resistencia de los componentes ni la impermeabilidad del refugio. Los métodos de reparación y almacenamiento dependen del fabricante y del estado real del equipo.",
+    "limitations": "Rutina de mantenimiento doméstico. No certifica la resistencia de los componentes ni la impermeabilidad del refugio. Los métodos de reparación y almacenamiento dependen del fabricante y del estado real del equipo. La imagen es una recreación fotográfica generada por IA, no una prueba real. La imagen ilustra la preparación para guardar el equipo; no permite verificar que esté seco.",
     "relatedIds": [
       "shelter_intro",
       "bushcraft_repair_kit"

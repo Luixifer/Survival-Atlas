@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batch": "03",
-  "status": "partial_visual_preflight",
+  "status": "integrated_debug_pending_runtime",
   "format": {
     "type": "webp",
     "maxBytes": 524288,
@@ -20,12 +20,12 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "candidate",
+        "status": "integrated_debug_pending_runtime",
         "alt": "Silbato naranja, frontal apagado, material reflectante y espejo de señalización sobre una roca.",
         "bytes": 228870,
         "sha256": "d276cdafbdf6f41a72a004055698dd5fe078f2bebab042e8410b96ab4b9d6664",
         "note": "Muestra una selección de recursos; el móvil no aparece y sigue siendo recomendado en el texto.",
-        "integrated": false,
+        "integrated": true,
         "width": 1200,
         "height": 800
       }
@@ -41,11 +41,14 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "regenerate",
-        "note": "Chaqueta con gotas, calentadores añadidos y ausencia de bolsa protectora: no representa el equipo seco previsto.",
-        "integrated": false,
-        "width": null,
-        "height": null
+        "status": "integrated_debug_pending_runtime",
+        "integrated": true,
+        "bytes": 176576,
+        "sha256": "b86f2e6a4a4c8b657d809082610f5df0f7c6a97400d0d75ff07b4c076b9fc648",
+        "width": 1200,
+        "height": 800,
+        "alt": "Prendas de abrigo plegadas, manta térmica, bolsa abierta y chaqueta impermeable.",
+        "note": "Ejemplo de equipo de reserva, no certifica protección térmica."
       }
     },
     {
@@ -59,11 +62,14 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "regenerate",
-        "note": "No queda claro si las agujas están protegidas; se debe mostrar estuche cerrado.",
-        "integrated": false,
-        "width": null,
-        "height": null
+        "status": "integrated_debug_pending_runtime",
+        "integrated": true,
+        "bytes": 190362,
+        "sha256": "d4fbc9ebbe68e32a4d933d0699e1d91e028923dfc3c48e8dbb752ad3fbdea597",
+        "width": 1200,
+        "height": 800,
+        "alt": "Estuche abierto, cinta reparadora, dos parches, bridas y una caja cerrada.",
+        "note": "La caja cerrada representa un recipiente para accesorios pequeños; no permite comprobar su contenido."
       }
     },
     {
@@ -77,11 +83,14 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "regenerate",
-        "note": "Aparece una rasgadura sin cubrir junto al parche, no un retal inequívoco con reparación completa.",
-        "integrated": false,
-        "width": null,
-        "height": null
+        "status": "integrated_debug_pending_runtime",
+        "integrated": true,
+        "bytes": 207286,
+        "sha256": "672551927905a5d7c0624e0a87dfbd4c00672d6629d99c8d01d91156b0a92d37",
+        "width": 1200,
+        "height": 800,
+        "alt": "Retal de tejido azul con parche oscuro de esquinas redondeadas sobre una mesa.",
+        "note": "No muestra una prueba de resistencia ni confirma que el adhesivo sea compatible."
       }
     },
     {
@@ -95,12 +104,12 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "candidate",
+        "status": "integrated_debug_pending_runtime",
         "alt": "Detalle de la válvula abierta y el tejido de una esterilla hinchable en una tienda.",
         "bytes": 117508,
         "sha256": "a712ce007f1f4db3b6cdcf10dc60c0c98907a2ed532b749fc115cb9fa2eec48f",
         "note": "Solo ilustra inspección visual; no muestra una prueba de estanqueidad.",
-        "integrated": false,
+        "integrated": true,
         "width": 1200,
         "height": 800
       }
@@ -116,11 +125,14 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "regenerate",
-        "note": "Exceso de contenedores, pinza de recogida y área de fuego: no representa la gestión sencilla de residuos propios.",
-        "integrated": false,
-        "width": null,
-        "height": null
+        "status": "integrated_debug_pending_runtime",
+        "integrated": true,
+        "bytes": 272026,
+        "sha256": "3626335a7905f1da4769af2c83d2387a4083cb676c9069c49b4aedb2177c9963",
+        "width": 1200,
+        "height": 800,
+        "alt": "Bolsa reutilizable abierta que contiene envases y envoltorios, junto a guantes en un bosque.",
+        "note": "Escena alternativa de recogida de residuos propios en una bolsa; no ilustra su cierre ni transporte. Mantén la bolsa cerrada al trasladarla y no manipules residuos peligrosos. Pendiente de revisión editorial cualificada."
       }
     },
     {
@@ -134,12 +146,12 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "candidate",
+        "status": "integrated_debug_pending_runtime",
         "alt": "Abertura de ventilación con malla y cubierta exterior en una tienda de campaña.",
         "bytes": 123484,
         "sha256": "8cfdb1a29f04f39719c3089acf74cf27163eb63d0e4426c4034f6a5e1c274857",
         "note": "La foto muestra una abertura de ventilación; no permite diagnosticar condensación ni confirmar el diseño de otros modelos.",
-        "integrated": false,
+        "integrated": true,
         "width": 1200,
         "height": 800
       }
@@ -155,19 +167,31 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "not_generated",
-        "integrated": false,
-        "width": null,
-        "height": null
+        "status": "integrated_debug_pending_runtime",
+        "integrated": true,
+        "bytes": 159312,
+        "sha256": "75f03b34cd742ee6e6a41d44f504b8952a3d1b5fbd435c5bb6d351233e23d41a",
+        "width": 1200,
+        "height": 800,
+        "alt": "Tejido plegado, varillas recogidas y bolsa de tienda abierta sobre una mesa de porche.",
+        "note": "La imagen ilustra la preparación para guardar el equipo; no permite verificar que esté seco."
       }
     }
   ],
   "delivery": {
     "archive": "Survival_Atlas_bloque03_lote_A.zip",
-    "status": "awaiting_private_upload",
+    "status": "integrated_debug_pending_runtime",
     "entryCount": 3,
     "format": "ZIP_STORED",
     "targetBranch": "qa/private-apk-input",
-    "note": "Archivo verificado localmente; no se ha integrado ni compilado. No usar composiciones con rótulos."
+    "note": "Tres WebP verificados por tamaño, SHA-256 y cabecera 1200×800; integrados en debug. Pendiente de CI y revisión visual en dispositivo."
+  },
+  "deliveryB": {
+    "archive": "Survival_Atlas_bloque03_lote_B.zip",
+    "status": "integrated_debug_pending_runtime",
+    "entryCount": 5,
+    "format": "ZIP_STORED",
+    "targetBranch": "qa/private-apk-input",
+    "note": "Cinco WebP verificados por tamaño, SHA-256 y cabecera 1200×800; integrados en debug. La imagen de residuos es alternativa provisional. Pendiente de CI y revisión visual en dispositivo."
   }
 }
