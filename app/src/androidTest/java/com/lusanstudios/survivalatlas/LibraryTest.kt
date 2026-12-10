@@ -19,7 +19,13 @@ class LibraryTest {
             val library = Library(context, db)
             library.importCatalog(allowDemo = true)
             val entries = library.entries.first()
-            assertTrue(entries.size >= 208)
+            assertTrue(entries.size >= 210)
+            listOf("knots_sheet_bend_practice", "knots_double_overhand_practice").forEach { id ->
+                val entry = entries.single { it.id == id }
+                assertTrue(entry.category == "knots" && entry.demo && entry.sources.isNotEmpty())
+                assertEquals(3, entry.steps.size)
+                assertTrue(entry.steps.any { it.asset?.startsWith("diagram_") == true && !it.alt.isNullOrBlank() })
+            }
             val shelterIds = listOf("shelter_camp_permission_and_facilities", "shelter_sleep_system_inventory",
                 "shelter_severe_weather_exit_plan")
             shelterIds.forEach { id ->
