@@ -1,0 +1,3 @@
+# Independent emulator suites
+
+The 10 December rerun passed all four visual capture profiles before losing its ADB transport. No later assertion results can be inferred. To reduce the impact of an emulator crash, CI now runs four suites independently: visual, navigation, equipment, and editorial. Each starts a fresh Android 35 emulator and installs both APKs. The default local invocation still runs every suite. The matrix does not fail fast across suites; missing transport aborts its own suite with exit 75 and preserves diagnostic output. A failed assertion remains a failure. No tests removed. Evidence artifacts have unique suite names. This is a proposed infrastructure change, not a verified fix for the underlying emulator crash.
