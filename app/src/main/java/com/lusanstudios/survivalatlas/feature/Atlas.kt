@@ -52,6 +52,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -766,6 +767,13 @@ private fun GuidedPractice(entry: Entry) {
         entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
+        val stepHeading = remember(entry.id) { BringIntoViewRequester() }
+        LaunchedEffect(entry.id, current) {
+            // The previous step may have been much longer than the new one.
+            // Wait for composition/layout before revealing the new step heading.
+            withFrameNanos { }
+            stepHeading.bringIntoView()
+        }
         Plate {
             Text(when (entry.category) {
                 "knots" -> "Práctica sin carga"
@@ -774,7 +782,9 @@ private fun GuidedPractice(entry: Entry) {
                 else -> "Consulta visual guiada"
             }, style = MaterialTheme.typography.titleMedium)
             Text("Paso ${current + 1} de ${entry.steps.size}",
-                style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.bringIntoViewRequester(stepHeading)
+                    .testTag("guided-step-heading").semantics { heading() })
             LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
                 modifier = Modifier.fillMaxWidth())
             Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
