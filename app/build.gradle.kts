@@ -48,3 +48,13 @@ dependencies {
     androidTestImplementation(libs.android.junit)
     androidTestImplementation(libs.compose.test)
 }
+
+// Commercial AABs require the editorial baseline; debug and diagnostic APKs remain available.
+val verifyCommercialContent by tasks.registering(Exec::class) {
+    workingDir = rootProject.projectDir
+    commandLine("python3", "tools/release_readiness.py", "--require-ready")
+    dependsOn(validateContent)
+}
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    dependsOn(verifyCommercialContent)
+}
