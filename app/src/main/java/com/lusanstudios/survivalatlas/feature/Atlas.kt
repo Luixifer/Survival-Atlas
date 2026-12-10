@@ -1,6 +1,20 @@
 package com.lusanstudios.survivalatlas.feature
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.lusanstudios.survivalatlas.core.LocalFieldNight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.animation.fadeIn
@@ -594,45 +608,37 @@ private fun EntryPage(
             Page {
                 val category = categories.first { it.id == entry.category }
                 EditorialEntryHeader(entry, category.title)
-                if (entry.warnings.isNotEmpty()) {
-                    FieldQuickAction("warning", "Consultar precauciones (${entry.warnings.size})",
-                        "Acceso directo a las advertencias",
-                        modifier = Modifier.testTag("entry-jump-warnings"), warning = true) {
-                        scope.launch { sections.getValue("Precauciones").bringIntoView() }
-                    }
-                }
                 EntryReaderShortcuts(
                     entry = entry,
+                    openWarnings = { scope.launch { sections.getValue("Precauciones").bringIntoView() } },
                     openIndex = { indexOpen = true },
                     openEquipment = { scope.launch { sections.getValue("Equipo").bringIntoView() } },
                 )
-                Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Resumen", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+                ReaderPanel("Resumen", "book", Modifier.bringIntoViewRequester(sections.getValue("Resumen"))
+                    .testTag("reader-summary")) {
                     Text(entry.summary, style = MaterialTheme.typography.bodyLarge)
                     Text((listOf(entry.type) + entry.environments).joinToString(" · "),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 }
-                PersonalNote(note, editNote)
                 if (entry.warnings.isNotEmpty()) {
-                    Plate(Modifier.bringIntoViewRequester(sections.getValue("Precauciones"))) {
-                        FieldSection("Precauciones")
-                        entry.warnings.forEach { Text(it) }
+                    ReaderPanel("Precauciones", "warning", Modifier.bringIntoViewRequester(sections.getValue("Precauciones"))
+                        .testTag("reader-warnings"), warning = true) {
+                        entry.warnings.forEachIndexed { index, warning ->
+                            if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            ReaderDetail("warning", warning, warning = true)
+                        }
                     }
                 }
                 if (entry.materials.isNotEmpty()) {
-                    Plate(Modifier.bringIntoViewRequester(sections.getValue("Equipo"))) {
-                        FieldSection("Equipo")
-                        entry.materials.forEach { Text(it) }
+                    ReaderPanel("Equipo", "equipment", Modifier.bringIntoViewRequester(sections.getValue("Equipo"))
+                        .testTag("reader-equipment")) {
+                        entry.materials.forEach { ReaderDetail("list", it) }
                         MaterialImport(entry.materials, gearList, entry.demo, addMaterials)
                     }
                 }
                 Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                if ((entry.steps.any { it.asset?.startsWith("photo_") == true } || entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet", "navigation_contours_practice", "navigation_map_scale_practice")) && entry.steps.size > 1) {
-                    GuidedPractice(entry)
-                } else {
-                    entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
-                }
+                GuidedPractice(entry)
+                PersonalNote(note, editNote)
                 if (entry.mistakes.isNotEmpty()) {
                     Heading("Errores frecuentes", Modifier.bringIntoViewRequester(sections.getValue("Errores frecuentes")))
                     entry.mistakes.forEach { Text(it) }
@@ -695,37 +701,125 @@ private fun EntryPage(
     )
 }
 
-/** Secondary reader shortcuts; safety warnings retain their full-width dedicated treatment. */
+/** Restrained contour decoration: purely decorative and never a real map. */
 @Composable
-private fun EntryReaderShortcuts(entry: Entry, openIndex: () -> Unit, openEquipment: () -> Unit) {
-    val wideEnough = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 400 &&
-        LocalDensity.current.fontScale <= 1.15f
-    val indexButton: @Composable (Modifier) -> Unit = { modifier ->
-        OutlinedButton(onClick = openIndex,
-            modifier = modifier.heightIn(min = 48.dp).testTag("entry-open-index")) {
-            Text("Ver apartados de esta ficha")
-        }
-    }
-    val equipmentButton: @Composable (Modifier) -> Unit = { modifier ->
-        OutlinedButton(onClick = openEquipment, modifier = modifier.heightIn(min = 48.dp).testTag("entry-jump-equipment")) {
-            Text("Material necesario (${entry.materials.size})")
-        }
-    }
-    if (wideEnough && entry.materials.isNotEmpty()) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            indexButton(Modifier.weight(1f))
-            equipmentButton(Modifier.weight(1f))
-        }
-    } else {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            indexButton(Modifier.fillMaxWidth())
-            if (entry.materials.isNotEmpty()) equipmentButton(Modifier.fillMaxWidth())
+private fun ReaderContours(modifier: Modifier = Modifier, tint: Color) {
+    Canvas(modifier) {
+        for (i in 0..7) {
+            val f = i.toFloat() / 8f
+            val p = Path().apply {
+                moveTo(size.width * (0.53f + f * 0.46f), 0f)
+                cubicTo(size.width * (0.48f + f * 0.36f), size.height * 0.32f,
+                    size.width * (0.94f + f * 0.1f), size.height * 0.28f,
+                    size.width, size.height * (0.47f + f * 0.5f))
+            }
+            drawPath(p, tint, style = Stroke(width = 1.dp.toPx()))
         }
     }
 }
 
-/** Title-first field chapter; preserve uncropped technical imagery and disclose generated photos. */
+@Composable
+private fun ReaderPanel(title: String, icon: String, modifier: Modifier = Modifier,
+    warning: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    val c = MaterialTheme.colorScheme
+    val accent = if (warning) c.tertiary else c.primary
+    val shape = RoundedCornerShape(18.dp)
+    Surface(modifier.fillMaxWidth(), shape = shape,
+        color = if (warning) c.tertiaryContainer else c.surface,
+        contentColor = if (warning) c.onTertiaryContainer else c.onSurface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (warning) accent.copy(alpha = 0.75f) else c.outlineVariant)) {
+        Box {
+            ReaderContours(Modifier.matchParentSize(), accent.copy(alpha = 0.09f))
+            Column(Modifier.fillMaxWidth().padding(15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Surface(shape = RoundedCornerShape(12.dp),
+                        color = if (warning) accent.copy(alpha = 0.12f) else c.primaryContainer) {
+                        Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) {
+                            FieldIcon(icon, if (warning) c.onTertiaryContainer else c.onPrimaryContainer, 25)
+                        }
+                    }
+                    Text(title, Modifier.weight(1f).semantics { heading() },
+                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 25.sp, lineHeight = 30.sp),
+                        fontWeight = FontWeight.SemiBold)
+                }
+                content()
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReaderDetail(icon: String, text: String, warning: Boolean = false) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        Surface(shape = RoundedCornerShape(8.dp),
+            color = if (warning) c.tertiary.copy(alpha = 0.14f) else c.primaryContainer) {
+            Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+                FieldIcon(icon, if (warning) c.onTertiaryContainer else c.onPrimaryContainer, 18)
+            }
+        }
+        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun ReaderShortcut(icon: String, title: String, modifier: Modifier, warning: Boolean = false, click: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    val accent = if (warning) c.tertiary else c.primary
+    Surface(onClick = click, modifier = modifier.heightIn(min = 60.dp), shape = RoundedCornerShape(16.dp),
+        color = if (warning) c.tertiaryContainer else c.surfaceContainerHigh,
+        contentColor = if (warning) c.onTertiaryContainer else c.onSurface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (warning) accent else c.outline)) {
+        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FieldIcon(icon, accent, 23)
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+/** Three shortcuts on wide displays; warnings remain full width on compact screens. */
+@Composable
+private fun EntryReaderShortcuts(entry: Entry, openWarnings: () -> Unit, openIndex: () -> Unit, openEquipment: () -> Unit) {
+    val width = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+    val scale = LocalDensity.current.fontScale
+    val warn: @Composable (Modifier) -> Unit = { m -> ReaderShortcut("warning",
+        "Consultar precauciones (${entry.warnings.size})", m.testTag("entry-jump-warnings"), true, openWarnings) }
+    val index: @Composable (Modifier) -> Unit = { m -> ReaderShortcut("list", "Ver apartados de esta ficha",
+        m.testTag("entry-open-index"), click = openIndex) }
+    val equipment: @Composable (Modifier) -> Unit = { m -> ReaderShortcut("equipment", "Material necesario (${entry.materials.size})",
+        m.testTag("entry-jump-equipment"), click = openEquipment) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (width >= 520 && scale <= 1.15f) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (entry.warnings.isNotEmpty()) warn(Modifier.weight(1f))
+                index(Modifier.weight(1f))
+                if (entry.materials.isNotEmpty()) equipment(Modifier.weight(1f))
+            }
+        } else {
+            if (entry.warnings.isNotEmpty()) warn(Modifier.fillMaxWidth())
+            if (width >= 360 && scale <= 1.15f && entry.materials.isNotEmpty()) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    index(Modifier.weight(1f))
+                    equipment(Modifier.weight(1f))
+                }
+            } else {
+                index(Modifier.fillMaxWidth())
+                if (entry.materials.isNotEmpty()) equipment(Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReaderMeta(text: String, foreground: Color, modifier: Modifier = Modifier) {
+    Surface(modifier, shape = RoundedCornerShape(50), color = Color(0xFF243E2B).copy(alpha = 0.92f),
+        contentColor = foreground, border = androidx.compose.foundation.BorderStroke(1.dp, foreground.copy(alpha = 0.36f))) {
+        Text(text, Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/** Category photography is atmospheric; technical images remain uncropped and separate. */
 @Suppress("DiscouragedApi")
 @Composable
 private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
@@ -738,40 +832,62 @@ private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
             }
         }
     }
-    val colors = MaterialTheme.colorScheme
-    Surface(shape = FieldShape, color = colors.surfaceContainerHigh,
-        border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
+    val c = MaterialTheme.colorScheme
+    val night = LocalFieldNight.current
+    val ink = if (night) Color(0xFF241611) else Color(0xFF10251A)
+    val ivory = if (night) Color(0xFFE1B59B) else Color(0xFFF9F2DF)
+    Surface(shape = RoundedCornerShape(20.dp), color = c.surfaceContainerHigh,
+        border = androidx.compose.foundation.BorderStroke(1.dp, c.outlineVariant),
         modifier = Modifier.fillMaxWidth().testTag("entry-editorial-header")) {
-        Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
-                    color = colors.primary, style = MaterialTheme.typography.labelLarge)
-                Text(entry.title, Modifier.testTag("entry-editorial-title").semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
-                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                if (entry.demo) Surface(shape = FieldShape, color = colors.tertiaryContainer,
-                    contentColor = colors.onTertiaryContainer) {
-                    Text("Demo / no revisada", Modifier.testTag("entry-review-status")
-                        .padding(horizontal = 10.dp, vertical = 5.dp))
+        Column {
+            Box(Modifier.fillMaxWidth().heightIn(min = 220.dp).testTag("reader-photo-hero")) {
+                Image(painterResource(categoryArt(entry.category)), null, Modifier.matchParentSize(),
+                    contentScale = ContentScale.Crop, alignment = Alignment.CenterEnd, alpha = if (night) 0.22f else 1f)
+                Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
+                    0f to ink.copy(alpha = 0.98f), 0.55f to ink.copy(alpha = 0.91f), 1f to ink.copy(alpha = 0.48f))))
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                    listOf(Color.Transparent, ink.copy(alpha = 0.56f)))))
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FieldIcon(entry.category, c.tertiary, 24)
+                        Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
+                            Modifier.weight(1f), color = ivory, style = MaterialTheme.typography.labelLarge)
+                    }
+                    HorizontalDivider(color = ivory.copy(alpha = 0.27f))
+                    Text(entry.title, Modifier.testTag("entry-editorial-title").semantics { heading() },
+                        color = ivory, style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold)
+                    if (LocalDensity.current.fontScale <= 1.15f &&
+                        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 360) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                            ReaderMeta(entry.difficulty, ivory)
+                            ReaderMeta("${entry.minutes} min", ivory)
+                            ReaderMeta("Sin conexión", ivory)
+                        }
+                    } else {
+                        Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
+                            color = ivory, style = MaterialTheme.typography.bodyMedium)
+                    }
+                    if (entry.demo) Surface(shape = RoundedCornerShape(50),
+                        color = Color(0xFF483820), contentColor = Color(0xFFF4DCAB),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFB88C48))) {
+                        Text("Demo / no revisada", Modifier.testTag("entry-review-status")
+                            .padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelLarge)
+                    }
                 }
             }
             if (illustrated != null) {
-                HorizontalDivider(color = colors.outlineVariant)
-                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                HorizontalDivider(color = c.outlineVariant)
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica",
-                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                        style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
                     Image(painterResource(illustrated.first), contentDescription = null,
                         modifier = Modifier.fillMaxWidth().heightIn(max = 188.dp)
                             .aspectRatio(if (illustrated.third) 16f / 9f else 16f / 10f),
                         contentScale = ContentScale.Fit)
                     if (illustrated.third) Text("Recreación fotográfica generada por IA",
-                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                        style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
                 }
-            } else {
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(21f / 9f))
             }
         }
     }
@@ -803,8 +919,18 @@ private fun GuidedPractice(entry: Entry) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
     var index by rememberSaveable(entry.id) { mutableStateOf(0) }
     if (!guided) {
-        FieldQuickAction("book", "Iniciar práctica guiada",
-            "Consulta los ${entry.steps.size} pasos de uno en uno") { index = 0; guided = true }
+        Surface(onClick = { index = 0; guided = true },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("reader-guided-cta"),
+            shape = RoundedCornerShape(32.dp), color = MaterialTheme.colorScheme.tertiary,
+            contentColor = MaterialTheme.colorScheme.onTertiary) {
+            Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                FieldIcon("book", MaterialTheme.colorScheme.onTertiary, 26)
+                Text("Iniciar práctica guiada", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold)
+                FieldIcon("chevron", MaterialTheme.colorScheme.onTertiary, 22)
+            }
+        }
         entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
