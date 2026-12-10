@@ -60,11 +60,41 @@ class ExpeditionGpxTest {
         assertFalse(xml.contains("E-"))
         assertEquals(item.points,read(xml).points)
     }
-    @Test fun rejectsUnknownAccuracyAndInvalidCoordinates() {
+    @Test fun acceptsUnknownAccuracyWithoutPromotingItToLiveGps() {
+        val xml=exportExpeditionGpx(saved).replace("<atlas:accuracyMeters>5.0</atlas:accuracyMeters>","")
+        val parsed=read(xml)
+        assertTrue(parsed.points.all { it.accuracy == unknownImportedAccuracy })
+        assertTrue(parsed.points.all(::validImportedTrailPoint))
+        assertTrue(parsed.points.none(::validTrailPoint))
+        assertTrue(canImportExpedition(emptyList(),parsed))
+        assertFalse(canRestoreExpedition(emptyList(),saved.copy(points=parsed.points,imported=true)))
+        val exported=exportExpeditionGpx(saved.copy(points=parsed.points, imported=true))
+        assertFalse(exported.contains("<atlas:accuracyMeters>"))
+        assertEquals(parsed.points,read(exported).points)
+    }
+    @Test fun externalWikilocStyleTrackWith3060PointsAndCdata() {
+        val xml=buildString {
+            append("<gpx xmlns=\"$gpxNamespace\" version=\"1.1\" creator=\"Wikiloc\"><trk><name><![CDATA[Prueba sintética & montaña]]></name><desc><![CDATA[Descripción]]></desc><trkseg>")
+            repeat(3060) { i ->
+                append("<trkpt lat=\"${42.0+i*0.000001}\" lon=\"3.0\"><ele>25</ele><time>${java.time.Instant.ofEpochSecond(1_700_000_000L+i)}</time></trkpt>")
+            }
+            append("</trkseg></trk></gpx>")
+        }
+        val parsed=read(xml)
+        assertEquals(3060,parsed.points.size)
+        assertEquals("Prueba sintética & montaña",parsed.name)
+        assertTrue(parsed.points.all { it.accuracy == unknownImportedAccuracy })
+        assertTrue(canImportExpedition(emptyList(), parsed))
+        assertFalse(canArchiveExpedition(emptyList(),parsed.points,parsed.name))
+        assertNotNull(trailPlot(parsed.points,imported=true))
+        assertNull(trailPlot(parsed.points))
+        assertEquals(parsed.points,read(exportExpeditionGpx(saved.copy(name=parsed.name,points=parsed.points,imported=true))).points)
+    }
+    @Test fun rejectsInvalidCoordinatesTimestampsAndReportedAccuracy() {
         val xml=exportExpeditionGpx(saved)
-        rejected(xml.replace("<atlas:accuracyMeters>5.0</atlas:accuracyMeters>",""))
         rejected(xml.replace("lat=\"42.0\"","lat=\"91.0\""))
         rejected(xml.replace("1970-01-01T00:00:02Z","1970-01-01T00:00:01Z"))
+        rejected(xml.replace("<atlas:accuracyMeters>5.0</atlas:accuracyMeters>","<atlas:accuracyMeters>-1.0</atlas:accuracyMeters>"))
     }
     @Test fun rejectsDtdExtraSegmentsAndOversize() {
         val xml=exportExpeditionGpx(saved)
