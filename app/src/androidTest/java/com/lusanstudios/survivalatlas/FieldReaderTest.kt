@@ -86,6 +86,13 @@ class FieldReaderTest {
             app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 2 de 3")
             app.onNodeWithText("Ampliar ilustración").performScrollTo().performClick()
             app.onNodeWithTag("illustration-canvas").assertIsDisplayed()
+            app.onNodeWithTag("reader-illustration-viewer").assertIsDisplayed()
+            app.onNodeWithTag("reader-viewer-controls").assertIsDisplayed()
+            app.onNodeWithText("Ampliar", substring = false).performClick()
+            app.onNodeWithText("Ampliación 150 %").assertIsDisplayed()
+            capture("08-visor-premium-ampliado")
+            app.onNodeWithText("Restablecer vista").performClick()
+            app.onNodeWithText("Ampliación 100 %").assertIsDisplayed()
             capture("03-diagrama-en-paso")
             app.onNodeWithText("Cerrar visor").performClick()
         } finally {
