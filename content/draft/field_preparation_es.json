@@ -197,9 +197,9 @@
     "categoryId": "first_aid",
     "locale": "es",
     "title": "Organiza y revisa el botiquín de campo",
-    "summary": "Un botiquín ordenado permite identificar rápidamente el material disponible y detectar lo que falta antes de salir.",
+    "summary": "El botiquín de campo es un recurso de preparación que debe adaptarse al itinerario, al número de personas y a sus necesidades. Organizarlo permite localizar el material y comprobar su estado antes de una salida. Esta ficha se limita a la revisión del equipo: no sustituye un curso práctico de primeros auxilios ni autoriza a administrar medicamentos.",
     "difficulty": "Inicial",
-    "minutes": 10,
+    "minutes": 9,
     "type": "Preparación",
     "tags": [
       "botiquín",
@@ -232,26 +232,28 @@
     "mistakes": [
       "Llevar medicamentos sin identificar.",
       "Conservar material estéril con el envoltorio roto.",
-      "Incluir instrumental clínico que no sabes manejar."
+      "Incluir instrumental clínico que no sabes manejar.",
+      "Confundir una lista de material con conocimientos de primeros auxilios.",
+      "Dejar el botiquín inaccesible bajo todo el equipaje."
     ],
     "steps": [
       {
-        "text": "Revisa qué material sanitario tienes y compáralo con las necesidades previsibles de la actividad. Pide asesoramiento profesional para personalizar el botiquín.",
+        "text": "Consulta las condiciones de la actividad, la distancia a los servicios de ayuda y las necesidades personales del grupo. Revisa con un profesional sanitario el contenido apropiado y la conservación de la medicación prescrita. No adoptes automáticamente una lista doméstica como botiquín completo para montaña.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Separa el material de protección del material de cura. Mantén intactos los envoltorios estériles.",
+        "text": "Agrupa los guantes, las gasas, los apósitos y el material de fijación de forma que puedas localizarlos sin vaciar la bolsa. Mantén intactos los envases estériles y protege los materiales de la humedad. Conserva la medicación personal identificada y en su envase adecuado. No compartas medicamentos ni añadas antibióticos por iniciativa propia.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Comprueba las caducidades y el estado de los envases; sustituye lo que esté deteriorado.",
+        "text": "Comprueba las fechas de caducidad cuando existan, los cierres y el estado de cada envoltorio. Retira los productos deteriorados y reemplázalos antes de salir. No des por estéril un material cuyo envase está abierto o roto. Consulta las condiciones de temperatura y almacenamiento que indique cada fabricante.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Deja la bolsa accesible y registra cualquier elemento utilizado para reponerlo al volver.",
+        "text": "Guarda el botiquín en un lugar accesible y conocido por las personas responsables del grupo, fuera del alcance de menores sin supervisión. Registra el material utilizado y repónlo al regresar. Autoevaluación: localiza unos guantes y una gasa sin abrir sus envases y explica qué harías si encuentras un apósito deteriorado. Practica las técnicas sanitarias únicamente con formación adecuada.",
         "assetId": null,
         "alt": null
       }
@@ -280,6 +282,12 @@
         "title": "Alta montaña en verano con seguridad",
         "url": "https://montanasegura.com/alta-montana-en-verano-con-seguridad/",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Primeros auxilios en montaña",
+        "url": "https://montanasegura.com/primeros-auxilios-en-montana/",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -566,7 +574,7 @@
     "categoryId": "bushcraft",
     "locale": "es",
     "title": "Revisa tus herramientas y el kit de reparación",
-    "summary": "Un pequeño conjunto de reparación ayuda a mantener el equipamiento en buen estado sin recurrir a improvisaciones peligrosas.",
+    "summary": "Un kit de reparación permite preparar respuestas a pequeños desperfectos del equipo, como un desgarro en un tejido o la pérdida de un accesorio no estructural. La selección depende de los materiales que realmente llevas. Una reparación improvisada no convierte un elemento de seguridad dañado en material apto para seguir utilizándolo.",
     "difficulty": "Inicial",
     "minutes": 8,
     "type": "Preparación",
@@ -599,26 +607,28 @@
     "mistakes": [
       "Llevar herramientas innecesarias.",
       "Guardar elementos punzantes sin protección.",
-      "Confiar en una reparación improvisada para soportar cargas o asegurar personas."
+      "Confiar en una reparación improvisada para soportar cargas o asegurar personas.",
+      "Usar adhesivos incompatibles sin leer sus instrucciones.",
+      "Confundir una reparación cosmética con una recuperación estructural demostrada."
     ],
     "steps": [
       {
-        "text": "Identifica qué averías menores podrían surgir en el equipo, como una correa suelta o un cierre deteriorado, y lleva material compatible.",
+        "text": "Revisa el equipo antes de salir y anota qué pequeñas averías podrían impedir su uso normal. Elige únicamente consumibles compatibles con los tejidos y componentes: cinta o parches adecuados, elementos de organización y útiles de costura protegidos. Comprueba en casa el procedimiento recomendado por el fabricante para cada reparación prevista.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Inspecciona mangos, cierres y fundas de las herramientas. Retira del equipo las que estén dañadas.",
+        "text": "Inspecciona los cierres, las fundas y las partes visibles de tus herramientas. Retira las que estén dañadas o no puedas transportar legalmente. Distingue los elementos de confort de los componentes cuya rotura compromete la seguridad. Una cuerda de seguridad, un arnés o una pieza estructural dañados requieren una evaluación específica, no una solución de emergencia con cinta.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Protege agujas y elementos cortantes en sus propios estuches. Sigue las instrucciones del fabricante para la limpieza y el mantenimiento.",
+        "text": "Guarda las agujas en un estuche cerrado y protege individualmente cualquier elemento punzante. Organiza los consumibles para que no se mezclen con alimentos, medicamentos o pilas. Comprueba que los productos de reparación puedan conservarse y utilizarse según sus instrucciones. No improvises mezclas de adhesivos ni uses calor para acelerar su aplicación.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Al regresar, comprueba lo que se ha utilizado y sustituye los consumibles.",
+        "text": "Registra los consumibles utilizados y las averías pendientes. Revisa en casa el material que haya sufrido daños y consulta al fabricante cuando no puedas determinar su estado. Autoevaluación: distingue un pequeño desperfecto en una bolsa de transporte de un daño en material de protección personal. Explica en cuál de los dos casos debes retirar el equipo de servicio.",
         "assetId": null,
         "alt": null
       }
