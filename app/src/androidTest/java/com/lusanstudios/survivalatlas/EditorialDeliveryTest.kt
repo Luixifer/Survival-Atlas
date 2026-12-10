@@ -104,7 +104,7 @@ class EditorialDeliveryTest {
                 app.onNodeWithTag("home-return-trail").performScrollTo().performClick()
                 tap("Ver expediciones guardadas")
                 app.onNodeWithText("GPX importado · datos no verificados · solo consulta").performScrollTo().assertIsDisplayed()
-                app.onNodeWithText("3060 puntos", substring = true).performScrollTo().assertIsDisplayed()
+                app.onNodeWithText("3060 puntos ·", substring = true).performScrollTo().assertIsDisplayed()
                 capture("gpx-sintetico-3060")
                 app.onNodeWithText("Recuperar copia como recorrido activo").performScrollTo().assertIsNotEnabled()
                 tap("Ver croquis")
@@ -116,7 +116,7 @@ class EditorialDeliveryTest {
         }
     }
 
-    private fun tap(text: String) = app.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
+    private fun tap(text: String) = app.onNode(hasText(text) and hasClickAction() and !hasSetTextAction()).performScrollTo().performClick()
     private fun back() = app.onNodeWithContentDescription("Atrás").performClick()
 
     private fun capture(name: String) {
