@@ -652,31 +652,56 @@ private fun EntryPage(
             }
             GuidedPractice(entry, Modifier.bringIntoViewRequester(sections.getValue("Guía")))
             if (entry.materials.isNotEmpty()) {
-                Plate { MaterialImport(entry.materials, gearList, entry.demo, addMaterials) }
+                ReaderContinuation(Modifier.testTag("reader-material-import")) {
+                    ReaderContinuationHeading("Preparar mi lista", "reader-pack")
+                    MaterialImport(entry.materials, gearList, entry.demo, addMaterials, readerStyle = true)
+                }
             }
-            PersonalNote(note, editNote)
+            ReaderContinuation(Modifier.testTag("reader-personal-note")) {
+                ReaderContinuationHeading("Notas de campo", "journal")
+                if (note != null) {
+                    ReaderBodyText(note.body)
+                }
+                ReaderAction(if (note == null) "Añadir nota personal" else "Leer o editar tu nota",
+                    "journal", Modifier.fillMaxWidth(), click = editNote)
+            }
             if (entry.mistakes.isNotEmpty()) {
-                Heading("Errores frecuentes", Modifier.bringIntoViewRequester(sections.getValue("Errores frecuentes")))
-                entry.mistakes.forEach { Text(it) }
+                ReaderContinuation(Modifier.bringIntoViewRequester(sections.getValue("Errores frecuentes"))
+                    .testTag("reader-mistakes"), warning = true) {
+                    ReaderContinuationHeading("Errores frecuentes", "warning", warning = true)
+                    entry.mistakes.forEachIndexed { index, mistake ->
+                        if (index > 0) HorizontalDivider(color = colors.gold.copy(alpha = .25f))
+                        ReaderBullet(mistake)
+                    }
+                }
             }
-            Heading("Límites", Modifier.bringIntoViewRequester(sections.getValue("Límites")))
-            Text(entry.limitations)
-            Heading("Fuentes y revisión", Modifier.bringIntoViewRequester(sections.getValue("Fuentes y revisión")))
-            if (entry.demo) Text(if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
-                else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada.")
-            else Text("${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
-            entry.sources.forEach { source ->
-                TextButton(onClick = {
-                    linkError = !openSystemIntent(context, android.content.Intent(android.content.Intent.ACTION_VIEW,
-                        android.net.Uri.parse(source.url)))
-                }) { Text("${source.organization} · ${source.title} · ${source.accessDate}") }
+            ReaderContinuation(Modifier.bringIntoViewRequester(sections.getValue("Límites"))
+                .testTag("reader-limits"), warning = true) {
+                ReaderContinuationHeading("Límites", "warning", warning = true)
+                ReaderBodyText(entry.limitations)
             }
-            if (linkError) Text("No hay una aplicación disponible para abrir el enlace.")
+            ReaderContinuation(Modifier.bringIntoViewRequester(sections.getValue("Fuentes y revisión"))
+                .testTag("reader-sources")) {
+                ReaderContinuationHeading("Fuentes y revisión", "reader-review")
+                ReaderBodyText(if (entry.demo) {
+                    if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
+                    else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada."
+                } else "${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
+                entry.sources.forEach { source ->
+                    ReaderAction("${source.organization} · ${source.title} · ${source.accessDate}", "book",
+                        Modifier.fillMaxWidth()) {
+                        linkError = !openSystemIntent(context, android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse(source.url)))
+                    }
+                }
+                if (linkError) ReaderBodyText("No hay una aplicación disponible para abrir el enlace.")
+            }
             val related = entry.related.mapNotNull { id -> entries.find { it.id == id } }
             if (related.isNotEmpty()) {
-                HorizontalDivider()
-                Heading("Relacionadas")
-                related.forEach { EntryCard(it, open) }
+                ReaderContinuation(Modifier.testTag("reader-related")) {
+                    ReaderContinuationHeading("Relacionadas", "reader-layers")
+                    related.forEach { ReaderRelated(it, open) }
+                }
             }
         }
     }
@@ -701,25 +726,16 @@ private fun EntryPage(
 
 @Composable
 private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step) {
-    Plate {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
-                Text((index + 1).toString().padStart(2, '0'),
-                    Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                    style = MaterialTheme.typography.titleLarge)
-            }
-            Text("PASO", style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary)
-        }
+    ReaderContinuation(Modifier.testTag("reader-step-${index + 1}")) {
+        ReaderStepHeading(index)
         val photo = step.asset?.startsWith("photo_") == true
         if (photo) step.asset?.let {
-            Text("Referencia visual de campo", style = MaterialTheme.typography.labelMedium)
+            ReaderBodyText("Referencia visual de campo", quiet = true)
             EditorialImage(it, step.alt)
         }
-        Text(step.text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
+        ReaderBodyText(step.text)
         if (!photo) step.asset?.let {
-            Text("Ilustración de la técnica", style = MaterialTheme.typography.labelMedium)
+            ReaderBodyText("Ilustración de la técnica", quiet = true)
             EditorialImage(it, step.alt)
         }
     }
@@ -749,46 +765,44 @@ private fun GuidedPractice(entry: Entry, modifier: Modifier = Modifier) {
             stepHeading.bringIntoView()
         }
         Box(modifier.fillMaxWidth()) {
-            Plate {
-                Text(when (entry.category) {
+            ReaderContinuation(Modifier.testTag("reader-guided-panel")) {
+                ReaderBodyText(when (entry.category) {
                     "knots" -> "Práctica sin carga"
                     "navigation" -> "Práctica de orientación"
                     "shelter" -> "Consulta guiada de refugio"
                     else -> "Consulta visual guiada"
-                }, style = MaterialTheme.typography.titleMedium)
+                }, quiet = true)
                 Text("Paso ${current + 1} de ${entry.steps.size}",
-                    style = MaterialTheme.typography.headlineSmall,
+                    color = readerColors().text,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.sp),
                     modifier = Modifier.bringIntoViewRequester(stepHeading)
                         .testTag("guided-step-heading").semantics { heading() })
                 LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
-                    modifier = Modifier.fillMaxWidth())
-                Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+                    modifier = Modifier.fillMaxWidth(), color = readerColors().gold, trackColor = readerColors().ground)
+                Surface(shape = RoundedCornerShape(9.dp), color = readerColors().caution,
+                    contentColor = readerColors().text) {
                     Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.Top) {
-                        FieldIcon("warning", MaterialTheme.colorScheme.onTertiaryContainer)
-                        Text(when (entry.category) {
+                        FieldIcon("warning", readerColors().gold)
+                        ReaderBodyText(when (entry.category) {
                             "knots" -> "No uses este ejercicio para asegurar personas ni objetos."
                             "navigation" -> "Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno."
                             "weather" -> "Las imágenes son recreaciones orientativas. Consulta los avisos oficiales; no son un pronóstico."
                             else -> "Consulta las precauciones y límites de la ficha y las instrucciones del fabricante."
-                        }, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        }, Modifier.weight(1f))
                     }
                 }
             }
         }
         androidx.compose.runtime.key(current) { GuideStep(current, entry.steps[current]) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { index = current - 1 }, enabled = current > 0,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Anterior") }
-            Button(onClick = { if (current == entry.steps.lastIndex) { guided = false; index = 0 } else index = current + 1 },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Text(if (current == entry.steps.lastIndex) "Finalizar" else "Siguiente")
+            ReaderAction("Anterior", "list", Modifier.weight(1f), enabled = current > 0) { index = current - 1 }
+            ReaderAction(if (current == entry.steps.lastIndex) "Finalizar" else "Siguiente",
+                "chevron", Modifier.weight(1f), primary = true) {
+                if (current == entry.steps.lastIndex) { guided = false; index = 0 } else index = current + 1
             }
         }
-        TextButton(onClick = { guided = false; index = 0 }, modifier = Modifier.fillMaxWidth()) {
-            Text("Ver todos los pasos")
-        }
+        ReaderAction("Ver todos los pasos", "reader-layers", Modifier.fillMaxWidth()) { guided = false; index = 0 }
     }
 }
 
@@ -802,12 +816,10 @@ private fun EditorialImage(asset: String, alt: String?) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Image(painterResource(resource), alt, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit)
             if (asset.startsWith("photo_")) {
-                Text("Recreación fotográfica generada por IA", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ReaderBodyText("Recreación fotográfica generada por IA", quiet = true)
             }
-            OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(if (asset.startsWith("photo_")) "Ampliar imagen" else "Ampliar ilustración")
-            }
+            ReaderAction(if (asset.startsWith("photo_")) "Ampliar imagen" else "Ampliar ilustración",
+                "search", Modifier.fillMaxWidth()) { open = true }
         }
         if (open) IllustrationViewer(resource, alt) { open = false }
     }

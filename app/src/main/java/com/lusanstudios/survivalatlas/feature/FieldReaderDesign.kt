@@ -286,3 +286,106 @@ internal fun ReaderContours(modifier: Modifier, tint: Color) {
         }
     }
 }
+
+
+/** Continuation of the approved reader: same palette, edges and textures, full-width body. */
+@Composable
+internal fun ReaderContinuation(modifier: Modifier = Modifier, warning: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit) {
+    val c = readerColors()
+    Box(modifier.fillMaxWidth().clip(cardShape)
+        .background(Brush.linearGradient(listOf(if (warning) c.caution else c.surface, c.ground)))
+        .border(1.dp, if (warning) c.gold.copy(alpha = .48f) else c.edge.copy(alpha = .75f), cardShape)) {
+        ReaderContours(Modifier.matchParentSize(), (if (warning) c.gold else c.quiet).copy(alpha = .08f))
+        Column(Modifier.fillMaxWidth().padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(9.dp), content = content)
+    }
+}
+
+@Composable
+internal fun ReaderContinuationHeading(title: String, icon: String, warning: Boolean = false) {
+    val c = readerColors()
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+        Box(Modifier.size(30.dp).clip(RoundedCornerShape(7.dp)).background(c.ground.copy(alpha = .62f)),
+            contentAlignment = Alignment.Center) {
+            FieldIcon(icon, if (warning) c.gold else c.text, 22)
+        }
+        Text(title, Modifier.weight(1f).semantics { heading() }, color = c.text,
+            style = serif.copy(fontSize = 17.sp, lineHeight = 21.sp))
+    }
+}
+
+@Composable
+internal fun ReaderBodyText(text: String, modifier: Modifier = Modifier, quiet: Boolean = false) {
+    val c = readerColors()
+    Text(text, modifier, style = TextStyle(fontSize = 13.sp, lineHeight = 19.sp),
+        color = if (quiet) c.quiet else c.text)
+}
+
+@Composable
+internal fun ReaderStepHeading(index: Int) {
+    val c = readerColors()
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+        Box(Modifier.clip(RoundedCornerShape(8.dp))
+            .background(Brush.linearGradient(listOf(c.caution, c.ground)))
+            .border(1.dp, c.gold.copy(alpha = .65f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 10.dp, vertical = 7.dp), contentAlignment = Alignment.Center) {
+            Text((index + 1).toString().padStart(2, '0'), color = c.gold,
+                style = serif.copy(fontSize = 22.sp, lineHeight = 24.sp))
+        }
+        Text("PASO", color = c.quiet, style = readerBody.copy(fontWeight = FontWeight.Bold))
+        Spacer(Modifier.weight(1f))
+        FieldIcon("book", c.gold, 20)
+    }
+    Box(Modifier.fillMaxWidth().height(1.dp).background(
+        Brush.horizontalGradient(listOf(c.gold.copy(alpha = .60f), Color.Transparent))))
+}
+
+@Composable
+internal fun ReaderAction(title: String, icon: String, modifier: Modifier = Modifier,
+    primary: Boolean = false, enabled: Boolean = true, click: () -> Unit) {
+    val c = readerColors()
+    val night = LocalFieldNight.current
+    val goldStart = if (night) Color(0xFFC3865B) else Color(0xFFF5D493)
+    val goldEnd = if (night) Color(0xFFAA6740) else Color(0xFFD9A654)
+    val fg = if (primary && enabled) Color(0xFF21180C) else if (enabled) c.text else c.quiet.copy(alpha = .72f)
+    val colors = if (primary && enabled) listOf(goldStart, goldEnd) else listOf(c.surface, c.ground)
+    Row(modifier.heightIn(min = 48.dp).clip(pillShape)
+        .background(Brush.linearGradient(colors))
+        .border(1.dp, if (primary && enabled) goldStart else c.edge, pillShape)
+        .clickable(enabled = enabled, role = Role.Button, onClick = click)
+        .padding(horizontal = 11.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+        FieldIcon(icon, fg, 18)
+        Text(title, Modifier.weight(1f), color = fg,
+            style = TextStyle(fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold))
+    }
+}
+
+@Composable
+internal fun ReaderBullet(text: String, icon: String = "warning") {
+    val c = readerColors()
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FieldIcon(icon, c.gold, 18)
+        ReaderBodyText(text, Modifier.weight(1f))
+    }
+}
+
+@Composable
+internal fun ReaderRelated(entry: Entry, open: (String) -> Unit) {
+    val c = readerColors()
+    Row(Modifier.fillMaxWidth().clip(cardShape).border(1.dp, c.edge.copy(alpha = .75f), cardShape)
+        .clickable(role = Role.Button) { open(entry.id) }.padding(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (LocalDensity.current.fontScale <= 1.3f) {
+            Image(painterResource(categoryArt(entry.category)), null,
+                Modifier.size(58.dp).clip(RoundedCornerShape(7.dp)), contentScale = ContentScale.Crop)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(entry.title, style = serif.copy(fontSize = 15.sp, lineHeight = 19.sp), color = c.text)
+            ReaderBodyText("${entry.difficulty} · ${entry.minutes} min", quiet = true)
+            if (entry.demo) Text("Demo / no revisada", style = readerBody, color = c.gold)
+        }
+        FieldIcon("chevron", c.gold, 16)
+    }
+}
