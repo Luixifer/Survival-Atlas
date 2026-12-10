@@ -1,0 +1,230 @@
+[
+  {
+    "schemaVersion": 1,
+    "categoryId": "fire",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Preparación",
+    "environments": [
+      "campamento"
+    ],
+    "minutes": 5,
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "fire_carbon_monoxide_prevention",
+    "title": "Evita el monóxido de carbono en el refugio",
+    "summary": "El monóxido de carbono puede acumularse sin olor ni color cuando funcionan aparatos de combustión. Aprende a reconocer situaciones que deben evitarse antes de instalar el campamento.",
+    "tags": [
+      "monóxido de carbono",
+      "hornillo",
+      "ventilación"
+    ],
+    "aliases": [
+      "CO",
+      "combustión dentro de tienda"
+    ],
+    "materials": [
+      "Manual del equipo",
+      "Plan alternativo sin combustión"
+    ],
+    "warnings": [
+      "Nunca utilices hornillos portátiles, barbacoas ni calefactores de combustión de camping dentro de tiendas, vehículos o refugios cerrados.",
+      "Ante sospecha de exposición a CO, sal al aire libre sin ponerte en peligro y llama al 112 en España. No regreses al lugar hasta recibir indicaciones de los servicios competentes."
+    ],
+    "steps": [
+      {
+        "text": "Identifica qué aparatos portátiles de tu equipo funcionan quemando combustible. Lee sus advertencias antes de viajar; no realices ninguna prueba con el aparato encendido dentro de un recinto.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Descarta el uso de aparatos de combustión portátiles en espacios cerrados, incluso si hay una puerta o ventana abierta. No utilices el olor ni la ausencia de humo como indicador de seguridad. El dibujo recuerda una prohibición, no señala un lugar alternativo autorizado.",
+        "assetId": "diagram_camp_co_prohibition",
+        "alt": "Tienda esquemática con un hornillo en su interior tachado en rojo: prohibición de utilizar aparatos portátiles de combustión dentro de la tienda."
+      },
+      {
+        "text": "Prepara comida que no necesite cocción y equipo de abrigo adecuado si las condiciones impiden el uso exterior autorizado. Si el plan depende de quemar combustible dentro del refugio, cambia el plan.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Creer que abrir una solapa hace seguro el uso interior.",
+      "Confundir ausencia de olor con ausencia de CO.",
+      "Utilizar el hornillo para calentar la tienda."
+    ],
+    "limitations": "Prevención de intoxicaciones; no es una guía de diagnóstico, tratamiento ni instalación de calefacción. No sustituye a los servicios de emergencia.",
+    "relatedIds": [
+      "fire_stove_precheck",
+      "shelter_cold_backup"
+    ],
+    "sources": [
+      {
+        "organization": "CDC",
+        "title": "What to Do to Protect Yourself During a Power Outage",
+        "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "US Consumer Product Safety Commission",
+        "title": "Portable Heaters & Camping Equipment",
+        "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Portable-Heaters--Camping-Equipment",
+        "accessDate": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "categoryId": "fire",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Preparación",
+    "environments": [
+      "campamento"
+    ],
+    "minutes": 5,
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "fire_no_cook_backup",
+    "title": "Prepara una comida de reserva sin hornillo",
+    "summary": "Una alternativa que no necesite cocción permite modificar el plan si existen restricciones de fuego o el hornillo no puede utilizarse de forma segura.",
+    "tags": [
+      "comida fría",
+      "reserva",
+      "plan alternativo"
+    ],
+    "aliases": [
+      "menú sin fuego",
+      "alimentos sin cocinar"
+    ],
+    "materials": [
+      "Alimentos listos para consumir",
+      "Agua potable",
+      "Etiquetas de conservación"
+    ],
+    "warnings": [
+      "No consumas alimentos que requieran cocción sin prepararlos según su etiqueta.",
+      "Respeta las alergias, la conservación indicada y el agua potable necesaria. No uses alimentos perecederos si no puedes conservarlos de forma segura."
+    ],
+    "steps": [
+      {
+        "text": "Antes de salir, selecciona alimentos etiquetados como listos para consumir y que no necesiten refrigeración mientras permanezcan cerrados. Por ejemplo, fruta desecada, frutos secos adecuados para el grupo o conservas listas para comer.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Revisa las instrucciones tras abrir cada envase, las fechas y su integridad. Prepara una ración que puedas consumir en condiciones higiénicas y lleva agua potable. No supongas que todo alimento seco puede comerse sin cocinar.",
+        "assetId": "diagram_no_cook_inventory",
+        "alt": "Tres símbolos de envases cerrados, agua y una lista de comprobación; representa la revisión de etiquetas y provisiones, no cantidades recomendadas."
+      },
+      {
+        "text": "Guarda la reserva separada de combustibles. Si no es posible cocinar con seguridad, utiliza la alternativa prevista o cambia el itinerario. Recoge los envases para desecharlos en un lugar autorizado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Llevar únicamente comida que necesita cocción.",
+      "Olvidar las condiciones de conservación después de abrir un envase.",
+      "Confundir alimentos deshidratados con alimentos listos para consumir."
+    ],
+    "limitations": "Ejercicio de planificación, no pauta nutricional ni cálculo de necesidades energéticas o hídricas.",
+    "relatedIds": [
+      "fire_intro",
+      "fire_stove_precheck"
+    ],
+    "sources": [
+      {
+        "organization": "USDA FSIS",
+        "title": "What foods should I pack for hiking or camping?",
+        "url": "https://ask.fsis.usda.gov/article/What-foods-should-I-pack-for-hiking-or-camping",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "USDA FSIS",
+        "title": "How can I keep food safe while engaging in outdoor activities?",
+        "url": "https://ask.fsis.usda.gov/article/How-can-I-keep-food-safe-while-engaging-in-outdoor-activites",
+        "accessDate": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "categoryId": "fire",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Preparación",
+    "environments": [
+      "campamento"
+    ],
+    "minutes": 5,
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "fire_wildfire_alert_preparation",
+    "title": "Prepara el aviso ante humo o incendio forestal",
+    "summary": "Durante una salida, saber describir la ubicación y seguir las órdenes de emergencia ayuda a comunicar un posible incendio forestal sin retrasar la retirada.",
+    "tags": [
+      "incendio forestal",
+      "humo",
+      "112"
+    ],
+    "aliases": [
+      "aviso a bomberos",
+      "alerta de incendio"
+    ],
+    "materials": [
+      "Mapa de la zona",
+      "Teléfono cargado",
+      "Datos de la ruta"
+    ],
+    "warnings": [
+      "Si detectas fuego o humo sospechoso en el monte, aléjate del peligro y avisa inmediatamente al 112 en España.",
+      "No te acerques para fotografiar, investigar o combatir un incendio. No atravieses zonas afectadas por llamas o humo denso."
+    ],
+    "steps": [
+      {
+        "text": "Antes de salir, guarda el nombre del itinerario, accesos conocidos y referencias geográficas. Consulta los avisos oficiales, los cierres y las instrucciones de protección civil.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Practica en casa cómo comunicarías una ubicación, qué has observado y si hay personas en peligro. No llames a los servicios de emergencia para practicar. Ante un incidente real, evita demorar el aviso por buscar una descripción perfecta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Durante una emergencia sigue las instrucciones de las autoridades. No vuelvas a buscar material ni intentes confirmar el origen del humo acercándote al peligro. No uses un recorrido GPS guardado como garantía de evacuación segura.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Retrasar el aviso para conseguir fotografías.",
+      "Dar por seguro un camino que estaba abierto antes del incendio.",
+      "Confundir la posición observada con una predicción de propagación."
+    ],
+    "limitations": "Preparación de una comunicación de emergencia, no instrucción de lucha contra incendios ni de elección de rutas en un incendio activo.",
+    "relatedIds": [
+      "fire_intro",
+      "rescue_intro",
+      "shelter_severe_weather_exit_plan"
+    ],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Incendios forestales",
+        "url": "https://interior.gencat.cat/es/detalls/Article/Incendi-del-bosc",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "Gobierno Vasco",
+        "title": "Recomendaciones a la población ante incendios forestales",
+        "url": "https://www2.irekia.euskadi.eus/recomendaciones-incendios-forestales/web01-a2larri/es/",
+        "accessDate": "2026-12-10"
+      }
+    ]
+  }
+]
