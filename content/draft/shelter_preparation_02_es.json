@@ -1,0 +1,244 @@
+[
+  {
+    "schemaVersion": 1,
+    "categoryId": "shelter",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Práctica",
+    "environments": [
+      "campamento"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "shelter_camp_permission_and_facilities",
+    "title": "Comprueba permisos y servicios del campamento",
+    "summary": "Antes de decidir dónde dormir, comprueba qué lugares están autorizados, cómo se accede y qué servicios existen realmente. Un camping equipado y una zona remota requieren preparaciones diferentes.",
+    "tags": [
+      "acampada",
+      "permisos",
+      "servicios"
+    ],
+    "aliases": [
+      "reserva de camping",
+      "normas del campamento"
+    ],
+    "minutes": 6,
+    "materials": [
+      "Información oficial del área",
+      "Reserva o autorización, si procede",
+      "Mapa del acceso"
+    ],
+    "warnings": [
+      "No confundas un lugar visible en un mapa con un emplazamiento autorizado.",
+      "No presupongas que hay agua potable, cobertura telefónica o acceso de vehículos de emergencia."
+    ],
+    "mistakes": [
+      "Dar por vigentes normas de otra región.",
+      "Confiar en servicios sin confirmar.",
+      "No preparar una alternativa."
+    ],
+    "limitations": "Ejercicio de planificación. Las normas, servicios y reservas dependen del lugar, la fecha y las autoridades competentes. Los ejemplos de fuentes estadounidenses no determinan las normas españolas.",
+    "relatedIds": [
+      "shelter_site_observation",
+      "navigation_offline_route_sheet"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Camping Safely Step 1 – Before the Trip",
+        "url": "https://www.nps.gov/articles/camp-safety-before-the-trip.htm",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Finding and Setting Up a Campsite",
+        "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Frontcountry Camping",
+        "url": "https://www.nps.gov/subjects/camping/frontcountry-camping.htm",
+        "accessDate": "2026-12-10"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Identifica el organismo que gestiona el lugar y consulta las condiciones de acceso, horarios y permisos aplicables. Guarda la información esencial y la fecha de consulta.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba qué servicios estarán disponibles durante tu estancia: agua declarada potable, aseos, gestión de residuos y vías de acceso. Si falta algún servicio imprescindible, prepara una alternativa adecuada antes de viajar.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Anota cómo abandonarías el lugar si cambia el tiempo, se cierra un acceso o falla una reserva. Comparte el plan con el grupo. Si no puedes confirmar condiciones esenciales, elige otro destino.",
+        "assetId": null,
+        "alt": null
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "categoryId": "shelter",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Práctica",
+    "environments": [
+      "campamento"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "shelter_sleep_system_inventory",
+    "title": "Comprueba la compatibilidad del equipo de descanso",
+    "summary": "El refugio no funciona como una pieza aislada. Revisa la combinación de tienda, saco, esterilla y elementos auxiliares antes de viajar, consultando sus manuales y límites de uso.",
+    "tags": [
+      "saco",
+      "esterilla",
+      "inventario",
+      "descanso"
+    ],
+    "aliases": [
+      "equipo de dormir",
+      "compatibilidad del refugio"
+    ],
+    "minutes": 7,
+    "materials": [
+      "Tienda y sus instrucciones",
+      "Saco y esterilla",
+      "Lista de equipo"
+    ],
+    "warnings": [
+      "No extrapoles la resistencia de un producto a condiciones no previstas por el fabricante.",
+      "No utilices una prueba en casa como garantía de seguridad frente al frío o al mal tiempo."
+    ],
+    "mistakes": [
+      "Olvidar una pieza indispensable.",
+      "Confundir comodidad con protección térmica suficiente.",
+      "Suponer que una etiqueta describe todo el conjunto."
+    ],
+    "limitations": "Inventario de equipo, no cálculo de temperatura segura, certificación del material ni instrucción para construir refugios improvisados.",
+    "relatedIds": [
+      "shelter_ground_insulation",
+      "shelter_intro",
+      "shelter_cold_backup"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Camping Safely Step 1 – Before the Trip",
+        "url": "https://www.nps.gov/articles/camp-safety-before-the-trip.htm",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Wilderness Camping Planning Checklist",
+        "url": "https://www.nps.gov/romo/planyourvisit/planning-checklist.htm",
+        "accessDate": "2026-12-10"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Coloca el equipo sobre una superficie seca y revisa la lista de piezas que indica cada fabricante. Identifica los elementos imprescindibles y los que deben comprarse o sustituirse antes de salir.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Comprueba que los tamaños y características de las piezas son compatibles entre sí. Practica su organización en un entorno controlado y sin exponerte al frío, al viento ni a precipitaciones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Consulta las previsiones del destino y compara las condiciones esperadas con los límites de los productos y la experiencia del grupo. Registra las dudas sin convertir las especificaciones en una garantía. Si el conjunto resulta inadecuado, modifica el plan.",
+        "assetId": null,
+        "alt": null
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "categoryId": "shelter",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Práctica",
+    "environments": [
+      "campamento"
+    ],
+    "revisionDate": null,
+    "reviewerRole": null,
+    "reviewStatus": "demo",
+    "id": "shelter_severe_weather_exit_plan",
+    "title": "Prepara una salida del campamento ante mal tiempo",
+    "summary": "La tienda es un lugar de descanso, no un refugio universal contra fenómenos extremos. Planifica de antemano dónde buscar protección adecuada si se emiten avisos o empeoran las condiciones.",
+    "tags": [
+      "tormenta",
+      "plan alternativo",
+      "evacuación"
+    ],
+    "aliases": [
+      "salida del camping",
+      "plan de mal tiempo"
+    ],
+    "minutes": 6,
+    "materials": [
+      "Avisos meteorológicos oficiales",
+      "Mapa del recinto",
+      "Indicaciones del personal responsable"
+    ],
+    "warnings": [
+      "Una tienda no proporciona protección fiable contra rayos, inundaciones o caída de árboles.",
+      "Sigue las indicaciones de los servicios de emergencia y no esperes a que un itinerario se vuelva intransitable."
+    ],
+    "mistakes": [
+      "Esperar a la tormenta para buscar una alternativa.",
+      "Considerar segura cualquier estructura cubierta.",
+      "Depender exclusivamente del teléfono."
+    ],
+    "limitations": "Planificación preventiva, no procedimiento de evacuación en una emergencia activa ni garantía de seguridad de una estructura concreta.",
+    "relatedIds": [
+      "shelter_site_observation",
+      "shelter_camp_permission_and_facilities"
+    ],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Be a Weather-Ready Explorer",
+        "url": "https://www.nps.gov/subjects/healthandsafety/severe-weather-safety.htm",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Lightning Safety",
+        "url": "https://www.nps.gov/romo/planyourvisit/lightning-safety.htm",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Finding and Setting Up a Campsite",
+        "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+        "accessDate": "2026-12-10"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Antes de montar, consulta avisos y pregunta a los responsables del área qué alternativas de protección y salida están previstas. Identifica lugares apropiados según el peligro; una tienda o un cobertizo abierto no es protección contra los rayos.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Anota el acceso a la alternativa y comprueba que todo el grupo conoce el plan. No interpretes una distancia corta en el mapa como prueba de que el camino es seguro o accesible durante una emergencia.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Establece cuándo cancelar la estancia o marcharte preventivamente. Si las condiciones empeoran, atiende los avisos oficiales, abandona el plan si procede y evita exponerte a peligros para recuperar equipo.",
+        "assetId": null,
+        "alt": null
+      }
+    ]
+  }
+]
