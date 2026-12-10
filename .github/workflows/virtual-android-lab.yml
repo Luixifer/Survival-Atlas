@@ -1,0 +1,62 @@
+name: Survival Atlas virtual Android lab
+on:
+  push:
+    branches: [qa/android-virtual-lab]
+    paths: ['.github/workflows/virtual-android-lab.yml', 'app/**', 'content/**', 'tools/**', 'gradle/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-virtual-lab
+  cancel-in-progress: false
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm allocated virtual machine
+        run: |
+          uname -a
+          nproc
+          free -m
+          df -h
+          test -e /dev/kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
+      - name: Validate catalog and integrated photographs
+        run: |
+          python3 tools/validate_content.py
+          python3 tools/audit_photo_coverage.py --strict
+      - name: Build once and run JVM tests and lint
+        run: ./gradlew --no-daemon lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Execute offline Android tests and capture evidence
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: bash -euo pipefail .github/scripts/virtual-android-lab.sh
+      - name: Upload evidence and APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-virtual-lab-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/virtual-lab/
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/lint-results-debug.html
+          if-no-files-found: warn
+          retention-days: 3
