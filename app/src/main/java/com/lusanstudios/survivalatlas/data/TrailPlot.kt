@@ -14,8 +14,8 @@ internal fun trailSketchGap(a: TrailPoint, b: TrailPoint): Boolean =
 
 // Local azimuthal-equidistant sketch, centered at the first saved point.
 // Reject wide-area tracks and high latitudes rather than imply map accuracy.
-internal fun trailPlot(points: List<TrailPoint>): TrailPlot? {
-    if (points.isEmpty() || points.any { !validTrailPoint(it) || abs(it.latitude) > 80.0 }) return null
+internal fun trailPlot(points: List<TrailPoint>, imported: Boolean = false): TrailPlot? {
+    if (points.isEmpty() || points.any { !(if (imported) validImportedTrailPoint(it) else validTrailPoint(it)) || abs(it.latitude) > 80.0 }) return null
     val origin = points.first()
     val projected = points.mapIndexed { index, p ->
         if (index == 0) TrailXY(0.0,0.0)
