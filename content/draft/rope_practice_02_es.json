@@ -1,0 +1,151 @@
+[
+  {
+    "schemaVersion": 1,
+    "categoryId": "knots",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "revisionDate": null,
+    "minutes": 6,
+    "warnings": [
+      "Practica con cordones cortos, sueltos y apoyados sobre una mesa, sin carga ni tensión.",
+      "No enrolles el cordón alrededor del cuerpo. No utilices el ejercicio para sujetar personas, animales, objetos, cargas o equipos de seguridad."
+    ],
+    "limitations": "Ejercicio de identificación de recorridos sobre una mesa. Los dibujos son esquemas parciales y no verifican un nudo terminado, resistencia, compatibilidad de materiales ni seguridad de uso.",
+    "id": "knots_sheet_bend_practice",
+    "title": "Nudo de tejedor: reconoce el recorrido",
+    "summary": "Explora cómo se relacionan dos cordones en un nudo de unión, diferenciando el seno de un cordón y el extremo activo del otro. El ejercicio permite comprender la secuencia sin aplicar fuerza.",
+    "tags": [
+      "nudo de tejedor",
+      "escota",
+      "unión",
+      "cordones"
+    ],
+    "aliases": [
+      "vuelta de escota",
+      "sheet bend",
+      "nudo de bandera"
+    ],
+    "materials": [
+      "Dos cordones cortos de colores diferentes",
+      "Mesa despejada"
+    ],
+    "steps": [
+      {
+        "text": "Forma un seno amplio con el cordón verde, manteniendo sus dos extremos sobre la mesa. Coloca el otro cordón, ocre, separado del primero. El esquema identifica las piezas antes de cruzarlas; no muestra un nudo.",
+        "assetId": "diagram_sheet_bend_setup",
+        "alt": "Cordón verde doblado en U a la izquierda y cordón ocre independiente a la derecha; ambos tienen sus extremos libres y no hay cruces."
+      },
+      {
+        "text": "Introduce el extremo activo del cordón ocre a través del seno verde. Continúa rodeando por detrás los dos tramos del seno, pasando primero por detrás del extremo libre verde y después del firme. Observa el recorrido sin tensar ninguno de los cordones.",
+        "assetId": null,
+        "alt": null
+      },
+      {
+        "text": "Pasa el extremo ocre por debajo de su propio tramo de entrada, sin introducirlo de nuevo en el seno verde. Revisa visualmente que ambos extremos libres queden en el mismo lado del conjunto y deshaz la forma. Si pierdes de vista un cruce, comienza otra vez sin apretar. La posición de los extremos no demuestra que la unión sea segura.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Confundir el seno inicial con un bucle cruzado.",
+      "Pasar el extremo activo bajo el cordón verde en lugar de bajo su propio tramo en el último movimiento.",
+      "Aplicar fuerza para comprobar la unión."
+    ],
+    "relatedIds": [
+      "knots_intro",
+      "knots_square_decorative",
+      "knots_overhand_practice"
+    ],
+    "sources": [
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Sheet Bend",
+        "url": "https://www.animatedknots.com/sheet-bend-knot",
+        "accessDate": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "categoryId": "knots",
+    "locale": "es",
+    "difficulty": "Inicial",
+    "type": "Práctica",
+    "environments": [
+      "casa"
+    ],
+    "reviewStatus": "demo",
+    "reviewerRole": null,
+    "revisionDate": null,
+    "minutes": 6,
+    "warnings": [
+      "Practica con cordones cortos, sueltos y apoyados sobre una mesa, sin carga ni tensión.",
+      "No enrolles el cordón alrededor del cuerpo. No utilices el ejercicio para sujetar personas, animales, objetos, cargas o equipos de seguridad."
+    ],
+    "limitations": "Ejercicio de identificación de recorridos sobre una mesa. Los dibujos son esquemas parciales y no verifican un nudo terminado, resistencia, compatibilidad de materiales ni seguridad de uso.",
+    "id": "knots_double_overhand_practice",
+    "title": "Nudo simple doble: compara dos vueltas",
+    "summary": "Compara el recorrido del nudo simple con una variante que añade una segunda pasada por el mismo bucle. La finalidad es reconocer las vueltas con un cordón sin carga, no evaluar un tope operativo.",
+    "tags": [
+      "nudo simple doble",
+      "vueltas",
+      "cordón",
+      "tope"
+    ],
+    "aliases": [
+      "doble nudo simple",
+      "double overhand stopper"
+    ],
+    "materials": [
+      "Cordón corto de práctica",
+      "Mesa despejada"
+    ],
+    "steps": [
+      {
+        "text": "Extiende el cordón y forma un bucle amplio, igual que en el ejercicio de nudo simple. Mantén visibles el firme y el chicote. El dibujo muestra únicamente el punto de partida.",
+        "assetId": "diagram_rope_open_loop",
+        "alt": "Cordón con un bucle inicial y un cruce visible, antes de introducir el extremo."
+      },
+      {
+        "text": "Introduce el chicote en el hueco del bucle. Sin cerrar el conjunto, vuelve a pasar el chicote por ese mismo hueco en el mismo sentido. El esquema compara una pasada y dos pasadas mediante símbolos separados: no representa el trazado completo de la cuerda.",
+        "assetId": "diagram_double_overhand_count",
+        "alt": "Dos paneles de comparación: un bucle con una flecha ocre y otro con dos flechas ocres paralelas, indicando el número de pasadas, no la forma de un nudo terminado."
+      },
+      {
+        "text": "Observa las dos vueltas con el cordón todavía flojo. Explica qué movimiento adicional diferencia este ejercicio del simple. Deshaz el cordón antes de repetir. No aprietes ni tires de sus extremos para verificar el resultado.",
+        "assetId": null,
+        "alt": null
+      }
+    ],
+    "mistakes": [
+      "Cerrar el bucle antes de la segunda pasada.",
+      "Introducir el chicote en un hueco distinto.",
+      "Confundir el dibujo de recuento con una forma final certificada."
+    ],
+    "relatedIds": [
+      "knots_intro",
+      "knots_overhand_practice",
+      "knots_figure_eight_stop"
+    ],
+    "sources": [
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Double Overhand Stopper",
+        "url": "https://www.animatedknots.com/double-overhand-stopper-knot",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "Animated Knots by Grog",
+        "title": "Overhand Knot",
+        "url": "https://www.animatedknots.com/overhand-knot",
+        "accessDate": "2026-12-10"
+      }
+    ]
+  }
+]
