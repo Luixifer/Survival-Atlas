@@ -39,6 +39,11 @@ class EditorialDeliveryTest {
             app.onNode(hasText("Buscar por tema")).performTextInput(entry.title)
             app.onNode(hasText("Buscar por tema")).performImeAction()
             app.onNodeWithTag("library-list").performScrollToKey(id)
+            app.onAllNodesWithText("Incluye recreación fotográfica").onFirst().assertIsDisplayed()
+            app.runOnIdle {
+                app.activity.getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+                    ?.hideSoftInputFromWindow(app.activity.window.decorView.windowToken, 0)
+            }
             tap(entry.title)
             app.onNodeWithTag("entry-editorial-title").assertTextEquals(entry.title).assertIsDisplayed()
             app.onNodeWithTag("entry-review-status").assertTextEquals("Demo / no revisada").assertIsDisplayed()
@@ -132,6 +137,10 @@ class EditorialDeliveryTest {
     private fun back() = app.onNodeWithContentDescription("Atrás").performClick()
 
     private fun capture(name: String) {
+        app.waitForIdle()
+        instrumentation.waitForIdleSync()
+        // Compose semantics may be ready while the system compositor still displays a transition.
+        android.os.SystemClock.sleep(750)
         app.waitForIdle()
         instrumentation.waitForIdleSync()
         val path = File(checkNotNull(instrumentation.targetContext.getExternalFilesDir(null)), "editorial")
