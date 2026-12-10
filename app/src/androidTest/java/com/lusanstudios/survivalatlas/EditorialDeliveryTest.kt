@@ -53,6 +53,9 @@ class EditorialDeliveryTest {
             }
             tap("Iniciar práctica guiada")
             entry.steps.forEachIndexed { index, step ->
+                app.onNodeWithTag("guided-step-heading")
+                    .assertTextEquals("Paso ${index + 1} de ${entry.steps.size}")
+                    .assertIsDisplayed()
                 val asset = step.asset
                 if (asset != null && asset.startsWith("photo_")) {
                     val alt = checkNotNull(step.alt)
