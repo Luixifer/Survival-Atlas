@@ -414,7 +414,14 @@
     "relatedIds": [
       "tracking_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Photograph Wildflowers in the Subalpine Meadows",
+        "url": "https://www.nps.gov/thingstodo/photograph-wildflowers-in-the-subalpine-meadows.htm",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -456,7 +463,14 @@
     "relatedIds": [
       "fishing_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Leave No Trace: Great Basin National Park",
+        "url": "https://www.nps.gov/grba/planyourvisit/leave-no-trace.htm",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -498,7 +512,20 @@
     "relatedIds": [
       "bushcraft_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Pesca continental (ejemplo de autoridad regional)",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "Generalitat de Catalunya",
+        "title": "Normativa de pesca continental de Cataluña",
+        "url": "https://agricultura.gencat.cat/ca/ambits/medi-natural/pesca-continental/normativa/",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -540,7 +567,14 @@
     "relatedIds": [
       "rescue_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "REI",
+        "title": "How to Clean and Store Camping and Hiking Gear",
+        "url": "https://www.rei.com/learn/expert-advice/end-of-summer-gear-care.html",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -582,7 +616,14 @@
     "relatedIds": [
       "first_aid_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Primeros auxilios en montaña (referencias para localizar el accidente)",
+        "url": "https://montanasegura.com/primeros-auxilios-en-montana/",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -624,7 +665,14 @@
     "relatedIds": [
       "weather_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "National Park Service",
+        "title": "Ten Essentials (revisión del botiquín)",
+        "url": "https://www.nps.gov/articles/10essentials.htm?fs=e",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -740,7 +788,14 @@
     "relatedIds": [
       "mobility_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Planifica, equípate y actúa con prudencia",
+        "url": "https://montanasegura.com/planifica-equipate-y-actua-con-prudencia/",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -782,7 +837,14 @@
     "relatedIds": [
       "environments_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "Montaña Segura",
+        "title": "Senderismo con seguridad",
+        "url": "https://montanasegura.com/senderismo-con-seguridad/",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -824,7 +886,20 @@
     "relatedIds": [
       "home_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "AEMET",
+        "title": "Predicción de montaña",
+        "url": "https://www.aemet.es/es/eltiempo/prediccion/montana",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "AEMET",
+        "title": "Boletín de peligro de aludes",
+        "url": "https://www.aemet.es/es/web/eltiempo/prediccion/montana/boletin_peligro_aludes",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
@@ -866,7 +941,14 @@
     "relatedIds": [
       "fire_intro"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "organization": "Protección Civil de Cataluña",
+        "title": "Pla d'emergència familiar",
+        "url": "https://interior.gencat.cat/ca/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencia/preparat_per_les_emergencies/pla-demergencia-familiar/",
+        "accessDate": "2026-12-10"
+      }
+    ],
     "revisionDate": null,
     "reviewStatus": "demo",
     "reviewerRole": null,
