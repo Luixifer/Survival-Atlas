@@ -514,7 +514,7 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
     val context = LocalContext.current
     val category = categories.firstOrNull { it.id == entry.category }
     val diagram = remember(entry, context) {
-        entry.steps.firstNotNullOfOrNull { step ->
+        entry.steps.sortedBy { if (it.asset?.startsWith("photo_") == true) 0 else 1 }.firstNotNullOfOrNull { step ->
             step.asset?.let { context.resources.getIdentifier(it, "drawable", context.packageName) }
                 ?.takeIf { it != 0 }
         }
@@ -624,7 +624,7 @@ private fun EntryPage(
                     }
                 }
                 Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                if ((entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet", "navigation_contours_practice", "navigation_map_scale_practice")) && entry.steps.size > 1) {
+                if ((entry.steps.any { it.asset?.startsWith("photo_") == true } || entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet", "navigation_contours_practice", "navigation_map_scale_practice")) && entry.steps.size > 1) {
                     GuidedPractice(entry)
                 } else {
                     entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
@@ -693,7 +693,6 @@ private fun EntryPage(
 
 /** Editorial chapter cover. Use the actual technique diagram when available, never crop a diagram. */
 @Suppress("DiscouragedApi")
-@Suppress("DiscouragedApi")
 @Composable
 private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
     val context = LocalContext.current
@@ -718,7 +717,7 @@ private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
                 Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(16f / 9f))
             }
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (illustrated != null) Text("Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
+                if (illustrated != null) Text(if (entry.steps.any { it.asset?.startsWith("photo_") == true }) "Referencia visual de campo" else "Ilustración de la técnica", style = MaterialTheme.typography.labelMedium,
                     color = colors.onSurfaceVariant)
                 Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
                     color = colors.primary, style = MaterialTheme.typography.labelLarge)
@@ -750,8 +749,10 @@ private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step
             Text("PASO", style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary)
         }
+        val photo = step.asset?.startsWith("photo_") == true
+        if (photo) step.asset?.let { EditorialImage(it, step.alt) }
         Text(step.text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
-        step.asset?.let { EditorialImage(it, step.alt) }
+        if (!photo) step.asset?.let { EditorialImage(it, step.alt) }
     }
 }
 
@@ -769,7 +770,8 @@ private fun GuidedPractice(entry: Entry) {
             Text(when (entry.category) {
                 "knots" -> "Práctica sin carga"
                 "navigation" -> "Práctica de orientación"
-                else -> "Consulta guiada de refugio"
+                "shelter" -> "Consulta guiada de refugio"
+                else -> "Consulta visual guiada"
             }, style = MaterialTheme.typography.titleMedium)
             Text("Paso ${current + 1} de ${entry.steps.size}",
                 style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
@@ -783,6 +785,7 @@ private fun GuidedPractice(entry: Entry) {
                     Text(when (entry.category) {
                         "knots" -> "No uses este ejercicio para asegurar personas ni objetos."
                         "navigation" -> "Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno."
+                        "weather" -> "Las imágenes son recreaciones orientativas. Consulta los avisos oficiales; no son un pronóstico."
                         else -> "Consulta las precauciones y límites de la ficha y las instrucciones del fabricante."
                     }, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 }
@@ -811,9 +814,13 @@ private fun EditorialImage(asset: String, alt: String?) {
     if (resource != 0) {
         var open by rememberSaveable(asset) { mutableStateOf(false) }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Image(painterResource(resource), alt, Modifier.fillMaxWidth())
+            Image(painterResource(resource), alt, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit)
+            if (asset.startsWith("photo_")) {
+                Text("Recreación fotográfica generada por IA", style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text("Ampliar ilustración")
+                Text(if (asset.startsWith("photo_")) "Ampliar imagen" else "Ampliar ilustración")
             }
         }
         if (open) IllustrationViewer(resource, alt) { open = false }
