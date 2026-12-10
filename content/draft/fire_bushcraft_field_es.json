@@ -266,8 +266,8 @@
     "steps": [
       {
         "text": "Revisa visualmente la superficie y la válvula siguiendo las instrucciones del fabricante.",
-        "assetId": null,
-        "alt": null
+        "assetId": "photo_bushcraft_pad_inspection",
+        "alt": "Detalle de la válvula abierta y el tejido de una esterilla hinchable en una tienda."
       },
       {
         "text": "Si el fabricante lo admite, aplica un poco de solución jabonosa compatible sobre la zona sospechosa. La aparición repetida de burbujas puede indicar una fuga.",
@@ -284,7 +284,7 @@
       "Perforar más el tejido al buscar la fuga.",
       "Dar por recuperado el aislamiento sin comprobar el equipo."
     ],
-    "limitations": "No repara todos los daños ni acredita la resistencia térmica posterior.",
+    "limitations": "No repara todos los daños ni acredita la resistencia térmica posterior. La imagen es una recreación fotográfica generada por IA, no una prueba real. Solo ilustra inspección visual; no muestra una prueba de estanqueidad.",
     "relatedIds": [
       "shelter_ground_insulation",
       "bushcraft_repair_kit"

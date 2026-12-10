@@ -434,8 +434,8 @@
     "steps": [
       {
         "text": "Antes de salir, reúne los recursos de aviso adecuados al lugar y comprueba que puedes acceder a ellos sin desmontar toda la mochila. Lleva un teléfono cargado y planifica alternativas para zonas sin cobertura. Un elemento de alta visibilidad no garantiza que alguien pueda verte desde el aire o desde otro punto del terreno.",
-        "assetId": null,
-        "alt": null
+        "assetId": "photo_rescue_visibility_kit",
+        "alt": "Silbato naranja, frontal apagado, material reflectante y espejo de señalización sobre una roca."
       },
       {
         "text": "Comprueba en casa el funcionamiento de la linterna y el estado del silbato. Evita dirigir haces intensos hacia personas, vehículos o aeronaves. No utilices llamas, bengalas ni humo improvisado como señal. Si practicas el manejo de los objetos, hazlo sin provocar falsas alarmas.",
@@ -453,7 +453,7 @@
         "alt": null
       }
     ],
-    "limitations": "No describe códigos universales de señalización ni garantiza detección o rescate. Pendiente de revisión por especialistas.",
+    "limitations": "No describe códigos universales de señalización ni garantiza detección o rescate. Pendiente de revisión por especialistas. La imagen es una recreación fotográfica generada por IA, no una prueba real. Muestra una selección de recursos; el móvil no aparece y sigue siendo recomendado en el texto.",
     "relatedIds": [
       "equipment_light_check",
       "navigation_intro",

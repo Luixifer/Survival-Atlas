@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batch": "03",
-  "status": "partial_visual_preflight",
+  "status": "partial_integrated_debug_pending_runtime",
   "format": {
     "type": "webp",
     "maxBytes": 524288,
@@ -20,12 +20,12 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "candidate",
+        "status": "integrated_debug_pending_runtime",
         "alt": "Silbato naranja, frontal apagado, material reflectante y espejo de señalización sobre una roca.",
         "bytes": 228870,
         "sha256": "d276cdafbdf6f41a72a004055698dd5fe078f2bebab042e8410b96ab4b9d6664",
         "note": "Muestra una selección de recursos; el móvil no aparece y sigue siendo recomendado en el texto.",
-        "integrated": false,
+        "integrated": true,
         "width": 1200,
         "height": 800
       }
@@ -95,12 +95,12 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "candidate",
+        "status": "integrated_debug_pending_runtime",
         "alt": "Detalle de la válvula abierta y el tejido de una esterilla hinchable en una tienda.",
         "bytes": 117508,
         "sha256": "a712ce007f1f4db3b6cdcf10dc60c0c98907a2ed532b749fc115cb9fa2eec48f",
         "note": "Solo ilustra inspección visual; no muestra una prueba de estanqueidad.",
-        "integrated": false,
+        "integrated": true,
         "width": 1200,
         "height": 800
       }
@@ -134,12 +134,12 @@
       "review": "pending",
       "approved": false,
       "production": {
-        "status": "candidate",
+        "status": "integrated_debug_pending_runtime",
         "alt": "Abertura de ventilación con malla y cubierta exterior en una tienda de campaña.",
         "bytes": 123484,
         "sha256": "8cfdb1a29f04f39719c3089acf74cf27163eb63d0e4426c4034f6a5e1c274857",
         "note": "La foto muestra una abertura de ventilación; no permite diagnosticar condensación ni confirmar el diseño de otros modelos.",
-        "integrated": false,
+        "integrated": true,
         "width": 1200,
         "height": 800
       }
@@ -164,10 +164,10 @@
   ],
   "delivery": {
     "archive": "Survival_Atlas_bloque03_lote_A.zip",
-    "status": "awaiting_private_upload",
+    "status": "integrated_debug_pending_runtime",
     "entryCount": 3,
     "format": "ZIP_STORED",
     "targetBranch": "qa/private-apk-input",
-    "note": "Archivo verificado localmente; no se ha integrado ni compilado. No usar composiciones con rótulos."
+    "note": "Tres WebP verificados por tamaño, SHA-256 y cabecera 1200×800; integrados en debug. Pendiente de CI y revisión visual en dispositivo."
   }
 }

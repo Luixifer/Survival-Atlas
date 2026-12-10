@@ -1,6 +1,6 @@
 # Bloque fotográfico 03 — preparación y mantenimiento
 
-Estado: planificación de producción; ninguna imagen nueva integrada todavía.
+Estado: lote 03-A integrado en debug (tres recursos); compilación, ejecución y revisión visual en dispositivo pendientes. Las fichas siguen siendo demo.
 
 Objetivo: ocho fichas actualmente sin fotografía, con una escena propia por ficha. Mantener los diagramas existentes cuando aportan una explicación que una fotografía no puede transmitir. Las imágenes serán recreaciones de IA, no fotografías documentales de una técnica realmente ejecutada ni prueba de seguridad. Todas las fichas permanecen como demo sin revisión cualificada.
 

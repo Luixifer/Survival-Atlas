@@ -106,4 +106,6 @@ run_test permission-denied -e class "$app.FieldRuntimeTest#denyLocationInSystemD
 run_test favorites-write -e class "$app.FieldRuntimeTest#storeFavoriteBeforeRestart" -e restartProbe true || failed=1
 device shell am force-stop "$app"
 run_test favorites-restart -e class "$app.FieldRuntimeTest#verifyFavoriteAfterRestart" -e restartProbe true || failed=1
+run_test editorial-photos -e class "$app.EditorialDeliveryTest#photographGuides" -e editorialCapture true || failed=1
+device pull "/sdcard/Android/data/$app/files/editorial" "$results/" || failed=1
 exit "$failed"
