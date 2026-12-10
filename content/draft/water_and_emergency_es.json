@@ -5,9 +5,9 @@
     "categoryId": "rescue",
     "locale": "es",
     "title": "Decidir qué hacer primero en una emergencia",
-    "summary": "Ordena las necesidades según los peligros reales, sin aplicar una secuencia rígida válida para cualquier entorno.",
+    "summary": "En una emergencia al aire libre, las prioridades dependen de la amenaza inmediata, el estado de las personas y las posibilidades de pedir ayuda. La conducta PAS —proteger, avisar y socorrer— ofrece un marco de actuación, no una autorización para intervenir sin formación ni exponerse a peligros adicionales.",
     "difficulty": "Inicial",
-    "minutes": 6,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "prioridades",
@@ -36,26 +36,28 @@
     "mistakes": [
       "Seguir una regla fija sin considerar el entorno.",
       "Separar al grupo sin un plan seguro.",
-      "Continuar por orgullo pese a una lesión."
+      "Continuar por orgullo pese a una lesión.",
+      "Intentar un rescate que suponga exponerse al mismo peligro.",
+      "Cambiar de posición sin informar después de haber comunicado la ubicación."
     ],
     "steps": [
       {
-        "text": "Interrumpe la actividad y comprueba si existe una amenaza inmediata en el lugar, como tráfico, caída de piedras o incendio.",
+        "text": "Interrumpe la actividad y observa si existe un peligro inmediato: incendio, tráfico, caída de piedras, crecida o exposición a una tormenta. No te acerques a una persona lesionada si hacerlo te expone al mismo peligro. Busca una posición segura cuando sea posible y evita generar nuevas víctimas. No abandones una posición segura por intentar recuperar equipamiento.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Evalúa si alguien necesita atención urgente. Contacta con emergencias cuando sea posible; en España, 112.",
+        "text": "Solicita ayuda cuanto antes si hay lesiones importantes, desorientación peligrosa o imposibilidad de regresar con seguridad. En España, llama al 112 cuando sea posible. Comunica lo ocurrido, la ubicación confirmada o estimada, el número de personas y los peligros presentes. Sigue las instrucciones del operador y presta ayuda solo dentro de tus conocimientos y de condiciones seguras.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si estás en un lugar seguro y has comunicado tu posición, evita desplazarte sin necesidad y sigue las indicaciones del rescate.",
+        "text": "Una vez comunicada la posición, evita desplazamientos innecesarios salvo amenaza inmediata o indicación de los equipos de rescate. Si tienes que cambiar de lugar por seguridad, comunica el cambio cuando puedas. No obligues a caminar a una persona lesionada ni dividas el grupo sin valorar los riesgos y las indicaciones recibidas.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Revisa la exposición al frío o calor, los medios de comunicación, el agua disponible y el estado del grupo. Reevalúa si cambian las condiciones.",
+        "text": "Durante la espera, protege al grupo frente a la exposición ambiental y conserva accesibles los medios de comunicación. Reevalúa el estado de las personas y avisa si aparecen cambios relevantes. Autoevaluación: ante una lesión y un empeoramiento del tiempo, identifica qué riesgos debes comprobar y qué información facilitarías al 112. No retrases el aviso para completar tareas de supervivencia.",
         "assetId": null,
         "alt": null
       }
@@ -73,6 +75,18 @@
         "title": "Outdoor Emergency Plan",
         "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Cómo actuar en caso de accidente",
+        "url": "https://montanasegura.com/como-actuar-en-caso-de-accidente/",
+        "accessDate": "2026-12-10"
+      },
+      {
+        "organization": "Montaña Segura",
+        "title": "Llamada al 112 en montaña",
+        "url": "https://montanasegura.com/llamada-al-112-en-montana/",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
@@ -85,9 +99,9 @@
     "categoryId": "rescue",
     "locale": "es",
     "title": "Gestionar el estrés y decidir en equipo",
-    "summary": "El miedo y la incertidumbre son respuestas frecuentes; organizar las tareas ayuda a reducir decisiones precipitadas.",
+    "summary": "La incertidumbre, la fatiga y la preocupación pueden dificultar la toma de decisiones. Un grupo puede organizar sus tareas mediante observaciones concretas, comunicación breve y revisiones periódicas del plan. Esta ficha propone un ejercicio de preparación sin exposición deliberada al riesgo ni sustitución de asistencia médica o psicológica.",
     "difficulty": "Inicial",
-    "minutes": 5,
+    "minutes": 8,
     "type": "Preparación",
     "tags": [
       "estrés",
@@ -111,26 +125,28 @@
     "mistakes": [
       "Culpar a quien siente miedo.",
       "Insistir en avanzar sin valorar el cansancio.",
-      "Tomar rumores como hechos."
+      "Tomar rumores como hechos.",
+      "Dar una estimación como un hecho confirmado.",
+      "Retrasar el aviso de emergencia para completar una tarea secundaria."
     ],
     "steps": [
       {
-        "text": "Si no hay peligro inmediato, haz una pausa breve y describe qué sabes y qué desconoces.",
+        "text": "Si no hay una amenaza inmediata y ya se ha solicitado la ayuda urgente necesaria, detén los desplazamientos innecesarios. Describe los hechos confirmados: última referencia conocida, hora, estado del grupo y recursos disponibles. Separa las estimaciones de lo que puedes comprobar. No deduzcas que una persona está bien únicamente porque atribuyes sus síntomas a los nervios.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Elige una acción sencilla y realizable, como comprobar el mapa o preparar la llamada de ayuda.",
+        "text": "Elige una acción concreta y segura que responda al problema actual. Por ejemplo, prepara la información necesaria para comunicar la ubicación o comprueba si el grupo dispone de protección frente al tiempo. No acumules tareas que retrasen una llamada de emergencia. Si una acción no puede realizarse sin peligro, descártala.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Si estás acompañado, asigna responsabilidades según las capacidades de cada persona y mantén la comunicación.",
+        "text": "Cuando estés acompañado, distribuye responsabilidades según las capacidades reales de las personas. Una puede encargarse de la comunicación mientras otra reúne el material accesible, sin separar al grupo ni abandonar a quien necesita atención. Escucha las dudas y confirma que todos comprenden el plan. Evita las acusaciones y las decisiones basadas en presión social.",
         "assetId": null,
         "alt": null
       },
       {
-        "text": "Reduce los esfuerzos innecesarios, permite descansos seguros y revisa las decisiones cuando aparezca información nueva.",
+        "text": "Revisa el plan cuando cambien el tiempo, las reservas o el estado de las personas. Haz descansos en un lugar seguro y evita esfuerzos que no contribuyan a resolver el problema. Autoevaluación en casa: plantea una demora ficticia y distingue hechos, incertidumbres y acciones seguras. Si alguien presenta síntomas graves, prioriza la atención urgente; no utilices este ejercicio como diagnóstico.",
         "assetId": null,
         "alt": null
       }
@@ -152,6 +168,12 @@
         "title": "Outdoor Emergency Plan",
         "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
         "accessDate": "2026-12-08"
+      },
+      {
+        "organization": "National Park Service",
+        "title": "Trip Planning Guide",
+        "url": "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm",
+        "accessDate": "2026-12-10"
       }
     ],
     "revisionDate": null,
