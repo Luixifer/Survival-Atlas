@@ -92,11 +92,14 @@ internal fun ExpeditionHistory(model: AtlasViewModel, active: List<TrailPoint>, 
                     "Representación de las muestras GPS") {
                     previewId=if(previewId==e.id)null else e.id
                 }
-                if(previewId==e.id) TrailSketch(e.points,null,null)
+                if(previewId==e.id) TrailSketch(e.points,null,null, imported = e.imported)
                 Button(onClick={restoreId=e.id},enabled=active.isEmpty() && !e.imported,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
                     Text("Recuperar copia como recorrido activo")
                 }
-                if(e.imported) Text("Las rutas importadas no se activan como recorridos de regreso en esta versión.")
+                if(e.imported) {
+                    if(e.points.any { it.accuracy == unknownImportedAccuracy }) Text("Precisión GPS no disponible en algunos puntos del archivo.")
+                    Text("Las rutas importadas no se activan como recorridos de regreso en esta versión.")
+                }
                 else if(active.isNotEmpty()) Text("Archiva o borra el recorrido activo antes de recuperar otro.")
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     TextButton(onClick={renameId=e.id;name=e.name}){Text("Renombrar")}
