@@ -1,0 +1,3 @@
+# Acabado editorial de diagramas de cuerda — lote 1
+
+Seis recursos vectoriales de prácticas de sobremesa: partes del cordón, bucle abierto, movimiento del nudo simple, movimiento del ocho, dos cruces del nudo llano. Paleta bosque, verde claro y ocre, flechas doradas y marco discreto. Se mantienen todos los pathData originales en su orden, los anchos de trazo y las máscaras de cruce (igual color que el fondo). No se cambian textos, ALT, advertencias, identificadores ni estado demo. No se representan nuevos nudos ni se certifican usos de carga. Verificación estática de geometría realizada antes del commit; pendiente CI y comprobación visual en emulador.

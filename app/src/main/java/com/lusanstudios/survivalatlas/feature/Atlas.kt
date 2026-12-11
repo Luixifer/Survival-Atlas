@@ -1,6 +1,17 @@
 package com.lusanstudios.survivalatlas.feature
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.lusanstudios.survivalatlas.R
+import com.lusanstudios.survivalatlas.data.fieldMaterialKey
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.animation.fadeIn
@@ -37,6 +48,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -104,6 +117,8 @@ fun Atlas(model: AtlasViewModel) {
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
     val route = current?.destination?.route ?: "home"
+    val readerEntry = if (route == "entry/{id}") entries.find { it.id == current?.arguments?.getString("id") } else null
+    val context = LocalContext.current
     val editNote: (String) -> Unit = { nav.navigate("note/$it") }
     val openEntry: (String) -> Unit = { nav.navigate("entry/$it") { launchSingleTop = true } }
     val emergency = { nav.navigate("emergency") { launchSingleTop = true } }
@@ -124,12 +139,25 @@ fun Atlas(model: AtlasViewModel) {
                     reader = route == "entry/{id}",
                     back = { nav.popBackStack() },
                 ) {
-                    if (topLevel) IconAction("moon", if (settings.theme == "Campo nocturno")
-                        "Desactivar modo nocturno de campo" else "Activar modo nocturno de campo", model::toggleFieldNight)
-                    if (route != "emergency" && route != "emergency-topic/{id}") {
-                        IconAction("phone", "Acceso rápido a emergencias", emergency)
+                    if (readerEntry != null) {
+                        val saved = readerEntry.id in favorites
+                        ReaderToolbar(saved, { model.favorite(readerEntry.id) }, {
+                            val share = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(android.content.Intent.EXTRA_TEXT,
+                                    "${readerEntry.title} — Survival Atlas" +
+                                        if (readerEntry.demo) "\nDemo / no revisada" else "")
+                            }
+                            openSystemIntent(context, android.content.Intent.createChooser(share, "Compartir ficha"))
+                        }, { editNote(readerEntry.id) }, emergency, { nav.navigate("settings") })
+                    } else {
+                        if (topLevel) IconAction("moon", if (settings.theme == "Campo nocturno")
+                            "Desactivar modo nocturno de campo" else "Activar modo nocturno de campo", model::toggleFieldNight)
+                        if (route != "emergency" && route != "emergency-topic/{id}") {
+                            IconAction("phone", "Acceso rápido a emergencias", emergency)
+                        }
+                        if (route != "settings") IconAction("settings", "Ajustes") { nav.navigate("settings") }
                     }
-                    if (route != "settings") IconAction("settings", "Ajustes") { nav.navigate("settings") }
                 }
             },
             bottomBar = {
@@ -247,9 +275,11 @@ fun Atlas(model: AtlasViewModel) {
                             if (!loading) Page { Text("La ficha no está disponible en esta biblioteca.") }
                         } else {
                             LaunchedEffect(entry.id) { model.visit(entry.id) }
-                            EntryPage(entry, entries, entry.id in favorites, { model.favorite(entry.id) }, openEntry,
+                            EntryPage(entry, entries, openEntry,
                                 notesByEntry[entry.id], { editNote(entry.id) },
-                                settings.gearLists.active, model::addMaterials)
+                                settings.gearLists.active, model::addMaterials, settings.checkedFieldMaterials) { material, checked ->
+                                model.setFieldMaterial(entry.id, material, checked)
+                            }
                         }
                     }
                     composable("saved") {
@@ -569,10 +599,12 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun EntryPage(
-    entry: Entry, entries: List<Entry>, saved: Boolean, toggle: () -> Unit, open: (String) -> Unit,
+    entry: Entry, entries: List<Entry>, open: (String) -> Unit,
     note: FieldNote?, editNote: () -> Unit,
     gearList: com.lusanstudios.survivalatlas.data.GearList,
     addMaterials: (String, List<String>) -> Unit,
+    checkedMaterials: Set<String>,
+    setMaterial: (String, Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     var linkError by rememberSaveable { mutableStateOf(false) }
@@ -589,89 +621,86 @@ private fun EntryPage(
             add("Fuentes y revisión")
         }.associateWith { BringIntoViewRequester() }
     }
-    Column(Modifier.fillMaxSize()) {
-        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
-            Page {
-                val category = categories.first { it.id == entry.category }
-                EditorialEntryHeader(entry, category.title)
-                if (entry.warnings.isNotEmpty()) {
-                    FieldQuickAction("warning", "Consultar precauciones (${entry.warnings.size})",
-                        "Acceso directo a las advertencias",
-                        modifier = Modifier.testTag("entry-jump-warnings"), warning = true) {
-                        scope.launch { sections.getValue("Precauciones").bringIntoView() }
+    val colors = readerColors()
+    Box(Modifier.fillMaxSize().background(colors.ground), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(horizontal = 10.dp, vertical = 7.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val category = categories.first { it.id == entry.category }
+            ReaderHero(entry, category.title)
+            ReaderShortcuts(entry, warnings = {
+                scope.launch { sections.getValue("Precauciones").bringIntoView() }
+            }, index = { indexOpen = true }, equipment = {
+                scope.launch { sections.getValue("Equipo").bringIntoView() }
+            })
+            ReaderPanel("Resumen", "book", Modifier.bringIntoViewRequester(sections.getValue("Resumen"))
+                .testTag("reader-summary"), art = R.drawable.reader_forest) {
+                ReaderSummary(entry)
+            }
+            if (entry.warnings.isNotEmpty()) {
+                ReaderPanel("Precauciones", "warning", Modifier.bringIntoViewRequester(sections.getValue("Precauciones"))
+                    .testTag("reader-warnings"), warning = true) { ReaderWarnings(entry) }
+            }
+            if (entry.materials.isNotEmpty()) {
+                ReaderPanel("Equipo", "reader-pack", Modifier.bringIntoViewRequester(sections.getValue("Equipo"))
+                    .testTag("reader-equipment"), art = R.drawable.reader_map_compass) {
+                    entry.materials.forEach { material ->
+                        ReaderMaterial(material, fieldMaterialKey(entry.id, material) in checkedMaterials) {
+                            setMaterial(material, it)
+                        }
                     }
-                }
-                EntryReaderShortcuts(
-                    entry = entry,
-                    openIndex = { indexOpen = true },
-                    openEquipment = { scope.launch { sections.getValue("Equipo").bringIntoView() } },
-                )
-                Column(Modifier.bringIntoViewRequester(sections.getValue("Resumen")),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Resumen", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-                    Text(entry.summary, style = MaterialTheme.typography.bodyLarge)
-                    Text((listOf(entry.type) + entry.environments).joinToString(" · "),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                PersonalNote(note, editNote)
-                if (entry.warnings.isNotEmpty()) {
-                    Plate(Modifier.bringIntoViewRequester(sections.getValue("Precauciones"))) {
-                        FieldSection("Precauciones")
-                        entry.warnings.forEach { Text(it) }
-                    }
-                }
-                if (entry.materials.isNotEmpty()) {
-                    Plate(Modifier.bringIntoViewRequester(sections.getValue("Equipo"))) {
-                        FieldSection("Equipo")
-                        entry.materials.forEach { Text(it) }
-                        MaterialImport(entry.materials, gearList, entry.demo, addMaterials)
-                    }
-                }
-                Heading("Guía", Modifier.bringIntoViewRequester(sections.getValue("Guía")))
-                if ((entry.steps.any { it.asset?.startsWith("photo_") == true } || entry.category in setOf("knots", "shelter") || entry.id in setOf("navigation_legend_practice", "navigation_bearing_practice", "navigation_north_reference", "navigation_offline_route_sheet", "navigation_contours_practice", "navigation_map_scale_practice")) && entry.steps.size > 1) {
-                    GuidedPractice(entry)
-                } else {
-                    entry.steps.forEachIndexed { index, step -> GuideStep(index, step) }
-                }
-                if (entry.mistakes.isNotEmpty()) {
-                    Heading("Errores frecuentes", Modifier.bringIntoViewRequester(sections.getValue("Errores frecuentes")))
-                    entry.mistakes.forEach { Text(it) }
-                }
-                Heading("Límites", Modifier.bringIntoViewRequester(sections.getValue("Límites")))
-                Text(entry.limitations)
-                Heading("Fuentes y revisión", Modifier.bringIntoViewRequester(sections.getValue("Fuentes y revisión")))
-                if (entry.demo) Text(if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
-                    else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada.")
-                else Text("${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
-                entry.sources.forEach { source ->
-                    TextButton(onClick = {
-                        linkError = !openSystemIntent(context, android.content.Intent(android.content.Intent.ACTION_VIEW,
-                            android.net.Uri.parse(source.url)))
-                    }) { Text("${source.organization} · ${source.title} · ${source.accessDate}") }
-                }
-                if (linkError) Text("No hay una aplicación disponible para abrir el enlace.")
-                val related = entry.related.mapNotNull { id -> entries.find { it.id == id } }
-                if (related.isNotEmpty()) {
-                    HorizontalDivider()
-                    Heading("Relacionadas")
-                    related.forEach { EntryCard(it, open) }
                 }
             }
-        }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Surface(color = MaterialTheme.colorScheme.background) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconAction("list", "Índice de la ficha") { indexOpen = true }
-                IconAction("journal", "Nota personal", editNote)
-                TextButton(onClick = toggle, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        FieldIcon("saved", dimension = 20)
-                        Text(if (saved) "Quitar de guardados" else "Guardar ficha")
+            GuidedPractice(entry, Modifier.bringIntoViewRequester(sections.getValue("Guía")))
+            if (entry.materials.isNotEmpty()) {
+                ReaderContinuation(Modifier.testTag("reader-material-import")) {
+                    ReaderContinuationHeading("Preparar mi lista", "reader-pack")
+                    MaterialImport(entry.materials, gearList, entry.demo, addMaterials, readerStyle = true)
+                }
+            }
+            ReaderContinuation(Modifier.testTag("reader-personal-note")) {
+                ReaderContinuationHeading("Notas de campo", "journal")
+                if (note != null) {
+                    ReaderBodyText(note.body)
+                }
+                ReaderAction(if (note == null) "Añadir nota personal" else "Leer o editar tu nota",
+                    "journal", Modifier.fillMaxWidth(), click = editNote)
+            }
+            if (entry.mistakes.isNotEmpty()) {
+                ReaderContinuation(Modifier.bringIntoViewRequester(sections.getValue("Errores frecuentes"))
+                    .testTag("reader-mistakes"), warning = true) {
+                    ReaderContinuationHeading("Errores frecuentes", "warning", warning = true)
+                    entry.mistakes.forEachIndexed { index, mistake ->
+                        if (index > 0) HorizontalDivider(color = colors.gold.copy(alpha = .25f))
+                        ReaderBullet(mistake)
                     }
+                }
+            }
+            ReaderContinuation(Modifier.bringIntoViewRequester(sections.getValue("Límites"))
+                .testTag("reader-limits"), warning = true) {
+                ReaderContinuationHeading("Límites", "warning", warning = true)
+                ReaderBodyText(entry.limitations)
+            }
+            ReaderContinuation(Modifier.bringIntoViewRequester(sections.getValue("Fuentes y revisión"))
+                .testTag("reader-sources")) {
+                ReaderContinuationHeading("Fuentes y revisión", "reader-review")
+                ReaderBodyText(if (entry.demo) {
+                    if (entry.sources.isEmpty()) "Pendiente de revisión humana. Esta demo no contiene referencias verificadas."
+                    else "Borrador con fuentes consultadas. Pendiente de revisión humana cualificada."
+                } else "${entry.reviewer.orEmpty()} · ${entry.revision.orEmpty()}")
+                entry.sources.forEach { source ->
+                    ReaderAction("${source.organization} · ${source.title} · ${source.accessDate}", "book",
+                        Modifier.fillMaxWidth()) {
+                        linkError = !openSystemIntent(context, android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse(source.url)))
+                    }
+                }
+                if (linkError) ReaderBodyText("No hay una aplicación disponible para abrir el enlace.")
+            }
+            val related = entry.related.mapNotNull { id -> entries.find { it.id == id } }
+            if (related.isNotEmpty()) {
+                ReaderContinuation(Modifier.testTag("reader-related")) {
+                    ReaderContinuationHeading("Relacionadas", "reader-layers")
+                    related.forEach { ReaderRelated(it, open) }
                 }
             }
         }
@@ -695,116 +724,36 @@ private fun EntryPage(
     )
 }
 
-/** Secondary reader shortcuts; safety warnings retain their full-width dedicated treatment. */
-@Composable
-private fun EntryReaderShortcuts(entry: Entry, openIndex: () -> Unit, openEquipment: () -> Unit) {
-    val wideEnough = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 400 &&
-        LocalDensity.current.fontScale <= 1.15f
-    val indexButton: @Composable (Modifier) -> Unit = { modifier ->
-        OutlinedButton(onClick = openIndex,
-            modifier = modifier.heightIn(min = 48.dp).testTag("entry-open-index")) {
-            Text("Ver apartados de esta ficha")
-        }
-    }
-    val equipmentButton: @Composable (Modifier) -> Unit = { modifier ->
-        OutlinedButton(onClick = openEquipment, modifier = modifier.heightIn(min = 48.dp).testTag("entry-jump-equipment")) {
-            Text("Material necesario (${entry.materials.size})")
-        }
-    }
-    if (wideEnough && entry.materials.isNotEmpty()) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            indexButton(Modifier.weight(1f))
-            equipmentButton(Modifier.weight(1f))
-        }
-    } else {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            indexButton(Modifier.fillMaxWidth())
-            if (entry.materials.isNotEmpty()) equipmentButton(Modifier.fillMaxWidth())
-        }
-    }
-}
-
-/** Title-first field chapter; preserve uncropped technical imagery and disclose generated photos. */
-@Suppress("DiscouragedApi")
-@Composable
-private fun EditorialEntryHeader(entry: Entry, categoryTitle: String) {
-    val context = LocalContext.current
-    val illustrated = remember(entry, context) {
-        entry.steps.sortedBy { if (it.asset?.startsWith("photo_") == true) 0 else 1 }.firstNotNullOfOrNull { step ->
-            step.asset?.let { asset ->
-                context.resources.getIdentifier(asset, "drawable", context.packageName)
-                    .takeIf { it != 0 }?.let { Triple(it, step.alt, asset.startsWith("photo_")) }
-            }
-        }
-    }
-    val colors = MaterialTheme.colorScheme
-    Surface(shape = FieldShape, color = colors.surfaceContainerHigh,
-        border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant),
-        modifier = Modifier.fillMaxWidth().testTag("entry-editorial-header")) {
-        Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("MANUAL DE CAMPO / " + categoryTitle.uppercase(java.util.Locale.forLanguageTag("es-ES")),
-                    color = colors.primary, style = MaterialTheme.typography.labelLarge)
-                Text(entry.title, Modifier.testTag("entry-editorial-title").semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
-                Text(listOf(entry.difficulty, "${entry.minutes} min", "Sin conexión").joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                if (entry.demo) Surface(shape = FieldShape, color = colors.tertiaryContainer,
-                    contentColor = colors.onTertiaryContainer) {
-                    Text("Demo / no revisada", Modifier.testTag("entry-review-status")
-                        .padding(horizontal = 10.dp, vertical = 5.dp))
-                }
-            }
-            if (illustrated != null) {
-                HorizontalDivider(color = colors.outlineVariant)
-                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(if (illustrated.third) "Referencia visual de campo" else "Ilustración de la técnica",
-                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-                    Image(painterResource(illustrated.first), contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 188.dp)
-                            .aspectRatio(if (illustrated.third) 16f / 9f else 16f / 10f),
-                        contentScale = ContentScale.Fit)
-                    if (illustrated.third) Text("Recreación fotográfica generada por IA",
-                        style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-                }
-            } else {
-                Cover(categoryArt(entry.category), Modifier.fillMaxWidth().aspectRatio(21f / 9f))
-            }
-        }
-    }
-}
-
 @Composable
 private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step) {
-    Plate {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
-                Text((index + 1).toString().padStart(2, '0'),
-                    Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                    style = MaterialTheme.typography.titleLarge)
-            }
-            Text("PASO", style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary)
-        }
+    ReaderContinuation(Modifier.testTag("reader-step-${index + 1}")) {
+        ReaderStepHeading(index)
         val photo = step.asset?.startsWith("photo_") == true
-        if (photo) step.asset?.let { EditorialImage(it, step.alt) }
-        Text(step.text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
-        if (!photo) step.asset?.let { EditorialImage(it, step.alt) }
+        if (photo) step.asset?.let {
+            ReaderBodyText("Referencia visual de campo", quiet = true)
+            EditorialImage(it, step.alt)
+        }
+        ReaderBodyText(step.text)
+        if (!photo) step.asset?.let {
+            ReaderBodyText("Ilustración de la técnica", quiet = true)
+            EditorialImage(it, step.alt)
+        }
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GuidedPractice(entry: Entry) {
+private fun GuidedPractice(entry: Entry, modifier: Modifier = Modifier) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
     var index by rememberSaveable(entry.id) { mutableStateOf(0) }
     if (!guided) {
-        FieldQuickAction("book", "Iniciar práctica guiada",
-            "Consulta los ${entry.steps.size} pasos de uno en uno") { index = 0; guided = true }
+        Box(modifier.fillMaxWidth()) {
+            Image(painterResource(R.drawable.reader_forest), null,
+                Modifier.matchParentSize(), contentScale = ContentScale.FillBounds, alpha = .46f)
+            Box(Modifier.padding(horizontal = 4.dp, vertical = 5.dp)) {
+                ReaderPracticeButton { index = 0; guided = true }
+            }
+        }
         entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
     } else {
         val current = index.coerceIn(0, entry.steps.lastIndex)
@@ -815,45 +764,45 @@ private fun GuidedPractice(entry: Entry) {
             withFrameNanos { }
             stepHeading.bringIntoView()
         }
-        Plate {
-            Text(when (entry.category) {
-                "knots" -> "Práctica sin carga"
-                "navigation" -> "Práctica de orientación"
-                "shelter" -> "Consulta guiada de refugio"
-                else -> "Consulta visual guiada"
-            }, style = MaterialTheme.typography.titleMedium)
-            Text("Paso ${current + 1} de ${entry.steps.size}",
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.bringIntoViewRequester(stepHeading)
-                    .testTag("guided-step-heading").semantics { heading() })
-            LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
-                modifier = Modifier.fillMaxWidth())
-            Surface(shape = FieldShape, color = MaterialTheme.colorScheme.tertiaryContainer,
-                contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
-                Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.Top) {
-                    FieldIcon("warning", MaterialTheme.colorScheme.onTertiaryContainer)
-                    Text(when (entry.category) {
-                        "knots" -> "No uses este ejercicio para asegurar personas ni objetos."
-                        "navigation" -> "Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno."
-                        "weather" -> "Las imágenes son recreaciones orientativas. Consulta los avisos oficiales; no son un pronóstico."
-                        else -> "Consulta las precauciones y límites de la ficha y las instrucciones del fabricante."
-                    }, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Box(modifier.fillMaxWidth()) {
+            ReaderContinuation(Modifier.testTag("reader-guided-panel")) {
+                ReaderBodyText(when (entry.category) {
+                    "knots" -> "Práctica sin carga"
+                    "navigation" -> "Práctica de orientación"
+                    "shelter" -> "Consulta guiada de refugio"
+                    else -> "Consulta visual guiada"
+                }, quiet = true)
+                Text("Paso ${current + 1} de ${entry.steps.size}",
+                    color = readerColors().text,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.sp),
+                    modifier = Modifier.bringIntoViewRequester(stepHeading)
+                        .testTag("guided-step-heading").semantics { heading() })
+                LinearProgressIndicator(progress = { (current + 1).toFloat() / entry.steps.size },
+                    modifier = Modifier.fillMaxWidth(), color = readerColors().gold, trackColor = readerColors().ground)
+                Surface(shape = RoundedCornerShape(9.dp), color = readerColors().caution,
+                    contentColor = readerColors().text) {
+                    Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.Top) {
+                        FieldIcon("warning", readerColors().gold)
+                        ReaderBodyText(when (entry.category) {
+                            "knots" -> "No uses este ejercicio para asegurar personas ni objetos."
+                            "navigation" -> "Ejercicio de preparación. No sustituye un mapa real ni una evaluación del terreno."
+                            "weather" -> "Las imágenes son recreaciones orientativas. Consulta los avisos oficiales; no son un pronóstico."
+                            else -> "Consulta las precauciones y límites de la ficha y las instrucciones del fabricante."
+                        }, Modifier.weight(1f))
+                    }
                 }
             }
         }
         androidx.compose.runtime.key(current) { GuideStep(current, entry.steps[current]) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { index = current - 1 }, enabled = current > 0,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text("Anterior") }
-            Button(onClick = { if (current == entry.steps.lastIndex) { guided = false; index = 0 } else index = current + 1 },
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Text(if (current == entry.steps.lastIndex) "Finalizar" else "Siguiente")
+            ReaderAction("Anterior", "list", Modifier.weight(1f), enabled = current > 0) { index = current - 1 }
+            ReaderAction(if (current == entry.steps.lastIndex) "Finalizar" else "Siguiente",
+                "chevron", Modifier.weight(1f), primary = true) {
+                if (current == entry.steps.lastIndex) { guided = false; index = 0 } else index = current + 1
             }
         }
-        TextButton(onClick = { guided = false; index = 0 }, modifier = Modifier.fillMaxWidth()) {
-            Text("Ver todos los pasos")
-        }
+        ReaderAction("Ver todos los pasos", "reader-layers", Modifier.fillMaxWidth()) { guided = false; index = 0 }
     }
 }
 
@@ -867,12 +816,10 @@ private fun EditorialImage(asset: String, alt: String?) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Image(painterResource(resource), alt, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit)
             if (asset.startsWith("photo_")) {
-                Text("Recreación fotográfica generada por IA", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                ReaderBodyText("Recreación fotográfica generada por IA", quiet = true)
             }
-            OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(if (asset.startsWith("photo_")) "Ampliar imagen" else "Ampliar ilustración")
-            }
+            ReaderAction(if (asset.startsWith("photo_")) "Ampliar imagen" else "Ampliar ilustración",
+                "search", Modifier.fillMaxWidth()) { open = true }
         }
         if (open) IllustrationViewer(resource, alt) { open = false }
     }

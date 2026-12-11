@@ -1,0 +1,3 @@
+# Continuidad visual del lector
+
+Cambio solicitado tras aprobar el encabezado premium: se mantienen ReaderHero, ReaderShortcuts, ReaderPanel, ReaderSummary, ReaderWarnings, ReaderMaterial y ReaderPracticeButton sin modificaciones. Se aplica el mismo ReaderColors y estética a tarjetas de pasos, guía interactiva, botones de ampliación, notas, importación de equipo, errores, límites, referencias y relacionadas. Texto de los pasos a 13sp/19sp sin truncar; ilustraciones con Fit y ALT conservado. Se mantienen los textos, advertencias, estado demo, navegación, lista real y acciones. Nuevas capturas instrumentadas del tramo inferior. Validación de compilación y capturas reales pendiente.

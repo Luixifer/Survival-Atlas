@@ -4,6 +4,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -47,9 +48,13 @@ class FieldRuntimeTest {
         val title = "Revisa las restricciones antes de salir"
         await(title)
         app.onNodeWithText(title).performScrollTo().performClick()
-        await("Guardar ficha")
-        app.onNodeWithText("Guardar ficha").assertIsDisplayed().performClick()
-        await("Quitar de guardados")
+        app.waitUntil(10_000) {
+            app.onAllNodesWithContentDescription("Guardar ficha").fetchSemanticsNodes().isNotEmpty()
+        }
+        app.onNodeWithContentDescription("Guardar ficha").assertIsDisplayed().performClick()
+        app.waitUntil(10_000) {
+            app.onAllNodesWithContentDescription("Quitar de guardados").fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     @Test fun verifyFavoriteAfterRestart() {
