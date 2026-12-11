@@ -1,0 +1,3 @@
+# Orientación: renovación visual — lote 1
+
+Seis recursos vectoriales: relieve de una colina, separación de curvas, escala, rumbos, leyenda y referencias de norte. Se conserva la geometría, los trazos, el orden, la proporción y los colores semánticos diferenciados (agua azul, símbolos repetidos coherentes, flechas de referencias de norte diferenciadas). Las superficies de mapa permanecen claras cuando favorecen la lectura; los esquemas de rumbo y norte adoptan fondo bosque y marcas contrastadas. No se introducen valores numéricos, rutas reales ni nuevos símbolos. Sin cambios en textos, ALT, revisión o cabecera. Comprobación estática realizada; pendiente compilación e inspección visual cualificada.
