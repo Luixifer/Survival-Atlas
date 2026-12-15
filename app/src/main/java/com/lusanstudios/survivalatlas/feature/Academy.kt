@@ -33,7 +33,7 @@ internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
         ReaderContinuation(Modifier.testTag("academy-next-module")) {
             ReaderContinuationHeading(if (nextModule != null) "Tu siguiente módulo" else "Repasa lo aprendido", "book")
             if (nextModule != null) {
-                Text(nextModule.title, style = MaterialTheme.typography.titleLarge, color = readerColors().text)
+                Text("Módulo: ${nextModule.title}", style = MaterialTheme.typography.titleLarge, color = readerColors().text)
                 ReaderBodyText(nextModule.summary)
                 ReaderAction("Continuar aprendizaje", "reader-play", Modifier.fillMaxWidth(), primary = true) {
                     open(nextModule.id)
@@ -81,8 +81,9 @@ internal fun AcademyLesson(module: AcademyModule, recordCorrect: (String) -> Uni
         FieldTitle(module.title, "book")
         ReaderContinuation {
             ReaderBodyText(if (indexes.size == module.questions.size) "Práctica · Prototipo no revisado" else "Repaso de errores · Prototipo no revisado", quiet = true)
-            ReaderBodyText("Respondidas: ${index.coerceAtMost(indexes.size)} de ${indexes.size}")
-            LinearProgressIndicator(progress = { if (indexes.isEmpty()) 0f else index.toFloat() / indexes.size },
+            val answered = (index + if (submitted && index < indexes.size) 1 else 0).coerceIn(0, indexes.size)
+            ReaderBodyText("Respondidas: $answered de ${indexes.size}", Modifier.testTag("academy-answered"))
+            LinearProgressIndicator(progress = { if (indexes.isEmpty()) 0f else answered.toFloat() / indexes.size },
                 modifier = Modifier.fillMaxWidth(), color = readerColors().gold, trackColor = readerColors().ground)
         }
         if (index >= indexes.size) {
