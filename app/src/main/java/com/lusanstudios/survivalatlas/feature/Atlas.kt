@@ -795,12 +795,32 @@ private fun GuideStep(index: Int, step: com.lusanstudios.survivalatlas.data.Step
 private fun GuidedPractice(entry: Entry, modifier: Modifier = Modifier) {
     var guided by rememberSaveable(entry.id) { mutableStateOf(false) }
     var index by rememberSaveable(entry.id) { mutableStateOf(0) }
+    var paused by rememberSaveable(entry.id) { mutableStateOf(false) }
+    var completed by rememberSaveable(entry.id) { mutableStateOf(false) }
+    if (entry.steps.isEmpty()) return
     if (!guided) {
+        if (completed) {
+            ReaderContinuation(Modifier.testTag("guided-completion")) {
+                ReaderContinuationHeading("Recorrido guiado finalizado", "book")
+                ReaderBodyText("Has recorrido los ${entry.steps.size} pasos de esta ficha.")
+                ReaderBodyText("Completar la lectura no acredita dominio de la técnica ni sustituye la formación práctica.", quiet = true)
+            }
+        }
+        if (paused) {
+            ReaderContinuation(Modifier.testTag("guided-paused")) {
+                ReaderContinuationHeading("Continuar la consulta", "book")
+                ReaderBodyText("Retoma el paso ${index.coerceIn(0, entry.steps.lastIndex) + 1} de ${entry.steps.size}.")
+                ReaderAction("Retomar práctica guiada", "reader-play", Modifier.fillMaxWidth(), primary = true) {
+                    paused = false
+                    guided = true
+                }
+            }
+        }
         Box(modifier.fillMaxWidth()) {
             Image(painterResource(R.drawable.reader_forest), null,
                 Modifier.matchParentSize(), contentScale = ContentScale.FillBounds, alpha = .46f)
             Box(Modifier.padding(horizontal = 4.dp, vertical = 5.dp)) {
-                ReaderPracticeButton { index = 0; guided = true }
+                ReaderPracticeButton { index = 0; paused = false; completed = false; guided = true }
             }
         }
         entry.steps.forEachIndexed { i, step -> GuideStep(i, step) }
@@ -848,10 +868,18 @@ private fun GuidedPractice(entry: Entry, modifier: Modifier = Modifier) {
             ReaderAction("Anterior", "list", Modifier.weight(1f), enabled = current > 0) { index = current - 1 }
             ReaderAction(if (current == entry.steps.lastIndex) "Finalizar" else "Siguiente",
                 "chevron", Modifier.weight(1f), primary = true) {
-                if (current == entry.steps.lastIndex) { guided = false; index = 0 } else index = current + 1
+                if (current == entry.steps.lastIndex) {
+                    completed = true
+                    paused = false
+                    guided = false
+                    index = 0
+                } else index = current + 1
             }
         }
-        ReaderAction("Ver todos los pasos", "reader-layers", Modifier.fillMaxWidth()) { guided = false; index = 0 }
+        ReaderAction("Ver todos los pasos", "reader-layers", Modifier.fillMaxWidth()) {
+            paused = true
+            guided = false
+        }
     }
 }
 
