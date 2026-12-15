@@ -96,22 +96,35 @@ internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Un
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 FieldTitle("Lista de equipo", "equipment")
-                TextButton(onClick = openLists) { Text("Mis listas") }
+                Text(list.name, modifier = Modifier.testTag("gear-active-title"),
+                    style = MaterialTheme.typography.titleLarge)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = {
+                        selectedId = null
+                        draft = ""
+                        editing = true
+                    }, modifier = Modifier.weight(1f)) { Text("Añadir material") }
+                    TextButton(onClick = openLists) { Text("Mis listas") }
+                }
                 Plate {
-                    Text(list.name, style = MaterialTheme.typography.titleMedium)
+                    Text("Preparación de la salida", style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                     GearProgressPanel(gear)
                     if (pending.size < gear.size) TextButton(onClick = { reset = true }) { Text("Desmarcar todo") }
                 }
-                Button(onClick = {
-                    selectedId = null
-                    draft = ""
-                    editing = true
-                }) { Text("Añadir material") }
                 if (gear.isNotEmpty()) FilterChip(
                     selected = pendingOnly,
                     onClick = { pendingOnly = !pendingOnly },
                     label = { Text("Solo pendientes (${pending.size})") },
                 )
+            }
+        }
+        if (gear.isEmpty()) item {
+            Plate {
+                Text("Tu lista está vacía", style = MaterialTheme.typography.titleMedium)
+                Text("Añade material para esta salida. Tu lista queda guardada en el dispositivo y puedes editarla sin conexión.",
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (gear.isNotEmpty() && rows.isEmpty()) item {
