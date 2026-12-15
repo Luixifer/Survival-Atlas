@@ -178,6 +178,29 @@ class AtlasTest {
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun guidedReadingResumesAndReportsCompletionWithoutCertification() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Refugio").performScrollTo().performClick()
+        awaitCatalogKey("shelter_condensation")
+        app.onNodeWithText("Condensación dentro de la tienda").performClick()
+        fun tap(label: String) = app.onNodeWithText(label).performScrollTo().performClick()
+        tap("Iniciar práctica guiada")
+        tap("Siguiente")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 2 de 3")
+        tap("Ver todos los pasos")
+        app.onNodeWithTag("guided-paused").performScrollTo().assertIsDisplayed()
+        tap("Retomar práctica guiada")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 2 de 3")
+        tap("Siguiente")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 3 de 3")
+        tap("Finalizar")
+        app.onNodeWithTag("guided-completion").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Completar la lectura no acredita dominio de la técnica ni sustituye la formación práctica.")
+            .performScrollTo().assertIsDisplayed()
+        tap("Iniciar práctica guiada")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 1 de 3")
+    }
+
     @Test fun shelterGuideKeepsCategorySpecificPrecautions() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Refugio").performScrollTo().performClick()
