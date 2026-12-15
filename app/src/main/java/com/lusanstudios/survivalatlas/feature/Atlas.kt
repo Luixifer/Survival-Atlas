@@ -213,8 +213,9 @@ fun Atlas(model: AtlasViewModel) {
                         var difficulty by rememberSaveable { mutableStateOf("") }
                         var environment by rememberSaveable { mutableStateOf("") }
                         var type by rememberSaveable { mutableStateOf("") }
-                        val shown = remember(entries, query, difficulty, environment, type) {
-                            entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
+                        var order by rememberSaveable { mutableStateOf("relevance") }
+                        val shown = remember(entries, query, difficulty, environment, type, order) {
+                            entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query).inCatalogOrder(order)
                         }
                         val largeText = LocalDensity.current.fontScale > 1.35f
                         val filtering = listOf(difficulty, environment, type).any(String::isNotEmpty)
@@ -227,11 +228,12 @@ fun Atlas(model: AtlasViewModel) {
                                     SearchField(query, { query = it }, submit = { model.rememberSearch(query) })
                                     Filters(entries, difficulty, { difficulty = it }, environment, { environment = it },
                                         type, { type = it })
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(if (results) fichaCount(shown.size)
-                                            else "${categories.size} categorías · ${fichaCount(shown.size)}",
+                                    if (results) {
+                                        CatalogResultsBar(shown.size, order) { order = it }
+                                    } else Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("${categories.size} categorías · ${fichaCount(shown.size)}",
                                             Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        if (!largeText && !results) {
+                                        if (!largeText) {
                                             IconAction(if (listMode) "browse" else "list",
                                                 if (listMode) "Mostrar cuadrícula" else "Mostrar lista") {
                                                 listMode = !listMode
@@ -430,6 +432,50 @@ private fun Entry.passes(difficulty: String, environment: String, type: String) 
 
 private fun fichaCount(count: Int) = if (count == 1) "1 ficha" else "$count fichas"
 
+private val catalogOrders = linkedMapOf(
+    "relevance" to "Predeterminado",
+    "shortest" to "Menor tiempo de lectura",
+    "title" to "Título (A–Z)",
+)
+
+internal fun List<Entry>.inCatalogOrder(order: String): List<Entry> = when (order) {
+    "shortest" -> sortedBy { it.minutes }
+    "title" -> {
+        val collator = java.text.Collator.getInstance(java.util.Locale.forLanguageTag("es"))
+        sortedWith(Comparator { a, b -> collator.compare(a.title, b.title) })
+    }
+    else -> this
+}
+
+@Composable
+private fun CatalogResultsBar(count: Int, order: String, onOrder: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val largeText = LocalDensity.current.fontScale > 1.35f
+    val chooser: @Composable () -> Unit = {
+        Box {
+            TextButton(onClick = { expanded = true }, modifier = Modifier.testTag("catalog-order")) {
+                Text("Orden: " + catalogOrders.getValue(order))
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                catalogOrders.forEach { (key, label) ->
+                    DropdownMenuItem(
+                        text = { Text(if (key == order) "$label · Actual" else label) },
+                        onClick = { onOrder(key); expanded = false },
+                        modifier = Modifier.testTag("catalog-order-$key"),
+                    )
+                }
+            }
+        }
+    }
+    if (largeText) Column {
+        Text(fichaCount(count), style = MaterialTheme.typography.labelLarge)
+        if (count > 1 || order != "relevance") chooser()
+    } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(fichaCount(count), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+        if (count > 1 || order != "relevance") chooser()
+    }
+}
+
 @Composable
 private fun LibraryList(content: LazyListScope.() -> Unit) {
     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -452,8 +498,9 @@ private fun CatalogList(
     var difficulty by rememberSaveable { mutableStateOf("") }
     var environment by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf("") }
-    val shown = remember(entries, query, difficulty, environment, type) {
-        entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query)
+    var order by rememberSaveable { mutableStateOf("relevance") }
+    val shown = remember(entries, query, difficulty, environment, type, order) {
+        entries.filter { it.passes(difficulty, environment, type) }.rankedSearch(query).inCatalogOrder(order)
     }
     LibraryList {
         item(key = "header") {
@@ -468,7 +515,7 @@ private fun CatalogList(
                     Choices("Búsquedas recientes", searches, query) { query = it }
                 }
                 Filters(entries, difficulty, { difficulty = it }, environment, { environment = it }, type, { type = it })
-                Text(fichaCount(shown.size), style = MaterialTheme.typography.labelLarge)
+                CatalogResultsBar(shown.size, order) { order = it }
             }
         }
         if (shown.isEmpty()) item {
