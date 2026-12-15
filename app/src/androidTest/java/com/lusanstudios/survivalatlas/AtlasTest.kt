@@ -5,6 +5,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -98,6 +99,26 @@ class AtlasTest {
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithText("Señalización").performScrollTo().performClick()
         app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun catalogOrderCanBeChangedAndRestored() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Fuego").performScrollTo().performClick()
+        app.waitUntil(20_000) {
+            app.onAllNodesWithTag("catalog-order").fetchSemanticsNodes().isNotEmpty()
+        }
+        app.onNodeWithTag("catalog-order").performScrollTo().performClick()
+        app.onNodeWithTag("catalog-order-shortest").performClick()
+        app.onNodeWithText("Orden: Menor tiempo de lectura").assertIsDisplayed()
+        app.activityRule.scenario.recreate()
+        app.onNodeWithTag("catalog-order").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Orden: Menor tiempo de lectura").assertIsDisplayed()
+        app.onNodeWithTag("catalog-order").performClick()
+        app.onNodeWithTag("catalog-order-title").performClick()
+        app.onNodeWithText("Orden: Título (A–Z)").assertIsDisplayed()
+        app.onNodeWithTag("catalog-order").performClick()
+        app.onNodeWithTag("catalog-order-relevance").performClick()
+        app.onNodeWithText("Orden: Predeterminado").assertIsDisplayed()
     }
 
     @Test fun categoryAndEmergencyNavigation() {
