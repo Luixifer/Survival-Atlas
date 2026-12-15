@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -98,14 +99,20 @@ internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Un
                 FieldTitle("Lista de equipo", "equipment")
                 Text(list.name, modifier = Modifier.testTag("gear-active-title"),
                     style = MaterialTheme.typography.titleLarge)
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = {
-                        selectedId = null
-                        draft = ""
-                        editing = true
-                    }, modifier = Modifier.weight(1f)) { Text("Añadir material") }
-                    TextButton(onClick = openLists) { Text("Mis listas") }
+                val addMaterial = {
+                    selectedId = null
+                    draft = ""
+                    editing = true
+                }
+                if (LocalDensity.current.fontScale > 1.35f) {
+                    Button(onClick = addMaterial, modifier = Modifier.fillMaxWidth()) { Text("Añadir material") }
+                    TextButton(onClick = openLists, modifier = Modifier.fillMaxWidth()) { Text("Mis listas") }
+                } else {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = addMaterial, modifier = Modifier.weight(1f)) { Text("Añadir material") }
+                        TextButton(onClick = openLists) { Text("Mis listas") }
+                    }
                 }
                 Plate {
                     Text("Preparación de la salida", style = MaterialTheme.typography.labelLarge,
