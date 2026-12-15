@@ -5,6 +5,9 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToKey
@@ -63,9 +66,9 @@ class AtlasTest {
         app.onNodeWithText(title).performClick()
         app.onNodeWithTag("entry-review-status").performScrollTo().assertIsDisplayed()
         app.onNodeWithTag("entry-review-status").assertTextEquals("Demo / no revisada")
-        val alreadySaved = app.onAllNodesWithText("Quitar de guardados").fetchSemanticsNodes().isNotEmpty()
-        if (!alreadySaved) app.onNodeWithText("Guardar ficha").performClick()
-        app.waitUntil(5_000) { app.onAllNodesWithText("Quitar de guardados").fetchSemanticsNodes().isNotEmpty() }
+        val alreadySaved = app.onAllNodesWithContentDescription("Quitar de guardados").fetchSemanticsNodes().isNotEmpty()
+        if (!alreadySaved) app.onNodeWithContentDescription("Guardar ficha").performClick()
+        app.waitUntil(5_000) { app.onAllNodesWithContentDescription("Quitar de guardados").fetchSemanticsNodes().isNotEmpty() }
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithContentDescription("Guardados").performClick()
@@ -83,8 +86,9 @@ class AtlasTest {
         app.onNodeWithTag("entry-open-index").performScrollTo().assertIsDisplayed().performClick()
         app.onNode(hasText("Fuentes y revisión") and hasClickAction()).performScrollTo().performClick()
         app.onNodeWithText("Fuentes y revisión").assertIsDisplayed()
-        app.onNodeWithText("Guardar ficha").assertIsDisplayed()
-        app.onNodeWithContentDescription("Nota personal").assertIsDisplayed()
+        app.onNodeWithContentDescription("Guardar ficha").assertIsDisplayed()
+        app.onNodeWithContentDescription("Más opciones de la ficha").performClick()
+        app.onNodeWithText("Nota personal").assertIsDisplayed()
     }
 
     @Test fun toolsDashboardOpensReturnTrailAndSignals() {
@@ -95,6 +99,26 @@ class AtlasTest {
         app.onNodeWithContentDescription("Atrás").performClick()
         app.onNodeWithText("Señalización").performScrollTo().performClick()
         app.onNodeWithText("Mostrar SOS en pantalla").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun catalogOrderCanBeChangedAndRestored() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Fuego").performScrollTo().performClick()
+        app.waitUntil(20_000) {
+            app.onAllNodesWithTag("catalog-order").fetchSemanticsNodes().isNotEmpty()
+        }
+        app.onNodeWithTag("catalog-order").performScrollTo().performClick()
+        app.onNodeWithTag("catalog-order-shortest").performClick()
+        app.onNodeWithText("Orden: Menor tiempo de lectura").assertIsDisplayed()
+        app.activityRule.scenario.recreate()
+        app.onNodeWithTag("catalog-order").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Orden: Menor tiempo de lectura").assertIsDisplayed()
+        app.onNodeWithTag("catalog-order").performClick()
+        app.onNodeWithTag("catalog-order-title").performClick()
+        app.onNodeWithText("Orden: Título (A–Z)").assertIsDisplayed()
+        app.onNodeWithTag("catalog-order").performClick()
+        app.onNodeWithTag("catalog-order-relevance").performClick()
+        app.onNodeWithText("Orden: Predeterminado").assertIsDisplayed()
     }
 
     @Test fun categoryAndEmergencyNavigation() {
@@ -154,6 +178,29 @@ class AtlasTest {
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun guidedReadingResumesAndReportsCompletionWithoutCertification() {
+        app.onNodeWithContentDescription("Explorar").performClick()
+        app.onNodeWithText("Refugio").performScrollTo().performClick()
+        awaitCatalogKey("shelter_condensation")
+        app.onNodeWithText("Condensación dentro de la tienda").performClick()
+        fun tap(label: String) = app.onNodeWithText(label).performScrollTo().performClick()
+        tap("Iniciar práctica guiada")
+        tap("Siguiente")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 2 de 3")
+        tap("Ver todos los pasos")
+        app.onNodeWithTag("guided-paused").performScrollTo().assertIsDisplayed()
+        tap("Retomar práctica guiada")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 2 de 3")
+        tap("Siguiente")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 3 de 3")
+        tap("Finalizar")
+        app.onNodeWithTag("guided-completion").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Completar la lectura no acredita dominio de la técnica ni sustituye la formación práctica.")
+            .performScrollTo().assertIsDisplayed()
+        tap("Iniciar práctica guiada")
+        app.onNodeWithTag("guided-step-heading").performScrollTo().assertTextEquals("Paso 1 de 3")
+    }
+
     @Test fun shelterGuideKeepsCategorySpecificPrecautions() {
         app.onNodeWithContentDescription("Explorar").performClick()
         app.onNodeWithText("Refugio").performScrollTo().performClick()
@@ -173,7 +220,7 @@ class AtlasTest {
         app.onNodeWithText("Orientación").performScrollTo().performClick()
         app.onNodeWithTag("library-list").performScrollToKey("navigation_map_scale_practice")
         app.onNodeWithText("Calcula una distancia en el mapa").performClick()
-        app.onNodeWithText("Ilustración de la técnica").performScrollTo().assertIsDisplayed()
+        app.onAllNodesWithText("Ilustración de la técnica").onFirst().performScrollTo().assertIsDisplayed()
         app.onNodeWithTag("entry-review-status").performScrollTo().assertTextEquals("Demo / no revisada")
         app.onNodeWithText("Iniciar práctica guiada").performScrollTo().performClick()
         app.onNodeWithText("Paso 1 de 3").performScrollTo().assertIsDisplayed()
@@ -188,7 +235,7 @@ class AtlasTest {
         awaitCatalogKey("navigation_contours_practice")
         app.onNodeWithText("Lee las curvas de nivel").performClick()
         app.onNodeWithText("MANUAL DE CAMPO / ORIENTACIÓN").performScrollTo().assertIsDisplayed()
-        app.onNodeWithText("Ilustración de la técnica").performScrollTo().assertIsDisplayed()
+        app.onAllNodesWithText("Ilustración de la técnica").onFirst().performScrollTo().assertIsDisplayed()
         app.onNodeWithTag("entry-review-status").performScrollTo().assertTextEquals("Demo / no revisada")
         app.onNodeWithTag("entry-jump-equipment").performScrollTo().performClick()
         // Verify the shortcut itself brings the material into view, without manually scrolling to the target.

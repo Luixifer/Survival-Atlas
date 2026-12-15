@@ -4,7 +4,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -24,11 +25,13 @@ class ExpeditionPlannerTest {
         app.onNodeWithText("• Chaqueta impermeable").performScrollTo().assertIsDisplayed()
         tap("Crear lista de expedición")
         app.waitUntil(10_000) {
-            app.onAllNodesWithText("Costa · Con pernoctación").fetchSemanticsNodes().isNotEmpty()
+            runCatching {
+                app.onNodeWithTag("gear-active-title").assertTextEquals("Costa · Con pernoctación").assertIsDisplayed()
+            }.isSuccess
         }
-        app.onNodeWithText("Costa · Con pernoctación").assertIsDisplayed()
-        app.onNodeWithText("Añadir material").assertIsDisplayed()
-        app.onNodeWithText("Mis listas").performClick()
+        app.onNodeWithTag("gear-active-title").assertTextEquals("Costa · Con pernoctación").assertIsDisplayed()
+        app.onNodeWithText("Añadir material").performScrollTo().assertIsDisplayed()
+        app.onNodeWithText("Mis listas").performScrollTo().performClick()
         app.onNodeWithContentDescription("Editar lista Costa · Con pernoctación").performScrollTo().performClick()
         app.onNodeWithText("Borrar lista").performClick()
         app.onNodeWithText("Borrar").performClick()

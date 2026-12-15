@@ -18,12 +18,17 @@ internal fun MaterialImport(
     list: GearList,
     demo: Boolean,
     add: (String, List<String>) -> Unit,
+    readerStyle: Boolean = false,
 ) {
     val missing = missingGearNames(list.items, materials)
     var confirm by rememberSaveable(list.id) { mutableStateOf(false) }
-    Text("Lista activa: ${list.name}")
+    if (readerStyle) ReaderBodyText("Lista activa: ${list.name}") else Text("Lista activa: ${list.name}")
     if (missing.isEmpty()) {
-        Text("No hay material nuevo que añadir a esta lista.")
+        if (readerStyle) ReaderBodyText("No hay material nuevo que añadir a esta lista.", quiet = true)
+        else Text("No hay material nuevo que añadir a esta lista.")
+    } else if (readerStyle) {
+        ReaderAction("Añadir material a mi lista (${missing.size})", "reader-pack",
+            androidx.compose.ui.Modifier) { confirm = true }
     } else {
         OutlinedButton(onClick = { confirm = true }) {
             Text("Añadir material a mi lista (${missing.size})")

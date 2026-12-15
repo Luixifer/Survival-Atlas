@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -96,22 +97,41 @@ internal fun GearPage(list: GearList, model: AtlasViewModel, openLists: () -> Un
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 FieldTitle("Lista de equipo", "equipment")
-                TextButton(onClick = openLists) { Text("Mis listas") }
-                Plate {
-                    Text(list.name, style = MaterialTheme.typography.titleMedium)
-                    GearProgressPanel(gear)
-                    if (pending.size < gear.size) TextButton(onClick = { reset = true }) { Text("Desmarcar todo") }
-                }
-                Button(onClick = {
+                Text(list.name, modifier = Modifier.testTag("gear-active-title"),
+                    style = MaterialTheme.typography.titleLarge)
+                val addMaterial = {
                     selectedId = null
                     draft = ""
                     editing = true
-                }) { Text("Añadir material") }
+                }
+                if (LocalDensity.current.fontScale > 1.35f) {
+                    Button(onClick = addMaterial, modifier = Modifier.fillMaxWidth()) { Text("Añadir material") }
+                    TextButton(onClick = openLists, modifier = Modifier.fillMaxWidth()) { Text("Mis listas") }
+                } else {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = addMaterial, modifier = Modifier.weight(1f)) { Text("Añadir material") }
+                        TextButton(onClick = openLists) { Text("Mis listas") }
+                    }
+                }
+                Plate {
+                    Text("Preparación de la salida", style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    GearProgressPanel(gear)
+                    if (pending.size < gear.size) TextButton(onClick = { reset = true }) { Text("Desmarcar todo") }
+                }
                 if (gear.isNotEmpty()) FilterChip(
                     selected = pendingOnly,
                     onClick = { pendingOnly = !pendingOnly },
                     label = { Text("Solo pendientes (${pending.size})") },
                 )
+            }
+        }
+        if (gear.isEmpty()) item {
+            Plate {
+                Text("Tu lista está vacía", style = MaterialTheme.typography.titleMedium)
+                Text("Añade material para esta salida. Tu lista queda guardada en el dispositivo y puedes editarla sin conexión.",
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (gear.isNotEmpty() && rows.isEmpty()) item {

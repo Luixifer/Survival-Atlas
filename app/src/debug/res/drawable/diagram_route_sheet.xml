@@ -1,10 +1,12 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="200dp" android:viewportWidth="320" android:viewportHeight="200">
-<path android:fillColor="#E6E0C8" android:pathData="M0,0H320V200H0Z"/>
-<path android:fillColor="#FCF8E9" android:strokeColor="#687D62" android:strokeWidth="1.5" android:pathData="M17,14H303V186H17Z"/>
-<path android:fillColor="#365441" android:pathData="M17,14H303V38H17Z"/>
-<path android:strokeColor="#A6B69F" android:strokeWidth="1.4" android:pathData="M32,53H288M32,75H288M32,97H288M32,119H288M32,141H288M32,163H288M127,44V179"/>
-<path android:strokeColor="#46644B" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M47,55V164"/>
-<path android:fillColor="#46644B" android:pathData="M47,51a4,4 0,1 0,0 8a4,4 0,1 0,0 -8M47,95a4,4 0,1 0,0 8a4,4 0,1 0,0 -8M47,159a4,4 0,1 0,0 8a4,4 0,1 0,0 -8"/>
-<path android:strokeColor="#B17D48" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M47,99L61,107M66,110L80,118M85,121L99,129"/>
-<path android:strokeColor="#7E8C73" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M142,63H210M142,85H254M142,107H227M142,129H268M142,151H218M142,173H240"/>
+<path android:fillColor="#23392B" android:pathData="M0,0H320V200H0Z"/>
+<path android:fillColor="#F3EDD8" android:strokeColor="#859677" android:strokeWidth="1.5" android:pathData="M17,14H303V186H17Z"/>
+<path android:fillColor="#304C38" android:pathData="M17,14H303V38H17Z"/>
+<path android:strokeColor="#A9B79A" android:strokeWidth="1.4" android:pathData="M32,53H288M32,75H288M32,97H288M32,119H288M32,141H288M32,163H288M127,44V179"/>
+<path android:strokeColor="#3B6146" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M47,55V164"/>
+<path android:fillColor="#3B6146" android:pathData="M47,51a4,4 0,1 0,0 8a4,4 0,1 0,0 -8M47,95a4,4 0,1 0,0 8a4,4 0,1 0,0 -8M47,159a4,4 0,1 0,0 8a4,4 0,1 0,0 -8"/>
+<path android:strokeColor="#9A6937" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M47,99L61,107M66,110L80,118M85,121L99,129"/>
+<path android:strokeColor="#62725B" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M142,63H210M142,85H254M142,107H227M142,129H268M142,151H218M142,173H240"/>
+    <!-- Decorative frame, separate from the teaching geometry. -->
+    <path android:fillColor="#00000000" android:strokeColor="#81947A" android:strokeWidth="0.85" android:pathData="M10,4H310Q316,4 316,10V190Q316,196 310,196H10Q4,196 4,190V10Q4,4 10,4Z"/>
 </vector>

@@ -1,6 +1,7 @@
 package com.lusanstudios.survivalatlas
 
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToNode
@@ -66,6 +67,10 @@ class GearListsTest {
         awaitAction("Abrir Travesía corta")
         action("Abrir Travesía corta")
         await("Añade lo que necesitas para tu salida")
+        app.onNodeWithTag("gear-list").performScrollToNode(hasText("Tu lista está vacía"))
+        app.onNodeWithText("Tu lista está vacía").assertIsDisplayed()
+        app.onNodeWithTag("gear-list").performScrollToNode(hasText("Añadir material"))
+        app.onNodeWithText("Añadir material").assertIsDisplayed()
         tap("Mis listas")
         action("Editar lista Travesía corta")
         tap("Borrar lista")

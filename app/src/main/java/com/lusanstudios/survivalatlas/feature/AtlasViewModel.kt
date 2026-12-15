@@ -99,6 +99,9 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
     fun checkGear(listId: String, id: String, packed: Boolean) = change { library.checkGear(listId, id, packed) }
     fun saveGear(listId: String, id: String?, name: String) = change { library.saveGear(listId, id, name) }
     fun removeGear(listId: String, id: String) = change { library.removeGear(listId, id) }
+    fun setFieldMaterial(entryId: String, material: String, checked: Boolean) =
+        change { library.setFieldMaterial(entryId, material, checked) }
+
     fun addMaterials(listId: String, materials: List<String>) = change { library.addMaterials(listId, materials) }
     fun resetGearProgress(listId: String) = change { library.resetGearProgress(listId) }
     fun saveNote(id: String, title: String, body: String, onSaved: () -> Unit) = change(onSaved) { library.saveNote(id, title, body) }

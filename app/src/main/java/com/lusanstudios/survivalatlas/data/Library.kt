@@ -150,7 +150,8 @@ abstract class AtlasDatabase : RoomDatabase() {
 private val Context.settingsStore by preferencesDataStore("atlas")
 data class Settings(val theme: String = "Oscuro", val textSize: String = "Sistema",
                     val history: Boolean = false, val gearLists: GearLists = readGearLists(androidx.datastore.preferences.core.emptyPreferences()),
-                    val searches: List<String> = emptyList(), val academyCorrect: Set<String> = emptySet())
+                    val searches: List<String> = emptyList(), val academyCorrect: Set<String> = emptySet(),
+                    val checkedFieldMaterials: Set<String> = emptySet())
 
 class Library(private val context: Context, private val db: AtlasDatabase) {
     private val dao = db.library()
@@ -165,6 +166,8 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     private val historyKey = booleanPreferencesKey("history")
     private val searchesKey = stringPreferencesKey("recent_searches")
     private val academyCorrectKey = stringSetPreferencesKey("academy_correct_v1")
+
+    private val fieldMaterialsKey = stringSetPreferencesKey("checked_field_materials_v1")
 
     val entries = dao.catalog().map { rows ->
         withContext(Dispatchers.Default) { rows.map { JSONObject(it.json).toEntry() } }
@@ -182,7 +185,8 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
             preferences[historyKey] ?: false,
             readGearLists(preferences),
             recentSearches(preferences[searchesKey]),
-            preferences[academyCorrectKey].orEmpty().intersect(academyQuestionIds))
+            preferences[academyCorrectKey].orEmpty().intersect(academyQuestionIds),
+            preferences[fieldMaterialsKey].orEmpty())
     }
 
     suspend fun importCatalog(allowDemo: Boolean) = withContext(Dispatchers.IO) {
@@ -441,6 +445,14 @@ class Library(private val context: Context, private val db: AtlasDatabase) {
     suspend fun deleteExpedition(id: String) {
         store.edit { prefs ->
             prefs[expeditionsKey] = readExpeditions(prefs[expeditionsKey]).filterNot { it.id==id }.encodeExpeditions()
+        }
+    }
+
+    suspend fun setFieldMaterial(entryId: String, material: String, checked: Boolean) {
+        store.edit { preferences ->
+            val key = fieldMaterialKey(entryId, material)
+            val previous = preferences[fieldMaterialsKey].orEmpty()
+            preferences[fieldMaterialsKey] = if (checked) previous + key else previous - key
         }
     }
 

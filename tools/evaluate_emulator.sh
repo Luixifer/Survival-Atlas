@@ -126,6 +126,8 @@ run_test favorites-restart -e class "$app.FieldRuntimeTest#verifyFavoriteAfterRe
 fi
 
 if selected editorial; then
+run_test native-field-reader -e class "$app.FieldReaderTest" -e readerCapture true || failed=1
+device pull "/sdcard/Android/data/$app/files/reader" "$results/" || failed=1
 run_test editorial-photos -e class "$app.EditorialDeliveryTest#photographGuides" -e editorialCapture true || failed=1
 run_test editorial-shelter-vectors -e class "$app.EditorialDeliveryTest#shelterVectorGuides" -e editorialCapture true || failed=1
 device pull "/sdcard/Android/data/$app/files/editorial" "$results/" || failed=1

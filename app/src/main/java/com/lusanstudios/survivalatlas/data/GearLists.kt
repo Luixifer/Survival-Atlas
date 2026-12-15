@@ -72,3 +72,5 @@ internal fun GearLists.encode(): String = JSONObject()
         }
     })
     .toString()
+
+internal fun fieldMaterialKey(entryId: String, material: String) = "$entryId/$material"

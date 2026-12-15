@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,9 +39,10 @@ internal fun AtlasMasthead(
     actions: @Composable RowScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val readerGround = if (reader) readerColors().ground else colors.background
     val stacked = LocalDensity.current.fontScale > 1.35f
     Column(
-        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(colors.surfaceContainerLow, colors.background)))
+        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(colors.surfaceContainerLow, readerGround)))
             .drawWithCache {
                 val ink = colors.primary.copy(alpha = 0.075f)
                 onDrawBehind {
@@ -57,7 +59,7 @@ internal fun AtlasMasthead(
             }.statusBarsPadding(),
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = if (root) 16.dp else 4.dp, end = 4.dp),
+            Modifier.fillMaxWidth().heightIn(min = if (reader) 48.dp else 60.dp).padding(start = if (root) 16.dp else 4.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (!root) IconAction("back", "Atrás", back)
@@ -73,8 +75,9 @@ internal fun AtlasMasthead(
                 Modifier.weight(1f).padding(end = 4.dp),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontFamily = FontFamily.Serif,
-                    fontWeight = if (root) FontWeight.Bold else FontWeight.Medium,
-                    fontSize = if (root) 22.sp else 20.sp,
+                    fontWeight = if (root || reader) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = if (root) 22.sp else if (reader) 17.sp else 20.sp,
+                    lineHeight = if (reader) 20.sp else MaterialTheme.typography.titleLarge.lineHeight,
                 ),
                 color = colors.onBackground,
                 maxLines = if (stacked) 3 else 2,
@@ -133,3 +136,24 @@ internal fun AtlasTab(
     }
 }
 
+
+@Composable
+internal fun ReaderToolbar(saved: Boolean, toggle: () -> Unit, share: () -> Unit,
+    note: () -> Unit, emergency: () -> Unit, settings: () -> Unit,
+) {
+    var menu by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    IconAction(if (saved) "reader-saved" else "saved", if (saved) "Quitar de guardados" else "Guardar ficha", toggle)
+    IconAction("reader-share", "Compartir ficha", share)
+    Box {
+        IconAction("reader-more", "Más opciones de la ficha") { menu = true }
+        androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            listOf("Nota personal" to note, "Acceso rápido a emergencias" to emergency, "Ajustes" to settings)
+                .forEach { (label, action) ->
+                    androidx.compose.material3.DropdownMenuItem(text = { Text(label) }, onClick = {
+                        menu = false
+                        action()
+                    })
+                }
+        }
+    }
+}

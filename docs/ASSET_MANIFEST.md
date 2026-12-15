@@ -117,3 +117,12 @@ El wordmark emplea la serif del sistema. Marca, iconos de acción y dial son vec
 |---|---|---|---|
 | diagram_fishing_bank_profile | Vector original de perfil conceptual de ribera | fishing_bank_habitat | Demo, revisión pendiente |
 | diagram_fishing_float_basics | Vector original de montaje convencional conceptual | fishing_float_basics | Demo, revisión pendiente |
+
+### Lector de fichas 0.1.9
+
+| Recurso | Origen | Uso |
+| --- | --- | --- |
+| `reader_camp_hero.webp` | Imagen original generada con OpenAI para Survival Atlas. Conversión a WebP de 1100 × 489. | Escena decorativa de refugio, sin valor instructivo. |
+| `reader_forest.xml` | Vector original de Survival Atlas. | Silueta ambiental de bosque y montaña. |
+| `reader_map_compass.xml` | Vector original de Survival Atlas. | Mapa y brújula decorativos, sin escala ni valor de navegación. |
+| Iconos `reader-*` | Trazados originales en `core/Design.kt`. | Metadatos, acciones y casillas del lector. |

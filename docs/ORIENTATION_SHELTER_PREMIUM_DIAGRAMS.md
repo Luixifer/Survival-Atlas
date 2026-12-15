@@ -1,0 +1,3 @@
+# Orientación y refugio: renovación cromática
+
+Seis recursos existentes: origen cartográfico, hoja de ruta, terreno de acampada, inventario del refugio, aislamiento de descanso y condensación. Se mantienen todas las coordenadas, proporciones, anchos de trazo y orden de las figuras originales. Se conserva el azul del agua y de las gotas, y el rojo de la advertencia del terreno. Se omite el marco en los dos mapas o perfiles que llegan al borde. No se modifican textos, ALT, revisión ni interfaz. Verificación estática de geometría realizada; quedan pendientes compilación, inspección visual real y revisión cualificada.

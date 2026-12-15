@@ -1,6 +1,8 @@
 package com.lusanstudios.survivalatlas
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -14,9 +16,12 @@ class AcademyPracticeTest {
     @Test fun missedQuestionCanBeRetriedWithoutRepeatingCorrectAnswers() {
         fun tap(text: String) = app.onNodeWithText(text).performScrollTo().performClick()
         tap("Academia de campo")
+        app.onNodeWithTag("academy-next-module").performScrollTo().assertIsDisplayed()
         tap("Organiza tu salida")
+        app.onNodeWithTag("academy-answered").performScrollTo().assertTextEquals("Respondidas: 0 de 3")
         tap("Son lo mismo")
         tap("Comprobar respuesta")
+        app.onNodeWithTag("academy-answered").performScrollTo().assertTextEquals("Respondidas: 1 de 3")
         app.onNodeWithText("Vamos a repasarlo").performScrollTo().assertIsDisplayed()
         tap("Siguiente pregunta")
         tap("Duplicar la lista")

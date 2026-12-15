@@ -1,12 +1,15 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="200dp" android:viewportWidth="320" android:viewportHeight="200">
     <!-- Separate examples: straight cord above, a folded cord below. Not a knot. -->
-    <path android:fillColor="#F4EDD9" android:pathData="M0,0H320V200H0Z"/>
-    <path android:strokeColor="#C5C6A8" android:strokeWidth="1" android:pathData="M16,100H304"/>
-    <path android:strokeColor="#395B45" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M28,58H292"/>
-    <path android:strokeColor="#D0A05E" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M28,58H60"/>
-    <path android:strokeColor="#819C78" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M70,55H285"/>
-    <path android:strokeColor="#395B45" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M32,128H232C292,128 292,173 232,173H32"/>
-    <path android:strokeColor="#D0A05E" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M32,128H60"/>
-    <path android:strokeColor="#819C78" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M70,125H232C285,125 285,170 232,170H38"/>
-    <path android:strokeColor="#886841" android:strokeWidth="1.5" android:pathData="M28,32V44M60,32V44M28,37H60M90,37H278M90,32V44M278,32V44M281,139L298,139M298,139V163M281,163H298"/>
+    <path android:fillColor="#23392B" android:pathData="M0,0H320V200H0Z"/>
+    <path android:strokeColor="#59705B" android:strokeWidth="1" android:pathData="M16,100H304"/>
+    <path android:strokeColor="#A3BD90" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M28,58H292"/>
+    <path android:strokeColor="#D7A15C" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M28,58H60"/>
+    <path android:strokeColor="#D5E4BC" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M70,55H285"/>
+    <path android:strokeColor="#A3BD90" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M32,128H232C292,128 292,173 232,173H32"/>
+    <path android:strokeColor="#D7A15C" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M32,128H60"/>
+    <path android:strokeColor="#D5E4BC" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M70,125H232C285,125 285,170 232,170H38"/>
+    <path android:strokeColor="#E2C58B" android:strokeWidth="1.5" android:pathData="M28,32V44M60,32V44M28,37H60M90,37H278M90,32V44M278,32V44M281,139L298,139M298,139V163M281,163H298"/>
+    <!-- Editorial frame only: no instructional geometry or drawing order changed. -->
+    <path android:fillColor="#00000000" android:strokeColor="#81947A" android:strokeWidth="0.85" android:pathData="M12,5H308Q315,5 315,12V188Q315,195 308,195H12Q5,195 5,188V12Q5,5 12,5Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#D7BA7D" android:strokeWidth="1.25" android:strokeLineCap="round" android:pathData="M14,10H32M288,10H306M14,190H32M288,190H306"/>
 </vector>
