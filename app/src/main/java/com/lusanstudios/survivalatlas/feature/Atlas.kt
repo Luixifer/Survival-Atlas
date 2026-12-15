@@ -608,8 +608,10 @@ internal fun EntryCard(entry: Entry, open: (String) -> Unit) {
             if (!largeText) {
                 if (preview != null) {
                     Surface(shape = FieldShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Image(painterResource(preview.first), null, Modifier.size(80.dp).padding(5.dp),
-                            contentScale = ContentScale.Fit)
+                        // Photographs are editorial thumbnails; instructional diagrams must remain uncropped.
+                        Image(painterResource(preview.first), null,
+                            Modifier.size(80.dp).padding(if (preview.second) 0.dp else 5.dp),
+                            contentScale = if (preview.second) ContentScale.Crop else ContentScale.Fit)
                     }
                 } else {
                     Cover(categoryArt(entry.category), Modifier.size(80.dp))
