@@ -7,6 +7,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
 import com.lusanstudios.survivalatlas.core.FieldIcon
 import com.lusanstudios.survivalatlas.data.AcademyModule
 import com.lusanstudios.survivalatlas.data.academyModules
@@ -28,10 +29,24 @@ internal fun AcademyHome(correctIds: Set<String>, open: (String) -> Unit) {
             LinearProgressIndicator(progress = { if (total > 0) complete.toFloat() / total else 0f }, modifier = Modifier.fillMaxWidth())
             Text("No es una certificación ni una guía de emergencia.", style = MaterialTheme.typography.bodyMedium)
         }
+        val nextModule = academyModules.firstOrNull { it.completed(correctIds) < it.questions.size }
+        ReaderContinuation(Modifier.testTag("academy-next-module")) {
+            ReaderContinuationHeading(if (nextModule != null) "Tu siguiente módulo" else "Repasa lo aprendido", "book")
+            if (nextModule != null) {
+                Text(nextModule.title, style = MaterialTheme.typography.titleLarge, color = readerColors().text)
+                ReaderBodyText(nextModule.summary)
+                ReaderAction("Continuar aprendizaje", "reader-play", Modifier.fillMaxWidth(), primary = true) {
+                    open(nextModule.id)
+                }
+            } else {
+                ReaderBodyText("Has acertado todas las preguntas disponibles al menos una vez. Puedes volver a practicar cualquier módulo.")
+            }
+        }
+        FieldSection("Todos los módulos")
         academyModules.forEach { module ->
             Card(onClick = { open(module.id) }, shape = FieldShape, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Cover(categoryArt(module.category), Modifier.fillMaxWidth().height(112.dp))
+                    Cover(categoryArt(module.category), Modifier.fillMaxWidth().aspectRatio(16f / 7f))
                     val done = module.completed(correctIds)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         FieldIcon(if (done == module.questions.size) "shield" else "book", dimension = 26)
@@ -63,9 +78,13 @@ internal fun AcademyLesson(module: AcademyModule, recordCorrect: (String) -> Uni
     var submitted by rememberSaveable(module.id, round, index) { mutableStateOf(false) }
     var score by rememberSaveable(module.id, round) { mutableIntStateOf(0) }
     Page {
-        Heading(module.title)
-        Text(if (indexes.size == module.questions.size) "Práctica · Prototipo no revisado" else "Repaso de errores · Prototipo no revisado", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        LinearProgressIndicator(progress = { index.toFloat() / indexes.size }, modifier = Modifier.fillMaxWidth())
+        FieldTitle(module.title, "book")
+        ReaderContinuation {
+            ReaderBodyText(if (indexes.size == module.questions.size) "Práctica · Prototipo no revisado" else "Repaso de errores · Prototipo no revisado", quiet = true)
+            ReaderBodyText("Respondidas: ${index.coerceAtMost(indexes.size)} de ${indexes.size}")
+            LinearProgressIndicator(progress = { if (indexes.isEmpty()) 0f else index.toFloat() / indexes.size },
+                modifier = Modifier.fillMaxWidth(), color = readerColors().gold, trackColor = readerColors().ground)
+        }
         if (index >= indexes.size) {
             Plate {
                 Text("Práctica completada", style = MaterialTheme.typography.headlineSmall)
